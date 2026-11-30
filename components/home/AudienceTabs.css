@@ -25,8 +25,8 @@
 .aud-seal-line{fill:none;stroke:var(--gold);stroke-width:2;opacity:.7}
 .aud-seal-check-bg{fill:var(--gold)}
 .aud-seal-check{fill:none;stroke:#10243a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.aud-seal-top{position:absolute;left:28px;right:28px;top:52px;font:700 13px/1.35 var(--font-text),sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.aud-seal-mid{position:absolute;left:20px;right:20px;top:100px;font:600 13px/1 var(--font-text),sans-serif;color:var(--gold);letter-spacing:.04em}
+.aud-seal-top{position:absolute;left:30px;right:30px;top:42px;font:700 12.5px/1.45 var(--font-text),sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.aud-seal-mid{position:absolute;left:20px;right:20px;top:106px;font:600 12.5px/1 var(--font-text),sans-serif;color:var(--gold);letter-spacing:.04em}
 .aud-quote{margin:0;padding:4px 0 4px 18px;border-left:3px solid var(--gold);width:100%}
 .aud-quote blockquote{margin:0 0 10px;font-size:18px;line-height:1.55;color:var(--ink)}
 .aud-quote figcaption{font-size:13px;color:var(--muted)}

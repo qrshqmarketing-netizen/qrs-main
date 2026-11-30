@@ -15,7 +15,7 @@ function Seal({ license }) {
         <circle cx="100" cy="150" r="20" className="aud-seal-check-bg" />
         <path d="M90 150 l7 7 l14 -15" className="aud-seal-check" />
       </svg>
-      <span className="aud-seal-top">Licensed · Bonded · Insured</span>
+      <span className="aud-seal-top">Licensed<br />Bonded<br />Insured</span>
       <span className="aud-seal-mid">CSLB #{license}</span>
     </div>
   );
