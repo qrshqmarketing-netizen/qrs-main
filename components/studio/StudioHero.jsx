@@ -19,7 +19,7 @@ export default function StudioHero({ slides }) {
         </p>
         <p className="st-hero-sub">Clear inspections. Straightforward estimates. Clean workmanship.</p>
         <div className="st-actions">
-          <SiteLink className="btn btn-gold" href="#roof-check">Get Pro Advice</SiteLink>
+          <SiteLink className="btn btn-gold" href="#roof-check">Free Estimate</SiteLink>
           <a className="btn btn-line" href={TEL}>
             <PhoneIcon /> Call {PHONE}
           </a>

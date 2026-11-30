@@ -12,7 +12,7 @@ export default function RoofFinancingPage() {
     <SinglePage
       single={FINANCING}
       actions={[
-        INSTANT_QUOTE_ENABLED ? { label: 'See Example Payments', drawer: true, style: 'gold' } : { label: 'Get Pro Advice', href: '#roof-check', style: 'gold' },
+        INSTANT_QUOTE_ENABLED ? { label: 'See Example Payments', drawer: true, style: 'gold' } : { label: 'Free Estimate', href: '#roof-check', style: 'gold' },
         { label: `Call ${PHONE}`, href: TEL, style: 'line' },
       ]}
     />

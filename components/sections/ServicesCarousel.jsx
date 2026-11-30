@@ -35,7 +35,7 @@ export default function ServicesCarousel({ title = 'Roofing __Services__', items
         <h2 id={titleId}><Mark text={title} /></h2>
         {cta && (
           <SiteLink className="btn btn-gold" href="#roof-check">
-            Get Pro Advice <span className="arrow">→</span>
+            Free Estimate <span className="arrow">→</span>
           </SiteLink>
         )}
       </div>

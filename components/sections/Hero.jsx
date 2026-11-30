@@ -12,7 +12,7 @@ import HeroParallax from './HeroParallax';
 import './Hero.css';
 
 export const DEFAULT_ACTIONS = [
-  { label: 'Get Pro Advice', href: '#roof-check', style: 'gold' },
+  { label: 'Free Estimate', href: '#roof-check', style: 'gold' },
   { label: `Call ${PHONE}`, href: TEL, style: 'line' },
 ];
 

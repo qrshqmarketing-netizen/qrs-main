@@ -22,7 +22,7 @@ import HubPage from './HubPage';
 import { QhDrainPlan, QhLeakTrace, QhRoofSurvey, QhTileLift, QhReroof, QhShingleColors } from '@/components/home/QrsSections';
 import { ROOF_COLORS, SHOW_ROOF_COLORS } from '@/data/roofColors';
 import ServicePage from './ServicePage';
-import { isRepair, REPAIR_ACTIONS } from './shared';
+import { COMMERCIAL_REPAIR_ACTIONS, isRepair, REPAIR_ACTIONS } from './shared';
 
 const isCommercial = (section) => section.key === 'commercial';
 
@@ -120,7 +120,7 @@ export function SectionService({ section, slug }) {
       eyebrow={section.label}
       scenes={[section.scenes[i % n], section.scenes[(i + 1) % n]]}
       offer={isCommercial(section) ? 'commercial' : 'home'}
-      actions={isRepair(service) ? REPAIR_ACTIONS : undefined}
+      actions={isRepair(service) ? (isCommercial(section) ? COMMERCIAL_REPAIR_ACTIONS : REPAIR_ACTIONS) : undefined}
     />
   );
 }

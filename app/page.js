@@ -59,7 +59,7 @@ export const metadata = {
 const HOME_HERO = {
   heading: 'Roofs built right, from the __deck__ up.',
   text: 'A family-owned roofing contractor: roofer-led inspections, a written scope and price before any work, and careful roofers on every tile, shingle and flat roof across Los Angeles and Orange County.', // carries the keyword ("roofing contractor") in the first 100 words
-  cta: 'Book a Free Roof Evaluation',
+  cta: 'Free Estimate',
   points: HERO_ANNOTATIONS.home.slice(0, 3),
 };
 

@@ -47,7 +47,7 @@ const VIDEO = [
 // The hero card. `media`: { video: true } for the drone film (the About page), else { image, alt, position } for a photo. `actions`: buttons as
 // [{ label, href, style }] (style "dark" by default, "line" white, "gold"); by default "Book a free roof evaluation" and the phone.
 const DEFAULT_ACTIONS = [
-  { label: 'Book a free roof evaluation', href: '#roof-check', style: 'dark' },
+  { label: 'Free Estimate', href: '#roof-check', style: 'dark' },
   { label: PHONE, href: TEL, style: 'line' },
 ];
 

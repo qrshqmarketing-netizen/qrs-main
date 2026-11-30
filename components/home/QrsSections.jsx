@@ -36,7 +36,7 @@ const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
 export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
-  cta = cta || T('Book a free roof evaluation');
+  cta = cta || T('Free Estimate');
   return (
     <section className={`qh-hero${background ? ' qh-hero-media' : ''}`} aria-labelledby="qh-h1">
       {background && (
@@ -4956,7 +4956,7 @@ export function QhProjects({ projects = [], heading, lang = 'en' }) {
 export function QhBanner({ heading, text, image = '/images/shingle-roof-care-multi-family.webp', cta, href = '#roof-check', links = true, lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   heading = heading || T('Let us look at your roof and put a plan in writing.');
-  cta = cta || T('Request a free evaluation');
+  cta = cta || T('Free Estimate');
   return (
     <section className="qh-banner" aria-labelledby="qh-ban-h">
       <Image src={image} alt="" fill sizes="100vw" quality={60} />

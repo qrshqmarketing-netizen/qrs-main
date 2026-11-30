@@ -57,7 +57,7 @@ export function StudioWhy() {
           </ol>
           <div className="st-why-actions">
             <SiteLink className="btn btn-gold" href="#roof-check">
-              Get Pro Advice <span className="arrow">→</span>
+              Free Estimate <span className="arrow">→</span>
             </SiteLink>
             <a className="btn btn-dark" href={TEL}>
               Call {PHONE}

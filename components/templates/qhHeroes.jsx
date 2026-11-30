@@ -36,7 +36,7 @@ export function ServiceQhHero({ page, crumbs, offer, actions }) {
         outcome={heroOutcome(path)}
         text={page.hero.intro}
         checks={page.heroNotes || HERO_ANNOTATIONS[commercial ? 'commercial' : 'home']}
-        cta={commercial ? 'Request a roof survey' : 'Book a free roof evaluation'}
+        cta={commercial ? 'Request a roof survey' : 'Free Estimate'}
         actions={actions}
         badges
         visual={
@@ -65,7 +65,7 @@ export function HubQhHero({ hub, crumbs, offer, actions, visual, image, imageAlt
         outcome={heroOutcome(path)}
         text={hub.hero.intro}
         checks={hub.heroNotes || HERO_ANNOTATIONS[commercial ? 'commercial' : 'home']}
-        cta={commercial ? 'Request a roof survey' : 'Book a free roof evaluation'}
+        cta={commercial ? 'Request a roof survey' : 'Free Estimate'}
         actions={actions}
         badges
         visual={

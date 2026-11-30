@@ -50,7 +50,7 @@ export function LocCityHero({ crumbs, title, outcome, text, location, region, of
       text={text}
       checks={HERO_ANNOTATIONS[commercial ? 'commercial' : 'home']}
       actions={[
-        { label: commercial ? 'Request a Roof Survey' : 'Book a Free Roof Evaluation', href: '#roof-check', style: 'gold' },
+        { label: commercial ? 'Request a Roof Survey' : 'Free Estimate', href: '#roof-check', style: 'gold' },
         { label: `Call ${phone}`, href: tel, style: 'line' },
       ]}
       badges
@@ -84,7 +84,7 @@ export function LocRegionHero({ crumbs, title, outcome, text, region, cities, of
       text={text}
       checks={HERO_ANNOTATIONS.home}
       actions={[
-        { label: 'Book a Free Roof Evaluation', href: '#roof-check', style: 'gold' },
+        { label: 'Free Estimate', href: '#roof-check', style: 'gold' },
         { label: `Call ${(offices[0] && offices[0].phone) || PHONE}`, href: (offices[0] && offices[0].tel) || TEL, style: 'line' },
       ]}
       badges

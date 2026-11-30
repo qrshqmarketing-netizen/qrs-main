@@ -15,7 +15,7 @@ const TRUST = ['CSLB licensed, bonded & insured', '10-year workmanship warranty 
 export default function FinalCta({
   heading = 'Detail-First __Roofing__',
   text = 'At QRS, there’s no pressure, no mystery scope and no surprises — ever. Start with a roofer-led roof check today!',
-  cta = { label: 'Get Pro Advice', href: '#roof-check' },
+  cta = { label: 'Free Estimate', href: '#roof-check' },
   trust = true,
   lang = 'en', // 'es' on the Spanish home page: the default words in Spanish, and no Instant Quote button (the quote tool is English)
 }) {

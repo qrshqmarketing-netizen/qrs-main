@@ -118,7 +118,7 @@ export default function StudioHowWeWork() {
           </div>
           <div className="st-how-actions">
             <SiteLink className="btn btn-gold" href="#roof-check">
-              {tr('Get Pro Advice')} <span className="arrow">→</span>
+              {tr('Free Estimate')} <span className="arrow">→</span>
             </SiteLink>
             <a className="btn btn-dark" href={TEL}>
               {tr('Call {phone}', { phone: PHONE })}

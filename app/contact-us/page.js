@@ -53,7 +53,7 @@ const WAYS = [
     title: 'Start a project',
     text: 'Tell us about the property and we’ll set up a roofer-led look at the roof, with a written scope and price before any work.',
     links: [
-      { label: 'Request an estimate', href: '#roof-check' },
+      { label: 'Free Estimate', href: '#roof-check' },
       { label: 'Step-by-step form', href: START_PATH },
     ],
   },
@@ -75,7 +75,7 @@ export default function ContactPage() {
         checks={[HOURS_LINE, `Email ${BUSINESS.email}`, 'Emergency calls after hours and weekends']}
         actions={[
           { label: `Call ${PHONE}`, href: TEL, style: 'gold' },
-          { label: 'Request an Estimate', href: '#roof-check', style: 'line' },
+          { label: 'Free Estimate', href: '#roof-check', style: 'line' },
         ]}
         visual={
           <QhContactCard

@@ -56,7 +56,7 @@ export default function RoofingGlossaryPage() {
         checks={[`${TERMS.length} roofing terms`, 'Plain-English definitions', 'Linked to the pages that cover them']}
         actions={[
           { label: 'Browse the terms', href: `#${headingId(page.groups[0].title)}`, style: 'gold' },
-          { label: 'Get Pro Advice', href: '#roof-check', style: 'line' },
+          { label: 'Free Estimate', href: '#roof-check', style: 'line' },
         ]}
         visual={<QhRoofAnatomy spots={SPOTS} caption="The parts of a roof, one at a time." />}
       />

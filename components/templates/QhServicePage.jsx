@@ -139,7 +139,7 @@ export default async function QhServicePage({ page, crumbs, eyebrow, offer, acti
     storyImage && { src: storyImage, alt: story?.image ? story.imageAlt || '' : processImageAlt || '' },
     ...links.map((l) => cardFor(l.href)?.image || RESIDENTIAL_TYPES.find((t) => t.href === l.href)?.cardImage).filter(Boolean).map((src) => ({ src, alt: '' })),
   ].filter((img, i, a) => img && a.findIndex((x) => x?.src === img.src) === i).slice(0, 3);
-  const cta = commercial ? 'Request a Roof Survey' : 'Get Pro Advice';
+  const cta = commercial ? 'Request a Roof Survey' : 'Free Estimate';
   const jump = (
     <div className="qh-actions">
       <SiteLink className="qh-btn qh-btn-sun" href="#roof-check">{cta}</SiteLink>
@@ -155,7 +155,7 @@ export default async function QhServicePage({ page, crumbs, eyebrow, offer, acti
         outcome={heroOutcome(path)}
         text={page.hero.intro}
         checks={page.heroNotes || HERO_ANNOTATIONS[commercial ? 'commercial' : 'home']}
-        cta={commercial ? 'Request a roof survey' : 'Book a free roof evaluation'}
+        cta={commercial ? 'Request a roof survey' : 'Free Estimate'}
         actions={actions}
         badges
         visual={VISUALS[path]?.(page, links)}

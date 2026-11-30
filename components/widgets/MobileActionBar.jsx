@@ -17,7 +17,7 @@ const SHOW_AFTER_PX = 480; // once the hero's own buttons have scrolled away
 // after the hero has scrolled by, steps aside while the request form is on screen, and the other floating pieces (chat bubble, review pop-up,
 // cookie notice) lift above it through --bar-h. Not shown from 901px up, where the header carries both actions.
 export default function MobileActionBar() {
-  const { tr } = useLang(); // Spanish on /es/
+  const { lang, tr } = useLang(); // Spanish on /es/
   const pathname = usePathname();
   const [past, setPast] = useState(false);
   const [formOnScreen, setFormOnScreen] = useState(false);
@@ -58,7 +58,7 @@ export default function MobileActionBar() {
         <PhoneIcon /> {tr('Call')}
       </a>
       <SiteLink className="btn btn-gold" href="#roof-check">
-        {tr('Get Pro Advice')} <span className="arrow">→</span>
+        {lang === 'es' ? tr('Free Estimate (short)') : 'Free Estimate'} <span className="arrow">→</span>
       </SiteLink>
     </div>
   );

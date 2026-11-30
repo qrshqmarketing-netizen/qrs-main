@@ -223,8 +223,8 @@ export function HomeStatement({ lang = 'en' }) {
 // The three kinds of property as cards, each with its own ask and its page, so a homeowner, an HOA board and a building owner each see where to
 // start right after the statement. Photos and pages from data/serviceCategories.js; the commercial card never calls the survey free.
 const AUDIENCE = [
-  { key: 'home', label: 'Homes', ask: 'Book a free roof evaluation', link: 'Residential roofing', text: 'Shingle, tile and flat roofs, from one leak to a full tear-off. A roofer looks first, and the evaluation is free.' },
-  { key: 'hoa', label: 'HOAs & multi-family', ask: 'Request an estimate', link: 'HOA & multi-family roofing', text: 'Condo and townhome communities and apartment buildings, with one point of contact and photo reports your board or manager can review.' },
+  { key: 'home', label: 'Homes', ask: 'Free Estimate', link: 'Residential roofing', text: 'Shingle, tile and flat roofs, from one leak to a full tear-off. A roofer looks first, and the evaluation is free.' },
+  { key: 'hoa', label: 'HOAs & multi-family', ask: 'Free Estimate', link: 'HOA & multi-family roofing', text: 'Condo and townhome communities and apartment buildings, with one point of contact and photo reports your board or manager can review.' },
   { key: 'commercial', label: 'Commercial buildings', ask: 'Request a roof survey', link: 'Commercial roofing', text: 'Offices, retail, churches and warehouses. A roofer surveys the roof, and the written scope is built around your building and your hours.' },
 ];
 export function HomeAudience({ lang = 'en' }) {

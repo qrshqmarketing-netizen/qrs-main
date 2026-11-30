@@ -4,7 +4,7 @@ import './WhyChoose.css';
 import Mark from '@/components/ui/Mark';
 
 // "Why Choose QRS for …?" — heading, intro, a grid of reasons and a call to action
-export default function WhyChoose({ heading, intro, points = [], cta = { label: 'Get Your Estimate', href: '#roof-check' } }) {
+export default function WhyChoose({ heading, intro, points = [], cta = { label: 'Free Estimate', href: '#roof-check' } }) {
   return (
     <section className="why-choose">
       <div className="container">

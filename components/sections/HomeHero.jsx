@@ -78,7 +78,7 @@ export default function HomeHero({ projects, eyebrow, title, intro }) {
           <p className="hh-intro">{intro}</p>
           <div className="hh-actions">
             <SiteLink className="btn btn-gold" href="#roof-check">
-              Get Pro Advice <span className="arrow">→</span>
+              Free Estimate <span className="arrow">→</span>
             </SiteLink>
             <SiteLink className="btn btn-line" href={TEL}>Call {PHONE}</SiteLink>
             <QuoteTrigger />

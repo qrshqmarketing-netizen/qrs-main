@@ -18,13 +18,13 @@ export const GBP_PROFILES = {
     place: 'West Hollywood',
     office: officeIn('west-hollywood'),
     line: 'Roofing for West Hollywood homes, from our West Hollywood office.',
-    cta: 'Get Pro Advice',
+    cta: 'Free Estimate',
   },
   'gbp-woodland-hills': {
     place: 'Woodland Hills',
     office: officeIn('woodland-hills'),
     line: 'Roofing for Woodland Hills homes, from our Valley office on Ventura Boulevard.',
-    cta: 'Get Pro Advice',
+    cta: 'Free Estimate',
   },
   'gbp-vernon': {
     place: 'Vernon',

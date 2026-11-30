@@ -26,7 +26,7 @@ export default function QrsStandard() {
         <p className="qs-cta-line">
           <Rich text={ABOUT[2]} />
         </p>
-        <SiteLink className="btn btn-gold" href="#roof-check">Get Pro Advice</SiteLink>
+        <SiteLink className="btn btn-gold" href="#roof-check">Free Estimate</SiteLink>
       </div>
     </section>
   );

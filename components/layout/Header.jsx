@@ -178,7 +178,7 @@ export default function Header() {
           </a>
           {!requestPage && (
             <SiteLink className="hd-cell hd-cta" href={HEADER_CTA.href} onClick={close}>
-              {T(HEADER_CTA.label)}
+              {lang === 'es' ? T('Free Estimate (short)') : HEADER_CTA.label}
             </SiteLink>
           )}
           {showLang && (

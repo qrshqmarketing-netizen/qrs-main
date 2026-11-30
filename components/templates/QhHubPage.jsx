@@ -42,7 +42,7 @@ export default async function QhHubPage({ hub, crumbs, image, imageAlt, cards, e
         outcome={heroOutcome(path)}
         text={hub.hero.intro}
         checks={hub.heroNotes || HERO_ANNOTATIONS[commercial ? 'commercial' : 'home']}
-        cta={commercial ? 'Request a roof survey' : 'Book a free roof evaluation'}
+        cta={commercial ? 'Request a roof survey' : 'Free Estimate'}
         actions={actions}
         badges
         visual={

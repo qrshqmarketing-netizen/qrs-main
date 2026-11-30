@@ -123,7 +123,7 @@ export const CARE_PLAN = {
       { title: 'Flat roofs', text: 'Flashings resealed, loose edge metal secured, small blisters and splits patched, and drains, scuppers and downspouts cleared.' },
       { title: 'One written price', text: 'A written list of fixes and one price before any work, and before-and-after photos of each fix.' },
     ],
-    cta: { label: 'Get Pro Advice', href: '#roof-check' },
+    cta: { label: 'Free Estimate', href: '#roof-check' },
   },
   schedule: {
     heading: 'Two Visits, Timed to the Season',

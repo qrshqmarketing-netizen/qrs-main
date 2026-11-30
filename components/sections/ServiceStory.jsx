@@ -11,7 +11,7 @@ import './ServiceStory.css';
 //   { label, lead, text, heading, principles: [{ title, text, bullets? }], image?, imageAlt? }  (lead and heading take __word__ for the gold underline;
 //   image overrides the page's usual process photo; false shows none, e.g. metal pages, which have no metal photos yet)
 // `cta`: the words of the jump-to-form buttons after the statement and after the principles (owner, November 6 2026)
-export default function ServiceStory({ story, image, imageAlt, cta = 'Get Pro Advice' }) {
+export default function ServiceStory({ story, image, imageAlt, cta = 'Free Estimate' }) {
   return (
     <>
       <section className="st-section sv-lead">

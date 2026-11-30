@@ -88,7 +88,7 @@ export const RESIDENTIAL_MENU = {
   promo: {
     title: 'Not sure what you need?',
     text: 'Start with a roofer-led inspection. Photo-documented, no pressure.',
-    cta: { label: 'Get Pro Advice', href: '#roof-check' },
+    cta: { label: 'Free Estimate', href: '#roof-check' },
   },
 };
 
@@ -168,7 +168,7 @@ export const ABOUT_MENU = {
   },
 };
 
-export const HEADER_CTA = { label: 'Get Pro Advice', href: '#roof-check' };
+export const HEADER_CTA = { label: 'Free Estimate', href: '#roof-check' };
 
 // The header menu (owner, November 2 2026, after the reference roofing site's menu): eight items in the bar from 1280px, four of them with a
 // dropdown. Services is a wide panel with every service page in six groups; the others are short lists. Below 1280px the same items are
@@ -370,7 +370,7 @@ export const FOOTER = {
       links: [
         { label: PHONE, href: TEL },
         { label: 'Contact Us', href: '/contact-us/' },
-        { label: 'Get Pro Advice', href: '#roof-check' },
+        { label: 'Free Estimate', href: '#roof-check' },
       ],
     },
   ],

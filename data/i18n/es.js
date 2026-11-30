@@ -95,7 +95,9 @@ export const ES = {
   'Contact': 'Contacto',
   'Emergency Repair': 'Reparación de emergencia',
   'Maintenance Plans': 'Planes de mantenimiento',
-  'Get Pro Advice': 'Asesoría', // short, so the Spanish bar fits at 1280px
+  'Get Pro Advice': 'Asesoría',
+  'Free Estimate': 'Cotización gratis',
+  'Free Estimate (short)': 'Cotizar', // the header bar's gold cell and the phone action bar: short, so the Spanish bar fits at 1280px
   'Main': 'Principal',
   'Menu': 'Menú',
   'Open menu': 'Abrir menú',

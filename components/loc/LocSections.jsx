@@ -53,7 +53,7 @@ export function LocHero({ crumbs, path, title, outcome, sub, place, commercial, 
           )}
           <div className="lc-actions">
             <SiteLink className="btn btn-dark" href="#roof-check">
-              {commercial ? 'Request a roof survey' : 'Book a free roof evaluation'} <span className="arrow">→</span>
+              {commercial ? 'Request a roof survey' : 'Free Estimate'} <span className="arrow">→</span>
             </SiteLink>
             <a className="btn btn-line" href={tel}>
               <PhoneIcon /> {phone}
@@ -299,7 +299,7 @@ export function LocCta({ place, commercial, phone = PHONE, tel = TEL }) {
           </p>
           <div className="lc-actions lc-actions-center">
             <SiteLink className="btn btn-dark" href="#roof-check">
-              {commercial ? 'Request a roof survey' : 'Book a free roof evaluation'} <span className="arrow">→</span>
+              {commercial ? 'Request a roof survey' : 'Free Estimate'} <span className="arrow">→</span>
             </SiteLink>
             <a className="btn btn-line" href={tel}>
               <PhoneIcon /> {phone}
