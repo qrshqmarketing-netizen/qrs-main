@@ -104,6 +104,15 @@ export const ROOF_INSPECTION = {
   metaDescription: 'Roof inspection company in Los Angeles & Orange County: a free, professional roof inspection service with photos, plain-English advice and one next step.',
   image: '/images/shingle-roof-inspection-overhead.webp',
   imageAlt: 'Aerial overhead view of a finished dark grey shingle roof',
+  // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
+  about: {
+    heading: 'Roof Inspection Services Near You',
+    paragraphs: [
+      'Looking for a roof inspection company near you? Our roofers inspect roofs from local offices in West Hollywood, Woodland Hills and Vernon, across Los Angeles and Orange County and parts of Riverside and San Bernardino Counties, and from our San Jose office in [Santa Clara County](/service-areas/santa-clara-county/). Find your city on our [service area map](/service-areas/), or start with [Los Angeles County](/service-areas/la-county/) or [Orange County](/service-areas/orange-county/).',
+      'A professional roof inspection from QRS is done by a roofer, not a salesperson or a general home inspector, and for homes it is free. Our [12-point roof inspection checklist](/blog/what-does-a-roof-inspection-include/) shows what a thorough inspection covers, from the roofing and flashings to the edges and drains.',
+      'Roof inspection and repair come from one team. The roofer who inspects your roof explains how a problem would be fixed, and you get a written scope and price before any work: a [roof repair](/roof-repair/) for a contained problem, or a [roof replacement](/roof-replacement/) when the roof is worn out. Want a ballpark for a new roof before the visit? Try our [free online roof estimate](/free-roof-estimate/). Before you call, a quick [check from the ground](/blog/how-to-check-your-roof-from-the-ground/) helps you tell us what you have noticed.',
+    ],
+  },
   hero: {
     intro: 'A roof inspection from a roofer, not a salesperson. Our free, professional roof inspection service checks the roofing, flashings, edges and gutters on shingle, tile and flat roofs across Los Angeles and Orange County. Our *RoofScan 360* evaluation uses drone footage, explains every finding in plain English and ends with one clear next step.',
     highlights: ['A roofer on the roof, not a salesperson', 'Every finding photographed and explained', 'Free, with no obligation'],

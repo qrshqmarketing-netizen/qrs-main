@@ -8,6 +8,7 @@ import { CONTACT_LINK, HOME } from '@/data/catalog';
 import { CONTACT_PAGE as page } from '@/data/pages/contact';
 import { BUSINESS, PHONE, TEL } from '@/data/site';
 import { START_PATH } from '@/data/start';
+import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { hoursList } from '@/lib/hours';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { pageMetadata } from '@/lib/pages';
@@ -54,6 +55,7 @@ const WAYS = [
     text: 'Tell us about the property and we’ll set up a roofer-led look at the roof, with a written scope and price before any work.',
     links: [
       { label: 'Free Estimate', href: '#roof-check' },
+      { label: 'Free online roof estimate', href: QUOTE_PAGE_PATH },
       { label: 'Step-by-step form', href: START_PATH },
     ],
   },

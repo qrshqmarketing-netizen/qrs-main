@@ -95,6 +95,14 @@ export const TILE_CONTENT = {
       metaDescription: 'Tile roof repair in Los Angeles & Orange County: leaks traced, cracked tiles matched and flashings fixed, with photos. Book a free roof evaluation.',
       image: '/images/tile-lift-off-and-reset-drone-view-2.webp',
       imageAlt: 'Tile roof repair and relay in progress, with tiles staged on the roof',
+      // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
+      about: {
+        heading: 'Tile Roof Repair Specialists in Los Angeles',
+        paragraphs: [
+          'As tile roof repair specialists in Los Angeles and Orange County, we repair clay, concrete and Spanish tile roofs: broken and slipped tiles, ridge and hip tiles, flashings and valleys, and the leaks underneath. Our guide to [Spanish tile roofs](/blog/spanish-tile-roof-los-angeles/) explains what usually goes wrong, and [how to choose a tile roofing specialist](/blog/tile-roofing-specialist-los-angeles/) covers what to ask before you hire one.',
+          'A new tile rarely matches a weathered roof perfectly, so we look for the closest match, use salvaged tiles where we can and tell you up front how close it will be; see [will a roof patch match the rest of your roof](/blog/will-a-roof-patch-match/). When the tiles are sound but the underlayment is worn, what many homeowners call tile roof restoration is usually a [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/): the same tiles, back on over new underlayment.',
+        ],
+      },
       hero: {
         intro: 'Tile roof repair that finds where water really gets in. It’s often well away from the stain on your ceiling. We fix the tiles, flashings or underlayment responsible, with the closest available tile match. Roof tile repair across Los Angeles and Orange County, with photos of the problem and the fix.',
         highlights: ['Leaks traced to where water gets in', 'Closest available tile match', 'Photos of the problem and the fix'],

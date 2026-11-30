@@ -92,6 +92,14 @@ export default function FreeRoofEstimatePage() {
         </div>
       </section>
 
+      {/* Free roof estimates near you (Search Console export, November 30 2026: "free roof estimate(s)", "free roofing estimate(s)") */}
+      <section className="section fre-written fre-local" aria-labelledby="fre-local-title">
+        <div className="container fre-narrow">
+          <h2 id="fre-local-title">{P.local.heading}</h2>
+          {P.local.paragraphs.map((t) => <p key={t}><Rich text={t} /></p>)}
+        </div>
+      </section>
+
       <section className="section fre-materials" aria-labelledby="fre-mat-title">
         <div className="container">
           <h2 id="fre-mat-title">{P.materials.heading}</h2>

@@ -56,6 +56,15 @@ export const SHINGLE_CONTENT = {
       image: '/images/shingle-roof-replacement-tear-off-drone-view.webp',
       cardImage: '/images/shingle-roof-replacement-tear-off-crew-drone-view.webp', // owner, November 10 2026: the card's photo on /roof-replacement/ (and the shingle hub); the page keeps its own hero
       imageAlt: 'Aerial view of a shingle roof tear-off in progress, with crew removing old shingles down to the deck',
+      // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
+      about: {
+        heading: 'Shingle Roof Replacement in Los Angeles',
+        paragraphs: [
+          'Shingle roof replacement in Los Angeles and Orange County starts with a free roof evaluation: a roofer looks at the roof first, and you get a written scope and price before any work. Most home shingle replacements take 3 to 5 days. Want a ballpark first? Our [free online roof estimate](/free-roof-estimate/) measures your roof from satellite imagery.',
+          'Our guides walk you through the job: [what’s under your shingles](/blog/whats-under-your-shingles/) and the line items in a quote, [how to prepare your home](/blog/prepare-for-a-roof-replacement/), [what happens on replacement day](/blog/roof-replacement-day-hour-by-hour/), [how to pick a shingle color](/blog/how-to-pick-a-shingle-color/) and [roofing permits in Los Angeles](/blog/roofing-permits-los-angeles/).',
+          'See our shingle replacements on real homes in [Los Angeles 90048](/projects/shingle-roof-replacement-los-angeles-90048/), [Burbank](/projects/shingle-roof-replacement-burbank-91501/) and [Ladera Heights](/projects/shingle-roof-replacement-ladera-heights-90056/), or find your city on our [service area map](/service-areas/).',
+        ],
+      },
       hero: {
         intro: 'Shingle roof replacement, done from the deck up. We take your old roof down to the deck and build a complete new system: underlayment, flashings, balanced attic ventilation and new shingles. That’s our *TotalShield* Shingle System, across Los Angeles and Orange County. It starts with a free roof evaluation.',
         highlights: ['Full tear-off down to the deck', 'Balanced attic intake and exhaust', 'Your choice of shingle style and color'],

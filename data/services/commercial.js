@@ -173,6 +173,15 @@ export const COMMERCIAL_CONTENT = {
       metaDescription: 'Industrial roofing in LA & Orange County: surveys, repairs and replacement planned around production, rooftop equipment and safe access. Request an estimate.',
       image: '/images/vernon-industrial.webp',
       imageAlt: 'Industrial property in Vernon, California',
+      // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
+      about: {
+        heading: 'Industrial Roof Repair, Replacement and Maintenance',
+        paragraphs: [
+          'Our industrial roofing services cover the whole life of the roof. **Industrial roof repair** starts where most leaks on a crowded roof do: the flashing at stacks, curbs, ducts and equipment supports, worn walk paths and the drains. When the damage is contained, a [commercial roof repair](/commercial-roofing/repair/) fixes it, and our guide to [finding a leak on a commercial flat roof](/blog/find-a-leak-on-a-commercial-flat-roof/) explains how we trace it.',
+          '**Industrial roof replacement** is phased by work area around your shifts, loading and equipment, with the roof system chosen for the building: often [TPO](/commercial-roofing/tpo-roofing/) or modified bitumen. Our comparison of [TPO, EPDM and modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/) explains the difference, and a [commercial roof replacement](/commercial-roofing/replacement/) shows how the phases run.',
+          '**Industrial roof maintenance** keeps drains clear and flashings sealed between surveys, with a photo report after every visit: see [commercial roof maintenance](/commercial-roofing/maintenance/) and what to watch at [roof drains and scuppers](/blog/commercial-roof-drains-and-scuppers/). As industrial roofing contractors we also roof [warehouses](/commercial-roofing/warehouses/) and distribution buildings. Every job starts with a roofer-led roof survey and a written scope and price before any work.',
+        ],
+      },
       hero: {
         intro: 'Industrial roofing, phased around production. Inspections, repairs, maintenance and full reroofing for manufacturing and industrial facilities across Los Angeles and Orange County. Every stack and vent flashed properly. Safe roof access planned with your facility team before crews go up.',
         highlights: ['Every stack and vent flashed properly', 'Work phased around production', 'Access and safety planned first'],

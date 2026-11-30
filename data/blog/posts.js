@@ -6207,7 +6207,8 @@ export const BLOG_POSTS = [
     metaDescription:
       'How to spot failing chimney flashing up close: cracked sealant, loose counter-flashing, rust and missing step flashing, and why the repair is usually small.',
     datePublished: '2026-11-23',
-    dateModified: '2026-11-23',
+    revision: 1,
+    dateModified: '2026-11-30',
     image: '/images/blog/failing-chimney-flashing.webp',
     imageAlt: 'Failing chimney flashing: rust streaks running down the metal at the base of a brick chimney, cracked sealant along the top edge and a gap opening between the metal and the brick',
     excerpt:
@@ -6317,7 +6318,7 @@ export const BLOG_POSTS = [
         heading: 'When Flashing Points to a Bigger Job',
         blocks: [
           'Sometimes the flashing is fine and the roof around it isn’t. If the shingles near the chimney are curling, cracking or bare of granules across the whole roof, new flashing on an old roof is a short-term answer. Our articles on [curling, cracked and missing shingles](/blog/curling-cracked-missing-shingles/) and [granule loss](/blog/shingle-granule-loss/) explain how to tell.',
-          'In that case the chimney is re-flashed as part of a [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/): our *TotalShield* Shingle System takes the roof down to the deck and builds a complete new system, flashings included, and adds a cricket behind the chimney where one is needed.',
+          'In that case the chimney is re-flashed as part of a [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/): our *TotalShield* Shingle System takes the roof down to the deck and builds a complete new system, flashings included, and adds a cricket behind the chimney where one is needed. For a ballpark on a new shingle roof first, try our [free online roof estimate](/free-roof-estimate/).',
         ],
       },
       {
@@ -6759,7 +6760,8 @@ export const BLOG_POSTS = [
     metaDescription:
       'Trace a roof leak from inside your attic with a flashlight: where to look, what wet wood, stains and nails tell you, and how roofers find the source outside.',
     datePublished: '2026-11-23',
-    dateModified: '2026-11-23',
+    revision: 1,
+    dateModified: '2026-11-30',
     image: '/images/blog/how-to-trace-a-roof-leak-in-the-attic.webp',
     imageAlt: 'Tracing a roof leak in the attic: a man in a headlamp kneels on a walk board and shines a flashlight on a wet trail running down the roof deck and a rafter',
     excerpt:
@@ -6850,7 +6852,7 @@ export const BLOG_POSTS = [
             ],
           },
           { img: '/images/blog/how-to-trace-a-roof-leak-in-the-attic-taped-rafter.webp', alt: 'A strip of blue painter’s tape marks the top of a wet, dark trail running down a rafter toward the attic floor', caption: 'The trail is wet below the tape and dry above it. That tape marks the highest wet point, as close as you can get to the leak from inside.' },
-          'On a tile roof, keep one thing in mind: the highest wet point shows where water came through the deck, not always where it came through the roof covering. Water can travel on top of the underlayment, under the tiles, before it finds a way through. Our [tile roof guide](/blog/tile-roof-guide-southern-california/) explains why the underlayment is the layer that matters.',
+          'On a tile roof, keep one thing in mind: the highest wet point shows where water came through the deck, not always where it came through the roof covering. Water can travel on top of the underlayment, under the tiles, before it finds a way through. Our [tile roof guide](/blog/tile-roof-guide-southern-california/) explains why the underlayment is the layer that matters. Our [tile roof repair](/residential-roofing/tile-roofing/repair/) page explains how we find and fix it from the outside.',
         ],
       },
       {
@@ -7687,7 +7689,8 @@ export const BLOG_POSTS = [
     metaDescription:
       'A Spanish tile roof is clay barrel or S tile. Learn how to tell yours, what usually fails (the underlayment, not the tile) and when to repair, reset or replace.',
     datePublished: '2026-11-18',
-    dateModified: '2026-11-18',
+    revision: 1,
+    dateModified: '2026-11-30',
     cardImage: '/images/tile-roof-replacement.webp',
     excerpt:
       'A Spanish tile roof is one of the signatures of Southern California homes, and one of the most misunderstood. Here is what it is made of, what usually goes wrong and how we decide between a repair, a reset and a new roof.',
@@ -7745,7 +7748,7 @@ export const BLOG_POSTS = [
               ],
             },
           },
-          'A reset keeps the look of the original roof, which is why it suits so many Spanish-style homes. Our article on [tile roof reset vs. repair](/blog/tile-roof-reset-vs-repair/) goes through how to decide, and [tile lift and relay vs. a new tile roof](/blog/tile-lift-and-relay-vs-new-tile-roof/) compares the last two.',
+          'A reset keeps the look of the original roof, which is why it suits so many Spanish-style homes. Our article on [tile roof reset vs. repair](/blog/tile-roof-reset-vs-repair/) goes through how to decide, and [tile lift and relay vs. a new tile roof](/blog/tile-lift-and-relay-vs-new-tile-roof/) compares the last two. Our [free online roof estimate](/free-roof-estimate/) prices a new tile roof and a lift and relay side by side, as a ballpark.',
           { pov: 'On a Spanish tile roof with sound tiles and worn underlayment, a lift and relay is often the right answer, and we will say so even though a full replacement would be a bigger job. The photos tell us which side of that line your roof is on.' },
         ],
       },
@@ -7819,7 +7822,7 @@ export const BLOG_POSTS = [
   // only to OSHA. Picture: the owner's image.
   {
     slug: 'how-to-stop-a-leaking-roof-now',
-    revision: 1, // new thumbnail (owner, November 23 2026): a plain photo, so the title is written over it; revisionImage copies it to the live copy
+    revision: 2, // new thumbnail (owner, November 23 2026): a plain photo, so the title is written over it; revisionImage copies it to the live copy
     revisionImage: true,
     title: 'How to Stop a Leaking Roof Now: Roofer-Led Emergency Steps and Temporary Fixes',
     keyword: 'stop a leaking roof',
@@ -7828,7 +7831,7 @@ export const BLOG_POSTS = [
     metaDescription:
       'How to stop a leaking roof now: contain the water, trace the leak from the attic, pick the right temporary fix, then repair it right for your roof type.',
     datePublished: '2026-11-10',
-    dateModified: '2026-11-10',
+    dateModified: '2026-11-30',
     excerpt:
       'Water coming in? The order that works: contain it inside, trace the leak from the attic, put the right temporary fix in place, then get a written plan for the permanent repair.',
     image: '/images/blog/how-to-stop-a-leaking-roof-now-v2.webp',
@@ -7902,14 +7905,14 @@ export const BLOG_POSTS = [
         heading: 'Doing It Yourself vs. Hiring a Licensed Roofer',
         blocks: [
           'On a dry, low, one-story roof with one clearly found problem, a handy homeowner can replace a few shingles or reseal a small flashing gap. A repair that fails has no workmanship warranty, though, and the savings disappear when it has to be done again.',
-          'Call a licensed roofer for steep or two-story roofs, tile and flat roofs, chimney and wall flashing, valleys, soft or rotted decking, and any leak whose source is still unclear after the attic check. What a repair costs depends on what failed, the roof type, access and what turns up underneath; our guide to [roof repair cost](/blog/roof-repair-cost/) explains what moves the price.',
+          'Call a licensed roofer for steep or two-story roofs, tile and flat roofs, chimney and wall flashing, valleys, soft or rotted decking, and any leak whose source is still unclear after the attic check. What a repair costs depends on what failed, the roof type, access and what turns up underneath; our guide to [roof repair cost](/blog/roof-repair-cost/) explains what moves the price. A [professional roof inspection](/roof-inspection/) is the safest way to find a leak you can’t trace yourself.',
         ],
       },
       {
         heading: 'Repair or Replace? What Your Roof Actually Needs',
         blocks: [
           'A targeted repair stops making sense when the roof is near the end of its life, leaks show up in several places, the underlayment has failed across the roof, the decking is soft in more than one area, or earlier repairs haven’t lasted. At that point more repairs mostly delay a replacement.',
-          'A written assessment settles it. Our [free roof evaluation](#roof-check) sends a roofer with a drone to document the damage with footage and photos, and you get a plain-English answer and a written scope and price before any work begins. If the leak is isolated, the scope covers the repair. If the roof needs replacing, the same documentation helps with an insurance claim or an HOA board’s reserve request; see our guide to [roof insurance claim help](/blog/roof-insurance-claims-california/).',
+          'A written assessment settles it. Our [free roof evaluation](#roof-check) sends a roofer with a drone to document the damage with footage and photos, and you get a plain-English answer and a written scope and price before any work begins. If the leak is isolated, the scope covers the repair. If the roof needs replacing, the same documentation helps with an insurance claim or an HOA board’s reserve request; see our guide to [roof insurance claim help](/blog/roof-insurance-claims-california/). If replacement is on the table, our [free online roof estimate](/free-roof-estimate/) gives you a ballpark from satellite imagery first.',
           { pov: 'One leak is rarely a reason for a new roof. If a repair will do, we say so and put it in writing. When the wear is roof-wide, we show you the photos and explain why, so you decide with the evidence in front of you.' },
         ],
       },
@@ -13038,7 +13041,7 @@ export const BLOG_POSTS = [
   {
     slug: 'torch-down-roofing-app-vs-sbs',
     // Search Console FAQ additions (owner, October 26 2026); `revision` copies this text over the live copy once
-    revision: 3, // 3: meta title from Search Console (November 20 2026)
+    revision: 4, // 3: meta title from Search Console (November 20 2026)
     title: 'Torch-Down Roofing: APP vs. SBS Modified Bitumen for Flat Roofs',
     keyword: 'torch-down roofing',
     topics: ['flat', 'replacement', 'repair', 'commercial'],
@@ -13046,7 +13049,7 @@ export const BLOG_POSTS = [
     metaDescription:
       'Torch-down roofing explained: how APP and SBS modified bitumen differ, how a two-layer flat roof is built, signs it needs repair and how it compares with TPO.',
     datePublished: '2026-10-13',
-    dateModified: '2026-10-13',
+    dateModified: '2026-11-30',
     excerpt:
       'Torch-down is the flat roof you see across Los Angeles. Here is how APP and SBS modified bitumen differ, how a torch-down roof is built layer by layer, the signs it needs work and how it compares with TPO.',
     cardImage: '/images/flat-roof-torch-down-drone-view-services.webp',
@@ -13149,7 +13152,7 @@ export const BLOG_POSTS = [
     closing: {
       heading: 'Get Your Flat Roof Checked',
       blocks: [
-        'QRS installs and repairs torch-down flat roofs on homes and commercial buildings across Los Angeles and Orange County. [Book a free roof evaluation](/contact-us/) for a home, and you get a written scope and price before any work.',
+        'QRS installs and repairs torch-down flat roofs on homes and commercial buildings across Los Angeles and Orange County. On commercial buildings that includes [industrial roofing](/commercial-roofing/industrial/) and scheduled [commercial roof maintenance](/commercial-roofing/maintenance/). [Book a free roof evaluation](/contact-us/) for a home, and you get a written scope and price before any work.',
         'Part of our guide to [flat roofs in Los Angeles](/blog/flat-roofs-los-angeles-guide/): systems, drainage and what shortens a flat roof’s life.',
       ],
     },
@@ -14587,7 +14590,7 @@ export const BLOG_POSTS = [
   {
     slug: 'temporary-roof-repair-options',
     // Search Console FAQ additions (owner, October 26 2026); `revision` copies this text over the live copy once
-    revision: 1,
+    revision: 2,
     title: 'Temporary Roof Repair: What Works Until a Roofer Arrives',
     keyword: 'temporary roof repair',
     topics: ['emergency', 'repair', 'leak', 'storm'],
@@ -14595,7 +14598,7 @@ export const BLOG_POSTS = [
     metaDescription:
       'Temporary roof repair can limit water damage until a roofer arrives. See safe options, what each one fixes and when to call for help.',
     datePublished: '2026-10-05',
-    dateModified: '2026-10-05',
+    dateModified: '2026-11-30',
     excerpt:
       'A tarp, a little sealant and a few precautions can limit water damage until a roofer can make the real repair. Here are the temporary options that work, what each one fixes and how to stay safe.',
     image: '/images/blog/temporary-roof-repair-options-patch.webp',
@@ -14676,7 +14679,7 @@ export const BLOG_POSTS = [
         blocks: [
           'Call a roofer when water is coming in, when a storm has damaged the roof, when the leak is in more than one place, when a ceiling is sagging or when you have a tile roof.',
           'At Quality Roofing Specialists, a roofer assesses and photographs the damage, puts temporary protection such as a tarp in place when it is needed, then makes the permanent repair, priced in writing first. You can call even after hours or on a weekend.',
-          'See [emergency roof repair and storm damage](/roof-repair/emergency/) for how it works, or our [roof repair](/roof-repair/) page for permanent fixes. To trace where the water is getting in, read how to [find a roof leak](/blog/roof-leak-source/).',
+          'See [emergency roof repair and storm damage](/roof-repair/emergency/) for how it works, or our [roof repair](/roof-repair/) page for permanent fixes. To trace where the water is getting in, read how to [find a roof leak](/blog/roof-leak-source/). Not sure what the permanent fix should be? A [professional roof inspection](/roof-inspection/) shows you, with photos, and if the roof may need replacing, our [free online roof estimate](/free-roof-estimate/) gives you a ballpark in about 30 seconds.',
         ],
       },
     ],
