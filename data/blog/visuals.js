@@ -18,6 +18,13 @@
 //   table: 'cards'          rows to compare as cards with labelled lines
 //   table: 'hotspots'       "where / what goes wrong" rows as an interactive picture of a flat commercial roof
 export const POST_VISUALS = {
+  'will-a-roof-patch-match': {
+    'Shingle, Tile and Flat: How a Patch Compares': { table: 'cards' },
+    'Patch, Redo a Slope or Replace the Roof?': { table: 'decide' },
+    'Signs a Patch Is the Wrong Answer': { list: 'flags' },
+    'Questions to Ask Before a Partial Repair': { checklist: 'tracker' },
+    'How We Handle a Partial Repair': { steps: 'timeline' },
+  },
   'protect-your-home-during-a-roof-leak': {
     'A Quick Demo: Protecting the Room Under the Leak': { steps: 'timeline' },
     'Room by Room': { table: 'cards' },

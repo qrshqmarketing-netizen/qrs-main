@@ -24,6 +24,218 @@
 const TILE = '/residential-roofing/tile-roofing/';
 
 export const BLOG_POSTS = [
+  // Roof patch match (owner, November 30 2026, brief "Will a patch match the rest of your roof? / Before/after / Comparative / Honest talk
+  // on partial repairs"): keyword "roof patch". Honest talk: a new patch rarely matches perfectly at first (sun-faded shingles, discontinued
+  // colors, older tile profiles, a brighter new cap sheet). Shingle, tile and flat side by side (`table: 'cards'`), when a mismatch matters,
+  // ways to get a closer match, which way to go (`table: 'decide'`), signs a patch is the wrong answer (`list: 'flags'`), questions to ask
+  // (`checklist: 'tracker'`) and how we handle a partial repair (`steps: 'timeline'`). Facts as the site states them: the closest match on
+  // shingle and tile repairs, salvaged or spare tiles, tile lift and relay reuses the tiles, the Northeast LA 90065 partial replacement in the
+  // closest match to the existing brown with tie-ins at the ridgeline, written scope and price, photos, free roof evaluation. Insurance: the
+  // insurer and the policy decide how a mismatch is handled. No prices, no lifespans, no promise that a patch will weather to match.
+  {
+    slug: 'will-a-roof-patch-match',
+    title: 'Will a Roof Patch Match the Rest of Your Roof? An Honest Look at Partial Repairs',
+    keyword: 'roof patch',
+    topics: ['repair', 'shingle', 'tile', 'flat', 'replacement'],
+    metaTitle: 'Will a Roof Patch Match the Rest of Your Roof?',
+    metaDescription:
+      'Will a roof patch match the rest of your roof? Honest before-and-after talk on shingle, tile and flat repairs, why patches stand out and how to get closer.',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    image: '/images/blog/will-a-roof-patch-match.webp',
+    imageAlt: 'A single-story stucco home with a brown shingle roof where one section of the front slope is noticeably darker than the sun-faded shingles on either side',
+    excerpt:
+      'A new patch almost never matches a roof that has been in the sun for years. Here is an honest look at how a roof patch compares on shingle, tile and flat roofs, when a mismatch matters and how to get closer.',
+    intro: [
+      'Will a roof patch match the rest of your roof? The honest answer is: rarely perfectly, at least at first. Your roof has been baking in the sun, and the new material hasn’t. A repair can be watertight and done right and still look like a repair from the street.',
+      'Here is a before-and-after look at partial repairs on shingle, tile and flat roofs: why a patch stands out, when that matters and when it doesn’t, the ways to get a closer match, and the questions to ask before you say yes to a repair.',
+    ],
+    sections: [
+      {
+        heading: 'Why a New Patch Stands Out',
+        blocks: [
+          { img: '/images/blog/will-a-roof-patch-match-new-vs-faded-shingles.webp', alt: 'Close-up of new charcoal asphalt shingles meeting older, faded gray shingles with worn granules along a sharp line', caption: 'New shingles on the left, the original sun-faded ones on the right: the same roof, years apart.' },
+          {
+            list: [
+              '**The sun has changed your roof.** Shingles fade and lose granules, clay and concrete tile weather and collect dust, and a cap sheet dulls. New material starts out the way your roof looked on day one.',
+              '**Colors and products change.** Shingle colors get renamed or discontinued, and a new batch of the same color can look a little different from one made years ago.',
+              '**Tile profiles change too.** Older Spanish-style and concrete tiles can be hard to find in the same shape and color.',
+              '**Dirt and shade aren’t even.** A shaded slope, a slope under a tree and a slope in full sun age differently, so even the old roof doesn’t match itself.',
+            ],
+          },
+          { img: '/images/blog/will-a-roof-patch-match-shingle-samples.webp', alt: 'A new brown architectural shingle beside a weathered, faded one of the same color on a workbench, loose granules around the old one', caption: 'The same color, new and after years in the sun. The difference is what a patch has to blend with.' },
+          { pov: 'We would rather tell you up front that a patch will show than have you find out from the driveway. A repair that keeps the water out is the job; how it looks is a fair question, and you deserve a straight answer before we start.' },
+        ],
+      },
+      {
+        heading: 'Shingle, Tile and Flat: How a Patch Compares',
+        blocks: [
+          {
+            table: {
+              head: ['Roof', 'Right after the repair', 'Over time', 'What helps'],
+              rows: [
+                ['Asphalt shingle', 'New shingles look darker and crisper than the faded ones around them', 'The new ones weather too, but an older roof keeps aging as well, so the difference may never fully go away', 'The closest color match, a spare bundle from the original job, or redoing a whole slope'],
+                ['Clay or concrete tile', 'A replaced tile can be brighter, a different shade or a slightly different shape', 'Clay and concrete tile weather slowly, so a new tile can stand out for a long time', 'Salvaged or spare tiles from the same roof, or the closest match we can find'],
+                ['Flat roof (cap sheet)', 'A new section of white cap sheet looks brighter than the roof around it', 'It dulls with sun and dust, but the seams of the patch stay visible from above', 'Most flat roofs aren’t seen from the street, so the look matters less than the seams'],
+              ],
+            },
+          },
+          { img: '/images/blog/will-a-roof-patch-match-tile-patch.webp', alt: 'Weathered clay barrel tiles with a few new, brighter orange tiles replaced in the middle', caption: 'New clay tiles stand out against tiles that have weathered for years.' },
+          'Shingle repairs are the ones homeowners notice most, because a shingle roof is usually the most visible part of the house. See [shingle roof repair](/residential-roofing/shingle-roofing/repair/), [tile roof repair](/residential-roofing/tile-roofing/repair/) and [flat roof repair](/residential-roofing/flat-roofing/repair/) for how each repair is done.',
+          { img: '/images/blog/will-a-roof-patch-match-flat-roof-patch.webp', alt: 'Drone view of a dusty white flat roof with parapet walls, a rooftop AC unit and a brighter white rectangular patch with visible seams', caption: 'On a flat roof the new section is brighter, but few people ever see it from the ground.' },
+        ],
+      },
+      {
+        heading: 'When a Mismatch Matters, and When It Doesn’t',
+        blocks: [
+          { img: '/images/blog/will-a-roof-patch-match-front-slope-patch.webp', alt: 'A two-story stucco home with a darker section of new shingles in the middle of the front slope, visible from the sidewalk', caption: 'A patch on the front slope is the one you see every time you come home.' },
+          { h3: 'It matters more when' },
+          {
+            list: [
+              'The repair is on the front slope, the one you see from the street.',
+              'Your HOA has rules about roof color and appearance.',
+              'You are selling soon and the roof will be in the listing photos.',
+              'The roof is a light or solid color, where a difference shows the most.',
+            ],
+          },
+          { h3: 'It matters less when' },
+          {
+            list: [
+              'The repair is on a back slope or a low roof nobody sees from the ground.',
+              'It is a flat roof behind a parapet.',
+              'The roof is a blended color, where a small patch tends to disappear into the mix.',
+              'The roof is near the end of its life and you plan to replace it soon anyway.',
+            ],
+          },
+          'For condos and townhomes, the CC&Rs usually decide who handles the roof and how it has to look. Our guide to [HOA roof repairs](/blog/hoa-roof-repair-who-pays/) explains how to find out.',
+        ],
+      },
+      {
+        heading: 'Ways to Get a Closer Match',
+        blocks: [
+          {
+            list: [
+              '**Look for spare material first.** A leftover shingle bundle in the garage or spare tiles from the original job are the best match you will ever get, because they aged in the same climate.',
+              '**Find the closest current color.** For shingles, we match the brand, style and color as closely as we can; our [guide to asphalt shingle types](/blog/types-of-asphalt-shingles/) explains how to tell 3-tab from architectural.',
+              '**Reuse tiles from the same roof.** On a tile roof, salvaged tiles from the same house match better than any new tile. A [tile lift and relay](/residential-roofing/tile-roofing/lift-and-relay/) reuses your own tiles over new underlayment, so the roof keeps its look.',
+              '**Redo a whole slope instead of a spot.** When a patch would sit in the middle of the front slope, replacing that whole slope puts the color change at a ridge, hip or valley, where the eye expects a line.',
+              '**Ask about moving tiles or shingles from a hidden spot.** On some roofs, older material from a back slope can be moved to the front, with the new material going where nobody looks. Ask whether it makes sense on your roof.',
+            ],
+          },
+          { img: '/images/blog/will-a-roof-patch-match-spare-material.webp', alt: 'A garage shelf with a partly used bundle of asphalt shingles and a stack of spare clay roof tiles beside paint cans and garden tools', caption: 'Leftover shingles or tiles from the original job are the closest match you will ever get. Keep them dry and flat.' },
+          'On a partial roof replacement in [Northeast Los Angeles](/projects/partial-shingle-roof-replacement-los-angeles-90065/), we used Owens Corning shingles in the closest match to the existing brown and tied the new roof in at the ridgeline.',
+          { pov: 'If the patch would sit right in the middle of your front slope, ask us about doing the whole slope. It costs more than a spot repair, and we will say so in writing, but it is often the difference between a repair you notice every day and one you forget about.' },
+        ],
+      },
+      {
+        heading: 'Patch, Redo a Slope or Replace the Roof?',
+        blocks: [
+          {
+            table: {
+              head: ['What you have', 'What usually makes sense'],
+              rows: [
+                ['One damaged spot on a roof in good shape, out of sight', 'Repair it with the closest match'],
+                ['One damaged spot on the front slope of a roof in good shape', 'Repair it, or ask about redoing that slope so the line falls at a ridge or valley'],
+                ['Spare shingles or tiles from the original job', 'Use them for the repair; they are the closest match you can get'],
+                ['A tile roof with sound tiles and worn underlayment', 'A tile lift and relay, which reuses your tiles'],
+                ['Brittle, curling or worn shingles all over', 'A patch may not hold or blend; it is time to talk about replacement'],
+                ['Damage on several slopes', 'Compare the cost of the repairs with a new roof before deciding'],
+              ],
+            },
+          },
+          { img: '/images/blog/will-a-roof-patch-match-whole-slope-redone.webp', alt: 'Drone view of a hip roof where one whole slope has new gray shingles and the color change falls along the hip line', caption: 'When a whole slope is redone, the color change falls at the hip or ridge, where the eye expects a line.' },
+          'Not sure where your roof falls? Our [3-question test](/blog/repair-or-replace-roof-3-question-test/) helps you decide between a repair and a replacement.',
+        ],
+      },
+      {
+        heading: 'Signs a Patch Is the Wrong Answer',
+        blocks: [
+          {
+            list: [
+              '**The shingles around the damage crack when they are lifted.** On a brittle roof, a repair can damage more than it fixes. Our guide to [curling, cracked and missing shingles](/blog/curling-cracked-missing-shingles/) explains why.',
+              '**This is the third patch on the same slope.** Patches next to patches are a sign the whole slope is wearing out.',
+              '**The deck under the damage is soft.** A patch on top of soft wood won’t hold.',
+              '**The leak keeps coming back.** The water may be getting in somewhere else; see [how to find a roof leak](/blog/how-to-find-a-roof-leak/).',
+              '**Someone offers to patch it with roof cement or a coating.** That hides the problem and makes a clean repair harder later.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What About Insurance?',
+        blocks: [
+          'If the repair is part of an insurance claim, your insurer and your policy decide how a color or style mismatch is handled. Ask your adjuster before the work starts. We document the damage and the existing roof with photos, so the adjuster can see what is there. Our guide to [roof insurance claims in California](/blog/roof-insurance-claims-california/) covers the steps.',
+        ],
+      },
+      {
+        heading: 'Questions to Ask Before a Partial Repair',
+        blocks: [
+          {
+            checklist: [
+              'How close will the new material look to the rest of my roof, right after the repair?',
+              'Do you have the same brand, style and color, or the closest match?',
+              'Can you use spare shingles or tiles if I have them?',
+              'Would redoing the whole slope make more sense than a spot repair?',
+              'Are the shingles or tiles around the damage still sound enough to repair?',
+              'Is the deck under the damage solid?',
+              'Is the material and color named in the written scope?',
+              'Will I see photos of the repair when it is done?',
+            ],
+          },
+          { pov: 'A good roofer answers the first question before you sign, not after. If the answer is “it will match,” ask to see the material next to your roof.' },
+        ],
+      },
+      {
+        heading: 'How We Handle a Partial Repair',
+        blocks: [
+          {
+            steps: [
+              '**A roofer looks at the roof first.** For homes, the [roof evaluation](/roof-inspection/) is free. We look at the damage, the roof around it and how much life the roof has left.',
+              '**We tell you how close the match will be.** If a spot repair will stand out, we say so and explain the options: the closest match, your spare material, or a whole slope.',
+              '**You get a written scope and price** before any work, with the material and color named.',
+              '**We make the repair** and keep the shingles or tiles around it intact.',
+              '**You get photos** of the finished repair, from the same spots as the damage.',
+            ],
+          },
+          { img: '/images/blog/will-a-roof-patch-match-roofer-shows-sample.webp', alt: 'A roofer in a hard hat holding a sample shingle up toward a home’s roof while talking with a homeowner couple in the driveway', caption: 'We tell you how close the match will be before any work starts.' },
+          'See [roof repair](/roof-repair/) for the repairs we do on shingle, tile and flat roofs.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Will a roof patch match the rest of my roof?',
+        a: 'Rarely perfectly at first. Your roof has weathered in the sun and the new material hasn’t. On shingle roofs the difference usually shows most; on flat roofs it matters least, because they are rarely seen from the street.',
+      },
+      {
+        q: 'Will new shingles fade to match the old ones?',
+        a: 'The new shingles weather too, but the old roof keeps aging as well, so the difference may get smaller without ever fully going away. We don’t promise a patch will blend over time.',
+      },
+      {
+        q: 'Can you match old clay or concrete tiles?',
+        a: 'We find the closest match we can, and salvaged or spare tiles from your own roof match best. If the tiles are sound and the underlayment is worn, a tile lift and relay reuses your own tiles.',
+      },
+      {
+        q: 'Should I keep leftover shingles or tiles?',
+        a: 'Yes. Store them dry and flat in the garage. Material from the original job is the closest match you will ever get for a repair.',
+      },
+      {
+        q: 'Is it better to redo a whole slope than to patch it?',
+        a: 'When the damage sits in the middle of a visible slope, often yes: the color change then falls at a ridge, hip or valley. It costs more than a spot repair, and you get both options in writing so you can choose.',
+      },
+      {
+        q: 'Does insurance pay to replace undamaged shingles so they match?',
+        a: 'Your insurer and your policy decide how a mismatch is handled. Ask your adjuster before the work starts; we can document the damage and the existing roof with photos.',
+      },
+    ],
+    closing: {
+      heading: 'Want a Straight Answer About Your Repair?',
+      blocks: [
+        '[Book a free roof evaluation](#roof-check) and a roofer will tell you how close a repair will look, what your options are and the price in writing before any work. Leaking right now? Call [(310) 340-1643](tel:+13103401643).',
+      ],
+    },
+    related: ['/roof-repair/', '/residential-roofing/shingle-roofing/repair/', '/residential-roofing/tile-roofing/repair/', '/residential-roofing/flat-roofing/repair/'],
+  },
   // Protecting the interior during a roof leak (owner, November 25 2026, brief "How to protect your home's interior during a roof leak /
   // Quick demo / Educational / Bridges to emergency service"): keyword "during a roof leak". Kept apart from first-hour-active-roof-leak
   // ("active roof leak", the whole first hour), which it links to: this one is the inside of the house, room by room. Safety lines as the
