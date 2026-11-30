@@ -1,0 +1,11 @@
+/* "The numbers behind the work" (NumbersBand.jsx): a navy band, always dark in both themes, six numbers in gold over short labels.
+   Mobile first: two across, three from 621px, six in a row from 1100px. */
+.nband{background:var(--surface-navy);color:#fff;padding:64px 0;text-align:center}
+.nband .eyebrow{color:var(--gold)}
+.nband h2{color:#fff;margin:0 0 36px}
+.nband-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.nband-list li{display:flex;flex-direction:column;align-items:center;gap:8px}
+.nband-num{font:400 clamp(40px,8vw,56px)/1 var(--font-heading),var(--font-text),serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.nband-label{font-size:14px;line-height:1.45;color:rgba(255,255,255,.82);max-width:190px}
+@media (min-width:621px){.nband{padding:80px 0}.nband-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.nband-list{grid-template-columns:repeat(6,minmax(0,1fr))}}

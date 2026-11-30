@@ -11,6 +11,9 @@ import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
+import AudienceTabs from '@/components/home/AudienceTabs';
+import NumbersBand from '@/components/home/NumbersBand';
+import Link from 'next/link';
 import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
@@ -111,8 +114,18 @@ export default async function HomePage() {
         </div>
         <ProofBar strip />
         {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
-        <TrustLogos />
+        {/* What the logos mean (owner, November 30 2026, after legitscript.com: the logos used to sit there unexplained) */}
+        <TrustLogos
+          lead={
+            <>
+              {GOOGLE_REVIEWS.count} Google reviews, BBB accredited with an A+ rating, and certified by Owens Corning, GAF, CertainTeed, IKO and
+              Polyglass. <Link href="/credentials/" prefetch={false}>See our credentials</Link>.
+            </>
+          }
+        />
         <StudioIntro />
+        {/* Audience tabs (owner, November 30 2026, after legitscript.com's solutions tabs): homeowners, HOAs, property managers, commercial */}
+        <AudienceTabs />
         <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} heading="Roof repair, replacement and inspection for every __home__ and building" />
         {/* Commercial and industrial pages, then the repair and replacement pages, as plain links (owner, November 10 2026, from the home page
             search review: the home page named commercial roofing twice, industrial never, and linked to none of these pages) */}
@@ -136,6 +149,8 @@ export default async function HomePage() {
             (four principles, pinned while it scrolls; it replaces "Why QRS", the process steps and the credentials strip), the reviews and the projects.
             The shingle colors moved to the shingle roofing page; "Giving back" (on the About page) and the careers band were taken off. */}
         <StudioHowWeWork />
+        {/* The numbers band (owner, November 30 2026, after legitscript.com) */}
+        <NumbersBand />
         <ReviewMarquee heading="Roofing reviews from the people we work for" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
         <StudioProjects heading="Roofing projects we have finished in __Los Angeles__ & Orange County" projects={LATEST_PROJECTS.slice(0, 3)} more={LATEST_PROJECTS.slice(3, 8)} />
         {!promo.active && <PromoSection />}

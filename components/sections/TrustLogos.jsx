@@ -8,10 +8,12 @@ import './TrustLogos.css';
 // the dark lettering stays readable.
 // `lang`: 'es' on the Spanish home page
 const labelFor = (lang, item) => (item.id === 'bbb' ? t(lang, 'Accredited, {rating} rating', { rating: BBB.rating }) : tCount(lang, item.label));
-export default function TrustLogos({ lang = 'en' }) {
+// `lead`: an optional line above the logos (the home page: what the logos and the certifications mean, owner, November 30 2026)
+export default function TrustLogos({ lang = 'en', lead }) {
   return (
     <section className="trust-logos" aria-label={t(lang, 'Find our reviews and accreditation')}>
       <div className="container">
+        {lead && <p className="tl-lead">{lead}</p>}
         <ul>
           {TRUST_LOGOS.map((t) => {
             const inner = (
