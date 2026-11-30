@@ -137,6 +137,8 @@ export default async function RootLayout({ children }) {
             /* Google Analytics and the Google Ads tag (one gtag.js), Clarity and CallRail's number swapping (with Analytics), each only if the visitor's cookie choice allows it (lib/consent.js; the key, the old "Got it" key and
                the Global Privacy Control default must match it). Google's consent mode starts from that choice; the scripts load after the page
                has loaded, like the lazyOnload they replace. Not id="clarity": an element's id becomes window.clarity, which stops Clarity from starting. */
+            /* Ad storage and ad user data follow the Analytics choice (owner, November 30 2026: Google Ads showed "Conversion tracking setup is incomplete"
+               while they were always denied, because Ads couldn't tie a request to the ad click); ad personalization stays denied (no remarketing). */
             <Script id="qrs-tracking" strategy="afterInteractive">
               {`(function(){
   var c=null;
@@ -145,7 +147,7 @@ export default async function RootLayout({ children }) {
   function ok(k){return c?c[k]!==false:!gpc;}
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments);};
-  gtag('consent','default',{analytics_storage:ok('analytics')?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('consent','default',{analytics_storage:ok('analytics')?'granted':'denied',ad_storage:ok('analytics')?'granted':'denied',ad_user_data:ok('analytics')?'granted':'denied',ad_personalization:'denied'});
   gtag('js',new Date());
   gtag('config','${GA_ID}');
   gtag('config','${GOOGLE_ADS_ID}');
