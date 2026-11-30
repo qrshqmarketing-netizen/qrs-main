@@ -1490,3 +1490,9 @@ main.qh.abr{--abr-inset:0px !important}
 @keyframes qhCrDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes qhCrGlint{0%,70%,100%{opacity:0;transform:translateX(-10px)}80%{opacity:.5;transform:translateX(70px)}}
 @keyframes qhCrIn{from{opacity:0;transform:translateX(-14px)}}
+
+/* Office hours (owner, November 30 2026; lib/officeHours.js): while the office is open, the hero's call button moves first and takes the gold
+   style, and the form button steps back to the outline; after hours (and without JavaScript) the form button leads as before */
+html[data-office="open"] :is(main.qh,main .qh-scope) .qh-hero .qh-actions > a[href^="tel:"]{order:-1;background:var(--qh-sun);color:var(--qh-sun-ink);border-color:transparent}
+html[data-office="open"] :is(main.qh,main .qh-scope) .qh-hero .qh-actions > .qh-btn-sun:not([href^="tel:"]){background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+:is(main.qh,main .qh-scope) .qh-hero .office-note.qh-office{margin:16px 0 4px;max-width:620px}

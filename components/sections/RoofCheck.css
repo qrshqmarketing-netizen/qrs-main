@@ -46,3 +46,15 @@
 .form-card textarea{min-height:96px}
 .field label small{font-weight:400;color:var(--muted)}
 #estimate,#roof-check{scroll-margin-top:84px}
+/* "How urgent is it?" on the estimate form (owner, November 30 2026): four chips, required; "Water is coming in now" opens the call box */
+.ef-office{margin:0 0 16px}
+.ef-urgency{border:0;margin:0 0 16px;padding:0;min-width:0}
+.ef-urgency legend{font-weight:700;font-size:15px;margin:0 0 8px;padding:0;color:var(--ink)}
+.ef-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ef-chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.ef-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.ef-chip.on{background:var(--surface-navy);border-color:var(--surface-navy);color:#fff}
+.ef-chip:has(input:focus-visible){outline:3px solid var(--focus-ring,var(--gold-ink));outline-offset:2px}
+@media (hover:hover){.ef-chip:not(.on):hover{border-color:var(--gold-ink)}}
+.ef-now{margin:12px 0 0;padding:14px 16px;border-radius:var(--radius-sm);border:1px solid #d9a0a0;background:rgba(194,59,59,.07);display:grid;gap:6px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.ef-now a{color:inherit;text-decoration:underline;text-underline-offset:3px}

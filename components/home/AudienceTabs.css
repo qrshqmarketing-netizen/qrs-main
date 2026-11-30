@@ -43,3 +43,9 @@
   .aud-panel{grid-template-columns:minmax(0,1fr) 340px;gap:40px;padding:36px}
   .aud-main h3{font-size:26px}
 }
+/* "More services": a compact row of links under the cards (the home page's former link sections, folded in) */
+.aud-more{margin:0 0 18px}
+.aud-more > span{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:8px}
+.aud-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.aud-more a{display:inline-flex;align-items:center;min-height:32px;color:var(--navy);font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+@media (hover:hover){.aud-more a:hover{color:var(--gold-ink)}}

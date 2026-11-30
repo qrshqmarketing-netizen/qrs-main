@@ -99,6 +99,16 @@ export default function AudienceTabsPanel({ audiences, license }) {
                 </li>
               ))}
             </ul>
+            {a.more?.length > 0 && (
+              <div className="aud-more">
+                <span>More services</span>
+                <ul>
+                  {a.more.map((l) => (
+                    <li key={l.href}><Link href={l.href} prefetch={false}>{l.label}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <p className="aud-serve"><span>Who we serve</span>{a.serve}</p>
             <SiteLink className="btn btn-gold" href={a.cta.href}>
               {a.cta.label} <span className="arrow">→</span>

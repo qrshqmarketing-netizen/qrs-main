@@ -8,6 +8,7 @@ import { leadAttribution } from '@/lib/attribution';
 import { sendAutoReply } from '@/lib/autoReply';
 import { cleanPassword } from '@/lib/adminPassword';
 import { deliverLead, leadChannelSettings, rateLimited } from '@/lib/leads';
+import { leadRef } from '@/lib/leadDetails';
 import { postsTableStatus } from '@/lib/postsStore';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -114,6 +115,7 @@ export async function POST(request) {
   if (result.delivered) after(() => confirm().catch((err) => console.error('[autoreply] failed:', err?.message || err)));
   // Local dev with nothing set up: accept the lead (it's in the server log). On the live site, say so when it
   // couldn't be delivered, so the form can ask the visitor to call instead.
-  if (result.delivered || (!result.configured && process.env.NODE_ENV !== 'production')) return Response.json({ ok: true });
+  // `ref`: a signed reference for this lead, so the thank-you page can add the optional details to it (lib/leadDetails.js)
+  if (result.delivered || (!result.configured && process.env.NODE_ENV !== 'production')) return Response.json({ ok: true, ref: leadRef(lead) });
   return Response.json({ ok: false, error: 'not delivered' }, { status: result.configured ? 502 : 503 });
 }

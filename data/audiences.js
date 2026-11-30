@@ -3,6 +3,8 @@
 // already makes: homeowners get the free roof evaluation ("Free Estimate"); HOA, property manager and commercial tabs ask for the roofer-led roof
 // survey, never called free. Proof is a real Google review (homeowners) or a real project page; there is no HOA or commercial review yet, so
 // those tabs show a project instead. components/home/AudienceTabs.jsx renders it.
+// `more`: a compact "More services" row of links in each panel (owner, November 30 2026): with it the home page's two link sections ("Commercial &
+// industrial" and "Repair & replacement", StudioLinks) were folded in here, so every page they linked still has a link from the home page.
 import { LA_90020_PROJECT } from './pages/la-90020-project';
 import { LA_90029_PROJECT } from './pages/la-90029-project';
 import { WESTMINSTER_COMMERCIAL_PROJECT } from './pages/westminster-commercial-project';
@@ -14,7 +16,7 @@ export const AUDIENCES = [
     id: 'homeowners',
     label: 'Homeowners',
     heading: 'Roofing for your home',
-    text: 'Shingle, tile and flat roofs, from one leak to a full tear-off. A roofer looks at your roof first, and the evaluation is free.',
+    text: 'Roof repair and roof replacement in Los Angeles and Orange County for shingle, tile and flat roofs, from one leak to a full tear-off. A roofer looks at your roof first, and the evaluation is free.',
     links: [
       { label: 'Roof Repair', href: '/roof-repair/', text: 'Leaks traced to where the water gets in and fixed there, not covered over.' },
       { label: 'Roof Replacement', href: '/roof-replacement/', text: 'A full tear-off and a new roof from the deck up, usually in 3 to 5 days.' },
@@ -22,6 +24,19 @@ export const AUDIENCES = [
       { label: 'Roof Maintenance Plans', href: '/roof-maintenance-plans/', text: 'Seasonal visits that catch small problems before the rain does.' },
     ],
     serve: 'Single-family homes with shingle, tile or flat roofs, across Los Angeles and Orange County.',
+    more: [
+      { label: 'Shingle roof repair', href: '/residential-roofing/shingle-roofing/repair/' },
+      { label: 'Tile roof repair', href: '/residential-roofing/tile-roofing/repair/' },
+      { label: 'Flat roof repair', href: '/residential-roofing/flat-roofing/repair/' },
+      { label: 'Emergency roof repair', href: '/roof-repair/emergency/' },
+      { label: 'Shingle roof replacement', href: '/residential-roofing/shingle-roofing/replacement/' },
+      { label: 'Tile roof replacement', href: '/residential-roofing/tile-roofing/replacement/' },
+      { label: 'Tile lift & relay', href: '/residential-roofing/tile-roofing/lift-and-relay/' },
+      { label: 'Flat roof replacement', href: '/residential-roofing/flat-roofing/replacement/' },
+      { label: 'Torch down roofing', href: '/residential-roofing/flat-roofing/torch-down/' },
+      { label: 'Cool roofing', href: '/residential-roofing/cool-roofing/' },
+      { label: 'Free online roof estimate', href: '/free-roof-estimate/' },
+    ],
     cta: { label: 'Free Estimate', href: '#roof-check' },
     proof: {
       type: 'review',
@@ -42,6 +57,12 @@ export const AUDIENCES = [
       { label: 'Roof Maintenance Plans', href: '/roof-maintenance-plans/', text: 'Scheduled visits with a photo report after each one.' },
     ],
     serve: 'Condo and townhome associations, apartment buildings, their boards and managers.',
+    more: [
+      { label: 'Flat roof repair', href: '/residential-roofing/flat-roofing/repair/' },
+      { label: 'Tile lift & relay', href: '/residential-roofing/tile-roofing/lift-and-relay/' },
+      { label: 'Cool roofing', href: '/residential-roofing/cool-roofing/' },
+      { label: 'Property management roofing', href: '/commercial-roofing/property-managers/' },
+    ],
     cta: { label: 'Request a Roof Survey', href: '#roof-check' },
     proof: project(LA_90020_PROJECT, 'Recent project'),
   },
@@ -57,6 +78,13 @@ export const AUDIENCES = [
       { label: 'Commercial Roof Repair', href: '/commercial-roofing/repair/', text: 'Leaks found and fixed, with before-and-after photos for owners and tenants.' },
     ],
     serve: 'Property managers and owners of apartment, retail, office and industrial buildings.',
+    more: [
+      { label: 'Commercial roof replacement', href: '/commercial-roofing/replacement/' },
+      { label: 'HOA & multi-family roofing', href: '/residential-roofing/hoa-multi-family/' },
+      { label: 'Office building roofing', href: '/commercial-roofing/office-buildings/' },
+      { label: 'Retail roofing', href: '/commercial-roofing/retail/' },
+      { label: 'Warehouse roofing', href: '/commercial-roofing/warehouses/' },
+    ],
     cta: { label: 'Request a Roof Survey', href: '#roof-check' },
     proof: project(WESTMINSTER_COMMERCIAL_PROJECT, 'Recent project'),
   },
@@ -64,7 +92,7 @@ export const AUDIENCES = [
     id: 'commercial',
     label: 'Commercial & industrial',
     heading: 'Roofing for commercial and industrial buildings',
-    text: 'Low-slope roofs repaired, maintained and replaced in phases, so your building stays open while the work is done.',
+    text: 'As commercial roofing contractors in Los Angeles and Orange County, we repair, maintain and replace low-slope roofs in phases, so your building stays open while the work is done.',
     links: [
       { label: 'Commercial Roof Repair', href: '/commercial-roofing/repair/', text: 'The detail that failed, repaired properly, from flashings to drains.' },
       { label: 'Commercial Roof Replacement', href: '/commercial-roofing/replacement/', text: 'Phased by section so only one part of the roof is open at a time.' },
@@ -72,6 +100,17 @@ export const AUDIENCES = [
       { label: 'Industrial Roofing', href: '/commercial-roofing/industrial/', text: 'Every stack, curb and support flashed, with work planned around production.' },
     ],
     serve: 'Offices, retail centers, warehouses, industrial facilities, churches and shops.',
+    more: [
+      { label: 'Commercial roof maintenance', href: '/commercial-roofing/maintenance/' },
+      { label: 'Warehouse roofing', href: '/commercial-roofing/warehouses/' },
+      { label: 'Office building roofing', href: '/commercial-roofing/office-buildings/' },
+      { label: 'Retail roofing', href: '/commercial-roofing/retail/' },
+      { label: 'Shopping center roofing', href: '/commercial-roofing/malls/' },
+      { label: 'Church roofing', href: '/commercial-roofing/churches/' },
+      { label: 'Shop & small business roofing', href: '/commercial-roofing/shops/' },
+      { label: 'Property management roofing', href: '/commercial-roofing/property-managers/' },
+      { label: 'All commercial roofing', href: '/commercial-roofing/' },
+    ],
     cta: { label: 'Request a Roof Survey', href: '#roof-check' },
     proof: project(LA_90029_PROJECT, 'Recent project'),
   },

@@ -43,7 +43,9 @@ export function emailContent(lead) {
   const source = SOURCE_LABELS[lead.source] || lead.source;
   const rows = FIELDS.filter(([key]) => lead[key]);
   const transcript = transcriptText(lead.transcript);
-  const subject = `New lead from the website (${source}): ${lead.name || lead.phone || lead.email}${lead.zip ? `, ${lead.zip}` : ''}`;
+  // A request whose urgency is "Water is coming in now" (the estimate form puts it first in the message) is flagged in the subject (owner, November 30 2026)
+  const urgent = /^Urgency: Water is coming in now/.test(String(lead.message || ''));
+  const subject = `${urgent ? 'URGENT, water coming in now: ' : ''}New lead from the website (${source}): ${lead.name || lead.phone || lead.email}${lead.zip ? `, ${lead.zip}` : ''}`;
   const text = [
     `New lead from the website (${source})`,
     '',

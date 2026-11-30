@@ -3,6 +3,7 @@ import Mark from '@/components/ui/Mark';
 import SiteLink from '@/components/ui/SiteLink';
 import { ArrowRight, PhoneIcon } from '@/components/ui/icons';
 import { BUSINESS, PHONE, TEL } from '@/data/site';
+import LeadDetails from './LeadDetails';
 import './ThankYou.css';
 
 // The thank-you page (copy in data/pages/thankYou.js): a split hero (a check mark that draws itself, the heading and the buttons beside a photo of a roofer),
@@ -32,6 +33,9 @@ export default function ThankYou({ page }) {
           </figure>
         </div>
       </section>
+
+      {/* The optional details after a request (owner, November 30 2026; shows only after a request sent from this browser) */}
+      <LeadDetails />
 
       <section className="ty-next">
         <div className="container">

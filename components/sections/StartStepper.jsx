@@ -13,6 +13,7 @@ import { zipPrefixServed } from '@/lib/geo';
 import { hoursText } from '@/lib/hours';
 import { lastPage } from '@/lib/pageTrail';
 import { postLead } from '@/lib/endpoints';
+import { rememberLeadRef } from '@/lib/leadRefClient';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { rememberLead, trackEvent, trackLead } from '@/lib/tracking';
@@ -116,6 +117,7 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
       // `page` is the page the visitor was on before /start/, so the lead says where it came from
       const res = await postLead({ ...leadFields(answers, contact), website: contact.website, source: 'estimate-form', page: lastPage() || START_PATH, utm: currentAttribution() });
       if (!res.ok) throw new Error(String(res.status));
+      rememberLeadRef(await res.json().catch(() => ({})), contact?.name || ''); // the optional details step on the thank-you page
       if (news && contact.email.trim()) subscribeNewsletter({ email: contact.email, name: contact.name, source: 'start-form' }, { keepalive: true }).catch(() => {});
       setStatus('sent');
       // Off to the thank-you page, which reports the conversion; if storage is blocked, report it here instead

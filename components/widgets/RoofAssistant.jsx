@@ -1,28 +1,15 @@
 'use client';
 
 import useLang from '@/components/ui/useLang';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, CloseIcon, RefreshIcon } from '@/components/ui/icons';
-import { ANSWERS, CHAT_ENDPOINT, CHAT_MAX_CHARS, SITE_CHAT_ENDPOINT, CHIP_PROMPTS, CONTACT_ANSWERS, CONTACT_RE, FALLBACK_ANSWER, GREETING, STARTERS } from '@/data/assistant';
+import { CHAT_MAX_CHARS, CHIP_PROMPTS } from '@/data/assistant';
+import { ask, getServerSnapshot, getSnapshot, newChat as resetChat, startChat, subscribe } from '@/lib/assistantStore';
 import { PHONE, TEL } from '@/data/site';
-import { currentAttribution } from '@/lib/attribution';
 import { session } from '@/lib/storage';
 import './RoofAssistant.css';
-
-const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
-// Built-in answers (used when no AI endpoint is set, or it fails). `saved`: the backend has this chat's contact details.
-function localReply(text, saved) {
-  if (CONTACT_RE.test(text)) return { html: saved ? CONTACT_ANSWERS.saved : CONTACT_ANSWERS.notSaved, chips: [] };
-  const t = text.toLowerCase();
-  const hit = ANSWERS.find((entry) => entry.match.test(t));
-  if (hit) return { html: hit.answer, chips: hit.chips === null ? STARTERS : hit.chips };
-  return { html: FALLBACK_ANSWER, chips: STARTERS };
-}
-
-let nextId = 0;
 
 // QRS Roof Assistant: floating chat bubble + panel (answers and settings in data/assistant.js)
 export default function RoofAssistant() {
@@ -30,16 +17,11 @@ export default function RoofAssistant() {
   const [open, setOpen] = useState(false);
   const [seen, setSeen] = useState(false); // stops the pulse + red dot after the first visit
   const [teaser, setTeaser] = useState(false);
-  const [messages, setMessages] = useState([]); // { id, role: 'bot' | 'me', html }
-  const [chips, setChips] = useState([]);
-  const [typing, setTyping] = useState(false);
+  // The conversation lives in lib/assistantStore.js, shared with the home page's "Ask about your roof" section
+  const { messages, chips, typing } = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [text, setText] = useState('');
 
   const openRef = useRef(false);
-  const busy = useRef(false);
-  const started = useRef(false);
-  const history = useRef([]);
-  const leadSaved = useRef(false); // set once the backend saved this chat's contact details, so it saves one lead per chat
   const logRef = useRef(null);
   const inputRef = useRef(null);
   const formRef = useRef(null);
@@ -49,6 +31,13 @@ export default function RoofAssistant() {
   useEffect(() => {
     openRef.current = open;
   }, [open]);
+
+  // The home page's section can hand the conversation to the bubble ("Continue in the chat window")
+  useEffect(() => {
+    const onOpen = () => openChat();
+    window.addEventListener('qrs:assistant-open', onOpen);
+    return () => window.removeEventListener('qrs:assistant-open', onOpen);
+  });
 
   // First visit this session: show the "Hi!" teaser after a few seconds (after the cookie notice, if it's up)
   useEffect(() => {
@@ -71,60 +60,11 @@ export default function RoofAssistant() {
     log.scrollTop = log.scrollHeight;
   }, [messages, typing]);
 
-  const add = (role, html) => setMessages((list) => [...list, { id: nextId++, role, html }]);
-
-  async function ask(question, shown) {
-    if (busy.current || !question.trim()) return;
-    busy.current = true;
-    setChips([]);
-    add('me', esc(shown || question));
-    history.current.push({ role: 'user', content: question });
-    setTyping(true);
-    let reply;
-    try {
-      if (!CHAT_ENDPOINT) throw 0;
-      // The Supabase function first (NEXT_PUBLIC_CHAT_ENDPOINT); if it can't be reached or isn't ready, the site's own /api/chat/ answers.
-      // No second try once the first one saved a lead (it would be saved twice); the built-in answers cover that case.
-      const payload = JSON.stringify({ messages: history.current, leadSaved: leadSaved.current, utm: currentAttribution() });
-      const send = async (url) => {
-        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
-        return { res, data: await res.json().catch(() => ({})) };
-      };
-      let { res, data } = await send(CHAT_ENDPOINT).catch(() => ({ res: null, data: {} }));
-      if ((!res || !res.ok || !data.reply) && !data?.leadSaved && res?.status !== 429 && CHAT_ENDPOINT !== SITE_CHAT_ENDPOINT) {
-        ({ res, data } = await send(SITE_CHAT_ENDPOINT));
-      }
-      // The backend saves contact details even when the AI reply fails, and says so either way
-      if (data.leadSaved) leadSaved.current = true;
-      if (!res?.ok || !data.reply) throw 0;
-      reply = { html: esc(String(data.reply)).replace(/\n/g, '<br>'), chips: [] };
-    } catch {
-      await new Promise((r) => setTimeout(r, 650 + Math.random() * 500));
-      reply = localReply(question, leadSaved.current);
-    }
-    setTyping(false);
-    add('bot', reply.html);
-    history.current.push({ role: 'assistant', content: reply.html.replace(/<[^>]+>/g, '') });
-    setChips(reply.chips);
-    busy.current = false;
-  }
-
-  function showGreeting() {
-    add('bot', GREETING[0]);
-    setTimeout(() => {
-      add('bot', GREETING[1]);
-      setChips(STARTERS);
-    }, 450);
-  }
-
   function openChat() {
     setOpen(true);
     setSeen(true);
     session.set('qaSeen', '1');
-    if (!started.current) {
-      started.current = true;
-      showGreeting();
-    }
+    startChat();
     setTimeout(() => inputRef.current.focus({ preventScroll: true }), 230);
   }
 
@@ -133,17 +73,10 @@ export default function RoofAssistant() {
     bubbleRef.current.focus({ preventScroll: true });
   }
 
-  // Clears the conversation (on screen, in memory and what's sent to the AI backend) and starts fresh
+  // Clears the conversation and starts fresh (lib/assistantStore.js)
   function newChat() {
-    busy.current = false;
-    started.current = true;
-    history.current = [];
-    leadSaved.current = false;
-    setTyping(false);
-    setChips([]);
     setText('');
-    setMessages([]);
-    showGreeting();
+    resetChat();
     inputRef.current.focus({ preventScroll: true });
   }
 
