@@ -24,6 +24,215 @@
 const TILE = '/residential-roofing/tile-roofing/';
 
 export const BLOG_POSTS = [
+  // Commercial repair, restore or replace (owner, November 30 2026, brief "Commercial roof: repair, restore or replace? / Should I repair, coat
+  // or replace my building's roof?"): keyword "repair, restore or replace" (kept apart from roof-coating-worth-it, "roof coating", and the
+  // homeowner articles roof-restoration-vs-replacement and repair-or-replace-roof-3-question-test). QRS doesn't apply coatings, and says so:
+  // the three paths side by side (`table: 'cards'`), the questions that decide it (`list: 'facts-numbered'`), when each one fits, what the
+  // survey finds and what usually makes sense (`table: 'decide'`), red flags (`list: 'flags'`), questions to ask (`checklist: 'tracker'`) and
+  // how we help (`steps: 'timeline'`: roofer-led roof survey, never called free; repair, maintenance or a phased replacement; TPO or modified
+  // bitumen; Title 24 worded as the systems article does). No prices, no lifespans, no coating performance figures. Westminster project linked.
+  {
+    slug: 'commercial-roof-repair-restore-or-replace',
+    title: 'Commercial Roof: Repair, Restore or Replace? How to Decide for Your Building',
+    keyword: 'repair, restore or replace',
+    topics: ['commercial', 'repair', 'replacement', 'restoration', 'flat', 'tpo', 'maintenance'],
+    metaTitle: 'Commercial Roof: Repair, Restore or Replace?',
+    metaDescription:
+      'Should you repair, restore or replace your commercial roof? What each option fixes, what a coating can’t, and how a roof survey decides it for your building.',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    image: '/images/blog/commercial-roof-repair-restore-or-replace.webp',
+    imageAlt: 'Drone view of a commercial building’s flat roof in three sections: a weathered gray roof with a patch, a freshly coated white section and a section with a new white membrane',
+    excerpt:
+      'Repair it, coat it or replace it? The right answer depends on what is under the membrane, not just what is on top. An honest guide for owners and property managers, from roofers who don’t sell coatings.',
+    intro: [
+      'Should you repair, restore or replace your commercial roof? Owners and property managers hear all three pitches, often in the same month: patch the leak, put a restoration coating over the whole thing, or tear it off and start over. Each can be the right answer for some roof, and each is the wrong one for others.',
+      'Here is how the three options compare, the questions that decide which one fits your building, when each makes sense, the red flags to watch for, and how a roof survey settles it. One thing up front: QRS doesn’t apply roof coatings. We repair, maintain and replace commercial roofs, so we have no coating to sell you, and we will tell you plainly when one might fit.',
+    ],
+    sections: [
+      {
+        heading: 'Repair, Restore or Replace: What Each One Means',
+        blocks: [
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-seam-patch.webp', alt: 'A roofer’s gloved hands pressing a white membrane patch over a seam on a weathered commercial roof with a seam roller', caption: 'A repair fixes the one place that failed, on a roof that is sound around it.' },
+          {
+            table: {
+              head: ['Option', 'What it is', 'When it fits', 'What it can’t do'],
+              rows: [
+                ['Repair', 'Fixing the specific places that fail: a seam, a flashing, a drain, a damaged section of membrane', 'The roof is sound overall and the damage is in one area or a few', 'Make a worn-out roof new again'],
+                ['Restore (coating)', 'A liquid coating applied over the existing roof surface, after cleaning and repairs', 'The roof is mostly dry and sound, with surface wear rather than failure', 'Dry out wet insulation, fix the slope or rebuild failed flashing and deck'],
+                ['Replace', 'The old roof comes off, the deck is checked and repaired, and a new roof system goes on', 'Wet insulation, a soft deck, failures across the roof, or drainage that has to be rebuilt', 'Be done in a day; it is the biggest project of the three'],
+              ],
+            },
+          },
+          'Restoration usually means a coating. Our guide to [roof coatings](/blog/roof-coating-worth-it/) goes deeper into what a coating is, and what it isn’t.',
+          { pov: 'The question isn’t which option sounds best. It is what the roof actually has under the surface. Two roofs that look the same from the hatch can need completely different answers.' },
+        ],
+      },
+      {
+        heading: 'The Questions That Decide It',
+        blocks: [
+          {
+            list: [
+              '**Is the insulation under the membrane wet?** Wet insulation stays wet under a repair or a coating, and it is one of the clearest signs a roof needs to come off.',
+              '**Is the deck sound?** A soft or damaged deck has to be repaired from underneath the roof, not from on top of it.',
+              '**Is the damage in one area or all over?** A few problem areas point to repair; failures across the whole roof point to replacement.',
+              '**Does the roof drain?** Water that sits for days after rain wears out any surface. Fixing it may mean outlets, crickets or a rebuilt slope. See [ponding water on a commercial flat roof](/blog/ponding-water-commercial-flat-roof/).',
+              '**What shape are the seams and flashings?** Seams opening up all over and flashings that have failed everywhere point to a roof near the end. See [why flat roof seams open up](/blog/flat-roof-seams-opening-up/).',
+              '**How long will you own the building, and what is the budget plan?** A roof you will keep for a long time is a different decision from one you are about to sell.',
+              '**Is there a warranty in force?** Some work can affect it. See [what can void a commercial roof warranty](/blog/what-voids-a-commercial-roof-warranty/).',
+            ],
+          },
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-wet-insulation-core.webp', alt: 'A gloved hand holding a core cut from a commercial roof, the insulation dark and soaked between the membrane and the metal deck, the opening beside it', caption: 'Wet insulation under the membrane: the one thing a repair or a coating can’t fix from on top.' },
+        ],
+      },
+      {
+        heading: 'When Repair Is the Right Call',
+        blocks: [
+          'Most commercial roof leaks start at a detail: a seam, a pipe or curb flashing, a drain, a parapet, a spot where another trade worked on the roof. When the roof around it is sound and dry, fixing that detail properly is the right answer, and usually the smallest project.',
+          {
+            list: [
+              'The leak or damage is in one area or a few.',
+              'The insulation and deck around it are dry and sound.',
+              'The seams and flashings elsewhere are holding.',
+              'The roof drains.',
+            ],
+          },
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-curb-flashing-repair.webp', alt: 'A roofer kneeling beside a rooftop air conditioning unit, welding new white membrane flashing around the base of its curb with a heat gun', caption: 'Most commercial leaks start at a detail, like the flashing around an equipment curb.' },
+          'See [commercial roof repair](/commercial-roofing/repair/) and our guide to [finding a leak on a commercial flat roof](/blog/find-a-leak-on-a-commercial-flat-roof/).',
+        ],
+      },
+      {
+        heading: 'When a Coating Can Make Sense, and Its Limits',
+        blocks: [
+          'A coating can make sense on a roof that is mostly dry and sound, where the surface is weathering but the layers underneath are still doing their job, and where the problem areas have been repaired first. Some owners look at one to add a reflective surface. Whether it fits depends on the roof, the product and the manufacturer’s requirements for the surface underneath.',
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-coating-applied.webp', alt: 'A commercial flat roof half covered in fresh bright white coating, a roller and bucket at the edge of the weathered gray section', caption: 'A coating goes over the existing roof surface. Whether it fits depends on what is under it.' },
+          'What a coating can’t do is fix what is underneath it. It doesn’t dry out wet insulation, firm up a soft deck, change the slope or rebuild a flashing that has failed. Coated over, those problems stay hidden and keep getting worse.',
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-coating-blisters.webp', alt: 'Blisters and a long ripple in a white coated commercial roof beside a puddle of standing water', caption: 'Coated over, the problems underneath keep working: blisters, ripples and water that still sits.' },
+          { pov: 'We don’t apply coatings, so we have no reason to talk you out of one that fits. What we push back on is a coating sold without anyone checking what is under the membrane first.' },
+        ],
+      },
+      {
+        heading: 'When It’s Time to Replace',
+        blocks: [
+          {
+            list: [
+              'Insulation is wet across a large part of the roof.',
+              'The deck is soft or damaged in several places.',
+              'Seams and flashings are failing across the roof, not in one spot.',
+              'Water ponds because the slope itself needs to be rebuilt.',
+              'Repairs keep stacking up on the same sections.',
+            ],
+          },
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-phased-replacement.webp', alt: 'Drone view of a phased commercial roof replacement: a finished white section, a section torn off to the metal deck with roofers and stacked insulation, and the old roof still in place', caption: 'A phased replacement: one section open at a time while the building stays in use.' },
+          'A replacement doesn’t have to shut the building down. We phase a [commercial roof replacement](/commercial-roofing/replacement/) by section, so only one part of the roof is open at a time and the building stays open. The new system is chosen for the building, often [TPO](/commercial-roofing/tpo-roofing/) or modified bitumen; our comparison of [TPO, EPDM and modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/) explains the difference. California’s Title 24 energy code includes cool roof requirements for many low-slope commercial roofs, and the product and its rating are named in the written scope.',
+          'Our [commercial roof replacement in Westminster](/projects/commercial-flat-roof-replacement-westminster-92683/) shows a full tear-off and a new roof on a working building.',
+        ],
+      },
+      {
+        heading: 'What the Survey Finds, and What Usually Makes Sense',
+        blocks: [
+          {
+            table: {
+              head: ['What the roof survey finds', 'What usually makes sense'],
+              rows: [
+                ['One leak at a flashing, seam or drain on an otherwise sound, dry roof', 'Repair it'],
+                ['A few problem areas, insulation and deck dry, roof drains', 'Repair them, then keep it on a maintenance schedule'],
+                ['Surface weathering, but the roof is dry and sound underneath', 'Maintenance and repairs; a coating is one option some owners weigh'],
+                ['Wet insulation in one section, dry elsewhere', 'Replace that section, or plan a phased replacement'],
+                ['Wet insulation or a soft deck across the roof', 'Replace the roof'],
+                ['Water ponding because the slope is wrong', 'Rebuild the drainage, usually as part of a replacement'],
+              ],
+            },
+          },
+          'Our guide to [commercial roof lifespan](/blog/commercial-roof-lifespan/) explains how to read the signs of a roof near the end.',
+        ],
+      },
+      {
+        heading: 'Red Flags Before You Sign',
+        blocks: [
+          {
+            list: [
+              '**A coating recommended without anyone checking for wet insulation** or looking at the deck.',
+              '**A “restoration” that skips repairs** to the seams, flashings and drains first.',
+              '**A full replacement pushed on a roof with one leak** and no photos showing why.',
+              '**Repair after repair on the same section** with no conversation about what comes next.',
+              '**A proposal with only a total,** no scope, no product named and no photos of what was found.',
+              '**Promises of a set number of years** without seeing the roof.',
+            ],
+          },
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-comparing-proposals.webp', alt: 'A property manager at a desk comparing a one-page roofing proposal with a thick written scope that has roof photos clipped to it', caption: 'Compare scopes and photos, not just totals.' },
+        ],
+      },
+      {
+        heading: 'Questions to Ask Any Roofer',
+        blocks: [
+          {
+            checklist: [
+              'Is the insulation under the membrane wet anywhere, and how do you know?',
+              'Is the deck sound?',
+              'Is the problem in one area or across the roof?',
+              'Why does water stand on the roof, and what would fix it?',
+              'What exactly is included in the scope, and which product is named?',
+              'How would the work be phased around our tenants or operations?',
+              'What happens to our existing warranty?',
+              'Will we get photos of what you found and of the finished work?',
+            ],
+          },
+          { pov: 'Ask every roofer the first question. The answer to “is the insulation wet?” decides more of this than anything you can see from the roof hatch.' },
+        ],
+      },
+      {
+        heading: 'How We Help You Decide',
+        blocks: [
+          {
+            steps: [
+              '**A roofer-led roof survey.** A roofer photographs the roof section by section: the membrane, seams, flashings, drains, equipment curbs and signs of water underneath.',
+              '**A plain-English answer.** You hear whether the roof needs a repair, maintenance or a replacement plan, and why, with the photos to show it.',
+              '**A written scope and price** before any work, ready for owners, managers or a board.',
+              '**The work, phased if needed,** so the building stays open: a repair, [scheduled maintenance](/commercial-roofing/maintenance/) or a phased replacement.',
+              '**Closeout photos** of the finished work for your building records.',
+            ],
+          },
+          { img: '/images/blog/commercial-roof-repair-restore-or-replace-survey-photos.webp', alt: 'A roofer in a hard hat and safety vest showing a property manager photos of the roof on a tablet, rooftop units behind them', caption: 'The survey photos show which option your roof needs, and why.' },
+          'For property managers with several buildings, each roof gets its own survey and report; see [property management roofing](/commercial-roofing/property-managers/).',
+          { pov: 'If your roof only needs a repair, that is what we will tell you. If it needs to come off, you will see the photos that show why before you see a price.' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I repair, restore or replace my commercial roof?',
+        a: 'It depends on what is under the surface. A sound, dry roof with problems in one area usually needs a repair. A roof with wet insulation, a soft deck or failures across the whole surface usually needs to be replaced. A roof survey with photos shows which one yours is.',
+      },
+      {
+        q: 'Is a roof coating the same as roof restoration?',
+        a: 'Usually, yes. Commercial roof restoration most often means cleaning and repairing the roof, then applying a liquid coating over the existing surface.',
+      },
+      {
+        q: 'Can a coating stop my roof from leaking?',
+        a: 'Not on its own. Leaks come from seams, flashings, drains and damaged areas, and those have to be repaired first. A coating doesn’t dry out wet insulation or fix a soft deck.',
+      },
+      {
+        q: 'Do you apply roof coatings?',
+        a: 'No. QRS doesn’t apply roof coatings. We repair the details that fail, maintain roofs on a schedule and replace roofs that are worn out across their surface.',
+      },
+      {
+        q: 'Can we stay open during a commercial roof replacement?',
+        a: 'In most cases, yes. We phase the work by section, so only one part of the roof is open at a time, and plan access, staging and noisy work around your tenants or operations.',
+      },
+      {
+        q: 'How do I find out if my roof’s insulation is wet?',
+        a: 'Ask for a roof survey. A roofer looks for the signs on the roof and inside the building and can check the layers under the membrane where needed, with photos of what was found.',
+      },
+    ],
+    closing: {
+      heading: 'Not Sure Which One Your Roof Needs?',
+      blocks: [
+        'Request a [roof survey](#roof-check). A roofer photographs the roof, tells you in plain English whether it needs a repair, maintenance or a replacement, and gives you a written scope and price before any work. Water coming in now? Call [(310) 340-1643](tel:+13103401643).',
+      ],
+    },
+    related: ['/commercial-roofing/repair/', '/commercial-roofing/replacement/', '/commercial-roofing/maintenance/', '/commercial-roofing/tpo-roofing/'],
+  },
   // Roof patch match (owner, November 30 2026, brief "Will a patch match the rest of your roof? / Before/after / Comparative / Honest talk
   // on partial repairs"): keyword "roof patch". Honest talk: a new patch rarely matches perfectly at first (sun-faded shingles, discontinued
   // colors, older tile profiles, a brighter new cap sheet). Shingle, tile and flat side by side (`table: 'cards'`), when a mismatch matters,

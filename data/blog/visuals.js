@@ -18,6 +18,14 @@
 //   table: 'cards'          rows to compare as cards with labelled lines
 //   table: 'hotspots'       "where / what goes wrong" rows as an interactive picture of a flat commercial roof
 export const POST_VISUALS = {
+  'commercial-roof-repair-restore-or-replace': {
+    'Repair, Restore or Replace: What Each One Means': { table: 'cards' },
+    'The Questions That Decide It': { list: 'facts-numbered' },
+    'What the Survey Finds, and What Usually Makes Sense': { table: 'decide' },
+    'Red Flags Before You Sign': { list: 'flags' },
+    'Questions to Ask Any Roofer': { checklist: 'tracker' },
+    'How We Help You Decide': { steps: 'timeline' },
+  },
   'will-a-roof-patch-match': {
     'Shingle, Tile and Flat: How a Patch Compares': { table: 'cards' },
     'Patch, Redo a Slope or Replace the Roof?': { table: 'decide' },
