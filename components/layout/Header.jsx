@@ -176,14 +176,8 @@ export default function Header() {
             <PhoneIcon />
             <span>{PHONE}</span>
           </a>
-          {/* The gold cell: "Call Now" while the office is open, "Free Estimate" after hours (lib/officeHours.js, <html data-office>) */}
           {!requestPage && (
-            <a className="hd-cell hd-cta when-open" href={TEL} aria-label={T('Call {phone}', { phone: PHONE })}>
-              {lang === 'es' ? T('Call now (short)') : 'Call Now'}
-            </a>
-          )}
-          {!requestPage && (
-            <SiteLink className="hd-cell hd-cta when-closed" href={HEADER_CTA.href} onClick={close}>
+            <SiteLink className="hd-cell hd-cta" href={HEADER_CTA.href} onClick={close}>
               {lang === 'es' ? T('Free Estimate (short)') : HEADER_CTA.label}
             </SiteLink>
           )}

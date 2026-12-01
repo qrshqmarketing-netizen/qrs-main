@@ -13,6 +13,3 @@
 body.menu-open .mab,body.promo-open .mab{display:none}
 @media (min-width:901px){.mab{display:none}}
 @media (prefers-reduced-motion:reduce){.mab{transition:none}}
-/* While the office is open (lib/officeHours.js, <html data-office>) the call button takes the wider half and says "Call now" */
-html[data-office="open"] .mab .btn-plum{flex:1 1 0}
-html[data-office="open"] .mab .btn-gold{flex:0 0 42%}

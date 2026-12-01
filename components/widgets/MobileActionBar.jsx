@@ -55,7 +55,7 @@ export default function MobileActionBar() {
   return (
     <div className={'mab' + (show ? ' show' : '')} aria-hidden={!show} inert={!show}>
       <a className="btn btn-plum" href={TEL} aria-label={tr('Call {phone}', { phone: PHONE })}>
-        <PhoneIcon /> <span className="when-open">{tr('Call now')}</span><span className="when-closed">{tr('Call')}</span>
+        <PhoneIcon /> {tr('Call')}
       </a>
       <SiteLink className="btn btn-gold" href="#roof-check">
         {lang === 'es' ? tr('Free Estimate (short)') : 'Free Estimate'} <span className="arrow">→</span>

@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { ArrowRight } from '@/components/ui/icons';
 import { currentAttribution } from '@/lib/attribution';
 import { postLead } from '@/lib/endpoints';
-import { rememberLeadRef } from '@/lib/leadRefClient';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { rememberLead, trackLead } from '@/lib/tracking';
@@ -42,7 +41,6 @@ export default function QuickLeadForm({ title = 'Book your free roof evaluation'
         utm: currentAttribution(),
       });
       if (!res.ok) throw new Error(String(res.status));
-      rememberLeadRef(await res.json().catch(() => ({})), f?.name || ''); // the optional details step on the thank-you page
       if (news && f.email.trim()) subscribeNewsletter({ email: f.email, name: f.name, source: 'quick-form' }, { keepalive: true }).catch(() => {});
       if (!rememberLead(leadSource)) trackLead(leadSource);
       window.location.assign('/thank-you/');

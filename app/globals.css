@@ -446,8 +446,3 @@ html.page-arrive :is(main .hero-title,.pd-hero h1,.promo-home .promo-title){anim
 :focus-visible{outline-color:var(--focus-ring)!important}
 :is(input,select,textarea):user-invalid{border-color:#b3261e!important;box-shadow:inset 3px 0 0 #b3261e}
 input:autofill,select:autofill,textarea:autofill{box-shadow:inset 4px 0 0 var(--gold),inset 0 0 0 100px var(--paper)!important;-webkit-text-fill-color:var(--ink)}
-
-/* Words and buttons that depend on the office hours: <html data-office> is set before the first paint (OfficeScript.jsx).
-   Without it (no JavaScript) the after-hours words show. */
-html:not([data-office="open"]) .when-open{display:none!important}
-html[data-office="open"] .when-closed{display:none!important}

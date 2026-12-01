@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import OfficeNote from '@/components/ui/OfficeNote';
 import HeroVideo from '@/components/widgets/HeroVideo';
 import Link from 'next/link';
 import EstimateForm from '@/components/sections/EstimateForm';
@@ -80,8 +79,6 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
               </>
             )}
           </div>
-          {/* Open now / closed (lib/officeHours.js); while the office is open the call button leads (QrsHome.css, html[data-office="open"]) */}
-          <OfficeNote tone="dark" className="qh-office" />
           <ul className="qh-checks">
             {checks.map((p) => (
               <li key={p}>

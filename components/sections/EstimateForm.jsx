@@ -2,9 +2,7 @@
 
 import { useState } from 'react';
 import { usePathname } from '@/lib/sitePath';
-import { FOUND_US_OPTIONS, ROOF_TYPES, SERVICE_OPTIONS, URGENCY_OPTIONS } from '@/data/estimateOptions';
-import OfficeNote from '@/components/ui/OfficeNote';
-import { rememberLeadRef } from '@/lib/leadRefClient';
+import { FOUND_US_OPTIONS, ROOF_TYPES, SERVICE_OPTIONS } from '@/data/estimateOptions';
 import { PHONE, TEL } from '@/data/site';
 import { currentAttribution } from '@/lib/attribution';
 import { postLead } from '@/lib/endpoints';
@@ -49,7 +47,7 @@ export default function EstimateForm() {
 function Form({ pathname }) {
   const { lang, tr } = useLang();
   const [f, setF] = useState({
-    name: '', phone: '', email: '', zip: '', message: '', foundUs: '', website: '', urgency: '',
+    name: '', phone: '', email: '', zip: '', message: '', foundUs: '', website: '',
     service: fromPath(SERVICE_BY_PATH, pathname, 'Not sure yet'),
     roofType: fromPath(ROOF_BY_PATH, pathname, 'Not sure'),
   });
@@ -64,7 +62,6 @@ function Form({ pathname }) {
     if (f.name.trim().length < 2) return setState({ status: 'idle', error: tr('Please enter your name.') });
     if (digits < 10 || digits > 15) return setState({ status: 'idle', error: tr('Please enter your full phone number, including the area code.') });
     if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) return setState({ status: 'idle', error: tr('Please check your email address, or leave it empty.') });
-    if (!f.urgency) return setState({ status: 'idle', error: tr('Please tell us how urgent it is.') });
     setState({ status: 'sending', error: '' });
     try {
       const res = await postLead({
@@ -76,15 +73,12 @@ function Form({ pathname }) {
         service: f.service,
         roofType: f.roofType,
         foundUs: f.foundUs,
-        // Urgency first ("Urgency: …"), so the email, the sheet and Supabase carry it; "Water is coming in now" flags the email subject (lib/leads.js)
-        message: [`Urgency: ${f.urgency}.`, lang === 'es' && 'Idioma: español (página /es/).', f.message.trim()].filter(Boolean).join(' '),
+        message: lang === 'es' ? ['Idioma: español (página /es/).', f.message.trim()].filter(Boolean).join(' ') : f.message.trim(),
         website: f.website,
         page: pathname,
         utm: currentAttribution(),
       });
       if (!res.ok) throw new Error(String(res.status));
-      // The signed reference for the optional details step on the thank-you page (lib/leadDetails.js); the Supabase function sends none
-      rememberLeadRef(await res.json().catch(() => ({})), f.name.trim());
       // The newsletter checkbox: asks for a confirmation email; never holds up or fails the request
       if (news && f.email.trim()) subscribeNewsletter({ email: f.email, name: f.name, source: 'estimate-form' }, { keepalive: true }).catch(() => {});
       // Off to the thank-you page, which reports the conversion; if storage is blocked, report it here instead
@@ -97,26 +91,6 @@ function Form({ pathname }) {
 
   return (
     <form id="estimateForm" onSubmit={submit} noValidate>
-      {/* Open now or closed (lib/officeHours.js) */}
-      <OfficeNote tone="light" className="ef-office" />
-      {/* How urgent is it? (owner, November 30 2026): first, as chips; "Water is coming in now" shows the call box right away */}
-      <fieldset className="ef-urgency">
-        <legend>{tr('How urgent is it?')}</legend>
-        <div className="ef-chips">
-          {URGENCY_OPTIONS.map((o) => (
-            <label key={o} className={'ef-chip' + (f.urgency === o ? ' on' : '')}>
-              <input type="radio" name="urgency" value={o} checked={f.urgency === o} onChange={set('urgency')} />
-              {tr(o)}
-            </label>
-          ))}
-        </div>
-        {f.urgency === URGENCY_OPTIONS[0] && (
-          <div className="ef-now" role="alert">
-            <b>{tr('Water coming in right now? Call us:')} <a href={TEL}>{PHONE}</a></b>
-            <span>{tr('We take emergency calls after hours and on weekends. Keep away from wet ceilings, lights and outlets, and catch the water in a bucket. You can still send this form too.')}</span>
-          </div>
-        )}
-      </fieldset>
       <div className="form-row">
         <div className="field">
           <label htmlFor="ef-name">{tr('Name')}</label>
