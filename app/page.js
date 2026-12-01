@@ -11,15 +11,12 @@ import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
-import AudienceTabs from '@/components/home/AudienceTabs';
-import NumbersBand from '@/components/home/NumbersBand';
-import HomeAssistant from '@/components/home/HomeAssistant';
-import Link from 'next/link';
 import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import StudioProjects from '@/components/studio/StudioProjects';
 import StudioServices from '@/components/studio/StudioServices';
+import StudioLinks from '@/components/studio/StudioLinks';
 import JsonLd from '@/components/ui/JsonLd';
 import { SERVICE_CATEGORIES } from '@/data/serviceCategories';
 import { HOME_PRODUCTS } from '@/data/homeProducts';
@@ -70,6 +67,30 @@ const HOME_HERO = {
 const HERO_TEXT =
   'Roofs built right, from the deck up. As a family-owned roofing contractor, we have a roofer look at your roof first, you get photos and a written price before any work, and installs carry our 10-year workmanship warranty (call for details).';
 
+// The pages the two link sections list (StudioLinks; names and lines come from each page's own card)
+const COMMERCIAL_LINKS = [
+  '/commercial-roofing/repair/',
+  '/commercial-roofing/replacement/',
+  '/commercial-roofing/maintenance/',
+  '/commercial-roofing/tpo-roofing/',
+  '/commercial-roofing/industrial/',
+  '/commercial-roofing/warehouses/',
+  '/commercial-roofing/property-managers/',
+  '/commercial-roofing/office-buildings/',
+  '/commercial-roofing/retail/',
+];
+const REPAIR_REPLACEMENT_LINKS = [
+  '/residential-roofing/shingle-roofing/repair/',
+  '/residential-roofing/tile-roofing/repair/',
+  '/residential-roofing/flat-roofing/repair/',
+  '/roof-repair/emergency/',
+  '/residential-roofing/shingle-roofing/replacement/',
+  '/residential-roofing/tile-roofing/replacement/',
+  '/residential-roofing/flat-roofing/replacement/',
+  '/residential-roofing/flat-roofing/torch-down/',
+  '/residential-roofing/cool-roofing/',
+];
+
 export default async function HomePage() {
   const faqs = await getHomeFaqs(); // from the dashboard (lib/contentStore.js), else data/faqs.js
   return (
@@ -90,24 +111,31 @@ export default async function HomePage() {
         </div>
         <ProofBar strip />
         {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
-        {/* What the logos mean (owner, November 30 2026, after legitscript.com: the logos used to sit there unexplained) */}
-        <TrustLogos
-          lead={
-            <>
-              {GOOGLE_REVIEWS.count} Google reviews, BBB accredited with an A+ rating, and certified by Owens Corning, GAF, CertainTeed, IKO and
-              Polyglass. <Link href="/credentials/" prefetch={false}>See our credentials</Link>.
-            </>
-          }
-        />
+        <TrustLogos />
         <StudioIntro />
-        {/* Audience tabs (owner, November 30 2026, after legitscript.com's solutions tabs): homeowners, HOAs, property managers, commercial */}
-        <AudienceTabs />
-        {/* The Roof Assistant as a section (owner, November 30 2026: most people don't open the chat bubble); same conversation as the bubble */}
-        <HomeAssistant />
         <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} heading="Roof repair, replacement and inspection for every __home__ and building" />
+        {/* Commercial and industrial pages, then the repair and replacement pages, as plain links (owner, November 10 2026, from the home page
+            search review: the home page named commercial roofing twice, industrial never, and linked to none of these pages) */}
+        <StudioLinks
+          id="commercial"
+          tinted
+          label="Commercial & industrial"
+          heading="Commercial roofing and industrial roofing that keeps your __building__ open"
+          text="As commercial roofing contractors in Los Angeles and Orange County, our commercial roofers start with a roof survey led by a roofer, photos and a written scope and price your owners can approve. Then we plan the work around your tenants and operations, from [commercial roof repair](/commercial-roofing/repair/) to [industrial roofing](/commercial-roofing/industrial/)."
+          more={{ href: '/commercial-roofing/', label: 'All commercial roofing' }}
+          links={COMMERCIAL_LINKS}
+        />
+        <StudioLinks
+          id="repair-replacement"
+          label="Repair & replacement"
+          heading="Roof repair and roof replacement for shingle, tile and __flat__ roofs"
+          text="Need roof repair or roof replacement in Los Angeles or Orange County? As a family-owned roofing company, our licensed roofers look at the roof first and tell you whether it needs a repair or a replacement. See [roof repair](/roof-repair/) and [roof replacement](/roof-replacement/), get a ballpark with our [free online roof estimate](/free-roof-estimate/), or go straight to your roof type."
+          links={REPAIR_REPLACEMENT_LINKS}
+        />
+        {/* The home page's story (owner, October 15 2026, after maben.com.au): the belief statement (StudioIntro), the services, then "How we work"
+            (four principles, pinned while it scrolls; it replaces "Why QRS", the process steps and the credentials strip), the reviews and the projects.
+            The shingle colors moved to the shingle roofing page; "Giving back" (on the About page) and the careers band were taken off. */}
         <StudioHowWeWork />
-        {/* The numbers band (owner, November 30 2026, after legitscript.com) */}
-        <NumbersBand />
         <ReviewMarquee heading="Roofing reviews from the people we work for" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
         <StudioProjects heading="Roofing projects we have finished in __Los Angeles__ & Orange County" projects={LATEST_PROJECTS.slice(0, 3)} more={LATEST_PROJECTS.slice(3, 8)} />
         {!promo.active && <PromoSection />}
