@@ -418,3 +418,5 @@ body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:no
 }
 @media (min-width:1280px) and (hover:hover){.hd-seg-link:not(.on):hover{background:color-mix(in srgb,currentColor 9%,transparent)}}
 @media (prefers-reduced-motion:reduce){.hd-seg-link{transition:none}}
+/* The menu bar, its cells and the menu panel keep Poppins (--font-ui) now that body text is Open Sans (owner, December 1 2026) */
+html body .site-header :is(.hd-link,.hd-cta,.hd-phone,.hd-seg-link,.hd-row,.hd-lang,.hd-panel-foot a){font-family:var(--font-ui),var(--font-text),sans-serif!important}

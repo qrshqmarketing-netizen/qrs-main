@@ -42,7 +42,7 @@
      their own serif italic (.product-brand). */
   --font-display:var(--font-condensed),"Arial Narrow",Impact,ui-sans-serif,system-ui,sans-serif;
   --font-head:var(--font-text),ui-sans-serif,system-ui,sans-serif;
-  --font-btn:var(--font-text),ui-sans-serif,system-ui,sans-serif;
+  --font-btn:var(--font-ui,var(--font-text)),ui-sans-serif,system-ui,sans-serif;
   /* Arrows, checks and stars use the system's own symbol fonts. In the web fonts they fall in "symbols" and "math" ranges, and a browser then
      downloads two more font files (69 KB) before painting any page that shows one. */
   --font-glyph:system-ui,"Segoe UI Symbol","Apple Symbols",Arial,sans-serif;

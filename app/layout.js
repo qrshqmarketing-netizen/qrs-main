@@ -6,7 +6,7 @@ import './dark-theme.css'; // dark theme colors, toggled from the header and sav
 import '@/components/studio/StudioSite.css'; // the studio look for every page (STUDIO_THEME in data/promo.js)
 
 import Script from 'next/script';
-import { Big_Shoulders, EB_Garamond, Gilda_Display, Poppins } from 'next/font/google';
+import { Big_Shoulders, EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import HideOnLanding from '@/components/layout/HideOnLanding';
@@ -41,7 +41,11 @@ import { callrailSwapScript } from '@/lib/callrail';
 // Arrows, checks and stars stay in var(--font-glyph): in Open Sans they would pull in two extra font files (see AGENTS.md, Page speed).
 // Body, menus, buttons, labels and the smaller headings (h3-h6): Poppins (owner, November 11 2026, the reference agency site's text face; it
 // replaced Open Sans). Not a variable font, so the weights in use are listed.
-const bodyFont = Poppins({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-text', display: 'swap' });
+// December 1 2026 (owner: "a better font family for the paragraph content"): paragraphs and all other reading text are Open Sans again (a
+// variable font, every weight in one file), the classic sans to pair with the Gilda Display headings; Poppins stays for the menu bar, buttons
+// and h3-h6 as --font-ui.
+const bodyFont = Open_Sans({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
+const uiFont = Poppins({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-ui', display: 'swap' });
 // Uppercase condensed display face for every heading (h1–h6 and the hero headline): Big Shoulders, a tall, sturdy, signage-style face
 const bigShoulders = Big_Shoulders({ subsets: ['latin'], variable: '--font-condensed' });
 // Headings and the logo's words (owner, October 29 2026): Xmind, the owner's font (SIL Open Font License, app/fonts/Xmind-OFL.txt). The upright
@@ -97,7 +101,7 @@ export default async function RootLayout({ children }) {
   // CallRail's number-swap script (lib/callrail.js), production only; null without a key or company
   const callrailSwap = LOAD_TRACKING ? await callrailSwapScript() : null;
   return (
-    <html lang="en" className={bodyFont.variable + ' ' + bigShoulders.variable + ' ' + headingFont.variable + ' ' + brandFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={bodyFont.variable + ' ' + uiFont.variable + ' ' + bigShoulders.variable + ' ' + headingFont.variable + ' ' + brandFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* WebMCP origin trial (components/widgets/WebMcpTools.jsx): set NEXT_PUBLIC_WEBMCP_OT_TOKEN to Google's token for this domain */}
         {process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN && <meta httpEquiv="origin-trial" content={process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN} />}

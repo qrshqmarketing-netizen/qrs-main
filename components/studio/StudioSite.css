@@ -477,7 +477,7 @@ body.studio-site :is(h1,h2,h3,h4,h5,h6,.qh-h2) .product-brand{font-family:var(--
    sets its sub-headings; body, menus, buttons and labels are Poppins. `html` in front makes these win over the earlier !important rules. */
 html body.studio-site main h1{font-size:clamp(30px,3.5vw,52px)!important;line-height:1.1!important;letter-spacing:.02em!important}
 html body.studio-site main h2,html body.studio-site main .qh-h2{font-size:clamp(25px,2.7vw,40px)!important;line-height:1.16!important;letter-spacing:.02em!important}
-html body.studio-site :is(h3,h4,h5,h6){font-family:var(--font-text),ui-sans-serif,system-ui,sans-serif!important;font-weight:300!important;letter-spacing:.04em!important}
+html body.studio-site :is(h3,h4,h5,h6){font-family:var(--font-ui),var(--font-text),ui-sans-serif,system-ui,sans-serif!important;font-weight:300!important;letter-spacing:.04em!important}
 html body.studio-site main h3{font-size:clamp(20px,1.7vw,26px)!important;line-height:1.22!important}
 html body.studio-site main :is(h4,h5,h6){font-size:clamp(16px,1.25vw,19px)!important;line-height:1.3!important}
 html body.studio-site main .post h2{font-size:clamp(24px,2.3vw,32px)!important}
@@ -496,3 +496,6 @@ html body.studio-site main.srch .srch-title{font-size:clamp(19px,1.7vw,23px);let
 html body.studio-site :is(main.qh,main .qh-scope) .qh-hero h1{max-width:26ch}
 /* Blog index hero heading in capitals, like the article headings (owner, November 25 2026); its gold outcome line keeps its own case. */
 body.studio-site .hero .blog-hero .hero-title{text-transform:uppercase}
+/* Body text in Open Sans, UI in Poppins (owner, December 1 2026): paragraphs, lists and labels use --font-text (Open Sans, app/layout.js);
+   buttons keep Poppins (--font-ui) with the menu bar and h3-h6 */
+html body.studio-site .btn{font-family:var(--font-ui),var(--font-text),ui-sans-serif,system-ui,sans-serif!important}
