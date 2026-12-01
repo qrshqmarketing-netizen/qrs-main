@@ -170,7 +170,7 @@ export const ATTIC_VENTILATION = {
   imageAlt: 'New box vents and pipe jacks flashed into a light gray shingle roof',
   hero: {
     intro:
-      'Attic ventilation that lets your roof breathe. We check how air moves through your attic, fix vents that are blocked, missing or mismatched, and add the right ones when your roof is replaced. A roofer photographs the vents, eaves and ridge, with a written scope and price before any work, across Los Angeles and Orange County. Start with a free roof evaluation.',
+      'Attic ventilation that lets your roof breathe. We check how air moves through your attic, fix vents that are blocked, missing or mismatched, and add the right ones when your roof is replaced. A roofer photographs the vents, eaves and ridge, with a written scope and price before any work, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Start with a free roof evaluation.',
     highlights: ['Intake and exhaust vents checked together', 'Photos of every vent and finding', 'Fixed on its own or built into a new roof'],
   },
   // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -236,7 +236,7 @@ export const COOL_ROOFING = {
   imageAlt: 'Aerial view of a white reflective flat roof on a mid-century home in Brentwood, Los Angeles',
   hero: {
     intro:
-      'Cool roofing that keeps the sun’s heat off your home. A cool roof reflects more sunlight and gives off the heat it does absorb more easily, so the roof and the rooms under it stay cooler. We install cool roof shingles on pitched roofs and white reflective cap sheets on flat roofs when your roof is replaced, across Los Angeles and Orange County. It starts with a free roof evaluation.',
+      'Cool roofing that keeps the sun’s heat off your home. A cool roof reflects more sunlight and gives off the heat it does absorb more easily, so the roof and the rooms under it stay cooler. We install cool roof shingles on pitched roofs and white reflective cap sheets on flat roofs when your roof is replaced, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. It starts with a free roof evaluation.',
     highlights: ['Cool roof shingles in 11 colors, SRI 20+', 'White reflective cap sheets on flat roofs', 'Written scope names the cool roof product'],
   },
   story: {

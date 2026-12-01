@@ -46,6 +46,7 @@ export default function LocationsPage() {
       {/* The new-theme hero with the service area map (owner, November 10 2026) on the earlier layout and content */}
       <div className="qh-scope">
         <QhHero
+          areas={false}
           crumbs={CRUMBS}
           title={page.hero.heading}
           outcome={heroOutcome('/service-areas/')}

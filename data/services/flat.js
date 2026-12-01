@@ -15,7 +15,7 @@ export const FLAT_CONTENT = {
     projectMore: 'View this Los Angeles flat roof project',
     hero: {
       heading: 'Flat Roofing Services · *FlatGuard*',
-      intro: 'Flat roofing built so water leaves the roof. New installs, replacements and repairs for modified bitumen and other low-slope roofs on homes, ADUs, garages and patio covers across Los Angeles and Orange County. Every drain, seam and flashing is detailed. Our *FlatGuard* Roof System covers low-slope replacements and new installs. Start with a free roof evaluation.',
+      intro: 'Flat roofing built so water leaves the roof. New installs, replacements and repairs for modified bitumen and other low-slope roofs on homes, ADUs, garages and patio covers across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Every drain, seam and flashing is detailed. Our *FlatGuard* Roof System covers low-slope replacements and new installs. Start with a free roof evaluation.',
       highlights: ['Modified bitumen and low-slope systems', 'Drains, scuppers and parapets detailed', 'Written scope and price before work starts'],
     },
     overview: {
@@ -43,7 +43,7 @@ export const FLAT_CONTENT = {
       { q: 'Is a flat roof actually flat?', a: 'No. Unlike steep-slope roofs, which shed water quickly, a flat roof is really a low-slope roof that needs a gentle pitch toward its drains. On a well-built one that slope is often too gentle to notice, but it moves water off the roof. If water still sits in the same spots long after the rain stops, the slope or the drainage needs attention.' },
       { q: 'What is modified bitumen?', a: 'It’s a tough, asphalt-based roofing membrane with built-in reinforcement, typically installed in layers with overlapping, sealed laps. It handles routine foot traffic and strong sun well, one reason it’s so common on low-slope homes in Southern California. The right system for your roof still depends on its condition and drainage.' },
       { q: 'Do you work on the flat sections of Spanish-style homes?', a: 'Yes. Many Spanish and Mediterranean homes pair [tile roofing](/residential-roofing/tile-roofing/) with flat sections hidden behind parapet walls, drained by scuppers through the wall. We look at the flat areas, the parapet caps and the wall flashings, not just the tile you can see from the street.' },
-      { q: 'Do you work on flat roofs for commercial buildings?', a: 'Yes. As a flat roof contractor in Los Angeles and Orange County, we also work on the low-slope roofs of offices, shops, warehouses and many other commercial buildings, planned around each building’s condition and drainage. Visit our [commercial roofing](/commercial-roofing/) section for details.' },
+      { q: 'Do you work on flat roofs for commercial buildings?', a: 'Yes. As a flat roof contractor in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, we also work on the low-slope roofs of offices, shops, warehouses and many other commercial buildings, planned around each building’s condition and drainage. Visit our [commercial roofing](/commercial-roofing/) section for details.' },
       { q: 'Do you work on flat roofs in my part of LA or Orange County?', a: 'We work across Los Angeles County and Orange County, in cities such as Glendale, Torrance, Anaheim, Santa Ana and Huntington Beach as well as Los Angeles itself. Our [service area](/service-areas/) page shows whether your city is on the list.' },
       { q: 'Can you replace an old built-up roof?', a: 'Yes. Many older flat roofs are built-up roofs: layers of roofing felt and hot asphalt, often topped with gravel. When one is worn out, we tear it off down to the deck, fix any damaged decking and install a new modified bitumen or other low-slope system, planned around how the roof drains; see [flat roof replacement](/residential-roofing/flat-roofing/replacement/). A leak on a built-up roof that is otherwise sound may only need a [flat roof repair](/residential-roofing/flat-roofing/repair/).' },
       { q: 'How long does a flat roof last?', a: 'There’s no single answer. The roofing system, how well the roof drains, how much sun it takes and how often it’s maintained all play a part, and water that sits on a flat roof after rain shortens its life. Rather than guessing from the roof’s age, a [free roof evaluation](#roof-check) looks at its actual condition.' },
@@ -63,7 +63,7 @@ export const FLAT_CONTENT = {
       cardImage: '/images/flat-roof-replacement-white-cap-sheet-tile-coping-drone-view.webp', // owner, November 10 2026: the card's photo on /roof-replacement/ (and the flat hub); the page keeps its own hero
       imageAlt: 'Aerial view of a completed white flat roof membrane with tile coping',
       hero: {
-        intro: 'Flat roof replacement, planned around how your roof drains. We tear off down to the deck, fix any damaged decking and install a new modified bitumen or other low-slope system. That’s our *FlatGuard* low-slope system, across Los Angeles and Orange County. It starts with a free roof evaluation.',
+        intro: 'Flat roof replacement, planned around how your roof drains. We tear off down to the deck, fix any damaged decking and install a new modified bitumen or other low-slope system. That’s our *FlatGuard* low-slope system, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. It starts with a free roof evaluation.',
         highlights: ['Full tear-off down to the deck', 'Drainage planned into the new roof', '10-Year workmanship warranty (call for details)'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -147,7 +147,7 @@ export const FLAT_CONTENT = {
       image: '/images/flat-roof-torch-down-drone-view-services.webp',
       imageAlt: 'Aerial view of a completed flat roof system',
       hero: {
-        intro: 'Flat roof installation for an ADU, addition, garage or patio cover. A new modified bitumen or other low-slope roof, with the slope, drains and tie-ins planned before the first layer goes down. Part of our *FlatGuard* Roof System, across Los Angeles and Orange County. Request an estimate to get started.',
+        intro: 'Flat roof installation for an ADU, addition, garage or patio cover. A new modified bitumen or other low-slope roof, with the slope, drains and tie-ins planned before the first layer goes down. Part of our *FlatGuard* Roof System, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Request an estimate to get started.',
         highlights: ['ADUs, additions, garages and patio covers', 'Slope and drain locations planned early', 'Clean tie-ins to your existing roof'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -187,7 +187,7 @@ export const FLAT_CONTENT = {
       image: '/images/projects/flat-roof-replacement-hollywood-hills-west-90046/hollywood-hills-west-round-flat-roof-finished.webp',
       imageAlt: 'Aerial view of a finished torch-down flat roof with a white reflective cap sheet on a round home in Hollywood Hills West',
       hero: {
-        intro: 'Torch down roof installation by trained roofers. A torch-down roof is modified bitumen: a base sheet on the deck and a cap sheet on top, each warmed with a torch so it fuses to the layer below and every overlap melts into one waterproof surface. Part of our *FlatGuard* Roof System, on homes, ADUs, garages and small buildings across Los Angeles and Orange County. It starts with a free roof evaluation.',
+        intro: 'Torch down roof installation by trained roofers. A torch-down roof is modified bitumen: a base sheet on the deck and a cap sheet on top, each warmed with a torch so it fuses to the layer below and every overlap melts into one waterproof surface. Part of our *FlatGuard* Roof System, on homes, ADUs, garages and small buildings across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. It starts with a free roof evaluation.',
         highlights: ['Base sheet and cap sheet, fused with heat', 'Full tear-off down to the deck', 'White reflective cap sheet available'],
       },
       story: {

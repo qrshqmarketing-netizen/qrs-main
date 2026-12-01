@@ -17,7 +17,7 @@ export const COMMERCIAL_SERVICES = [
     image: '/images/projects/commercial-flat-roof-replacement-westminster-92683/commercial-flat-roof-westminster-92683-16.webp', // commercial roofs on every commercial page (owner, November 12 2026): a rooftop unit and its flashed curb
     imageAlt: 'Roofers working around a rooftop unit and its flashed curb on a white low-slope commercial roof',
     hero: {
-      intro: 'Commercial roof repair starts where the water gets in. A drain, a parapet, a seam or the flashing at rooftop equipment: we trace the leak and fix what failed. Your building stays open, and every repair gets before-and-after photos, across Los Angeles and Orange County.',
+      intro: 'Commercial roof repair starts where the water gets in. A drain, a parapet, a seam or the flashing at rooftop equipment: we trace the leak and fix what failed. Your building stays open, and every repair gets before-and-after photos, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
       highlights: ['Leaks traced to where water enters', 'Drains, parapets and penetrations', 'Photo records for owners and tenants'],
     },
     // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -34,7 +34,7 @@ export const COMMERCIAL_SERVICES = [
       ],
     },
     faqs: [
-      { q: 'Do your commercial roofers repair roofs across Los Angeles?', a: 'Yes. Commercial roof repair in Los Angeles and Orange County is everyday work for our commercial roofers: leaks at drains, parapets, seams and rooftop equipment on offices, retail, warehouses and [industrial buildings](/commercial-roofing/industrial/). A roofer traces the leak, shows you photos and gives you a written scope and price before the repair.' },
+      { q: 'Do your commercial roofers repair roofs across Los Angeles?', a: 'Yes. Commercial roof repair in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties is everyday work for our commercial roofers: leaks at drains, parapets, seams and rooftop equipment on offices, retail, warehouses and [industrial buildings](/commercial-roofing/industrial/). A roofer traces the leak, shows you photos and gives you a written scope and price before the repair.' },
       { q: 'Can you repair storm damage on a commercial roof?', a: 'Yes. When Santa Ana winds or a winter storm damage the roof or start a leak, call us: a roofer assesses and photo-documents the damage and adds temporary protection if it’s needed to limit further water damage. The permanent repair follows with a written scope and price, and our photos and scope can be shared with your insurance company. Learn more about [emergency and storm-damage roof repair](/roof-repair/emergency/).' },
       { q: 'Our roof drain keeps backing up. Is that a roofing problem?', a: 'Often, yes. Debris can clog the strainer, the flashing around the drain bowl can fail, or low spots can keep water from reaching the drain at all. We check all three and repair the roofing side, and if the blockage is deeper in the drain line, we’ll tell you so a plumber can clear it.' },
       { q: 'Will you need access inside the building?', a: 'Sometimes. Seeing where water shows up inside helps us trace a leak, so we may ask to look at a ceiling or the area under a drain. Most repair work happens on the roof, and we’ll arrange any interior visit with you ahead of time.' },
@@ -68,7 +68,7 @@ export const COMMERCIAL_SERVICES = [
     },
     reviewsHeading: 'What people in Los Angeles say after the __job__',
     hero: {
-      intro: 'Commercial roof replacement in phases, so your doors stay open. Section by section, the worn roof comes off and a new low-slope system chosen for your building goes on. It starts with a roofer-led survey that shows whether replacement is due now or can wait, across Los Angeles and Orange County.',
+      intro: 'Commercial roof replacement in phases, so your doors stay open. Section by section, the worn roof comes off and a new low-slope system chosen for your building goes on. It starts with a roofer-led survey that shows whether replacement is due now or can wait, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
       highlights: ['Survey before any recommendation', 'System chosen for drainage and use', 'Phased so your building stays open'],
     },
     // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -85,7 +85,7 @@ export const COMMERCIAL_SERVICES = [
       ],
     },
     faqs: [
-      { q: 'Do you do commercial roof repair in Los Angeles?', a: 'Yes. [Commercial roof repair](/commercial-roofing/repair/) in Los Angeles and Orange County makes sense when the problems are local: a leak at a curb or drain, an open seam, storm damage to one area, on a roof that is otherwise sound. When leaks keep moving, large areas are worn or soft, or repair bills keep adding up, replacement is usually the better use of the budget. The roof survey photos show which one your building needs.' },
+      { q: 'Do you do commercial roof repair in Los Angeles?', a: 'Yes. [Commercial roof repair](/commercial-roofing/repair/) in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties makes sense when the problems are local: a leak at a curb or drain, an open seam, storm damage to one area, on a roof that is otherwise sound. When leaks keep moving, large areas are worn or soft, or repair bills keep adding up, replacement is usually the better use of the budget. The roof survey photos show which one your building needs.' },
       { q: 'How do I choose a commercial roofing contractor in Los Angeles?', a: 'Check the contractor’s California license, ask who will survey the roof (a roofer or a salesperson), expect a written scope and price that names the roof system, and ask how the work will be phased around your tenants and customers. Our article on [how to choose a commercial roofing contractor in Los Angeles](/blog/how-to-choose-a-commercial-roofing-contractor/) walks through each question, and our [credentials](/credentials/) page shows our license.' },
       { q: 'Do you pull the permits?', a: 'Yes. When the project needs a building permit, we pull it for you.' },
       { q: 'How do we know it’s time to replace and not repair again?', a: 'Look at the pattern rather than the latest leak. If repair bills keep adding up, leaks appear in new places each season, or large areas of the roof are worn, soft or holding water, replacement is usually the sounder investment. Our survey photos show which situation you’re in.' },
@@ -115,12 +115,12 @@ export const COMMERCIAL_SERVICES = [
       heading: 'Choosing a TPO Roofing Contractor',
       paragraphs: [
         'A TPO roof is only as good as the TPO roofing contractor who installs it. Before you hire one, ask whether TPO actually fits your building or whether modified bitumen would serve it better, how the seams are welded, how the walls, curbs and drains are detailed, and which product and cool roof rating are named in the written scope.',
-        'As TPO roofers for Los Angeles and Orange County, we install and repair TPO on offices, retail, [industrial facilities](/commercial-roofing/industrial/) and [warehouses](/commercial-roofing/warehouses/), phased so the building stays open. Our guides cover [TPO pros and cons](/blog/tpo-roofing-pros-and-cons/), [TPO vs. EPDM vs. modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/), [commercial cool roofs](/blog/commercial-cool-roof-cooling-costs/) and why [flat roof seams open up](/blog/flat-roof-seams-opening-up/). Every job starts with a roofer-led roof survey and a written scope and price before any work.',
+        'As TPO roofers for Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, we install and repair TPO on offices, retail, [industrial facilities](/commercial-roofing/industrial/) and [warehouses](/commercial-roofing/warehouses/), phased so the building stays open. Our guides cover [TPO pros and cons](/blog/tpo-roofing-pros-and-cons/), [TPO vs. EPDM vs. modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/), [commercial cool roofs](/blog/commercial-cool-roof-cooling-costs/) and why [flat roof seams open up](/blog/flat-roof-seams-opening-up/). Every job starts with a roofer-led roof survey and a written scope and price before any work.',
       ],
     },
     hero: {
       intro:
-        'TPO roofing: a white, reflective single-ply membrane for flat and low-slope commercial roofs. A roofer surveys and photographs the roof first and recommends TPO only if it suits the building. A written scope and price before any work. Planned in phases, so your building stays open, across Los Angeles and Orange County.',
+        'TPO roofing: a white, reflective single-ply membrane for flat and low-slope commercial roofs. A roofer surveys and photographs the roof first and recommends TPO only if it suits the building. A written scope and price before any work. Planned in phases, so your building stays open, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
       highlights: ['White membrane that reflects sunlight', 'Seams welded with hot air', 'Planned in phases so the building stays open'],
     },
     // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -181,13 +181,13 @@ export const COMMERCIAL_SERVICES = [
     about: {
       heading: 'Commercial Roof Maintenance Services Near You',
       paragraphs: [
-        'Our commercial roof maintenance services cover offices, retail, [industrial facilities](/commercial-roofing/industrial/), [warehouses](/commercial-roofing/warehouses/) and multi-family buildings across Los Angeles and Orange County, from our offices in West Hollywood, Woodland Hills and Vernon. For [property managers](/commercial-roofing/property-managers/) with several buildings, each roof keeps its own schedule and its own photo report.',
+        'Our commercial roof maintenance services cover offices, retail, [industrial facilities](/commercial-roofing/industrial/), [warehouses](/commercial-roofing/warehouses/) and multi-family buildings across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, from our offices in West Hollywood, Woodland Hills, Vernon and San Jose. For [property managers](/commercial-roofing/property-managers/) with several buildings, each roof keeps its own schedule and its own photo report.',
         'Between visits, these are the problems we watch for, and our guides explain each one: clogged [roof drains and scuppers](/blog/commercial-roof-drains-and-scuppers/), [ponding water](/blog/ponding-water-commercial-flat-roof/), [seams opening up](/blog/flat-roof-seams-opening-up/), and the kind of work that can [void a commercial roof warranty](/blog/what-voids-a-commercial-roof-warranty/).',
         'A commercial roof maintenance company that also repairs and replaces roofs can act on what it finds. When a visit turns up damage, you get photos and a written scope for a [commercial roof repair](/commercial-roofing/repair/), and when the reports show a roof nearing the end, they help you plan a phased [commercial roof replacement](/commercial-roofing/replacement/) ahead of time. Our guide to [commercial roof lifespan](/blog/commercial-roof-lifespan/) explains how to read the signs.',
       ],
     },
     hero: {
-      intro: 'Commercial roof maintenance catches early wear before it becomes interior damage. Scheduled roofer visits clear drains and gutters and reseal flashings where needed. It starts with a baseline roof survey, and every visit ends with a photo report for owners, managers or boards, across Los Angeles and Orange County.',
+      intro: 'Commercial roof maintenance catches early wear before it becomes interior damage. Scheduled roofer visits clear drains and gutters and reseal flashings where needed. It starts with a baseline roof survey, and every visit ends with a photo report for owners, managers or boards, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
       highlights: ['Scheduled visits with photo reports', 'Drains and flashings checked early', 'Reports owners and boards can follow'],
     },
     // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once

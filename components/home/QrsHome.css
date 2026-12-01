@@ -1490,3 +1490,8 @@ main.qh.abr{--abr-inset:0px !important}
 @keyframes qhCrDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes qhCrGlint{0%,70%,100%{opacity:0;transform:translateX(-10px)}80%{opacity:.5;transform:translateX(70px)}}
 @keyframes qhCrIn{from{opacity:0;transform:translateX(-14px)}}
+/* Every county we serve, under the hero H1 of pages that aren't location pages (AreaLine, owner, December 1 2026) */
+:is(main.qh,main .qh-scope) .qh-areas{display:flex;align-items:flex-start;gap:8px;margin:-4px 0 18px;font-size:14.5px;line-height:1.5;color:#cfe0f2}
+:is(main.qh,main .qh-scope) .qh-areas svg{flex:none;margin-top:2px;color:var(--qh-sun)}
+:is(main.qh,main .qh-scope) .qh-areas a{color:#fff;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--qh-sun) 70%,transparent);text-underline-offset:3px}
+@media (hover:hover){:is(main.qh,main .qh-scope) .qh-areas a:hover{color:var(--qh-sun)}}

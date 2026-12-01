@@ -21,7 +21,7 @@ export const AUDIENCES = [
       { label: 'Roof Inspection', href: '/roof-inspection/', text: 'A free, roofer-led evaluation with drone footage, photos and one clear next step.' },
       { label: 'Roof Maintenance Plans', href: '/roof-maintenance-plans/', text: 'Seasonal visits that catch small problems before the rain does.' },
     ],
-    serve: 'Single-family homes with shingle, tile or flat roofs, across Los Angeles and Orange County.',
+    serve: 'Single-family homes with shingle, tile or flat roofs, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
     cta: { label: 'Free Estimate', href: '#roof-check' },
     proof: {
       type: 'review',

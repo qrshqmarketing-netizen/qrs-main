@@ -14,7 +14,7 @@ export const CARE_PLAN = {
   hero: {
     heading: 'Roof Maintenance Plans · *RoofCare Plan*',
     intro:
-      'Roof maintenance plans, timed to the rains. One or two roofer visits a year catch small wear on Los Angeles and Orange County homes before it turns into a surprise leak. Each visit includes a full inspection, a written photo report, debris clearing and sealant top-offs. Three *RoofCare Plan* tiers, priced by roof size.',
+      'Roof maintenance plans, timed to the rains. One or two roofer visits a year catch small wear on homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties before it turns into a surprise leak. Each visit includes a full inspection, a written photo report, debris clearing and sealant top-offs. Three *RoofCare Plan* tiers, priced by roof size.',
     highlights: ['Scheduled visits, before and after the rains', 'A written photo report every time', 'Pay after each visit — nothing up front'],
   },
   whatGoesWrong: {
@@ -154,7 +154,7 @@ export const CARE_PLAN = {
   faqs: [
     {
       q: 'Do you offer roof maintenance in Los Angeles?',
-      a: 'Yes. Roof maintenance in Los Angeles and Orange County is what the *RoofCare Plan* is for: seasonal visits with a photo report each time, on shingle, tile and flat roofs. For a commercial building, see [commercial roof maintenance](/commercial-roofing/maintenance/).',
+      a: 'Yes. Roof maintenance in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties is what the *RoofCare Plan* is for: seasonal visits with a photo report each time, on shingle, tile and flat roofs. For a commercial building, see [commercial roof maintenance](/commercial-roofing/maintenance/).',
     },
     {
       q: 'My roof is almost new. Why start a plan now?',

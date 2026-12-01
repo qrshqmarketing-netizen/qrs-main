@@ -114,6 +114,16 @@ export const OTHER_PLACES = [
 
 // Every place on the map: the cities with a page, then the others
 export const ALL_PLACES = [...LOCATIONS, ...OTHER_PLACES];
+// A few well-known places per county, named in the "near you" section of service and hub pages (owner, December 1 2026: visitors from the
+// Inland Empire and San Jose bounced off pages that only named Los Angeles and Orange County). Kept short on purpose: a long block of
+// place names reads as keyword stuffing; the county page and /service-areas/ list every place.
+export const FEATURED_PLACES = {
+  'la-county': ['Los Angeles', 'Santa Monica', 'Pasadena', 'Long Beach'],
+  'orange-county': ['Huntington Beach', 'Newport Beach', 'Anaheim', 'Irvine'],
+  'riverside-county': ['Riverside', 'Corona', 'Temecula', 'Menifee'],
+  'san-bernardino-county': ['Ontario', 'Rancho Cucamonga', 'Fontana', 'Chino'],
+  'santa-clara-county': ['San Jose'],
+};
 export const placesIn = (region) => OTHER_PLACES.filter((p) => p.region === region);
 export const hasPage = (place) => LOCATIONS.some((l) => l.slug === place.slug);
 // Where a place's pin and label lead: its own page, the city page that covers it (`servedBy`), or else its county page

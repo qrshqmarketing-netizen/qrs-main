@@ -29,7 +29,7 @@ export const THANK_YOU_PAGE = {
   more: {
     heading: 'While you __wait__',
     cards: [
-      { title: 'See roofs we’ve finished', text: 'Real projects across Los Angeles and Orange County, with photos from start to finish.', href: '/projects/', image: '/images/recent-work-shingle-row-drone-view.webp' },
+      { title: 'See roofs we’ve finished', text: 'Real projects across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, with photos from start to finish.', href: '/projects/', image: '/images/recent-work-shingle-row-drone-view.webp' },
       { title: 'Read our roofing guides', text: 'Plain-English articles on leaks, repairs, replacements and roof care.', href: '/blog/', image: '/images/homeowners-looking-at-leak-in-ceiling.webp' },
       { title: 'Meet the team', text: 'Who we are, how we work and why every job starts with a roofer-led look at the roof.', href: '/about-us/', image: '/images/careers-hero-crew-shingle-roof.webp' },
     ],

@@ -11,13 +11,13 @@ export const SHINGLE_CONTENT = {
     metaDescription: 'Shingle roofing for Los Angeles & Orange County homes: replacement, repairs, new installs, inspections, tune-ups and roof care. Book a free roof evaluation.',
     hero: {
       heading: 'Shingle Roofing Services · *TotalShield*',
-      intro: 'Shingle roofing from a licensed shingle roofing contractor. Replacement, new installs, repairs, inspections, tune-ups and ongoing roof care for homes across Los Angeles and Orange County. The underlayment, flashings and attic ventilation get the same care as the shingles. Our complete package is the *TotalShield* Shingle System. Each job starts with a free roof evaluation.',
+      intro: 'Shingle roofing from a licensed shingle roofing contractor. Replacement, new installs, repairs, inspections, tune-ups and ongoing roof care for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. The underlayment, flashings and attic ventilation get the same care as the shingles. Our complete package is the *TotalShield* Shingle System. Each job starts with a free roof evaluation.',
       highlights: ['Premium shingle systems, installed to spec', 'Proper ventilation and tidy detailing', '10-Year workmanship warranty on installs (call for details)'],
     },
     overview: {
       heading: 'Shingle Roofs Built for Southern California',
       paragraphs: [
-        'Shingle roofing from QRS, a licensed shingle roofing company in Los Angeles, CA, covers replacement, new installs, repairs, inspections, tune-ups and ongoing roof care for homes across Los Angeles and Orange County. Our shingle roofers work on asphalt shingles, often called comp or composition shingles, which you’ll find on homes all over Los Angeles County and Orange County. Our climate is hard on them. Strong sun bakes the asphalt and loosens the granules that protect it, dry Santa Ana winds pry at tabs that have lost their seal, and winter storms find any tired flashing. A shingle roof holds up when it’s built as a complete system: drip edge and starter strips at the eaves, underlayment across the deck, careful flashing at every wall and chimney, and balanced attic ventilation so heat doesn’t cook the shingles from below.',
+        'Shingle roofing from QRS, a licensed shingle roofing company in Los Angeles, CA, covers replacement, new installs, repairs, inspections, tune-ups and ongoing roof care for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Our shingle roofers work on asphalt shingles, often called comp or composition shingles, which you’ll find on homes all over Los Angeles County and Orange County. Our climate is hard on them. Strong sun bakes the asphalt and loosens the granules that protect it, dry Santa Ana winds pry at tabs that have lost their seal, and winter storms find any tired flashing. A shingle roof holds up when it’s built as a complete system: drip edge and starter strips at the eaves, underlayment across the deck, careful flashing at every wall and chimney, and balanced attic ventilation so heat doesn’t cook the shingles from below.',
         'As shingle roofing installers and a licensed California contractor since 2020, QRS installs premium architectural shingle systems to the manufacturer’s requirements, with proper ventilation, clean lines and tidy detailing at every edge and penetration. Whether your roof needs a [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/), a targeted [shingle roof repair](/residential-roofing/shingle-roofing/repair/) or a simple tune-up, it starts the same way: a roofer-led [free roof evaluation](#roof-check). You see photos of what we found, hear what it means in plain English and get a clear next step. There’s no deposit to book it, and you pay after the visit.',
       ],
     },
@@ -60,13 +60,13 @@ export const SHINGLE_CONTENT = {
       about: {
         heading: 'Shingle Roof Replacement in Los Angeles',
         paragraphs: [
-          'Shingle roof replacement in Los Angeles and Orange County starts with a free roof evaluation: a roofer looks at the roof first, and you get a written scope and price before any work. Most home shingle replacements take 3 to 5 days. Want a ballpark first? Our [free online roof estimate](/free-roof-estimate/) measures your roof from satellite imagery.',
+          'Shingle roof replacement in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties starts with a free roof evaluation: a roofer looks at the roof first, and you get a written scope and price before any work. Most home shingle replacements take 3 to 5 days. Want a ballpark first? Our [free online roof estimate](/free-roof-estimate/) measures your roof from satellite imagery.',
           'Our guides walk you through the job: [what’s under your shingles](/blog/whats-under-your-shingles/) and the line items in a quote, [how to prepare your home](/blog/prepare-for-a-roof-replacement/), [what happens on replacement day](/blog/roof-replacement-day-hour-by-hour/), [how to pick a shingle color](/blog/how-to-pick-a-shingle-color/) and [roofing permits in Los Angeles](/blog/roofing-permits-los-angeles/).',
           'See our shingle replacements on real homes in [Los Angeles 90048](/projects/shingle-roof-replacement-los-angeles-90048/), [Burbank](/projects/shingle-roof-replacement-burbank-91501/) and [Ladera Heights](/projects/shingle-roof-replacement-ladera-heights-90056/), or find your city on our [service area map](/service-areas/).',
         ],
       },
       hero: {
-        intro: 'Shingle roof replacement, done from the deck up. We take your old roof down to the deck and build a complete new system: underlayment, flashings, balanced attic ventilation and new shingles. That’s our *TotalShield* Shingle System, across Los Angeles and Orange County. It starts with a free roof evaluation.',
+        intro: 'Shingle roof replacement, done from the deck up. We take your old roof down to the deck and build a complete new system: underlayment, flashings, balanced attic ventilation and new shingles. That’s our *TotalShield* Shingle System, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. It starts with a free roof evaluation.',
         highlights: ['Full tear-off down to the deck', 'Balanced attic intake and exhaust', 'Your choice of shingle style and color'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -109,7 +109,7 @@ export const SHINGLE_CONTENT = {
       image: '/images/shingle-roof-repair-ridge-finish.webp',
       imageAlt: 'A roofer working near the ridge of a finished shingle roof',
       hero: {
-        intro: 'Shingle roof repair that fixes the real source. A cracked pipe boot, a wind-lifted tab, a nail pop or failed flashing: we trace the leak and fix what failed. You get photos of the problem and the fix, across Los Angeles and Orange County. No push toward a new roof.',
+        intro: 'Shingle roof repair that fixes the real source. A cracked pipe boot, a wind-lifted tab, a nail pop or failed flashing: we trace the leak and fix what failed. You get photos of the problem and the fix, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. No push toward a new roof.',
         highlights: ['Leaks traced to where water gets in', 'Wind-damaged shingles replaced and sealed', 'Before-and-after repair photos'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then four principles, each fact said once
@@ -146,7 +146,7 @@ export const SHINGLE_CONTENT = {
       image: '/images/shingle-roof-repair-ridge-finish.webp',
       imageAlt: 'Aerial view of a nearly finished light grey shingle roof, with a roofer working near the ridge',
       hero: {
-        intro: 'Shingle roof installation, planned from the deck up. A new home, an addition, an ADU or garage, or a switch from wood shakes or tile. We settle the ventilation, flashing and edge details before the first bundle goes on. That’s our *TotalShield* Shingle System, across Los Angeles and Orange County.',
+        intro: 'Shingle roof installation, planned from the deck up. A new home, an addition, an ADU or garage, or a switch from wood shakes or tile. We settle the ventilation, flashing and edge details before the first bundle goes on. That’s our *TotalShield* Shingle System, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['New homes, additions, ADUs and garages', 'Clean tie-ins to your existing roof', 'Switches from shake and other roof types'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -168,7 +168,7 @@ export const SHINGLE_CONTENT = {
         { q: 'Do you pull the permits?', a: 'Yes. When your roofing project needs a building permit, we pull it for you.' },
         { q: 'Can the roof on my ADU match my house?', a: 'Usually, yes. We look for the same or a closely matching shingle and color, though a brand-new roof can look a little brighter next to one that’s been weathering for a while. If your main roof is near the end of its life, a [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) at the same time gives the whole property one consistent look.' },
         { q: 'Can you replace a wood shake roof with shingles?', a: 'We can. Wood shakes are often laid over spaced boards, so solid decking goes on before the underlayment and shingles. You end up with a smoother, more uniform roof, and asphalt shingles are commonly fire-rated.' },
-        { q: 'Do you work with builders and contractors?', a: 'We do, on new homes, additions and ADUs across Los Angeles and Orange County, with a written scope and price that builders can plan around. See how we [work with contractors](/contractors/).' },
+        { q: 'Do you work with builders and contractors?', a: 'We do, on new homes, additions and ADUs across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, with a written scope and price that builders can plan around. See how we [work with contractors](/contractors/).' },
         { q: 'Should I switch my tile roof to shingles?', a: 'It can make sense if the tile is badly broken or you want a lighter roof, but it changes the character of the house. If you love your tile and the real problem is worn underlayment, a [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/) keeps the tiles and renews what’s underneath.' },
         { q: 'Where do the attic vents go on a new shingle roof?', a: 'Intake vents sit low, at the eaves or soffits, and exhaust vents sit high, at or near the ridge. Balancing the two lets hot air escape as cooler air comes in, and we avoid mixing exhaust types on one attic, since that can short-circuit the airflow.' },
       ],

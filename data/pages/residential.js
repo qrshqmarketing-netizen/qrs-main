@@ -12,13 +12,13 @@ export const RESIDENTIAL_PAGE = {
   hero: {
     heading: 'Residential Roofing in Los Angeles & Orange County',
     intro:
-      'Residential roofing for every kind of home roof. Repair, replacement and ongoing care for shingle, tile and flat roofs across Los Angeles and Orange County. From a leak on a tile roof to a full tear-off on a shingle home, Quality Roofing Specialists starts every job with a free roof evaluation, not a sales pitch.',
+      'Residential roofing for every kind of home roof. Repair, replacement and ongoing care for shingle, tile and flat roofs across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. From a leak on a tile roof to a full tear-off on a shingle home, Quality Roofing Specialists starts every job with a free roof evaluation, not a sales pitch.',
     highlights: ['Shingle, tile and flat roofs', 'Written scope and price before work', '10-Year workmanship warranty (call for details)'],
   },
   overview: {
     heading: 'One Team for Every Roof on Your Home',
     paragraphs: [
-      'Quality Roofing Specialists provides residential roofing services for homes across Los Angeles and Orange County: repair, replacement and ongoing care for shingle, tile and flat roofs. Many Southern California homes have more than one kind of roof: a tile main roof with a flat section behind the parapet, a shingle house with a low-slope patio cover, a garage or ADU with a system of its own. Our crews work on all of them, so one roofer-led assessment covers the whole house and one written scope explains what each part needs.',
+      'Quality Roofing Specialists provides residential roofing services for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties: repair, replacement and ongoing care for shingle, tile and flat roofs. Many Southern California homes have more than one kind of roof: a tile main roof with a flat section behind the parapet, a shingle house with a low-slope patio cover, a garage or ADU with a system of its own. Our crews work on all of them, so one roofer-led assessment covers the whole house and one written scope explains what each part needs.',
       'Start with your roof type below, or jump straight to the service you’re after. Not sure where to begin? A [free roof evaluation](#roof-check) gives you photos of your roof’s condition and a clear next step: repair, monitor, maintain or replace.',
     ],
   },
@@ -104,7 +104,7 @@ export const RESIDENTIAL_PAGE = {
   faqs: [
     {
       q: 'What kinds of homes do you work on?',
-      a: 'Single-family homes, townhomes, ADUs and garages, plus HOA and multi-family properties across Los Angeles and Orange County. We work on [shingle](/residential-roofing/shingle-roofing/), [tile](/residential-roofing/tile-roofing/) and [flat](/residential-roofing/flat-roofing/) roofs.',
+      a: 'Single-family homes, townhomes, ADUs and garages, plus HOA and multi-family properties across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. We work on [shingle](/residential-roofing/shingle-roofing/), [tile](/residential-roofing/tile-roofing/) and [flat](/residential-roofing/flat-roofing/) roofs.',
     },
     {
       q: 'How do I know whether I need a repair or a new roof?',
@@ -116,7 +116,7 @@ export const RESIDENTIAL_PAGE = {
     },
     {
       q: 'Which areas do you serve?',
-      a: 'Homes across Los Angeles and Orange County, including Los Angeles, Santa Monica, Pasadena, Long Beach, Irvine and Newport Beach. See every city on our [service areas](/service-areas/) page.',
+      a: 'Homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, including Los Angeles, Santa Monica, Pasadena, Long Beach, Irvine, Newport Beach, Riverside, Corona, Ontario, Rancho Cucamonga and San Jose. See every city on our [service areas](/service-areas/) page.',
     },
   ],
 };

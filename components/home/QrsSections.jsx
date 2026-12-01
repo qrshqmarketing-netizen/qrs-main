@@ -7,7 +7,7 @@ import SiteLink from '@/components/ui/SiteLink';
 import { BLOG_LINK, blogPath } from '@/data/catalog';
 import { GOOGLE_REVIEWS as REVIEWS } from '@/data/reviews';
 import { OFFERS } from '@/data/offers';
-import { ALL_PLACES } from '@/data/locations';
+import { ALL_PLACES, REGIONS } from '@/data/locations';
 import { CREDENTIALS_PAGE, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
 import { BBB, BUSINESS, GOOGLE_REVIEWS, PHONE, TEL, TRUST_LOGOS } from '@/data/site';
 import { START_PATH } from '@/data/start';
@@ -28,13 +28,38 @@ export const Check = () => (
   </svg>
 );
 
+// Every county we serve, linked, under the H1 of every page that isn't a location page (owner, December 1 2026: visitors from Riverside, San
+// Bernardino and the San Jose area landed on pages that only named Los Angeles and Orange County and left). Built from REGIONS, so a new
+// county shows up here by itself. Location pages and /service-areas/ pass areas={false}: their own place is the subject there.
+const COUNTY_ES = { 'Los Angeles County': 'Los Ángeles' };
+const countyShort = (r) => r.name.replace(/\s+County$/, '');
+export function AreaLine({ lang = 'en', className = 'qh-areas' }) {
+  const es = lang === 'es';
+  const names = REGIONS.map((r) => ({ href: `/service-areas/${r.slug}/`, label: es ? COUNTY_ES[r.name] || countyShort(r) : countyShort(r) }));
+  return (
+    <p className={className}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+      <span>
+        {es ? 'Servimos los condados de ' : 'Serving '}
+        {names.map((n, i) => (
+          <span key={n.href}>
+            {i > 0 && (i === names.length - 1 ? (es ? ' y ' : ' & ') : ', ')}
+            <Link href={n.href} prefetch={false}>{n.label}</Link>
+          </span>
+        ))}
+        {es ? '' : ' Counties'}
+      </span>
+    </p>
+  );
+}
+
 // Hero buttons from the site's action lists ({ label, href, style: 'gold' | 'plum' | 'line' })
 const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 
 // Hero: dark blue gradient, an optional breadcrumb trail (sub pages), the H1, one line, two buttons, check points and the exploded roof layers
 // background: { poster, alt, sources } puts a photo with a muted looping video over it (HeroVideo: on every screen size, after load; the photo is the
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
-export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, badges = false, areas = true, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
   return (
@@ -60,6 +85,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
           )}
           <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
           {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
+          {areas && <AreaLine lang={lang} />}
           <p className="qh-hero-text">
             <Rich text={text} />
           </p>

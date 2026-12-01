@@ -6,7 +6,7 @@ export const ROOF_REPAIR_HUB = {
   metaDescription: 'Roof repair near you in Los Angeles & Orange County: we fix roof leaks on shingle, tile and flat roofs, with a written price first. Book a free roof evaluation.', // owner, November 3 2026 (keyword list)
   hero: {
     heading: 'Roof Repair in Los Angeles & Orange County\u00a0· *LeakRescue*',
-    intro: 'Roof repair in Los Angeles, at the source. As roof repair specialists, we find where water is really getting into your shingle, tile or flat roof and fix it there, across Los Angeles and Orange County. Our *LeakRescue* repair service shows you photos of the problem and the finished repair, with a written scope and price before any work. Start with a free roof evaluation.',
+    intro: 'Roof repair in Los Angeles, at the source. As roof repair specialists, we find where water is really getting into your shingle, tile or flat roof and fix it there, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Our *LeakRescue* repair service shows you photos of the problem and the finished repair, with a written scope and price before any work. Start with a free roof evaluation.',
     highlights: ['Leaks traced to the real entry point', 'Storm damage assessed and photographed', 'Honest advice on repair vs. replace'],
   },
   overview: {
@@ -52,7 +52,7 @@ export const ROOF_REPLACEMENT_HUB = {
   metaDescription: 'Roof replacement in Los Angeles & Orange County: full tear-off, a new shingle, tile or flat roof and a written scope first. Book a free roof evaluation.',
   hero: {
     heading: 'Roof Replacement in Los Angeles & Orange County',
-    intro: 'Roof replacement in Los Angeles, decided on your roof’s real condition. We remove your old roof down to the deck and build a complete new shingle, tile or flat roof system, for homes across Los Angeles and Orange County. It starts with a roofer-led free roof evaluation, not a sales pitch.',
+    intro: 'Roof replacement in Los Angeles, decided on your roof’s real condition. We remove your old roof down to the deck and build a complete new shingle, tile or flat roof system, for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. It starts with a roofer-led free roof evaluation, not a sales pitch.',
     highlights: ['Tear-off and a complete new roof system', 'Shingle, tile and flat roofing', 'Backed by a 10-year workmanship warranty (call for details)'],
   },
   overview: {

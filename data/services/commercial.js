@@ -9,13 +9,13 @@ export const COMMERCIAL_CONTENT = {
     metaDescription: 'Commercial roofing company in LA & Orange County: commercial roofers for offices, retail, warehouses and more. Roofer-led surveys and written scopes.',
     hero: {
       heading: 'Commercial Roofing in Los Angeles & Orange County',
-      intro: 'Commercial roofing, planned around how your building runs. QRS is a commercial roofing contractor in Los Angeles and Orange County: repairs, replacement and scheduled maintenance for office buildings, retail stores, churches, warehouses, shopping centers and more. Every project starts with a roofer-led survey and a written scope.',
+      intro: 'Commercial roofing, planned around how your building runs. QRS is a commercial roofing contractor in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties: repairs, replacement and scheduled maintenance for office buildings, retail stores, churches, warehouses, shopping centers and more. Every project starts with a roofer-led survey and a written scope.',
       highlights: ['Roofer-led roof surveys', 'Work planned around your operations', 'Closeout photos for your records'],
     },
     overview: {
       heading: 'Detail-First Roofing for Commercial Buildings',
       paragraphs: [
-        'QRS is a commercial roofing contractor in Los Angeles and Orange County, with repairs, replacement and scheduled maintenance for office buildings, retail stores, churches, warehouses, shopping centers and more. Most commercial buildings in Southern California sit under low-slope roofs, and those roofs wear differently than a home’s. Water needs a clear path to drains and scuppers. Rooftop HVAC units and other equipment add penetrations that need sound flashing, while parapet walls and coping take the brunt of the sun and the Santa Ana winds. We repair and replace [modified bitumen and other low-slope systems](/residential-roofing/flat-roofing/), along with the tile and shingle sections found on many churches and some retail buildings.',
+        'QRS is a commercial roofing contractor in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, with repairs, replacement and scheduled maintenance for office buildings, retail stores, churches, warehouses, shopping centers and more. Most commercial buildings in Southern California sit under low-slope roofs, and those roofs wear differently than a home’s. Water needs a clear path to drains and scuppers. Rooftop HVAC units and other equipment add penetrations that need sound flashing, while parapet walls and coping take the brunt of the sun and the Santa Ana winds. We repair and replace [modified bitumen and other low-slope systems](/residential-roofing/flat-roofing/), along with the tile and shingle sections found on many churches and some retail buildings.',
         'If you own or manage a commercial building, you need more than a price. You need to know what’s wrong, what it will take to fix and how the work will affect tenants, customers or staff. Our roof surveys are photo-documented and explained in plain English, every scope is written before work starts, and schedules are planned around your hours. When the job is done, you get closeout photos for your files. [Request an estimate](#roof-check) to get started.',
       ],
     },
@@ -32,13 +32,13 @@ export const COMMERCIAL_CONTENT = {
       ],
     },
     faqs: [
-      { q: 'Are you commercial roofing contractors in Los Angeles?', a: 'Yes. Our commercial roofers work across Los Angeles and Orange County from offices in West Hollywood, Woodland Hills and Vernon, on [commercial roof repair](/commercial-roofing/repair/), [commercial roof replacement](/commercial-roofing/replacement/) and [commercial roof maintenance](/commercial-roofing/maintenance/). Every job starts with a roofer-led roof survey, photos and a written scope and price before any work.' },
+      { q: 'Are you commercial roofing contractors in Los Angeles?', a: 'Yes. Our commercial roofers work across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties from offices in West Hollywood, Woodland Hills, Vernon and San Jose, on [commercial roof repair](/commercial-roofing/repair/), [commercial roof replacement](/commercial-roofing/replacement/) and [commercial roof maintenance](/commercial-roofing/maintenance/). Every job starts with a roofer-led roof survey, photos and a written scope and price before any work.' },
       { q: 'How do I choose the best commercial roofing contractor?', a: 'Look for a CSLB license, bonding and insurance, a roofer-led survey of your roof, a written scope and price before any work, and work on buildings like yours. Our guide to [choosing a commercial roofing contractor](/blog/how-to-choose-a-commercial-roofing-contractor/) lists the questions to ask, and our [license and credentials](/credentials/) are on one page.' },
       { q: 'What types of commercial buildings do you roof?', a: 'We roof office buildings, retail stores, churches, industrial facilities, shops and small businesses, warehouses, and malls and shopping centers. Apartment buildings and condo communities are covered by our [HOA & multi-family roofing](/residential-roofing/hoa-multi-family/) service.' },
       { q: 'Can our building stay open while you work on the roof?', a: 'Usually, yes. Most commercial roofing happens while the building is in use, so we plan access, noise, staging and deliveries with you before work begins. If any step needs an area cleared, you’ll know ahead of time.' },
       { q: 'Do you repair commercial roofs, or only replace them?', a: 'Both. Many commercial leaks trace back to one failed flashing, a clogged drain or a worn seam, and a targeted repair is the right fix. When a roof is near the end of its life, the survey photos show it, so you can plan and budget for replacement.' },
       { q: 'Do you offer ongoing maintenance for commercial roofs?', a: 'Yes. Scheduled roof care covers seasonal checks, clearing drains and debris, and a photo record you can keep with your building files. It helps you catch wear early and deal with it before the rainy season.' },
-      { q: 'Do you work with contractors and property management clients?', a: 'Yes. We partner with contractors, builders and property management clients across [Los Angeles and Orange County](/service-areas/). Our [property management roofing](/commercial-roofing/property-managers/) page shows how we work with managers, and our [contractor partnerships](/contractors/) page explains how contractor projects run.' },
+      { q: 'Do you work with contractors and property management clients?', a: 'Yes. We partner with contractors, builders and property management clients across [Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties](/service-areas/). Our [property management roofing](/commercial-roofing/property-managers/) page shows how we work with managers, and our [contractor partnerships](/contractors/) page explains how contractor projects run.' },
       { q: 'How should we compare commercial roofing bids?', a: 'Line by line, not by the total. Check that each bid covers the same roof area, whether the old roof comes off, the roof system and its manufacturer, flashings at curbs, walls and drains, permits, protection of the building and tenants, cleanup and the warranty. Our written scope lists each of those after a roofer-led survey, so it is easy to hold up against another proposal.' },
       { q: 'We don’t live near the building. Can we manage the roof work from a distance?', a: 'Yes. You approve the work from the survey photos and the written scope wherever you are, and you get before-and-after photos when it’s done. Someone on site, such as a manager or tenant, only needs to give us access, and nothing starts until you have approved it.' },
       { q: 'Will roofing fumes or odor bother our tenants or staff?', a: 'It depends on the roof system. Torch-applied roofing is fused with heat, and near air intakes, occupied spaces or anything that shouldn’t be near a flame, a self-adhered system that needs no torch is often the better choice. We choose the system and plan the order of work around your building, and tell you ahead of any step that could be noticed inside.' },
@@ -58,7 +58,7 @@ export const COMMERCIAL_CONTENT = {
       image: '/images/office-building-hero.webp',
       imageAlt: 'Modern office building exterior beneath a clear Southern California sky',
       hero: {
-        intro: 'Office building roofing that keeps your tenants working. Leak repairs to full replacement, planned around the building. Every project starts with a roof survey that traces leaks to the source, from rooftop HVAC curbs to parapets and drains. Photo-documented findings for owners and property management clients, across Los Angeles and Orange County.',
+        intro: 'Office building roofing that keeps your tenants working. Leak repairs to full replacement, planned around the building. Every project starts with a roof survey that traces leaks to the source, from rooftop HVAC curbs to parapets and drains. Photo-documented findings for owners and property management clients, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['Work planned around your tenants', 'Curbs and flashings at rooftop HVAC', 'Photo-documented findings for owners'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -95,7 +95,7 @@ export const COMMERCIAL_CONTENT = {
       image: '/images/commercial-retail-flat-roof-tear-off-drone-view.webp',
       imageAlt: 'Aerial view of a retail strip center during a flat roof replacement: roof stripped to the plywood deck, rooftop HVAC units, tarps along the edges and roofers at work',
       hero: {
-        intro: 'Retail store roofing that keeps the store open. We repair and replace the low-slope roof over your sales floor and the mansard or façade sections out front. Leaks are traced to the source, and the work is planned around your hours, entrances and deliveries, across Los Angeles and Orange County.',
+        intro: 'Retail store roofing that keeps the store open. We repair and replace the low-slope roof over your sales floor and the mansard or façade sections out front. Leaks are traced to the source, and the work is planned around your hours, entrances and deliveries, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['Scheduled around store hours', 'Low-slope and mansard sections', 'Sales-floor leaks traced to the source'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -132,7 +132,7 @@ export const COMMERCIAL_CONTENT = {
       image: '/images/tile-roof-replacement-drone-view.webp',
       imageAlt: 'Aerial view of a completed clay tile roof on a commercial building',
       hero: {
-        intro: 'Church roofing, planned around services, weddings and events. We repair and replace the tile, shingle and low-slope roofs over sanctuaries, fellowship halls and classrooms. Every project starts with a roof survey and findings your board can review, across Los Angeles and Orange County.',
+        intro: 'Church roofing, planned around services, weddings and events. We repair and replace the tile, shingle and low-slope roofs over sanctuaries, fellowship halls and classrooms. Every project starts with a roof survey and findings your board can review, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['Tile, shingle and low-slope sections', 'Scheduled around services and events', 'Findings your board can review'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -183,14 +183,14 @@ export const COMMERCIAL_CONTENT = {
         ],
       },
       hero: {
-        intro: 'Industrial roofing, phased around production. Inspections, repairs, maintenance and full reroofing for manufacturing and industrial facilities across Los Angeles and Orange County. Every stack and vent flashed properly. Safe roof access planned with your facility team before crews go up.',
+        intro: 'Industrial roofing, phased around production. Inspections, repairs, maintenance and full reroofing for manufacturing and industrial facilities across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Every stack and vent flashed properly. Safe roof access planned with your facility team before crews go up.',
         highlights: ['Every stack and vent flashed properly', 'Work phased around production', 'Access and safety planned first'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
       story: {
         label: 'Industrial roofing',
         lead: 'Industrial buildings put more on their roofs than most, and every __penetration__ counts.',
-        text: 'As industrial roofers serving Los Angeles, Orange County and the Inland Empire, we handle industrial roof repairs, inspections, maintenance and reroofing for Southern California facilities. Exhaust stacks, ductwork, vents, conduit and equipment supports add up quickly. Maintenance crews wear paths into the surface walking to equipment, and some processes vent residue that wears on the roofing around stacks.',
+        text: 'As industrial roofers serving Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, we handle industrial roof repairs, inspections, maintenance and reroofing for Southern California facilities. Exhaust stacks, ductwork, vents, conduit and equipment supports add up quickly. Maintenance crews wear paths into the surface walking to equipment, and some processes vent residue that wears on the roofing around stacks.',
         heading: 'How we roof an industrial facility',
         principles: [
           { title: 'Every stack, curb and support photographed.', text: 'The industrial roof inspection covers each penetration along with the wear paths, standing water and flashing condition, so nothing on a crowded roof is overlooked.', bullets: ['Stacks, vents and ductwork', 'Equipment supports and curbs', 'Walk paths and ponding areas'] },
@@ -202,7 +202,7 @@ export const COMMERCIAL_CONTENT = {
       faqs: [
         { q: 'Can you replace our roof without shutting down production?', a: 'For most facilities, yes. We divide the roof into work areas and schedule each one around your shifts and the equipment below. If an area needs to be cleared or covered, you’ll hear about it well before the work reaches it.' },
         { q: 'Why does our roof keep leaking around stacks and vents?', a: 'Penetrations heat up, cool down and sometimes vibrate, and residue from some processes breaks down roofing around them. Flashing that was sealed over rather than properly built tends to fail first. We rebuild those details to suit the conditions on your roof.' },
-        { q: 'Are you an industrial roofing contractor in Los Angeles and Orange County?', a: 'Yes. We work with industrial properties across Los Angeles County, including Los Angeles, Vernon and Torrance, and Orange County, including Anaheim and Santa Ana, plus the Inland Empire. Industrial roof repairs, reroofing and maintenance are planned with your facility team. Our [service area](/service-areas/) page lists every city we serve.' },
+        { q: 'Are you an industrial roofing contractor in Los Angeles and Orange County?', a: 'Yes. We work with industrial properties across Los Angeles County, including Los Angeles, Vernon and Torrance, Orange County, including Anaheim and Santa Ana, the Inland Empire, including Ontario, Fontana and Riverside, and Santa Clara County around our San Jose office. Industrial roof repairs, reroofing and maintenance are planned with your facility team. Our [service area](/service-areas/) page lists every city we serve.' },
         { q: 'What do you need from us before a roof survey?', a: 'Safe roof access, a contact who knows the building, and any history of leaks or past repairs. If some areas are restricted or call for extra safety gear, let us know so we can plan the visit around it.' },
         { q: 'Do you also roof the office or showroom part of our building?', a: 'Yes. Many industrial properties include front offices or a showroom, sometimes under a different kind of roof. We can include every section in one survey and one written scope.' },
         { q: 'Will roofing fumes or odor bother our tenants or staff?', a: 'It depends on the roof system. Torch-applied roofing is fused with heat, and near air intakes, occupied spaces or anything that shouldn’t be near a flame, a self-adhered system that needs no torch is often the better choice. We choose the system and plan the order of work around your building, and tell you ahead of any step that could be noticed inside.' },
@@ -222,7 +222,7 @@ export const COMMERCIAL_CONTENT = {
       image: '/images/projects/flat-roof-replacement-los-angeles-90029/flat-los-angeles-90029-02.webp', // the Los Angeles 90029 commercial project (owner, November 19 2026)
       imageAlt: 'Aerial view of a small two-story commercial building with a new white flat roof wrapped over its parapet',
       hero: {
-        intro: 'Small business roofing, kept simple. A roofer shows you photos of what’s wrong. You get a written price before any work starts. The job is planned around your work days. Repairs and replacements for auto and repair shops, workshops, studios and storefront businesses across Los Angeles and Orange County.',
+        intro: 'Small business roofing, kept simple. A roofer shows you photos of what’s wrong. You get a written price before any work starts. The job is planned around your work days. Repairs and replacements for auto and repair shops, workshops, studios and storefront businesses across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['Small roofs, same attention to detail', 'Straight answers for the owner', 'Written price before any work'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -269,7 +269,7 @@ export const COMMERCIAL_CONTENT = {
       story: {
         label: 'Warehouse roofing',
         lead: 'Warehouse roofs are big, simple and __unforgiving__.',
-        text: 'Across a wide, nearly flat span, water travels a long way to reach a drain or scupper, so a low spot, a missing cricket or a clogged drain leaves water standing after every storm. Many Southern California warehouses are concrete tilt-up buildings with roofs like this. As warehouse roofing contractors in Los Angeles and Orange County, we handle warehouse roof repairs, from one drain or skylight to a whole section, and full warehouse roof replacement.',
+        text: 'Across a wide, nearly flat span, water travels a long way to reach a drain or scupper, so a low spot, a missing cricket or a clogged drain leaves water standing after every storm. Many Southern California warehouses are concrete tilt-up buildings with roofs like this. As warehouse roofing contractors in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, we handle warehouse roof repairs, from one drain or skylight to a whole section, and full warehouse roof replacement.',
         heading: 'How we roof a warehouse',
         principles: [
           { title: 'Surveyed in sections.', text: 'A roofer works across the roof section by section, photographing drainage, seams, skylights, parapets and anywhere water stands, so you can see where problems cluster.', bullets: ['Drains, scuppers and crickets', 'Ponding and low spots', 'Skylight curbs and roof hatches'] },
@@ -300,7 +300,7 @@ export const COMMERCIAL_CONTENT = {
       image: '/images/how-we-work-local-crews-commercial-roof.webp',
       imageAlt: 'A crew installing a white membrane across a large commercial roof with rooftop units',
       hero: {
-        intro: 'Shopping center roofing, in phases. The many roofs over tenant spaces and common areas, surveyed, repaired and replaced. Coordinated with center management and planned around store hours, deliveries, entrances and parking, so tenants and shoppers carry on, across Los Angeles and Orange County.',
+        intro: 'Shopping center roofing, in phases. The many roofs over tenant spaces and common areas, surveyed, repaired and replaced. Coordinated with center management and planned around store hours, deliveries, entrances and parking, so tenants and shoppers carry on, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['Phased across tenant spaces', 'Common areas and entrances planned', 'Photo records by roof section'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -313,7 +313,7 @@ export const COMMERCIAL_CONTENT = {
           { title: 'Leaks followed across sections.', text: 'We survey every roof section and tenant space and track water across connected areas to where it actually starts, even when that’s above a different tenant.', bullets: ['Rooftop units and tenant penetrations', 'Skylights over common areas', 'Drains, scuppers and parapet flashing'] },
           { title: 'Phases agreed with center management.', text: 'The written scope and price set out phases by roof section, with work hours, access routes and staging agreed with center management around store hours, deliveries, entrances and parking.' },
           { title: 'Every store open while the roof is done.', text: 'Crews work one phase at a time, and tenants get the details they ask about, like which areas are affected and when, from one source.' },
-          { title: 'Records for every space.', text: 'Closeout photos for each phase help with ownership reports and when a space changes hands, and scheduled care keeps a long-term plan for the whole center. It starts with a roof survey anywhere [across Los Angeles and Orange County](/service-areas/).' },
+          { title: 'Records for every space.', text: 'Closeout photos for each phase help with ownership reports and when a space changes hands, and scheduled care keeps a long-term plan for the whole center. It starts with a roof survey anywhere [across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties](/service-areas/).' },
         ],
       },
       faqs: [
@@ -340,7 +340,7 @@ export const COMMERCIAL_CONTENT = {
       image: '/images/projects/commercial-flat-roof-replacement-westminster-92683/commercial-flat-roof-westminster-92683-14.webp',
       imageAlt: 'Rows of new white cap sheet with sealed laps along the parapet edge of a commercial flat roof in Westminster',
       hero: {
-        intro: 'Property management roofing for every building you look after. Apartment and condo buildings, retail, offices and warehouses, across Los Angeles, Orange County and the Inland Empire. A roofer surveys each roof. You get photos and a written scope to send to the owner or board. The work is planned around your tenants.',
+        intro: 'Property management roofing for every building you look after. Apartment and condo buildings, retail, offices and warehouses, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. A roofer surveys each roof. You get photos and a written scope to send to the owner or board. The work is planned around your tenants.',
         highlights: ['Photo reports for owners and boards', 'Written scope and price before any work', 'Work planned around tenants'],
       },
       // Told the home page's way (ServiceStory): one statement, one paragraph, then the principles, each fact said once

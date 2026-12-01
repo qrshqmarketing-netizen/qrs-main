@@ -1,6 +1,6 @@
 // Pieces the page templates share
 
-import { LOCATIONS, REGIONS } from '@/data/locations';
+import { FEATURED_PLACES, LOCATIONS, REGIONS } from '@/data/locations';
 import { OFFICES, PHONE, TEL } from '@/data/site';
 
 // Closing call to action on service and hub pages, worded around the page's keyword (e.g. 'tile roof repair').
@@ -17,6 +17,12 @@ export const projectsHeading = (keyword, exact) => (exact ? `${sentence(keyword)
 
 // "… near you": one paragraph that links a service or hub page to the county pages and the office city pages (those pages had no link
 // to a location page at all). Names and addresses come from data/locations.js and data/site.js, so a new county or office shows up here.
+// A featured place: linked when it has its own city page, plain text otherwise
+const placeLink = (name) => {
+  const l = LOCATIONS.find((x) => x.city === name);
+  return l ? `[${l.city}](/service-areas/${l.region}/${l.slug}/)` : name;
+};
+const semi = (items) => (items.length > 1 ? `${items.slice(0, -1).join('; ')}; and ${items.at(-1)}` : items[0] || '');
 const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0] || '');
 export const nearYou = (keyword, offer = 'home') => {
   const topic = properCase(keyword);
@@ -25,7 +31,8 @@ export const nearYou = (keyword, offer = 'home') => {
   return {
     heading: `${sentence(keyword)} __near you__`,
     paragraphs: [
-      `QRS offers ${topic} across ${list(counties)}, from our offices in ${list(offices)}. Not sure we reach you? Check your ZIP code on our [service areas](/service-areas/) page, or call [${PHONE}](${TEL}).`,
+      `QRS offers ${topic} across ${list(counties)}, from our offices in ${list(offices)}.`,
+      `That includes ${semi(REGIONS.filter((r) => FEATURED_PLACES[r.slug]?.length).map((r) => `${list(FEATURED_PLACES[r.slug].map(placeLink))} in ${r.name}`))}. Not sure we reach you? Check your ZIP code on our [service areas](/service-areas/) page, or call [${PHONE}](${TEL}).`,
       offer === 'commercial'
         ? 'Wherever the building is, it starts the same way: a roofer walks the roof, you get photos of what we find, and a written scope and price comes before any work.'
         : 'Wherever you are, it starts the same way: a roofer looks at the roof, you get photos of what we find, and a written scope and price comes before any work.',
