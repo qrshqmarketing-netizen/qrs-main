@@ -306,8 +306,8 @@ export const HEADER_DROPDOWNS = [
 // The bar (owner, November 4 2026: back to the flat links of before November 2): six hub links, no dropdowns; everything else is in the
 // menu panel (HEADER_MORE), which the ☰ button opens at every width
 export const HEADER_MENU = [
-  { label: 'Residential', href: '/residential-roofing/' },
-  { label: 'Commercial', href: '/commercial-roofing/' },
+  { label: 'Residential', href: '/residential-roofing/', toggle: true }, // toggle: the pill switch beside the logo (owner, December 1 2026)
+  { label: 'Commercial', href: '/commercial-roofing/', toggle: true },
   { label: 'Roof Repair', href: '/roof-repair/' },
   { label: 'Replacement', href: '/roof-replacement/' },
   { label: 'Service Areas', href: '/service-areas/' },

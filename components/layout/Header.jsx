@@ -14,7 +14,8 @@ import './Header.css';
 
 // The header: one solid bar split by hairlines: the logo, the main menu (HEADER_MENU in data/navigation.js: six flat hub links since November 4 2026; formerly Services, Service Areas,
 // Credentials and Roofing 101 open a dropdown on hover, focus or click, Services as a wide panel of every service page), the phone number,
-// the gold "Get Pro Advice" cell, the theme switch and a two-line menu button.
+// the gold "Get Pro Advice" cell, the theme switch and a two-line menu button (below 1280px only since December 1 2026: from 1280px the bar holds
+// Residential | Commercial as a pill switch beside the logo and the other main links centered, and there is no menu button or panel).
 // The menu button drops a small panel from the bar with the rest of the site (HEADER_MORE; below 1240px the main links are at the top of it).
 // It stays in the page flow, above the hero. The proof marquee sits under each hero instead (ProofBar strip; owner, October 28 2026).
 // /start/ shows only the logo, the theme switch and the phone. Escape, the backdrop or a link closes the panel.
@@ -138,7 +139,19 @@ export default function Header() {
         </div>
         {!requestPage && (
           <nav className="hd-links" aria-label={T('Main')} ref={bar}>
-            {HEADER_MENU.map((item) =>
+            {/* Residential | Commercial as a pill switch beside the logo (the current section filled); the other links centered in the bar (owner, December 1 2026) */}
+            <div className="hd-seg">
+              {HEADER_MENU.filter((item) => item.toggle).map((item) => {
+                const on = isCurrent(pathname, item.href) || isCurrent(pathname, esHref(item.href));
+                return (
+                  <SiteLink key={item.href} className={'hd-seg-link' + (on ? ' on' : '')} href={lang === 'es' ? esHref(item.href) : item.href} prefetch={false} aria-current={on ? 'page' : undefined} onClick={close}>
+                    {T(item.label)}
+                  </SiteLink>
+                );
+              })}
+            </div>
+            <div className="hd-center">
+            {HEADER_MENU.filter((item) => !item.toggle).map((item) =>
               item.groups ? (
                 <div className={'hd-dd' + (drop === item.label ? ' is-open' : '')} key={item.label} onMouseEnter={() => hoverOpen(item.label)} onMouseLeave={hoverClose}>
                   <button
@@ -169,6 +182,7 @@ export default function Header() {
                 <span key={item.href}>{link(item, 'hd-link')}</span>
               ),
             )}
+            </div>
           </nav>
         )}
         <div className="hd-actions">

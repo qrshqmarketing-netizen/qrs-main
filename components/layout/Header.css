@@ -395,3 +395,26 @@ html body .site-header .hd-more .hd-row{min-height:46px;font:500 14px/1 var(--fo
 html body .hd-search-box button{font:600 13px/1 var(--font-text),sans-serif;letter-spacing:.09em}
 html body .hd-search-hits li a b{font:500 15px/1.25 var(--font-text),sans-serif;letter-spacing:.01em;text-transform:none}
 @media (min-width:1280px) and (max-width:1439px){html body .site-header .hd-link{font-size:10.5px!important;letter-spacing:.04em!important;padding-left:7px!important;padding-right:7px!important}html body .site-header .hd-cta{font-size:10.5px!important;letter-spacing:.04em!important}}
+
+/* Desktop bar (owner, December 1 2026): from 1280px there is no menu button or panel; Residential | Commercial is a pill switch beside the
+   logo (.hd-seg, the current section filled) and the other main links are centered in the space between it and the cells at the right.
+   Below 1280px nothing changes: the menu button opens the panel with every link. */
+.site-header{--hd-seg-on-bg:var(--navy);--hd-seg-on-ink:#fff}
+:root[data-theme="dark"] .site-header{--hd-seg-on-bg:#fff;--hd-seg-on-ink:#021428}
+body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open){--hd-seg-on-bg:#fff;--hd-seg-on-ink:#021428}
+.hd-seg{display:none}
+.hd-center{display:contents}
+@media (min-width:1280px){
+  .site-header .hd-menu,.site-header .hd-panel,.site-header .hd-backdrop{display:none!important}
+  .site-header .hd-links{flex:1 1 auto;min-width:0;padding-left:0}
+  .site-header .hd-brand{border-right:0;margin-right:0;padding-right:20px}
+  .hd-seg{display:flex;align-self:center;flex:none;gap:2px;padding:3px;border:1px solid var(--hd-line,var(--line));border-radius:999px}
+  .hd-seg-link{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;color:inherit;text-decoration:none;
+    font:600 11px/1 var(--font-text),sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+    transition:background-color .3s cubic-bezier(.17,.84,.44,1),color .3s ease}
+  .hd-seg-link.on{background:var(--hd-seg-on-bg);color:var(--hd-seg-on-ink)}
+  .hd-seg-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .hd-center{display:flex;flex:1 1 auto;justify-content:center;align-items:stretch;min-width:0}
+}
+@media (min-width:1280px) and (hover:hover){.hd-seg-link:not(.on):hover{background:color-mix(in srgb,currentColor 9%,transparent)}}
+@media (prefers-reduced-motion:reduce){.hd-seg-link{transition:none}}
