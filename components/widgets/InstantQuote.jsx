@@ -575,15 +575,6 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </div>
             </fieldset>
 
-            {/* Cool roof rules (owner, December 2 2026): only for shingle and flat, as the permit guide says a tile reset needs none */}
-            {quote && quote.materials.some((m) => m === 'Shingle' || m === 'Flat') && (
-              <p className="rm-cool">
-                <b>Cool roof rules:</b> some cities, Los Angeles among them, require a rated cool roof product when most of a roof is replaced. Every
-                shingle color we offer is rated SRI 20 or higher, flat roofs can get a white cap sheet, and we pull the permit.{' '}
-                <a href="/residential-roofing/cool-roofing/">About cool roofs</a>
-              </p>
-            )}
-
             <div className="rm-fin">
               <div className="rm-fin-head">
                 <b>Financing</b>
