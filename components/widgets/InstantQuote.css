@@ -164,3 +164,8 @@ html body.studio-site main .rm-inline .rm-body h3{margin:0 0 6px;color:var(--nav
   .rm-inline .rm-steps{padding:16px 28px 0}
   .rm-inline .rm-map{height:280px}
 }
+
+/* Cool roof line under the material choice (shingle and flat estimates) */
+.rm-cool{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius-sm);background:var(--wash);font-size:13px;line-height:1.55;color:var(--ink)}
+.rm-cool b{color:var(--navy)}
+.rm-cool a{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
