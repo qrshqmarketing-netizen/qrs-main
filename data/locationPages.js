@@ -170,18 +170,23 @@ export const LOCATION_PAGES = {
       paragraphs: [
         'Woodland Hills roofing has to stand up to some of the hottest summers in Los Angeles. Homes here sit at the west end of the San Fernando Valley, from mid-century tracts like Corbin Palms to hillside houses south of Ventura Boulevard near the Santa Monica Mountains. Our Valley office is right on Ventura Boulevard, so our crews are close by for a [free roof evaluation](#roof-check), whether you live near Warner Center or up in the hills.',
         'Every visit ends with photos of what we found, a plain-English explanation, and a written scope and price before any work begins. Many Valley homes need attention where heat does the most damage: aging [shingle roofs](/residential-roofing/shingle-roofing/), dried-out underlayment under [tile](/residential-roofing/tile-roofing/) and low-slope sections that call for a [flat roof repair](/residential-roofing/flat-roofing/repair/). From the same office we also serve Tarzana, Encino, Canoga Park, West Hills and Calabasas.',
+        // Calabasas area (owner, December 1 2026): Calabasas, Hidden Hills and Agoura Hills have no page of their own, so this page covers them
+        'Our Woodland Hills office is also the closest to Calabasas, Hidden Hills and Agoura Hills, just west along the 101. Roofing there means hillside lots, strong sun, Santa Ana winds and homes near the open hills, many of them [tile](/residential-roofing/tile-roofing/) or [shingle](/residential-roofing/shingle-roofing/) roofs in gated communities with HOA rules. We plan for steep access and HOA approval in the written scope, and [HOA boards and managers](/residential-roofing/hoa-multi-family/) get photos and a written proposal they can review. Calabasas is its own city, so the roofing permit comes from the City of Calabasas, not Los Angeles; we pull it for you.',
       ],
     },
-    neighborhoods: ['Warner Center', 'Walnut Acres', 'Corbin Palms', 'Forest Hills', 'Serrania', 'South of the Boulevard'],
+    neighborhoods: ['Warner Center', 'Walnut Acres', 'Corbin Palms', 'Forest Hills', 'Serrania', 'South of the Boulevard', 'West Hills', 'Calabasas', 'Hidden Hills', 'Agoura Hills'],
     considerations: [
       { title: 'Valley heat and sun', text: 'Long, hot summers dry out underlayment and sealants and age shingles faster, especially on south- and west-facing slopes.' },
       { title: 'Attic heat and ventilation', text: 'A hot attic cooks shingles from below, so balanced intake and exhaust ventilation is one of the first things we check.' },
       { title: 'Fire season near the hills', text: 'Homes near the Santa Monica Mountains benefit from ember-resistant details like closed eaves, bird stops and well-sealed vents.' },
+      { title: 'HOA rules in gated communities', text: 'Many homes in Calabasas, Hidden Hills and the hills nearby sit in HOA communities, where a new roof color or material usually needs the association’s approval first.' },
     ],
     faqs: [
       { q: 'Where is your Woodland Hills office?', a: 'Our Valley office is at 22900 Ventura Blvd, Suite 124, Woodland Hills, CA 91364. Call (818) 918-3184 to book a free roof evaluation or ask a question.' },
       { q: 'Which parts of the Valley do you serve from Woodland Hills?', a: 'All of Woodland Hills, including Warner Center, Walnut Acres and the hills south of Ventura Boulevard, plus nearby Tarzana, Encino, Canoga Park, West Hills and Calabasas. Check your ZIP code on the map on this page.' },
       { q: 'How does Valley heat affect my roof?', a: 'Heat breaks down underlayment, sealants and shingles faster, and a hot attic makes it worse. A [shingle roof inspection](/roof-inspection/#shingle-roofs) shows how your roof is holding up, with photos.' },
+      { q: 'Do you work in Calabasas?', a: 'Yes. Calabasas is served from our Woodland Hills office, the closest one, along with Hidden Hills and Agoura Hills. We repair and replace [tile](/residential-roofing/tile-roofing/), [shingle](/residential-roofing/shingle-roofing/) and [flat](/residential-roofing/flat-roofing/) roofs there, starting with a [free roof evaluation](#roof-check). Call (818) 918-3184.' },
+      { q: 'Do you work in gated HOA communities in Calabasas and Hidden Hills?', a: 'Yes. We work with the homeowner and, where needed, the HOA: the written scope names the roof material and color so you can send it for approval, and we plan gate access, deliveries and work hours with the community. See our [HOA roofing](/residential-roofing/hoa-multi-family/) page for association projects.' },
       { q: 'Do you work on hillside homes near the Santa Monica Mountains?', a: 'Yes. Steep lots and narrow roads take extra planning for access, deliveries and safety, and we build that into the written scope before work starts.' },
     ],
     nearby: ['los-angeles', 'burbank', 'santa-monica'],

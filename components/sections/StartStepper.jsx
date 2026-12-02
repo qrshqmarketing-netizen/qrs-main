@@ -110,6 +110,10 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
       setError('Please enter your full phone number, including the area code.');
       return;
     }
+    // Phone, ZIP, email and "How did you find us?" are required (owner, December 2 2026); the browser checks them too
+    if (!/^\d{5}$/.test(contact.zip.trim())) return setError('Please enter the five-digit ZIP code of the property.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.email.trim())) return setError('Please enter your email address.');
+    if (!contact.foundUs) return setError('Please tell us how you found us.');
     setError('');
     setStatus('sending');
     try {
@@ -283,8 +287,8 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
                 {outOfArea && <small className="st-hint">That ZIP is outside the area we usually work in. You can still send your request, and we’ll tell you for sure.</small>}
               </div>
               <div className="field">
-                <label htmlFor="st-email">Email (optional)</label>
-                <input id="st-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={setField('email')} />
+                <label htmlFor="st-email">Email</label>
+                <input id="st-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={setField('email')} />
               </div>
             </div>
             {!urgent && (
@@ -311,8 +315,8 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
               </div>
             )}
             <div className="field">
-              <label htmlFor="st-found">How did you find us? (optional)</label>
-              <select id="st-found" name="foundUs" value={contact.foundUs} onChange={setField('foundUs')}>
+              <label htmlFor="st-found">How did you find us?</label>
+              <select id="st-found" name="foundUs" required value={contact.foundUs} onChange={setField('foundUs')}>
                 <option value="">Choose one</option>
                 {FOUND_US_OPTIONS.map((option) => <option key={option}>{option}</option>)}
               </select>

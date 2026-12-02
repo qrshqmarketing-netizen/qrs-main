@@ -5,7 +5,7 @@ import SiteLink from '@/components/ui/SiteLink';
 import { PhoneIcon } from '@/components/ui/icons';
 import { heroUnderline } from '@/data/heroOutcomes';
 import { cityPhoto, LOCATION_PAGES } from '@/data/locationPages';
-import { cityPath, LOCATIONS, OTHER_PLACES, REGIONS, regionPath } from '@/data/locations';
+import { cityPath, LOCATIONS, OTHER_PLACES, placePath, REGIONS, regionPath } from '@/data/locations';
 import { projectsNear } from '@/data/projects';
 import { REGION_PAGES } from '@/data/regionPages';
 import { OFFICES, PHONE, TEL } from '@/data/site';
@@ -59,12 +59,13 @@ export function cityCards(region) {
   });
 }
 
-// One compact card per place with no page of its own; on /service-areas/ it links to its county page
+// One compact card per place with no page of its own; on /service-areas/ it links to its county page.
+// A place covered by a city page (`servedBy`, e.g. Calabasas → Woodland Hills) links to that page everywhere.
 export function placeCards(region, { link = false } = {}) {
   return OTHER_PLACES.filter((p) => !region || p.region === region).map((p) => ({
     key: p.slug,
     name: p.city,
-    href: link ? regionPath(p.region) : '',
+    href: p.servedBy ? placePath(p) : link ? regionPath(p.region) : '',
     region: p.region,
     county: regionName(p.region),
     nearest: nearestOffice(p),

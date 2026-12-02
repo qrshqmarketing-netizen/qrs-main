@@ -62,7 +62,11 @@ export const OTHER_PLACES = [
   { city: 'Sherman Oaks', slug: 'sherman-oaks', county: 'Los Angeles County', region: 'la-county', lat: 34.1511, lng: -118.4492 },
   { city: 'Encino', slug: 'encino', county: 'Los Angeles County', region: 'la-county', lat: 34.1592, lng: -118.5019 },
   { city: 'Van Nuys', slug: 'van-nuys', county: 'Los Angeles County', region: 'la-county', lat: 34.1899, lng: -118.4514 },
-  { city: 'Calabasas', slug: 'calabasas', county: 'Los Angeles County', region: 'la-county', lat: 34.1367, lng: -118.6615 },
+  // West Valley and Calabasas area (owner, December 1 2026): no pages of their own yet; their pins lead to the Woodland Hills page (our Valley office)
+  { city: 'Calabasas', slug: 'calabasas', county: 'Los Angeles County', region: 'la-county', lat: 34.1367, lng: -118.6615, servedBy: 'woodland-hills' },
+  { city: 'Hidden Hills', slug: 'hidden-hills', county: 'Los Angeles County', region: 'la-county', lat: 34.1675, lng: -118.6609, servedBy: 'woodland-hills' },
+  { city: 'Agoura Hills', slug: 'agoura-hills', county: 'Los Angeles County', region: 'la-county', lat: 34.1533, lng: -118.7617, servedBy: 'woodland-hills' },
+  { city: 'West Hills', slug: 'west-hills', county: 'Los Angeles County', region: 'la-county', lat: 34.1973, lng: -118.644, servedBy: 'woodland-hills' },
   { city: 'Inglewood', slug: 'inglewood', county: 'Los Angeles County', region: 'la-county', lat: 33.9617, lng: -118.3531 },
   { city: 'Alhambra', slug: 'alhambra', county: 'Los Angeles County', region: 'la-county', lat: 34.0953, lng: -118.127 },
   { city: 'South Pasadena', slug: 'south-pasadena', county: 'Los Angeles County', region: 'la-county', lat: 34.1161, lng: -118.1503, servedBy: 'pasadena' },
