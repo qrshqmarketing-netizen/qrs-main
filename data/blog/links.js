@@ -10,6 +10,8 @@ const WAREHOUSES = '/commercial-roofing/warehouses/';
 const MANAGERS = '/commercial-roofing/property-managers/';
 const C_MAINT = '/commercial-roofing/maintenance/';
 const C_REPAIR = '/commercial-roofing/repair/';
+const TILE_REPAIR = '/residential-roofing/tile-roofing/repair/';
+const TILE_REPLACE = '/residential-roofing/tile-roofing/replacement/';
 
 export const KEEP_READING = {
   // Roof leaks
@@ -47,7 +49,8 @@ export const KEEP_READING = {
   'spanish-tile-roof-los-angeles': [B('keep-critters-out-of-your-roofline'), B('tile-roof-guide-southern-california'), B('clay-vs-concrete-tile-roof'), B('tile-roof-underlayment'), B('tile-roof-reset-vs-repair'), B('tile-lift-and-relay-vs-new-tile-roof')],
   'tile-lift-and-relay-vs-new-tile-roof': [B('tile-roof-reset-vs-repair'), B('tile-roofing-specialist-los-angeles')],
   'tile-roof-underlayment': [B('spanish-tile-roof-los-angeles'), B('tile-roof-reset-vs-repair'), B('tile-roofing-specialist-los-angeles')],
-  'clay-vs-concrete-tile-roof': [B('spanish-tile-roof-los-angeles'), B('tile-roof-reset-vs-repair')],
+  'asphalt-shingle-vs-tile-roof': [B('clay-vs-concrete-tile-roof'), B('spanish-tile-roof-los-angeles'), TILE_REPAIR, TILE_REPLACE, B('types-of-asphalt-shingles')],
+  'clay-vs-concrete-tile-roof': [B('spanish-tile-roof-los-angeles'), B('tile-roof-reset-vs-repair'), TILE_REPAIR, TILE_REPLACE],
   'tile-roof-reset-vs-repair': [B('spanish-tile-roof-los-angeles'), B('tile-roof-underlayment'), B('tile-lift-and-relay-vs-new-tile-roof'), B('best-roof-for-solar-panels')],
   'best-roof-for-solar-panels': [B('roof-replacement-guide'), B('tile-roof-guide-southern-california'), B('asphalt-shingle-roof-guide'), B('flat-roofs-los-angeles-guide'), B('tile-roof-underlayment'), B('roof-warranty-explained')],
   // Shingle

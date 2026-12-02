@@ -18,6 +18,7 @@ import { authorOf } from '@/data/authors';
 import { KEEP_READING } from '@/data/blog/links';
 import SiteLink from '@/components/ui/SiteLink';
 import { categoryOf } from '@/lib/blogFilters';
+import PostCallout from '@/components/blog/PostCallout';
 import './BlogPost.css';
 
 const FAQ_HEADING = 'Frequently Asked Questions';
@@ -225,6 +226,7 @@ export default function BlogPost({ post, posts }) {
               <Rich text={p} />
             </p>
           ))}
+          <PostCallout slug={post.slug} />
           {toc.length > 2 && (
             <nav className="post-toc" aria-labelledby="post-toc-title">
               <h2 id="post-toc-title">Table of Contents</h2>

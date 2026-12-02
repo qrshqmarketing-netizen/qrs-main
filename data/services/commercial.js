@@ -258,7 +258,7 @@ export const COMMERCIAL_CONTENT = {
       // contractor(s)/company", "orange county warehouse roofing/roof repair". "Reconditioning" (coatings) is not a service, and Carmel-by-the-Sea is
       // outside the service area, so neither is used.
       metaTitle: 'Warehouse Roofing in Los Angeles & Orange County',
-      metaDescription: 'Warehouse roofing in Los Angeles & Orange County: large low-slope roofs repaired or replaced in phases around inventory and loading docks. Request a survey.',
+      metaDescription: 'Warehouse roofing in Los Angeles & Orange County: warehouse roof repairs and phased replacement around inventory and docks. CSLB #1061942. Request a survey.', // Search Console (owner, December 2 2026): "warehouses roofing repairs" at position 5, no clicks
       image: '/images/recent-work-commercial-flat-roof-drone-view.webp',
       imageAlt: 'Aerial view of a large white flat roof with rooftop units above a parking lot',
       hero: {

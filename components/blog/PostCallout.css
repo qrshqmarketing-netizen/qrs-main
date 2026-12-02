@@ -1,0 +1,14 @@
+/* Call-to-action box under the intro of leak and storm articles (PostCallout.jsx). Theme tokens, so dark mode follows. */
+.post-callout{margin:24px 0 28px;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--plum, #6b2545);border-radius:var(--radius);background:var(--wash)}
+main .post-callout p.pcl-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--font-ui, var(--font-text));font-size:17px;line-height:1.35;font-weight:600;color:var(--navy)}
+.pcl-dot{width:10px;height:10px;flex:none;border-radius:50%;background:#d23b3b;box-shadow:0 0 0 0 rgba(210,59,59,.5);animation:pclPulse 2.2s ease-out infinite}
+@keyframes pclPulse{0%{box-shadow:0 0 0 0 rgba(210,59,59,.5)}70%{box-shadow:0 0 0 10px rgba(210,59,59,0)}100%{box-shadow:0 0 0 0 rgba(210,59,59,0)}}
+main .post-callout p.pcl-text{margin:0 0 14px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.pcl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.pcl-actions .btn{min-height:44px;padding:10px 18px;font-size:14.5px}
+.pcl-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:14.5px;color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.pcl-link .arrow{font-family:var(--font-glyph)}
+.pcl-actions .btn{flex:1 1 100%;justify-content:center}
+@media (min-width:521px){.pcl-actions .btn{flex:0 0 auto}}
+@media (prefers-reduced-motion:reduce){.pcl-dot{animation:none}}
+@media print{.post-callout{display:none}}

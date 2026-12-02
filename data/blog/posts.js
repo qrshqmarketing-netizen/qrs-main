@@ -10936,11 +10936,13 @@ export const BLOG_POSTS = [
     title: 'How to Find a Roof Leak: A Step-by-Step Guide for Los Angeles Homeowners',
     keyword: 'how to find a roof leak',
     topics: ['leak', 'repair', 'inspection', 'tile', 'flat', 'shingle'],
-    metaTitle: 'How to Find a Roof Leak: Step-by-Step Guide for LA Homes',
+    // Search Console (owner, December 2 2026): position 9.6, 170 impressions, no clicks; a snippet that promises speed and names the payoff
+    metaTitle: 'How to Find a Roof Leak Fast, Before It Ruins the Ceiling',
     metaDescription:
-      'How to find a roof leak: trace it from the ceiling stain through the attic, run a hose test and check the usual culprits on LA tile, shingle and flat roofs.',
+      'How to find a roof leak fast: read the ceiling stain, trace the water in the attic, run a hose test and check where leaks start on tile, shingle and flat roofs.',
+    revision: 1,
     datePublished: '2026-11-09',
-    dateModified: '2026-11-09',
+    dateModified: '2026-12-02',
     excerpt:
       'The leak is rarely right above the stain. Here is how we trace a roof leak from the ceiling through the attic to the spot where water gets in, step by step, and the places it starts most often on Los Angeles roofs.',
     image: '/images/blog/how-to-find-a-roof-leak.webp',
