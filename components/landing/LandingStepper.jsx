@@ -19,10 +19,12 @@ import { rememberLead, trackEvent, trackLead } from '@/lib/tracking';
 //     answers in the message, the visit's utm tags and click ID), then opens /thank-you/, which reports the conversion with lp_name and lp_variant.
 // Funnel events for GA4: lp_form_start (the first answer), lp_form_step (each step reached), then generate_lead on the thank-you page.
 const PROPERTY_TYPES = ['Commercial building', 'HOA or condo association', 'Apartments / multi-family', 'Industrial or warehouse'];
+const COMMUNITY = ['HOA or condo association', 'Apartment building', 'Townhome community', 'Mixed-use building'];
 const URGENT = ['Yes, water is coming in now', 'No, but it needs attention soon'];
 const SECOND = {
   roof: { title: 'What kind of roof is it?', choices: ROOFS.map((r) => r.label) },
   property: { title: 'What kind of property?', choices: PROPERTY_TYPES },
+  community: { title: 'What kind of property?', choices: COMMUNITY },
   urgency: { title: 'Is water coming in right now?', choices: URGENT },
 };
 const STEP_NAMES = ['need', 'details', 'contact'];
@@ -103,7 +105,7 @@ export default function LandingStepper({ page, variant }) {
         message: [
           `Ad landing page: ${page.name}${variant.tag !== 'default' ? ` (${variant.tag})` : ''}.`,
           `Needs: ${chosen.label}`,
-          cfg.second === 'property' && `Property: ${pick}`,
+          (cfg.second === 'property' || cfg.second === 'community') && `Property: ${pick}`,
           cfg.second === 'urgency' && `Water coming in now: ${pick.startsWith('Yes') ? 'yes' : 'no'}`,
           page.form.askCompany && f.company.trim() && `Company / property: ${f.company.trim().slice(0, 120)}`,
         ].filter(Boolean).join('\n'),

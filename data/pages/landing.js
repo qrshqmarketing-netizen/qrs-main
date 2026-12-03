@@ -232,6 +232,243 @@ export const LANDING_PAGES = {
   },
 };
 
+// Topic and county pages (owner, December 3 2026): /lp/tile-roofing/, /lp/flat-roofing/, /lp/hoa-apartment-roofing/, and one page per county for
+// county-targeted ads (/lp/los-angeles/, /lp/orange-county/, /lp/riverside/, /lp/san-bernardino/). Same template and rules as above: only claims the
+// site already makes, a free roofer-led evaluation for homes, a roofer-led roof survey (never called free) for HOA and apartment properties.
+// `work` picks the recent work photos (LandingPage.jsx workFor): a roof type, the multi-family jobs, or a county's own projects first.
+const RES = LANDING_PAGES.residential;
+const homeNeeds = [
+  ...RES.stepper.needs.filter((n) => n.label !== 'Not sure yet'),
+  { label: 'HOA, apartment or commercial', service: 'Commercial or HOA roofing' },
+  { label: 'Not sure yet', service: 'Not sure yet' },
+];
+const tileFaq = { from: '/residential-roofing/tile-roofing/', count: 5 };
+
+Object.assign(LANDING_PAGES, {
+  'tile-roofing': {
+    path: '/lp/tile-roofing/',
+    name: 'tile-roofing',
+    metaTitle: 'Free Tile Roof Estimate in Los Angeles & Orange County',
+    metaDescription: 'Tile roof repair, lift & relay and replacement: a roofer inspects your clay or concrete tile roof and gives you a written scope and price before any work.',
+    image: '/images/tile-roof-replacement-drone-view.webp',
+    imageAlt: 'Drone view of a finished clay tile roof',
+    eyebrow: 'Clay, concrete & slate tile roofs',
+    offer: '*Free* Tile Roof Estimate',
+    heading: 'The tiles often outlast what’s underneath.',
+    sub: 'A roofer inspects your tile roof with drone footage, shows you photos of cracked or slipped tiles and the underlayment below, and tells you plainly whether it needs a repair, a lift & relay or a new tile roof, with a written price first.',
+    service: 'Roof inspection / roof check',
+    stepper: {
+      needs: [
+        { label: 'Broken tiles or a leak', service: 'Roof repair', tags: ['repair'] },
+        { label: 'Tile lift & relay', service: 'Tile lift & relay', tags: ['tile-relay'] },
+        { label: 'New tile roof', service: 'Roof replacement', tags: ['replacement'] },
+        { label: 'Free tile roof evaluation', service: 'Roof inspection / roof check', tags: ['default', 'inspection'] },
+        { label: 'Not sure yet', service: 'Not sure yet' },
+      ],
+      second: 'roof',
+    },
+    quote: { name: 'Angel', text: 'I appreciated the patience in answering our concerns about materials and warranty.' },
+    variants: [
+      { match: /lift|relay|re-?lay|underlay|re-?paper|reset/, heading: 'Keep your tiles. Replace what’s underneath.', sub: 'A tile lift & relay keeps your sound roof tiles and replaces the worn underlayment below. A roofer looks first and you get a written price before any work.', service: 'Tile lift & relay', tag: 'tile-relay', offer: '*Free* Tile Lift & Relay Estimate' },
+      { match: /leak|repair|fix|crack|broken|slip|damage/, heading: 'Broken or slipped tiles? Fix them with the closest match.', sub: 'A roofer traces the leak, replaces broken tiles with the closest match and checks the underlayment below, with photos and a written price before any repair.', service: 'Roof repair', tag: 'repair', offer: '*Free* Tile Roof Repair Estimate' },
+      { match: /replac|new.?roof|re.?roof|install/, heading: 'A new tile roof, built from the deck up.', sub: 'A roofer looks at your roof first, then you get a written scope and price for the whole tile roof before any work, from a licensed, bonded and insured contractor.', service: 'Roof replacement', tag: 'replacement', offer: '*Free* Tile Roof Replacement Estimate' },
+      { match: /inspect|check|evaluat|estimate|quote/, heading: 'Book your free tile roof evaluation.', sub: 'A licensed roofer inspects your tile roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.', tag: 'inspection', offer: '*Free* Tile Roof Evaluation' },
+    ],
+    points: ['Free roofer-led drone evaluation', 'Written price before any work', '10-year workmanship warranty (call for details)', license],
+    proof: [reviews, 'Licensed, bonded & insured', 'Family-owned, local crews'],
+    form: { title: 'Get your free tile roof estimate', text: 'Leave your details and a roofer will call you to schedule it.', button: 'Get My Free Estimate', fine: 'Free and no obligation. A roofer calls you to schedule.' },
+    services: [
+      { title: 'Tile roof repair', text: 'Leaks traced to the source, broken tiles replaced with the closest match and the underlayment below checked.' },
+      { title: 'Tile lift & relay', text: 'Keep your sound roof tiles while the worn underlayment below is replaced, then the same tiles go back on.' },
+      { title: 'Tile roof replacement', text: 'A complete new tile roof, built from the deck up with new underlayment, battens and flashings.' },
+      { title: 'Clay & concrete tile', text: 'Barrel, S tile and flat concrete profiles, repaired and replaced to match the roof you have.' },
+      { title: 'Slate tile', text: 'Slate is heavy, so the framing is reviewed before a slate roof goes on.' },
+      { title: 'Roof inspections', text: 'A roofer-led inspection with photos, plain-English findings and a clear next step.' },
+    ],
+    steps: RES.steps,
+    faqs: tileFaq,
+    reviewsHeading: 'What homeowners say after the job',
+    work: { match: /tile/i },
+    workSub: 'Tile roofs first, then our newest work.',
+    closing: { heading: 'Know what’s under your tiles.', text: 'A roofer looks first, the price is in writing, and the work is backed.' },
+  },
+
+  'flat-roofing': {
+    path: '/lp/flat-roofing/',
+    name: 'flat-roofing',
+    metaTitle: 'Free Flat Roof Estimate in Los Angeles & Orange County',
+    metaDescription: 'Flat roof repair and replacement: a roofer checks the drainage, seams and flashing and gives you a written scope and price before any work.',
+    image: '/images/flat-roof-replacement-white-cap-sheet-tile-coping-drone-view.webp',
+    imageAlt: 'Drone view of a finished white flat roof with clay tile coping',
+    eyebrow: 'Flat & low-slope roofs on homes',
+    offer: '*Free* Flat Roof Estimate',
+    heading: 'A flat roof still has to drain.',
+    sub: 'A roofer checks the drainage, seams and flashing with drone footage, shows you photos of what we find and gives you a written scope and price before any work: a repair or a new flat roof.',
+    service: 'Flat roofing',
+    stepper: {
+      needs: [
+        { label: 'Leak or ponding water', service: 'Flat roofing', tags: ['repair'] },
+        { label: 'New flat roof', service: 'Flat roofing', tags: ['replacement', 'torch', 'cool'] },
+        { label: 'Free flat roof evaluation', service: 'Roof inspection / roof check', tags: ['default', 'inspection'] },
+        { label: 'Not sure yet', service: 'Not sure yet' },
+      ],
+      second: 'roof',
+    },
+    quote: { name: 'Liron Yosef', text: '…the whole project went so smoothly and professionally, the place was cleaned up completely.' },
+    variants: [
+      { match: /leak|repair|fix|pond|blister|crack|damage/, heading: 'Flat roof leaking? Find the opening, not just the stain.', sub: 'Water travels under a flat roof before it shows inside. A roofer traces it to the opening, shows you photos and gives you a written price before any repair.', tag: 'repair', offer: '*Free* Flat Roof Repair Estimate' },
+      { match: /torch|modified|bitumen|cap.?sheet/, heading: 'Torch-down flat roofs, done at the seams and edges.', sub: 'A base sheet and a cap sheet fused into one surface, after a full tear-off. A roofer looks first and you get a written price before any work.', tag: 'torch', offer: '*Free* Torch-Down Roof Estimate' },
+      { match: /cool|white|reflect/, heading: 'A white cap sheet that reflects the sun.', sub: 'A roofer checks your flat roof first, then you get a written scope and price for a new roof with a reflective white cap sheet.', tag: 'cool', offer: '*Free* Cool Flat Roof Estimate' },
+      { match: /replac|new.?roof|re.?roof|install|tear.?off/, heading: 'A new flat roof, sloped to drain.', sub: 'Torn off to the deck, damaged deck replaced, and a new roof built so water leaves it. A written scope and price before any work.', tag: 'replacement', offer: '*Free* Flat Roof Replacement Estimate' },
+    ],
+    points: ['Free roofer-led drone evaluation', 'Written price before any work', '10-year workmanship warranty (call for details)', license],
+    proof: [reviews, 'Licensed, bonded & insured', 'Family-owned, local crews'],
+    form: { title: 'Get your free flat roof estimate', text: 'Leave your details and a roofer will call you to schedule it.', button: 'Get My Free Estimate', fine: 'Free and no obligation. A roofer calls you to schedule.' },
+    services: [
+      { title: 'Flat roof repair', text: 'The leak traced to the opening, which is often far from the stain inside, then repaired with photos of the fix.' },
+      { title: 'Flat roof replacement', text: 'Torn off to the deck, damaged deck replaced and a new roof built to drain.' },
+      { title: 'Torch-down roofing', text: 'A base sheet and a cap sheet fused with heat, or a self-adhered system where a flame is the wrong tool.' },
+      { title: 'Cool roof cap sheets', text: 'A white, reflective cap sheet on the new flat roof.' },
+      { title: 'Drains, scuppers & parapets', text: 'Flashed and detailed so the water leaves the roof.' },
+      { title: 'Roof inspections', text: 'A roofer-led inspection with photos, plain-English findings and a clear next step.' },
+    ],
+    steps: RES.steps,
+    faqs: { from: '/residential-roofing/flat-roofing/', count: 5 },
+    reviewsHeading: 'What homeowners say after the job',
+    work: { match: /flat|torch/i },
+    workSub: 'Flat roofs first, then our newest work.',
+    closing: { heading: 'Make sure your flat roof drains.', text: 'A roofer looks first, the price is in writing, and the work is backed.' },
+  },
+
+  'hoa-apartment-roofing': {
+    path: '/lp/hoa-apartment-roofing/',
+    name: 'hoa-apartment-roofing',
+    metaTitle: 'HOA & Apartment Roofing in Los Angeles & Orange County',
+    metaDescription: 'HOA, condo and apartment roofing: a roofer-led survey of every building, a written scope and price per building or phase, and work phased around residents.',
+    image: '/images/shingle-roof-care-multi-family.webp',
+    imageAlt: 'Aerial view of a multi-family property with a shingle roof',
+    eyebrow: 'For HOA boards, property managers & owners',
+    offer: 'HOA & Apartment Roofs, *Priced in Writing*',
+    heading: 'A report your board can take into a meeting.',
+    sub: 'A roofer inspects every building, carport and common-area roof, photographs it and gives you a written scope and price for each building or phase before any work.',
+    service: 'Commercial or HOA roofing',
+    stepper: {
+      needs: [
+        { label: 'Leak or repair', service: 'Commercial or HOA roofing', tags: ['repair'] },
+        { label: 'Replace one or more roofs', service: 'Commercial or HOA roofing', tags: ['replacement'] },
+        { label: 'Roof survey for the board', service: 'Commercial or HOA roofing', tags: ['default', 'hoa', 'survey'] },
+        { label: 'Phased plan or reserve budget', service: 'Commercial or HOA roofing', tags: ['reserve'] },
+        { label: 'Apartment building roof', service: 'Commercial or HOA roofing', tags: ['apartment'] },
+      ],
+      second: 'community',
+    },
+    quote: { name: 'Stella Ink LA', text: 'He kept us updated, answered all our questions, and made sure everything went smoothly.' },
+    variants: [
+      { match: /leak|repair|fix|damage|storm/, heading: 'A leak over a unit? Find it and fix it at the source.', sub: 'A roofer traces the leak, documents it with photos and gives the manager or board a written scope and price before any repair.', tag: 'repair', offer: 'Roof Leak? *Written Repair Price*' },
+      { match: /reserve|budget|plan|phase/, heading: 'Plan the roofs before they plan your budget.', sub: 'Every roof inspected and photographed, then phased proposals and long-range budget planning your board can review together.', tag: 'reserve', offer: 'Roof Reserve Planning, *in Writing*' },
+      { match: /apartment|landlord|rental|multi.?family|unit/, heading: 'Apartment roofing, planned around your tenants.', sub: 'A roofer surveys the roof, documents it with photos and gives you a written scope and price, with the work phased around residents, parking and access.', tag: 'apartment', offer: 'Apartment Roofs, *Priced in Writing*' },
+      { match: /replac|re.?roof|new.?roof|install/, heading: 'Re-roofing a community, one building at a time.', sub: 'A written scope and price for each building or phase, start dates set ahead for resident notices, and matching roofs from the first building to the last.', tag: 'replacement', offer: 'HOA Re-Roof, *Phased & Priced in Writing*' },
+      { match: /hoa|condo|association|board|townhome/, heading: 'A report your board can take into a meeting.', sub: 'Every building, carport and common-area roof inspected and photographed, with a written scope and price your board can review together.', tag: 'hoa', offer: 'HOA Roof Survey & *Written Proposal*' },
+    ],
+    points: ['Roofer-led survey of every building', 'Written scope and price per building or phase', 'Work phased around residents', license],
+    proof: [reviews, 'Licensed, bonded & insured', '12 crews, 4 offices'],
+    form: { title: 'Request a roof survey', text: 'Leave your details and a roofer will call you to plan the survey.', button: 'Request My Roof Survey', fine: 'No obligation. A roofer calls you to schedule.', askCompany: true },
+    services: [
+      { title: 'Every roof inspected', text: 'Each building’s roof, carports and common areas, photographed so decisions don’t rest on memory.' },
+      { title: 'Board-ready reports', text: 'Photos, plain-English findings and a written proposal with scope and price for each building or phase.' },
+      { title: '*ReserveReady* planning', text: 'Phased proposals and long-range budget planning for boards.' },
+      { title: 'Repairs between phases', text: 'Leaks traced to the source and repaired, with photos of the problem and the finished repair.' },
+      { title: 'Phased replacements', text: 'Building by building, with start dates, parking changes and access routes set ahead for resident notices.' },
+      { title: 'One point of contact', text: 'Schedule, scope and resident questions go to one contact from the first walk to closeout.' },
+    ],
+    steps: [
+      { title: 'Every roof, inspected', text: 'A roofer walks the property and inspects each building’s roof, including carports and common areas, with photos.' },
+      { title: 'A report for the board', text: 'Photos, plain-English findings and a written scope and price for each building or phase, before any work.' },
+      { title: 'Phased around residents', text: 'Permits pulled, work scheduled building by building and the site kept clean every day, with photos at closeout.' },
+    ],
+    faqs: { from: '/residential-roofing/hoa-multi-family/', count: 5 },
+    reviewsHeading: 'What clients say after the job',
+    work: { audience: 'community' },
+    workSub: 'Multi-family and community roofs first, then our newest work.',
+    closing: { heading: 'Give your board the facts.', text: 'A roofer-led survey, a written scope and price per building or phase, and work planned around residents.' },
+  },
+});
+
+// County pages: the homeowner page (residential) with the county in the headline, the eyebrow, the line and the closing, the county's own projects
+// first in recent work and the county page's FAQs. The ad's keyword still picks the repair, replacement, tile, flat or $199 Roof Check variant.
+function countyPage({ name, region, place, cities, image, imageAlt, heading, sub, quote, workSub }) {
+  return {
+    ...RES,
+    path: `/lp/${name}/`,
+    name,
+    metaTitle: `Free Roof Estimate in ${place}`,
+    metaDescription: `Roof repair and replacement in ${place}: a free roofer-led drone evaluation, photos and a written scope and price before any work.`,
+    image,
+    imageAlt,
+    eyebrow: `For ${place} homeowners · ${cities}`,
+    offer: `*Free* Roof Estimate in ${place}`,
+    heading,
+    sub,
+    stepper: { needs: homeNeeds, second: 'roof' },
+    quote: quote || RES.quote,
+    faqs: { from: `/service-areas/${region}/`, count: 4 },
+    work: { region },
+    workSub,
+    closing: { heading: `Know where your roof stands in ${place}.`, text: 'A roofer looks first, the price is in writing, and the work is backed.' },
+  };
+}
+
+Object.assign(LANDING_PAGES, {
+  'los-angeles': countyPage({
+    name: 'los-angeles',
+    region: 'la-county',
+    place: 'Los Angeles',
+    cities: 'the Valley to South LA',
+    image: '/images/los-angeles-drone-view.webp',
+    imageAlt: 'Aerial view of Los Angeles',
+    heading: 'Los Angeles roofers who look before they quote.',
+    sub: 'A licensed roofer from our West Hollywood, Woodland Hills or Vernon office inspects your roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.',
+    quote: { name: 'Noam Nahori', text: 'The crew arrived on time every day, kept the property clean, and finished the project exactly as promised.' },
+    workSub: 'Roofs we finished across Los Angeles County.',
+  }),
+  'orange-county': countyPage({
+    name: 'orange-county',
+    region: 'orange-county',
+    place: 'Orange County',
+    cities: 'Huntington Beach to Irvine',
+    image: '/images/orange-county-drone-view.webp',
+    imageAlt: 'Aerial view of an Orange County neighborhood',
+    heading: 'Orange County roofing, priced in writing first.',
+    sub: 'From the coast to the inland neighborhoods, a licensed roofer inspects your roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.',
+    quote: { name: 'Samuel Mcilwee', text: 'The crew showed up on time, explained everything clearly, and the quality of the work was outstanding.' },
+    workSub: 'Recent roofs, our Orange County work first.',
+  }),
+  riverside: countyPage({
+    name: 'riverside',
+    region: 'riverside-county',
+    place: 'Riverside County',
+    cities: 'Riverside & Corona to Temecula',
+    image: '/images/riverside-county-drone-view.webp',
+    imageAlt: 'Aerial view of downtown Riverside with mountains behind',
+    heading: 'Heat wears roofs out where you can’t see it.',
+    sub: 'From Riverside and Corona to Menifee, Murrieta and Temecula, a licensed roofer checks how your roof is holding up in the sun, shows you photos and gives you a written scope and price before any work.',
+    quote: { name: 'Emilee Crowley', text: 'Definitely within the budget and did a perfect job.' },
+    workSub: 'Recent roofs our crews finished across Southern California.',
+  }),
+  'san-bernardino': countyPage({
+    name: 'san-bernardino',
+    region: 'san-bernardino-county',
+    place: 'San Bernardino County',
+    cities: 'Chino & Ontario to Fontana',
+    image: '/images/san-bernardino-county-drone-view.webp',
+    imageAlt: 'Aerial view of a San Bernardino County neighborhood with a mountain behind',
+    heading: 'Sun and Santa Ana winds wear roofs out. Get a roofer’s look.',
+    sub: 'From Chino and Ontario to Rancho Cucamonga, Fontana and Colton, a licensed roofer inspects your roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.',
+    quote: { name: 'Jose Linarez', text: 'Their work was fantastic, and we love the outcome. They exceeded my expectations.' },
+    workSub: 'Recent roofs, our San Bernardino County work first.',
+  }),
+});
+
 // The variant for the ad that sent the visitor (or the page's default): { heading, sub, service, tag }
 export function pickVariant(page, params = {}) {
   const base = { offer: page.offer, heading: page.heading, sub: page.sub, service: page.service, tag: 'default', form: {} };

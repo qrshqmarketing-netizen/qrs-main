@@ -1,4 +1,4 @@
-/* ---------- Paid-ad landing pages (LandingPage.jsx; /lp/residential/, /lp/commercial/, /lp/emergency/, /el-nino-roof-check/) ----------
+/* ---------- Paid-ad landing pages (LandingPage.jsx; every /lp/ page and /el-nino-roof-check/) ----------
    Phones first: the headline, then the form right away, then the points and proof. From 901px: copy at the left, the form card at the right,
    both over the photo under a dark shade. Below the hero the page is light and calm, every section ends in a way back to the form. */
 .lp{--lp-gut:20px;background:var(--paper)}
@@ -299,3 +299,12 @@ body .lp .lp-hero h1 em{font-style:normal;color:var(--gold-2)}
   .lp-bento li:first-child p{font-size:18px}
 }
 @media (min-width:1100px){.lp-bento{grid-auto-rows:220px}}
+
+/* Live Google reviewer photos in the hero's social proof (LandingAvatars.jsx): same size and overlap as the initials */
+.lp-avatars > :is(a,span){display:block;flex:none;width:34px;height:34px;margin-left:-9px;border:2px solid #0b1a2b;border-radius:50%;overflow:hidden;background:#24384f}
+.lp-avatars > :is(a,span):first-child{margin-left:0}
+.lp-avatars > :is(a,span) img{display:block;width:100%;height:100%;object-fit:cover}
+.lp-avatars.is-live{animation:lpAvIn .4s ease both}
+@keyframes lpAvIn{from{opacity:.4}to{opacity:1}}
+@media (max-width:900px){.lp-avatars > :is(a,span){width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.lp-avatars.is-live{animation:none}}

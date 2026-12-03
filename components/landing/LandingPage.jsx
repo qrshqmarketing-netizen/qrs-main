@@ -10,10 +10,12 @@ import PromoRain from '@/components/widgets/PromoRain';
 import { FAQS } from '@/data/faqs';
 import { CREDENTIALS_PAGE, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
 import { PROJECT_PAGES } from '@/data/pages/projects';
+import { projectsInRegion } from '@/data/projects';
 import { GOOGLE_REVIEWS as REVIEWS } from '@/data/reviews';
 import { BBB, GOOGLE_REVIEWS, PHONE, TEL } from '@/data/site';
 import { PAGE_INDEX } from '@/lib/pageIndex';
 import { pageJsonLd } from '@/lib/structuredData';
+import LandingAvatars from './LandingAvatars';
 import LandingMotion from './LandingMotion';
 import LandingStepper from './LandingStepper';
 import LandingTracker from './LandingTracker';
@@ -53,13 +55,22 @@ const COMMERCIAL_WORK = [
   { src: '/images/commercial-retail-flat-roof-tear-off-drone-view.webp', alt: 'Drone view of a retail building’s flat roof during the tear-off', label: 'Retail flat roof tear-off', kind: 'Commercial' },
   { src: '/images/cta-flat-roof-install-drone-view.webp', alt: 'Drone view of a white flat roof being installed on a multi-unit building, with the crew at work', label: 'Multi-unit flat roof install', kind: 'Multi-family' },
 ];
+// `page.work` (optional): { audience: 'home' | 'community' | 'commercial', match: RegExp, region: county slug }. Homes only on the homeowner
+// pages; multi-family first on the HOA page; a county page shows that county's projects first (projectsInRegion), then the newest.
 function workFor(page, variant) {
-  const commercial = page.name === 'commercial';
+  const cfg = page.work || {};
+  const audience = cfg.audience || (page.name === 'commercial' ? 'commercial' : 'home');
   const all = PROJECT_PAGES.map((p) => ({ src: p.image, alt: p.imageAlt || '', label: p.label, kind: kindOf(p.label) }));
-  // Homeowners see homes; the commercial page sees buildings first
-  const projects = commercial ? all : all.filter((w) => w.kind !== 'Commercial' && w.kind !== 'Multi-family');
-  const match = commercial ? (w) => ['Commercial', 'Multi-family'].includes(w.kind) : RELEVANT[variant.tag] ? (w) => RELEVANT[variant.tag].test(w.label) : () => false;
-  const list = [...(commercial ? COMMERCIAL_WORK : []), ...projects.filter(match), ...(commercial ? [] : projects)];
+  const projects = audience === 'home' ? all.filter((w) => w.kind !== 'Commercial' && w.kind !== 'Multi-family') : all;
+  const regional = cfg.region ? new Set(projectsInRegion(cfg.region, 50).map((p) => p.image)) : null;
+  const re = RELEVANT[variant.tag] || cfg.match;
+  const first =
+    audience === 'commercial'
+      ? [...COMMERCIAL_WORK, ...projects.filter((w) => ['Commercial', 'Multi-family'].includes(w.kind))]
+      : audience === 'community'
+        ? [...COMMERCIAL_WORK.filter((w) => w.kind === 'Multi-family'), ...projects.filter((w) => w.kind === 'Multi-family')]
+        : [];
+  const list = [...first, ...(regional ? projects.filter((w) => regional.has(w.src)) : []), ...(re ? projects.filter((w) => re.test(w.label)) : []), ...(audience === 'commercial' ? [] : projects)];
   return list.filter((w, i) => list.findIndex((x) => x.src === w.src) === i).slice(0, 6);
 }
 
@@ -97,15 +108,9 @@ export default function LandingPage({ page, variant }) {
             </h1>
             <p className="lp-lead">{variant.heading}</p>
             <p className="lp-sub">{variant.sub}</p>
-            {/* Social proof beside the form: four reviewers' initials, the Google review count (no star rating), BBB A+ and the license */}
+            {/* Social proof beside the form: four Google reviewers (live profile photos once loaded, LandingAvatars; initials before that), the Google review count (no star rating), BBB A+ and the license */}
             <div className="lp-social">
-              <span className="lp-avatars" aria-hidden="true">
-                {avatars.map((r) => (
-                  <i key={r.name} style={{ background: r.color }}>
-                    {r.name[0]}
-                  </i>
-                ))}
-              </span>
+              <LandingAvatars fallback={avatars.map((r) => ({ name: r.name, color: r.color }))} />
               <span className="lp-social-text">
                 <b>
                   <GoogleLogo aria-hidden="true" /> {GOOGLE_REVIEWS.count} Google reviews
@@ -187,7 +192,7 @@ export default function LandingPage({ page, variant }) {
       <section className="lp-work" aria-labelledby="lp-work-title">
         <div className="lp-wrap">
           <h2 id="lp-work-title">Recent work</h2>
-          <p className="lp-work-sub">Roofs we finished across Los Angeles &amp; Orange County.</p>
+          <p className="lp-work-sub">{page.workSub || 'Roofs we finished across Los Angeles & Orange County.'}</p>
           <ul className="lp-bento">
             {work.map((w, i) => (
               <li key={w.src}>
