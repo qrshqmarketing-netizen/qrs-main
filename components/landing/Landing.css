@@ -6,7 +6,7 @@
 @media (min-width:621px){.lp{--lp-gut:40px}}
 
 /* Hero */
-.lp-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0b1a2b}
+.lp-hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip;color:#fff;background:#0b1a2b} /* clip: the grain layer is wider than the hero, and a hidden box can still be scrolled sideways by focus */
 .lp-hero-photo{object-fit:cover;object-position:50% 40%;z-index:-2}
 .lp-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-cinema),linear-gradient(180deg,rgba(4,14,26,.25) 0%,rgba(4,14,26,.15) 45%,rgba(4,14,26,.3) 100%)}
 /* Desktop: the cinematic overlay (app/globals.css) over a shade that keeps the copy column at the left darker */
@@ -46,11 +46,6 @@ body .lp .lp-hero h1{order:2;margin:0;max-width:18ch;color:#fff;font:600 clamp(3
 .lp-hero-form{order:4;scroll-margin-top:84px}
 .lp-points{order:5;display:grid;gap:8px;margin:0;padding:0;list-style:none;font:500 15px/1.4 var(--font-text),sans-serif}
 .lp-points li:before,.lp-strip li:before{content:"✓";margin-right:9px;color:var(--gold-2);font-family:var(--font-glyph);font-weight:700}
-.lp-proof{order:6;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;color:rgba(255,255,255,.78);font-size:14px}
-.lp-proof span+span:before{content:"·";margin-right:16px;color:rgba(255,255,255,.4)}
-.lp-call{order:7;display:inline-flex;align-items:center;gap:8px;justify-self:start;color:#fff;font:600 16px/1.3 var(--font-text),sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
-.lp-call svg{width:18px;height:18px;color:var(--gold-2)}
-.lp-hero .qlf{box-shadow:0 30px 70px -24px rgba(0,0,0,.65)}
 @media (min-width:901px){
   .lp-hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(360px,440px);align-items:center;gap:56px;min-height:min(820px,100svh);padding:120px clamp(40px,4vw,72px) 72px}
   .lp-hero-copy{display:grid;gap:18px;align-content:center}
@@ -99,11 +94,6 @@ body .lp .lp-steps h3{margin:0 0 8px;color:var(--navy);font:600 20px/1.3 var(--f
 
 /* Recent work */
 .lp-work{padding:72px 0;background:var(--wash)}
-.lp-work ul{display:grid;gap:16px;margin:0;padding:0;list-style:none}
-.lp-work-photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);background:var(--line)}
-.lp-work-photo img{object-fit:cover}
-.lp-work p{margin:10px 0 0;color:var(--ink);font:500 15px/1.4 var(--font-text),sans-serif}
-@media (min-width:760px){.lp-work ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 
 /* Closing call */
 .lp-final{padding:80px 0 96px;text-align:center}
@@ -137,15 +127,13 @@ body.studio-site main.lp .rmq-label,body.studio-site main.lp .rmq-sub{justify-co
 @media (prefers-reduced-motion:no-preference){
   .lp-hero-photo{animation:lpZoom 26s cubic-bezier(.3,.1,.4,1) both;will-change:transform}
   .lp-storm .lp-hero-photo{animation-name:lpZoomBottom}
-  .lp-hero :is(.lp-eyebrow,.lp-sub,.lp-proof,.lp-call){animation:lpRise .7s cubic-bezier(.17,.84,.44,1) both}
+  .lp-hero :is(.lp-eyebrow,.lp-lead,.lp-sub,.lp-social,.lp-quote,.lp-call-btn){animation:lpRise .7s cubic-bezier(.17,.84,.44,1) both}
   body .lp .lp-hero h1{animation:lpRiseSolid .8s cubic-bezier(.17,.84,.44,1) both}
   .lp-hero .lp-eyebrow{animation-delay:.05s}
   .lp-hero .lp-sub{animation-delay:.22s}
   .lp-points li{animation:lpRise .6s cubic-bezier(.17,.84,.44,1) both}
   .lp-points li:nth-child(1){animation-delay:.32s}.lp-points li:nth-child(2){animation-delay:.4s}.lp-points li:nth-child(3){animation-delay:.48s}.lp-points li:nth-child(4){animation-delay:.56s}
-  .lp-hero .lp-proof{animation-delay:.64s}
-  .lp-hero .lp-call{animation-delay:.72s}
-  .lp-hero-form .qlf{animation:lpCard .8s cubic-bezier(.17,.84,.44,1) .18s both,lpRing 1.6s ease-out 1.6s 2}
+  .lp-hero-form .lps{animation:lpCard .8s cubic-bezier(.17,.84,.44,1) .18s both,lpRing 1.6s ease-out 1.6s 2}
 
   /* The hero photo dims a little as the hero scrolls away */
   html.lp-motion .lp-hero-photo{opacity:calc(1 - var(--lp-p,0) * .5)}
@@ -157,7 +145,7 @@ body.studio-site main.lp .rmq-label,body.studio-site main.lp .rmq-sub{justify-co
 
   /* Badges and work photos */
   .lp-badges li{transition:transform .35s cubic-bezier(.17,.84,.44,1)}
-  .lp-work-photo img{transition:scale .7s cubic-bezier(.17,.84,.44,1)}
+  .lp-bento img{transition:scale .7s cubic-bezier(.17,.84,.44,1)}
 
   /* The closing call: a slow warm glow drifting behind it */
   .lp-final{position:relative;isolation:isolate;overflow:hidden}
@@ -173,7 +161,7 @@ body.studio-site main.lp .rmq-label,body.studio-site main.lp .rmq-sub{justify-co
   .lp-badges li:hover{transform:translateY(-3px) scale(1.06)}
   .lp-services li{transition:transform .35s cubic-bezier(.17,.84,.44,1),box-shadow .35s ease}
   .lp-services li:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(6,45,87,.35)}
-  .lp-work li:hover .lp-work-photo img{scale:1.06}
+  .lp-bento li:hover img{scale:1.06}
 }
 @media print{.lp-hero-photo,.lp-final:before{animation:none}.lp-final:before{display:none}}
 
@@ -201,3 +189,113 @@ body.studio-site main.lp .rmq-label,body.studio-site main.lp .rmq-sub{justify-co
 @keyframes lpAlertPulse{0%{box-shadow:0 0 0 0 rgba(255,77,61,.65)}70%{box-shadow:0 0 0 12px rgba(255,77,61,0)}100%{box-shadow:0 0 0 0 rgba(255,77,61,0)}}
 @media (prefers-reduced-motion:reduce){.lp-alert:before{animation:none}}
 @media print{.lp-alert:before{animation:none}}
+
+
+/* ---------- Conversion hero (December 3 2026) ----------
+   The offer is the H1: uppercase in the display face, the offer word in gold (<em>). Under it the ad's message-match line (bold) and its text
+   (desktop only, to keep the form high on a phone), the social proof (reviewers' initials, the Google review count, BBB A+, the license), three
+   check points, one Google review and the call button. Phones: eyebrow, offer, line, proof, then the form, then the call button, points and review. */
+body .lp .lp-hero h1{order:2;max-width:14ch;text-transform:uppercase}
+/* The site's heading face (Gilda Display in capitals, StudioSite.css), set larger here than the other pages' H1: the offer is the page */
+html body.studio-site main.lp .lp-hero h1{font-size:clamp(34px,9.6vw,52px)!important;line-height:1.02!important;letter-spacing:.015em!important}
+@media (max-width:900px){
+  .lp-hero-inner{gap:16px;padding-top:80px}
+  .lp-eyebrow{font-size:11.5px}
+  .lp-lead{font-size:16.5px}
+  .lp-avatars i{width:30px;height:30px;font-size:13px}
+}
+body .lp .lp-hero h1 em{font-style:normal;color:var(--gold-2)}
+.lp-lead{order:3;margin:0;max-width:40ch;color:#fff;font:600 18px/1.4 var(--font-text),sans-serif;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.lp-sub{display:none}
+.lp-social{order:4;display:flex;align-items:center;gap:12px}
+.lp-avatars{display:flex;flex:none}
+.lp-avatars i{display:grid;place-items:center;width:34px;height:34px;margin-left:-9px;border:2px solid #0b1a2b;border-radius:50%;color:#fff;font:700 14px/1 var(--font-text),sans-serif;font-style:normal}
+.lp-avatars i:first-child{margin-left:0}
+.lp-social-text{display:grid;gap:2px;line-height:1.3}
+.lp-social-text b{display:inline-flex;align-items:center;gap:7px;color:#fff;font:700 15.5px/1.3 var(--font-text),sans-serif}
+.lp-social-text b svg{width:17px;height:17px;flex:none;padding:2px;border-radius:50%;background:#fff}
+.lp-social-text small{color:rgba(255,255,255,.78);font-size:13px}
+.lp-hero-form{order:5}
+.lp-call-btn{order:6}
+.lp-points{order:7}
+.lp-quote{order:8;margin:0;padding:16px 18px;border-left:3px solid var(--gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;background:rgba(4,14,26,.42);backdrop-filter:blur(6px)}
+.lp-quote blockquote{margin:0;color:#fff;font:500 16px/1.5 var(--font-text),sans-serif;font-style:italic}
+.lp-quote figcaption{margin-top:6px;color:rgba(255,255,255,.72);font-size:13px}
+.lp-call-btn.lp-call-line{justify-self:start;padding:12px 22px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);color:#fff}
+.lp-call-btn.lp-call-line:hover{border-color:var(--gold-2);background:rgba(255,255,255,.12)}
+.lp-call-btn svg{color:currentColor}
+@media (min-width:901px){
+  html body.studio-site main.lp .lp-hero h1{font-size:clamp(50px,4.3vw,68px)!important}
+  body .lp .lp-hero h1{max-width:16ch}
+  .lp-lead{font-size:21px}
+  .lp-sub{display:block;font-size:17px;max-width:54ch}
+  .lp-points{grid-template-columns:1fr;gap:8px;margin-top:0}
+  .lp-hero-copy{gap:16px}
+  .lp-hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(380px,450px)}
+  .lp-quote{max-width:52ch}
+}
+
+/* The step form card */
+.lps{display:grid;gap:16px;padding:22px;border-radius:var(--radius);background:var(--paper);color:var(--ink);text-align:left;box-shadow:0 30px 70px -24px rgba(0,0,0,.65)}
+.lps *{text-shadow:none}
+.lps-head{display:grid;gap:8px}
+.lps-title{margin:0;color:var(--navy);font:400 clamp(21px,5.4vw,25px)/1.12 var(--font-heading,var(--font-display)),serif;letter-spacing:.02em;text-transform:uppercase}
+.lps-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lps-progress span{height:5px;border-radius:5px;background:var(--line);transition:background .3s ease}
+.lps-progress span.on{background:var(--gold)}
+.lps-count{margin:0;color:var(--muted);font:600 12.5px/1.2 var(--font-text),sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.lps-step{display:grid;gap:12px;margin:0;padding:0;border:0;min-width:0}
+.lps-step fieldset{margin:0;padding:0;border:0;min-width:0}
+.lps-step legend,.lps-q{margin:0 0 10px;padding:0;color:var(--ink);font:700 17px/1.3 var(--font-text),sans-serif;outline:none}
+.lps-q{margin:0}
+.lps-tiles{display:grid;gap:8px}
+.lps-tile{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:12px 16px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);font:600 15.5px/1.3 var(--font-text),sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.lps-tile svg{width:17px;height:17px;flex:none;color:var(--gold-ink);transition:transform .2s ease}
+.lps-tile:hover{border-color:var(--gold)}
+.lps-tile:hover svg{transform:translateX(3px)}
+.lps-tile.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper))}
+.lps-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lps-chip{min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);font:600 14.5px/1.25 var(--font-text),sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.lps-chip:hover{border-color:var(--gold)}
+.lps-chip.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper))}
+.lps-field{display:grid;gap:6px}
+.lps-field>span{font:600 13px/1.2 var(--font-text),sans-serif;color:var(--ink)}
+.lps-field small{font-weight:400;color:var(--muted)}
+.lps-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lps-error{margin:0;padding:10px 12px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--plum) 12%,var(--paper));color:var(--plum);font-size:14px;line-height:1.45}
+.lps-nav{display:flex;align-items:center;gap:12px}
+.lps-nav .btn{flex:1;justify-content:center}
+.lps-nav .btn svg,.lps-back svg{width:17px;height:17px;flex:none}
+.lps-nav .btn:disabled{opacity:.6;cursor:wait}
+.lps-back{display:inline-flex;align-items:center;gap:6px;padding:10px 4px;border:0;background:none;color:var(--muted);font:600 14.5px/1 var(--font-text),sans-serif;cursor:pointer}
+.lps-back:hover{color:var(--ink)}
+.lps-urgent{justify-content:center;width:100%}
+.lps-urgent svg{width:18px;height:18px}
+.lps-fine{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5;text-align:center}
+.lps-check{display:flex;align-items:flex-start;gap:9px;margin:0;font-size:13.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.lps-check input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:var(--navy,#0b2440)}
+@media (min-width:621px){.lps{padding:28px}}
+@media (prefers-reduced-motion:no-preference){.lps-step{animation:lpRise .35s cubic-bezier(.17,.84,.44,1) both}}
+
+/* Recent work: a bento gallery, no links. Desktop: one large photo, a tall one and four others on a 4-column grid; phones: two columns with the
+   first photo full width. Each photo carries its roof type and the project's name over a dark fade. */
+.lp-work-sub{margin:-16px auto 28px;max-width:52ch;color:var(--muted);font-size:16.5px;line-height:1.55;text-align:center}
+.lp-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px;margin:0;padding:0;list-style:none}
+.lp-bento li{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--line)}
+.lp-bento li:first-child{grid-column:span 2;grid-row:span 2}
+.lp-bento img{object-fit:cover}
+.lp-bento li:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(4,14,26,.82));pointer-events:none}
+.lp-bento p{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;display:grid;gap:4px;margin:0;color:#fff;font:600 14px/1.3 var(--font-text),sans-serif}
+.lp-bento p span{justify-self:start;padding:3px 9px;border-radius:999px;background:var(--gold);color:#1b1407;font:700 11px/1.3 var(--font-text),sans-serif;letter-spacing:.06em;text-transform:uppercase}
+@media (min-width:760px){
+  .lp-bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:14px;grid-template-areas:"a a b c" "a a d c" "e e f f"}
+  .lp-bento li:nth-child(1){grid-area:a}
+  .lp-bento li:nth-child(2){grid-area:b}
+  .lp-bento li:nth-child(3){grid-area:c}
+  .lp-bento li:nth-child(4){grid-area:d}
+  .lp-bento li:nth-child(5){grid-area:e}
+  .lp-bento li:nth-child(6){grid-area:f}
+  .lp-bento p{left:18px;right:18px;bottom:16px;font-size:15px}
+  .lp-bento li:first-child p{font-size:18px}
+}
+@media (min-width:1100px){.lp-bento{grid-auto-rows:220px}}

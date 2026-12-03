@@ -7,10 +7,10 @@ import { takeRememberedLead, trackLead } from '@/lib/tracking';
 // delivered form, so reloads and direct visits to /thank-you/ don't count as leads.
 export default function LeadConversion() {
   useEffect(() => {
-    const source = takeRememberedLead();
-    if (source) {
+    const lead = takeRememberedLead();
+    if (lead) {
       window.__qrsLead = true; // read by ChatGptPixel: this visit follows a delivered form
-      trackLead(source);
+      trackLead(lead.source, lead.extra);
     }
   }, []);
   return null;

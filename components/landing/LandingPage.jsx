@@ -5,26 +5,63 @@ import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
-import { PhoneIcon } from '@/components/ui/icons';
+import { GoogleLogo, PhoneIcon } from '@/components/ui/icons';
 import PromoRain from '@/components/widgets/PromoRain';
-import QuickLeadForm from '@/components/widgets/QuickLeadForm';
 import { FAQS } from '@/data/faqs';
 import { CREDENTIALS_PAGE, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
 import { PROJECT_PAGES } from '@/data/pages/projects';
-import { PHONE, TEL } from '@/data/site';
+import { GOOGLE_REVIEWS as REVIEWS } from '@/data/reviews';
+import { BBB, GOOGLE_REVIEWS, PHONE, TEL } from '@/data/site';
 import { PAGE_INDEX } from '@/lib/pageIndex';
 import { pageJsonLd } from '@/lib/structuredData';
 import LandingMotion from './LandingMotion';
+import LandingStepper from './LandingStepper';
 import LandingTracker from './LandingTracker';
 import './Landing.css';
 
 // The paid-ad landing page template (data/pages/landing.js; owner, October 19 2026). Built to convert:
-//  1. Hero: the ad's message-matched headline (the H1), one line, four check points and the proof line at the left; the request form in a white
-//     card at the right (id="estimate", so every "Get Pro Advice" button and the phone action bar scroll to it). Phones: headline, then the form.
+//  1. Hero (December 3 2026, conversion pass): the offer as an uppercase H1 (FREE ROOF ESTIMATE, THE $199 ROOF CHECK, a written commercial price;
+//     the variant's offer for the ad that sent the visitor), the ad's message-match line and text, the social proof (review avatars, the Google
+//     review count, BBB A+, one Google review word for word) and the call button at the left; the three-step form (LandingStepper) in a white
+//     card at the right (id="estimate", so every button and the phone action bar scroll to it). Phones: offer, line, proof, then the form.
 //  2. Proof strip, the manufacturer badges, "What we do" (service cards without links; residential and commercial), 3. three steps, 4. Google reviews, 5. recent work (photos only, no links away), 6. FAQs (links removed), 7. a closing call
 //     with a button back up to the form and the phone number.
 // No menu, chat, quote tab or pop-up here (lib/landing.js). The page is noindex.
 const plain = (text) => String(text).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // FAQ answers without links, so nothing leads off the page
+
+// "*Free* Roof Estimate": the words between stars in gold
+function Offer({ text }) {
+  return String(text)
+    .split(/(\*[^*]+\*)/)
+    .filter(Boolean)
+    .map((part, i) => (part.startsWith('*') ? <em key={i}>{part.slice(1, -1)}</em> : part));
+}
+
+// Recent work as a bento gallery (December 3 2026): six project photos, never links (nothing leads away from the form). Projects that match the
+// ad come first (tile, flat or shingle ads; commercial buildings on the commercial page), then the newest (PROJECT_PAGES is newest first).
+const KIND = [
+  [/commercial|warehouse|retail/i, 'Commercial'],
+  [/multi-family|apartment|townhome/i, 'Multi-family'],
+  [/tile/i, 'Tile'],
+  [/flat|torch/i, 'Flat'],
+  [/solar/i, 'Under solar'],
+];
+const kindOf = (label) => KIND.find(([re]) => re.test(label))?.[1] || 'Shingle';
+const RELEVANT = { tile: /tile/i, 'tile-relay': /tile/i, flat: /flat|torch/i, shingle: /shingle/i, replacement: /replacement|full roof/i };
+const COMMERCIAL_WORK = [
+  { src: '/images/cta-white-flat-roof-tile-coping-drone-view.webp', alt: 'Drone view of a finished white flat roof edged with clay tile on a multi-unit building', label: 'White flat roof with tile edge', kind: 'Multi-family' },
+  { src: '/images/commercial-retail-flat-roof-tear-off-drone-view.webp', alt: 'Drone view of a retail building’s flat roof during the tear-off', label: 'Retail flat roof tear-off', kind: 'Commercial' },
+  { src: '/images/cta-flat-roof-install-drone-view.webp', alt: 'Drone view of a white flat roof being installed on a multi-unit building, with the crew at work', label: 'Multi-unit flat roof install', kind: 'Multi-family' },
+];
+function workFor(page, variant) {
+  const commercial = page.name === 'commercial';
+  const all = PROJECT_PAGES.map((p) => ({ src: p.image, alt: p.imageAlt || '', label: p.label, kind: kindOf(p.label) }));
+  // Homeowners see homes; the commercial page sees buildings first
+  const projects = commercial ? all : all.filter((w) => w.kind !== 'Commercial' && w.kind !== 'Multi-family');
+  const match = commercial ? (w) => ['Commercial', 'Multi-family'].includes(w.kind) : RELEVANT[variant.tag] ? (w) => RELEVANT[variant.tag].test(w.label) : () => false;
+  const list = [...(commercial ? COMMERCIAL_WORK : []), ...projects.filter(match), ...(commercial ? [] : projects)];
+  return list.filter((w, i) => list.findIndex((x) => x.src === w.src) === i).slice(0, 6);
+}
 
 function faqsFor(spec) {
   if (spec.from === 'home') return spec.questions.map((q) => FAQS.find((f) => f.q.startsWith(q))).filter(Boolean).map((f) => ({ q: f.q, a: plain(f.a) }));
@@ -38,17 +75,11 @@ function faqsFor(spec) {
 export default function LandingPage({ page, variant }) {
   const faqs = faqsFor(page.faqs);
   const badges = CREDENTIALS_PAGE.manufacturers.items.filter((m) => m.logo);
-  // Commercial: real QRS job photos only (owner, October 19 2026)
-  const work = page.name === 'commercial'
-    ? [
-        { src: '/images/cta-white-flat-roof-tile-coping-drone-view.webp', alt: 'Drone view of a finished white flat roof edged with clay tile on a multi-unit building', label: 'White flat roof with tile edge' },
-        { src: '/images/commercial-retail-flat-roof-tear-off-drone-view.webp', alt: 'Drone view of a retail building’s flat roof during the tear-off', label: 'Retail flat roof tear-off' },
-        { src: '/images/cta-flat-roof-install-drone-view.webp', alt: 'Drone view of a white flat roof being installed on a multi-unit building, with the crew at work', label: 'Multi-unit flat roof install' },
-      ]
-    : PROJECT_PAGES.slice(0, 3).map((p) => ({ src: p.image, alt: p.imageAlt, label: p.label }));
+  const work = workFor(page, variant);
+  const avatars = REVIEWS.slice(0, 4);
 
   return (
-    <main id="top" className={`lp lp-${page.name}`}>
+    <main id="top" className={`lp lp-${page.name}`} data-lp-name={page.name} data-lp-variant={variant.tag}>
       <JsonLd data={pageJsonLd({ path: page.path, title: page.metaTitle, description: page.metaDescription })} />
       <LandingTracker page={page.name} variant={variant.tag} />
       <LandingMotion />
@@ -61,41 +92,49 @@ export default function LandingPage({ page, variant }) {
         <div className="lp-hero-inner">
           <div className="lp-hero-copy">
             <p className={'lp-eyebrow' + (page.alert ? ' lp-alert' : '')}>{page.eyebrow}</p>
-            <h1 id="lp-title">{variant.heading}</h1>
+            <h1 id="lp-title">
+              <Offer text={variant.offer} />
+            </h1>
+            <p className="lp-lead">{variant.heading}</p>
             <p className="lp-sub">{variant.sub}</p>
+            {/* Social proof beside the form: four reviewers' initials, the Google review count (no star rating), BBB A+ and the license */}
+            <div className="lp-social">
+              <span className="lp-avatars" aria-hidden="true">
+                {avatars.map((r) => (
+                  <i key={r.name} style={{ background: r.color }}>
+                    {r.name[0]}
+                  </i>
+                ))}
+              </span>
+              <span className="lp-social-text">
+                <b>
+                  <GoogleLogo aria-hidden="true" /> {GOOGLE_REVIEWS.count} Google reviews
+                </b>
+                <small>BBB Accredited, {BBB.rating} rating · {page.points[page.points.length - 1]}</small>
+              </span>
+            </div>
             <ul className="lp-points">
-              {page.points.map((p) => (
+              {page.points.slice(0, 3).map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ul>
-            <p className="lp-proof">
-              {page.proof.map((p) => (
-                <span key={p}>{p}</span>
-              ))}
-            </p>
-            {/* Emergency (`callFirst`): a plum call button, since calling is the fastest way to get help */}
-            {page.callFirst ? (
-              <a className="btn btn-plum lp-call-btn" href={TEL}>
-                <PhoneIcon /> Call now: {PHONE}
-              </a>
-            ) : (
-              <a className="lp-call" href={TEL}>
-                <PhoneIcon /> Prefer to talk? Call {PHONE}
-              </a>
+            <a className={'btn lp-call-btn ' + (page.callFirst ? 'btn-plum' : 'lp-call-line')} href={TEL}>
+              <PhoneIcon /> {page.callFirst ? `Call now: ${PHONE}` : `Or call ${PHONE}`}
+            </a>
+            {page.quote && (
+              <figure className="lp-quote">
+                <blockquote>“{page.quote.text}”</blockquote>
+                <figcaption>
+                  {page.quote.name}, Google review
+                </figcaption>
+              </figure>
             )}
           </div>
           <div className="lp-hero-form" id="estimate">
-            <QuickLeadForm
-              title={page.form.title}
-              text={page.form.text}
-              button={page.form.button}
-              fine={page.form.fine}
-              askCompany={page.form.askCompany}
-              service={variant.service}
-              note={`Ad landing page: ${page.name}${variant.tag !== 'default' ? ` (${variant.tag})` : ''}.`}
-              page={page.path}
-              leadSource={`lp_${page.name}`}
-              source="landing-page"
+            {/* Plain data only (the variants' RegExps can't go to a client component) */}
+            <LandingStepper
+              page={{ name: page.name, path: page.path, stepper: page.stepper, form: page.form }}
+              variant={{ tag: variant.tag, service: variant.service, form: variant.form }}
             />
           </div>
         </div>
@@ -143,17 +182,20 @@ export default function LandingPage({ page, variant }) {
         </section>
       )}
 
-      {/* Recent work right after "What we do" (owner, November 5 2026) */}
+      {/* Recent work right after "What we do" (owner, November 5 2026), as a bento gallery of the relevant and newest projects, no links
+          (December 3 2026) */}
       <section className="lp-work" aria-labelledby="lp-work-title">
         <div className="lp-wrap">
           <h2 id="lp-work-title">Recent work</h2>
-          <ul>
-            {work.map((w) => (
+          <p className="lp-work-sub">Roofs we finished across Los Angeles &amp; Orange County.</p>
+          <ul className="lp-bento">
+            {work.map((w, i) => (
               <li key={w.src}>
-                <div className="lp-work-photo">
-                  <Image src={w.src} alt={w.alt || ''} fill sizes="(min-width: 901px) 33vw, 100vw" quality={60} />
-                </div>
-                <p>{w.label}</p>
+                <Image src={w.src} alt={w.alt} fill sizes={i === 0 ? '(min-width: 901px) 50vw, 100vw' : '(min-width: 901px) 25vw, 50vw'} quality={60} />
+                <p>
+                  <span>{w.kind}</span>
+                  {w.label}
+                </p>
               </li>
             ))}
           </ul>

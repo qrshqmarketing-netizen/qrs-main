@@ -13,6 +13,7 @@ import HideOnLanding from '@/components/layout/HideOnLanding';
 import SiteChrome from '@/components/layout/SiteChrome';
 import CampaignWelcome from '@/components/widgets/CampaignWelcome';
 import CallRailSwap from '@/components/widgets/CallRailSwap';
+import PhoneClicks from '@/components/widgets/PhoneClicks';
 import PageTrail from '@/components/widgets/PageTrail';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 import WebMcpTools from '@/components/widgets/WebMcpTools';
@@ -131,6 +132,7 @@ export default async function RootLayout({ children }) {
           <SeasonPromo />
           <CampaignWelcome />
           {callrailSwap && <CallRailSwap />}
+          <PhoneClicks />
           <PageTrail />
           <ScrollToTop />
           <HtmlLang />

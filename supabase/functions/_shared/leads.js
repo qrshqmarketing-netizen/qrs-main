@@ -31,8 +31,17 @@ export const FIELDS = [
   ['utmSource', 'UTM source'],
   ['utmMedium', 'UTM medium'],
   ['utmCampaign', 'UTM campaign'],
+  ['utmTerm', 'UTM term'], // the Google Ads keyword
+  ['utmContent', 'UTM content'], // the ad
+  ['clickId', 'Ad click ID'], // gclid / gbraid / wbraid / msclkid / fbclid, for matching the lead to the ad click (offline conversion import)
   ['landingPage', 'Landing page'],
 ];
+
+// The ad details the leads table has no column for, as one line: "Ad: keyword roof repair · ad rsa-1 · click gclid:…"
+const adDetails = (lead) => {
+  const parts = [lead.utmTerm && `keyword ${lead.utmTerm}`, lead.utmContent && `ad ${lead.utmContent}`, lead.clickId && `click ${lead.clickId}`].filter(Boolean);
+  return parts.length ? `Ad: ${parts.join(' · ')}` : '';
+};
 
 const shown = (lead, key) => (key === 'preferredDate' ? formatDay(lead[key]) : lead[key]);
 const transcriptText = (transcript = []) => transcript.map((m) => `${m.role === 'user' ? 'Visitor' : 'Assistant'}: ${m.content}`).join('\n\n');
@@ -127,7 +136,8 @@ export function leadRow(lead) {
     preferred_date: orNull(lead.preferredDate),
     preferred_time: orNull(lead.preferredTime),
     address: orNull(lead.address),
-    message: orNull(lead.message),
+    // The leads table has no columns for the keyword, the ad and the click ID, so they're added under the message
+    message: orNull([lead.message, adDetails(lead)].filter(Boolean).join('\n')),
     quote: orNull(lead.quote),
     page: orNull(lead.page),
     utm_source: orNull(lead.utmSource),

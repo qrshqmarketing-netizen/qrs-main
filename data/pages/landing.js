@@ -27,21 +27,42 @@ export const LANDING_PAGES = {
     image: '/images/home-services-residential-shingle-drone-view.webp',
     imageAlt: 'Drone view of a finished shingle roof on a Los Angeles home',
     eyebrow: 'For Los Angeles & Orange County homeowners',
+    // The H1 is the offer (December 3 2026: uppercase, the offer word in gold between *stars*); `heading` is the ad's message-match line under it
+    offer: 'Get a *Free* Roof Estimate',
     heading: 'Get an honest look at your roof, free.',
     sub: 'A licensed roofer inspects your roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work. No pressure.',
     service: 'Roof inspection / roof check',
+    // The hero's step form (LandingStepper.jsx). Step 1: what they need (one tap; the ad's service is picked already); step 2: `second`
+    // ('roof': roof type, 'property': property type, 'urgency': is water coming in) and the ZIP; step 3: name and phone. `service` is what
+    // /api/lead accepts (SERVICE_OPTIONS); the label goes in the message.
+    stepper: {
+      needs: [
+        { label: 'Roof repair or leak', service: 'Roof repair', tags: ['repair', 'tile'] },
+        { label: 'Roof replacement', service: 'Roof replacement', tags: ['replacement', 'shingle'] },
+        { label: 'Free roof evaluation', service: 'Roof inspection / roof check', tags: ['inspection', 'default'] },
+        { label: 'Tile lift & relay', service: 'Tile lift & relay', tags: ['tile-relay'] },
+        { label: '$199 Roof Check (tune-up)', service: 'Roof maintenance plan', tags: ['roof-check'] },
+        { label: 'Not sure yet', service: 'Not sure yet' },
+      ],
+      second: 'roof',
+    },
+    // One Google review in the hero, word for word (data/reviews.js; … marks a cut)
+    quote: { name: 'Noam Nahori', text: 'The crew arrived on time every day, kept the property clean, and finished the project exactly as promised.' },
     variants: [
-      { match: /leak|repair|fix|damage|storm|wind|emergency|drip/, heading: 'Roof leak? Get it found and fixed at the source.', sub: 'A roofer traces where the water is really getting in, shows you photos of the problem and gives you a written scope and price before any repair.', service: 'Roof repair', tag: 'repair' },
-      { match: /replac|new.?roof|re.?roof|install|tear.?off/, heading: 'Planning a new roof? Get a written price first.', sub: 'A roofer looks at your roof first, then you get a written scope and price for the whole job before any work, from a licensed, bonded and insured contractor.', service: 'Roof replacement', tag: 'replacement' },
-      { match: /lift|relay|re-?lay|underlay/, heading: 'Keep your tiles. Replace what’s underneath.', sub: 'A tile lift & relay keeps your sound roof tiles and replaces the worn underlayment below. A roofer looks first and you get a written price before any work.', service: 'Tile lift & relay', tag: 'tile-relay' },
-      { match: /tile|clay|spanish/, heading: 'Tile roof problems? Talk to a roofer first.', sub: 'A roofer inspects your tile roof with drone footage, shows you photos of cracked tiles and worn underlayment, and gives you a written scope and price.', service: 'Roof repair', tag: 'tile' },
-      { match: /flat|torch|membrane|tpo|low.?slope/, heading: 'Flat roof trouble? Get a roofer’s honest look.', sub: 'A roofer checks the drainage, seams and flashing, shows you photos of what we find and gives you a written scope and price before any work.', service: 'Flat roofing', tag: 'flat' },
-      { match: /shingle|asphalt/, heading: 'Shingle roof repair and replacement, done right.', sub: 'A roofer inspects your shingles, flashing and vents with drone footage, then you get a written scope and price before any work.', service: 'Shingle roofing', tag: 'shingle' },
-      { match: /inspect|check|evaluat|estimate|quote/, heading: 'Book your free roof evaluation.', sub: 'A licensed roofer inspects your roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.', service: 'Roof inspection / roof check', tag: 'inspection' },
+      { match: /leak|repair|fix|damage|storm|wind|emergency|drip/, heading: 'Roof leak? Get it found and fixed at the source.', sub: 'A roofer traces where the water is really getting in, shows you photos of the problem and gives you a written scope and price before any repair.', service: 'Roof repair', tag: 'repair', offer: 'Roof Leak? *Free* Repair Estimate' },
+      { match: /replac|new.?roof|re.?roof|install|tear.?off/, heading: 'Planning a new roof? Get a written price first.', sub: 'A roofer looks at your roof first, then you get a written scope and price for the whole job before any work, from a licensed, bonded and insured contractor.', service: 'Roof replacement', tag: 'replacement', offer: '*Free* Roof Replacement Estimate' },
+      { match: /lift|relay|re-?lay|underlay/, heading: 'Keep your tiles. Replace what’s underneath.', sub: 'A tile lift & relay keeps your sound roof tiles and replaces the worn underlayment below. A roofer looks first and you get a written price before any work.', service: 'Tile lift & relay', tag: 'tile-relay', offer: '*Free* Tile Lift & Relay Estimate' },
+      { match: /tile|clay|spanish/, heading: 'Tile roof problems? Talk to a roofer first.', sub: 'A roofer inspects your tile roof with drone footage, shows you photos of cracked tiles and worn underlayment, and gives you a written scope and price.', service: 'Roof repair', tag: 'tile', offer: '*Free* Tile Roof Estimate' },
+      { match: /flat|torch|membrane|tpo|low.?slope/, heading: 'Flat roof trouble? Get a roofer’s honest look.', sub: 'A roofer checks the drainage, seams and flashing, shows you photos of what we find and gives you a written scope and price before any work.', service: 'Flat roofing', tag: 'flat', offer: '*Free* Flat Roof Estimate' },
+      { match: /shingle|asphalt/, heading: 'Shingle roof repair and replacement, done right.', sub: 'A roofer inspects your shingles, flashing and vents with drone footage, then you get a written scope and price before any work.', service: 'Shingle roofing', tag: 'shingle', offer: '*Free* Shingle Roof Estimate' },
+      // The optional $199 Roof Check (data/offers.js, data/faqs.js): a tune-up visit that seals the vents, pipes and flashings, credited toward the job
+      // if you go ahead, paid after the visit with no deposit. Never called an inspection. Only for tune-up / sealing / maintenance ads.
+      { match: /tune|seal|maint|199/, offer: 'The *$199* Roof Check', heading: 'A roof tune-up before the rain.', sub: 'One visit where a roofer seals the vents, pipes and flashings. Pay after the visit, no deposit, and the $199 is credited toward the job if you go ahead with a repair or replacement.', service: 'Roof maintenance plan', tag: 'roof-check', form: { title: 'Book your $199 Roof Check', button: 'Book My Roof Check', fine: 'No deposit: you pay after the visit. Prefer the free evaluation? Just tell the roofer.' } },
+      { match: /inspect|check|evaluat|estimate|quote/, heading: 'Book your free roof evaluation.', sub: 'A licensed roofer inspects your roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.', service: 'Roof inspection / roof check', tag: 'inspection', offer: '*Free* Drone Roof Evaluation' },
     ],
     points: ['Free roofer-led drone evaluation', 'Written price before any work', '10-year workmanship warranty (call for details)', license],
     proof: [reviews, 'Licensed, bonded & insured', 'Family-owned, local crews'],
-    form: { title: 'Book your free roof evaluation', text: 'Leave your details and a roofer will call you to schedule it.', button: 'Book My Free Evaluation', fine: 'Free and no obligation. A roofer calls you to schedule.' },
+    form: { title: 'Get your free roof estimate', text: 'Leave your details and a roofer will call you to schedule it.', button: 'Get My Free Estimate', fine: 'Free and no obligation. A roofer calls you to schedule.' },
     // "What we do": plain cards, no links (nothing on the page leads away from the form); wording from the service pages and home cards
     services: [
       { title: 'Roof repair', text: 'Leaks traced to the source and repaired, with clear photos and a written scope.' },
@@ -71,15 +92,26 @@ export const LANDING_PAGES = {
     image: '/images/recent-work-commercial-flat-roof-drone-view.webp',
     imageAlt: 'Drone view from above of a finished white flat roof on a warehouse',
     eyebrow: 'For property managers, owners & HOA boards',
+    offer: 'Commercial Roof Survey & *Written Price*',
     heading: 'Commercial roofing that keeps your building running.',
     sub: 'A roofer surveys your roof, documents it with photos and gives you a written scope and price, with the work planned around your tenants and operations.',
     service: 'Commercial or HOA roofing',
+    stepper: {
+      needs: [
+        { label: 'Leak or repair', service: 'Commercial or HOA roofing', tags: ['repair'] },
+        { label: 'Roof replacement', service: 'Commercial or HOA roofing', tags: ['replacement'] },
+        { label: 'Flat / TPO roof', service: 'Commercial or HOA roofing', tags: ['flat'] },
+        { label: 'Roof survey or maintenance', service: 'Commercial or HOA roofing', tags: ['survey', 'hoa'] },
+      ],
+      second: 'property',
+    },
+    quote: { name: 'Stella Ink LA', text: 'He kept us updated, answered all our questions, and made sure everything went smoothly.' },
     variants: [
-      { match: /leak|repair|fix|damage|storm|emergency/, heading: 'Commercial roof leak? Find it and fix it at the source.', sub: 'A roofer traces the leak, documents it with photos and gives you a written scope and price, so your property manager or building engineer knows exactly what’s being fixed.', tag: 'repair' },
-      { match: /replac|re.?roof|new.?roof|install|tear.?off/, heading: 'Commercial roof replacement, planned around your building.', sub: 'A roofer-led roof survey, a written scope and price, permits pulled and the work scheduled around your tenants and operations.', tag: 'replacement' },
-      { match: /tpo|single.?ply|membrane|flat|torch|built.?up/, heading: 'Flat and TPO roofing for commercial buildings.', sub: 'A roofer surveys the membrane, seams, drains and flashing, documents it with photos and gives you a written scope and price.', tag: 'flat' },
-      { match: /hoa|multi.?family|apartment|condo|property.?manag|association/, heading: 'Roofing for HOAs and multi-family buildings.', sub: 'Roof inspections, clear written scopes and planning support for community boards, with photo-documented reports boards and managers can review.', tag: 'hoa' },
-      { match: /maint|inspect|survey|check/, heading: 'Know the condition of your commercial roof.', sub: 'A roofer-led roof survey with photos and a written scope, so you can plan repairs and budgets with the facts in front of you.', tag: 'survey' },
+      { match: /leak|repair|fix|damage|storm|emergency/, heading: 'Commercial roof leak? Find it and fix it at the source.', sub: 'A roofer traces the leak, documents it with photos and gives you a written scope and price, so your property manager or building engineer knows exactly what’s being fixed.', tag: 'repair', offer: 'Commercial Leak? *Written Repair Price*' },
+      { match: /replac|re.?roof|new.?roof|install|tear.?off/, heading: 'Commercial roof replacement, planned around your building.', sub: 'A roofer-led roof survey, a written scope and price, permits pulled and the work scheduled around your tenants and operations.', tag: 'replacement', offer: 'Commercial Re-Roof, *Priced in Writing*' },
+      { match: /tpo|single.?ply|membrane|flat|torch|built.?up/, heading: 'Flat and TPO roofing for commercial buildings.', sub: 'A roofer surveys the membrane, seams, drains and flashing, documents it with photos and gives you a written scope and price.', tag: 'flat', offer: 'Flat & TPO Roofs, *Priced in Writing*' },
+      { match: /hoa|multi.?family|apartment|condo|property.?manag|association/, heading: 'Roofing for HOAs and multi-family buildings.', sub: 'Roof inspections, clear written scopes and planning support for community boards, with photo-documented reports boards and managers can review.', tag: 'hoa', offer: 'HOA Roofing, *Written Scope & Price*' },
+      { match: /maint|inspect|survey|check/, heading: 'Know the condition of your commercial roof.', sub: 'A roofer-led roof survey with photos and a written scope, so you can plan repairs and budgets with the facts in front of you.', tag: 'survey', offer: 'Commercial *Roof Survey*' },
     ],
     points: ['Roofer-led roof survey', 'Written scope and price before any work', 'Permits pulled', license],
     proof: [reviews, 'Licensed, bonded & insured', '12 crews, 4 offices'],
@@ -115,14 +147,25 @@ export const LANDING_PAGES = {
     image: '/images/emergency-roof-repair-hero.webp',
     imageAlt: 'A roofer reviewing storm damage with homeowners beside a blue roof tarp',
     eyebrow: 'Emergency roof repair · Los Angeles & Orange County',
+    offer: 'Emergency Roof Repair & *Tarping*',
     heading: 'Roof leaking? Call now. We tarp it and fix it.',
     sub: 'A roofer assesses and photographs the damage and puts a tarp in place when it’s needed to stop more water getting in. Then the permanent repair, priced in writing first.',
     service: 'Roof repair',
+    stepper: {
+      needs: [
+        { label: 'Active roof leak', service: 'Roof repair', tags: ['leak'] },
+        { label: 'Storm or wind damage', service: 'Roof repair', tags: ['storm'] },
+        { label: 'I need a roof tarp', service: 'Roof repair', tags: ['tarp'] },
+        { label: 'Photos for insurance', service: 'Roof repair', tags: ['insurance'] },
+      ],
+      second: 'urgency',
+    },
+    quote: { name: 'Cynthia Pina', text: 'He was available immediately to inspect the roof…' },
     variants: [
-      { match: /tarp|cover|temporar/, heading: 'Emergency roof tarping, then a proper repair.', sub: 'When the permanent repair has to wait, we cover the damaged area with a tarp to limit further water damage. Then a roofer gives you a written scope and price for the real fix.', tag: 'tarp' },
-      { match: /storm|wind|hail|tree|branch|santa ana/, heading: 'Storm damage to your roof? Call now.', sub: 'A roofer inspects the damaged area and the roof around it, photographs everything, adds a tarp when it’s needed and gives you a written price for the permanent repair.', tag: 'storm' },
-      { match: /leak|drip|water|ceiling/, heading: 'Water coming through the ceiling? Call now.', sub: 'Move belongings away from the leak and call us. A roofer traces where the water is getting in, tarps it when needed and gives you a written price for the repair.', tag: 'leak' },
-      { match: /insur|claim|adjuster/, heading: 'Storm damage and an insurance claim? Start with photos.', sub: 'A roofer documents the damage with photos and a written scope and price you can share with your insurance company, and tarps the roof when it’s needed.', tag: 'insurance' },
+      { match: /tarp|cover|temporar/, heading: 'Emergency roof tarping, then a proper repair.', sub: 'When the permanent repair has to wait, we cover the damaged area with a tarp to limit further water damage. Then a roofer gives you a written scope and price for the real fix.', tag: 'tarp', offer: 'Emergency Roof *Tarping*' },
+      { match: /storm|wind|hail|tree|branch|santa ana/, heading: 'Storm damage to your roof? Call now.', sub: 'A roofer inspects the damaged area and the roof around it, photographs everything, adds a tarp when it’s needed and gives you a written price for the permanent repair.', tag: 'storm', offer: 'Storm-Damaged Roof? *Call Now*' },
+      { match: /leak|drip|water|ceiling/, heading: 'Water coming through the ceiling? Call now.', sub: 'Move belongings away from the leak and call us. A roofer traces where the water is getting in, tarps it when needed and gives you a written price for the repair.', tag: 'leak', offer: 'Roof Leaking? *Call Now*' },
+      { match: /insur|claim|adjuster/, heading: 'Storm damage and an insurance claim? Start with photos.', sub: 'A roofer documents the damage with photos and a written scope and price you can share with your insurance company, and tarps the roof when it’s needed.', tag: 'insurance', offer: 'Storm Damage? *Insurance-Ready Photos*' },
     ],
     points: ['Emergency calls after hours & weekends', 'Tarps when needed to stop more damage', 'Photos you can share with your insurance', license],
     proof: [reviews, 'Licensed, bonded & insured', 'Family-owned, local crews'],
@@ -157,12 +200,23 @@ export const LANDING_PAGES = {
     // response time: only what the site already says (the forecast, the free evaluation, a roofer who calls to schedule).
     alert: true, // a pulsing dot in front of the eyebrow
     eyebrow: 'Storm alert: El Niño rain is on the way',
+    offer: '*Free* El Niño Roof Evaluation',
     heading: 'El Niño storms are coming. Is your roof ready?',
     sub: 'Forecasters expect a very strong El Niño this winter, and the first big storm tests every weak spot on your roof at once. Book your free roofer-led evaluation now and find them before the rain does.',
     service: 'Roof inspection / roof check',
+    stepper: {
+      needs: [
+        { label: 'Free roof evaluation', service: 'Roof inspection / roof check' },
+        { label: 'Fix a leak or weak spot', service: 'Roof repair' },
+        { label: 'Replace an old roof', service: 'Roof replacement' },
+        { label: 'Not sure yet', service: 'Not sure yet' },
+      ],
+      second: 'roof',
+    },
+    quote: { name: 'Samuel Mcilwee', text: 'The crew showed up on time, explained everything clearly, and the quality of the work was outstanding.' },
     variants: [
-      { match: /leak|repair|fix|damage|storm/, heading: 'Fix the weak spots before the storms find them.', sub: 'The first big El Niño storm tests every weak spot at once. Book now and a roofer finds where water could get in, shows you photos and gives you a written scope and price for any repair.', service: 'Roof repair', tag: 'repair' },
-      { match: /replac|new.?roof|re.?roof/, heading: 'Will your old roof make it through El Niño?', sub: 'Don’t find out in the first big storm. Book now and a roofer looks at your whole roof with drone footage and tells you plainly whether it needs repair, maintenance or replacement, with a written price.', service: 'Roof replacement', tag: 'replacement' },
+      { match: /leak|repair|fix|damage|storm/, heading: 'Fix the weak spots before the storms find them.', sub: 'The first big El Niño storm tests every weak spot at once. Book now and a roofer finds where water could get in, shows you photos and gives you a written scope and price for any repair.', service: 'Roof repair', tag: 'repair', offer: 'Fix the Weak Spots: *Free* Roof Evaluation' },
+      { match: /replac|new.?roof|re.?roof/, heading: 'Will your old roof make it through El Niño?', sub: 'Don’t find out in the first big storm. Book now and a roofer looks at your whole roof with drone footage and tells you plainly whether it needs repair, maintenance or replacement, with a written price.', service: 'Roof replacement', tag: 'replacement', offer: 'Will Your Roof Make It? *Free* Evaluation' },
     ],
     points: ['Free roofer-led drone evaluation, booked now', 'Weak spots found before the first big storm', 'Written scope and price before any work', license],
     proof: [reviews, 'Licensed, bonded & insured', 'Family-owned, local crews'],
@@ -180,12 +234,12 @@ export const LANDING_PAGES = {
 
 // The variant for the ad that sent the visitor (or the page's default): { heading, sub, service, tag }
 export function pickVariant(page, params = {}) {
-  const base = { heading: page.heading, sub: page.sub, service: page.service, tag: 'default' };
+  const base = { offer: page.offer, heading: page.heading, sub: page.sub, service: page.service, tag: 'default', form: {} };
   for (const key of ['utm_term', 'utm_content', 'utm_campaign']) {
     const value = String(Array.isArray(params[key]) ? params[key][0] : params[key] || '').toLowerCase().replace(/[+_]/g, ' ');
     if (!value) continue;
     const hit = page.variants.find((v) => v.match.test(value));
-    if (hit) return { ...base, ...hit, service: hit.service || page.service };
+    if (hit) return { ...base, ...hit, service: hit.service || page.service, form: hit.form || {} };
   }
   return base;
 }
