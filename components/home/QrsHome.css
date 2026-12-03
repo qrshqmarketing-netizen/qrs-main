@@ -1495,3 +1495,19 @@ main.qh.abr{--abr-inset:0px !important}
 :is(main.qh,main .qh-scope) .qh-areas svg{flex:none;margin-top:2px;color:var(--qh-sun)}
 :is(main.qh,main .qh-scope) .qh-areas a{color:#fff;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--qh-sun) 70%,transparent);text-underline-offset:3px}
 @media (hover:hover){:is(main.qh,main .qh-scope) .qh-areas a:hover{color:var(--qh-sun)}}
+
+/* Hero colors (owner, December 3 2026). (1) The video/photo hero's overlay is black, not the primary blue. (2) The blue heroes get a burst of
+   lighter blue, offset to the right: a bright core plus a wide halo over the primary blue gradient, one tuning for each theme. */
+:is(main.qh,main .qh-scope) .qh-hero.qh-hero-media,:is(main.qh,main .qh-scope) .qh-hero-bg{background:#000}
+:is(main.qh,main .qh-scope) .qh-hero-media:before{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.72) 100%)}
+@media (min-width:901px){
+  :is(main.qh,main .qh-scope) .qh-hero-media:before{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.25) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,transparent 75%,rgba(0,0,0,.45) 100%)}
+}
+:is(main.qh,main .qh-scope) .qh-hero:not(.qh-hero-media){background:
+  radial-gradient(circle at 80% 42%,rgba(150,205,255,.55) 0%,rgba(96,170,245,.32) 14%,rgba(60,135,225,0) 34%),
+  radial-gradient(ellipse 70% 85% at 82% 44%,rgba(70,145,235,.6) 0%,rgba(40,110,205,.3) 40%,rgba(29,95,174,0) 72%),
+  linear-gradient(115deg,#03224a 0%,#063068 40%,#0b4a92 75%,#1d5fae 100%)}
+:root[data-theme="dark"] :is(main.qh,main .qh-scope) .qh-hero:not(.qh-hero-media){background:
+  radial-gradient(circle at 80% 42%,rgba(110,175,250,.38) 0%,rgba(70,140,230,.2) 14%,rgba(45,110,210,0) 34%),
+  radial-gradient(ellipse 70% 85% at 82% 44%,rgba(45,115,215,.45) 0%,rgba(29,95,174,.2) 40%,rgba(29,95,174,0) 72%),
+  linear-gradient(115deg,#010d1c 0%,#021730 40%,#042a52 75%,#0a3a6e 100%)}
