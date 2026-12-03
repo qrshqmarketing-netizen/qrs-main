@@ -123,8 +123,9 @@ export default function LandingPage({ page, variant }) {
                 <li key={p}>{p}</li>
               ))}
             </ul>
-            <a className={'btn lp-call-btn ' + (page.callFirst ? 'btn-plum' : 'lp-call-line')} href={TEL}>
-              <PhoneIcon /> {page.callFirst ? `Call now: ${PHONE}` : `Or call ${PHONE}`}
+            {/* Solid, in the secondary (plum) color on every page (owner, December 3 2026) */}
+            <a className="btn btn-plum lp-call-btn" href={TEL}>
+              <PhoneIcon /> {page.callFirst ? `Call now: ${PHONE}` : `Call ${PHONE}`}
             </a>
             {page.quote && (
               <figure className="lp-quote">

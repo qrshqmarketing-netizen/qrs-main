@@ -5,7 +5,6 @@ import './globals.css';
 import './dark-theme.css'; // dark theme colors, toggled from the header and saved in local storage
 import '@/components/studio/StudioSite.css'; // the studio look for every page (STUDIO_THEME in data/promo.js)
 
-import Script from 'next/script';
 import { Big_Shoulders, EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
@@ -33,6 +32,7 @@ import { PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
 import { BUSINESS, CLARITY_ID, GA_ID, GOOGLE_ADS_ID, HOME_DESCRIPTION, SITE_URL, SITE_VERIFICATION } from '@/data/site';
 import { ALLOW_INDEXING, LOAD_TRACKING, openGraphBase, twitterBase } from '@/lib/seo';
 import ThemeScript from '@/components/ui/ThemeScript';
+import HeadScript from '@/components/ui/HeadScript';
 import HtmlLang from '@/components/ui/HtmlLang';
 import { callrailSwapScript } from '@/lib/callrail';
 
@@ -101,6 +101,39 @@ export const viewport = {
 export default async function RootLayout({ children }) {
   // CallRail's number-swap script (lib/callrail.js), production only; null without a key or company
   const callrailSwap = LOAD_TRACKING ? await callrailSwapScript() : null;
+  // Google Analytics and the Google Ads tag (one gtag.js), Clarity and CallRail's number swapping (with Analytics), each only if the visitor's cookie
+  // choice allows it (lib/consent.js; the key, the old "Got it" key and the Global Privacy Control default must match it). Not id="clarity": an
+  // element's id becomes window.clarity, which stops Clarity from starting. Ad storage and ad user data follow the Analytics choice (owner,
+  // November 30 2026); ad personalization stays denied (no remarketing).
+  // In <head>, before any of the page's code (December 3 2026): it used to be a next/script "afterInteractive", which runs after the page's own
+  // effects, so events like the thank-you page's lead conversion were queued ahead of the consent default and the gtag('config') commands, and
+  // Google drops an event that comes before its destination's config. Google Ads recorded no conversions ("Conversion tracking setup is
+  // incomplete"). Now the setup commands are always first in window.dataLayer; only the gtag.js file itself still loads later.
+  const trackingCode = LOAD_TRACKING
+    ? `(function(){
+  var c=null;
+  var gpc=navigator.globalPrivacyControl===true;
+  try{c=JSON.parse(localStorage.getItem('qrs-consent'));if(!c&&!gpc&&localStorage.getItem('cookieNoticeOk'))c={analytics:true,clarity:true};}catch(e){}
+  function ok(k){return c?c[k]!==false:!gpc;}
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  gtag('consent','default',{analytics_storage:ok('analytics')?'granted':'denied',ad_storage:ok('analytics')?'granted':'denied',ad_user_data:ok('analytics')?'granted':'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config','${GA_ID}');
+  gtag('config','${GOOGLE_ADS_ID}');
+  var done={};
+  window.__qrsLoadTracking=function(){
+    try{c=JSON.parse(localStorage.getItem('qrs-consent'))||c;}catch(e){}
+    if(ok('analytics')&&!done.ga){done.ga=1;var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(g);}
+    if(${JSON.stringify(Boolean(callrailSwap))}&&ok('analytics')&&!done.cr){done.cr=1;var s=document.createElement('script');s.async=1;s.src=${JSON.stringify(callrailSwap || '')};document.head.appendChild(s);}
+    if(ok('clarity')&&!done.cl){done.cl=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");}
+  };
+  /* The scripts wait for the visitor's first scroll, tap, click or key, or 4 seconds after the page has loaded, whichever comes first (November 5 2026, for speed:
+     Google Analytics, the Google Ads tag and Clarity used to start right after load, while the page was still getting ready on a phone). Events queued before then are sent when gtag.js arrives. The idle wait has a 2 s cap (November 19 2026): without one, a page that never goes idle (constant animation) never loaded the tags. */
+  function later(){var go=function(){['scroll','pointerdown','keydown','touchstart'].forEach(function(e){removeEventListener(e,go,true)});clearTimeout(t);(window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:2000})}:setTimeout)(window.__qrsLoadTracking);},t=setTimeout(go,4000);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,go,{capture:true,passive:true,once:true})});}
+  if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
+})();`
+    : '';
   return (
     <html lang="en" className={bodyFont.variable + ' ' + uiFont.variable + ' ' + bigShoulders.variable + ' ' + headingFont.variable + ' ' + brandFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -108,6 +141,7 @@ export default async function RootLayout({ children }) {
         {process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN && <meta httpEquiv="origin-trial" content={process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN} />}
         {/* Restore the selected theme before the page paints; ?theme=dark remains available as a preview fallback (components/ui/ThemeScript.jsx). */}
         <ThemeScript />
+        {trackingCode && <HeadScript code={trackingCode} />}
       </head>
       {/* Pages show up at once: no heading fade-ups unless PAGE_ENTRANCES is on; the subtle scroll reveals are SCROLL_REVEALS (globals.css) */}
       <body className={[PAGE_ENTRANCES ? '' : 'no-entrance', STUDIO_THEME ? 'studio-site' : ''].filter(Boolean).join(' ') || undefined}>
@@ -139,38 +173,6 @@ export default async function RootLayout({ children }) {
           <WebMcpTools />
           <ScrollDraw />
           <ScrollScenes />
-          {LOAD_TRACKING && (
-            /* Google Analytics and the Google Ads tag (one gtag.js), Clarity and CallRail's number swapping (with Analytics), each only if the visitor's cookie choice allows it (lib/consent.js; the key, the old "Got it" key and
-               the Global Privacy Control default must match it). Google's consent mode starts from that choice; the scripts load after the page
-               has loaded, like the lazyOnload they replace. Not id="clarity": an element's id becomes window.clarity, which stops Clarity from starting. */
-            /* Ad storage and ad user data follow the Analytics choice (owner, November 30 2026: Google Ads showed "Conversion tracking setup is incomplete"
-               while they were always denied, because Ads couldn't tie a request to the ad click); ad personalization stays denied (no remarketing). */
-            <Script id="qrs-tracking" strategy="afterInteractive">
-              {`(function(){
-  var c=null;
-  var gpc=navigator.globalPrivacyControl===true;
-  try{c=JSON.parse(localStorage.getItem('qrs-consent'));if(!c&&!gpc&&localStorage.getItem('cookieNoticeOk'))c={analytics:true,clarity:true};}catch(e){}
-  function ok(k){return c?c[k]!==false:!gpc;}
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){dataLayer.push(arguments);};
-  gtag('consent','default',{analytics_storage:ok('analytics')?'granted':'denied',ad_storage:ok('analytics')?'granted':'denied',ad_user_data:ok('analytics')?'granted':'denied',ad_personalization:'denied'});
-  gtag('js',new Date());
-  gtag('config','${GA_ID}');
-  gtag('config','${GOOGLE_ADS_ID}');
-  var done={};
-  window.__qrsLoadTracking=function(){
-    try{c=JSON.parse(localStorage.getItem('qrs-consent'))||c;}catch(e){}
-    if(ok('analytics')&&!done.ga){done.ga=1;var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(g);}
-    if(${JSON.stringify(Boolean(callrailSwap))}&&ok('analytics')&&!done.cr){done.cr=1;var s=document.createElement('script');s.async=1;s.src=${JSON.stringify(callrailSwap || '')};document.head.appendChild(s);}
-    if(ok('clarity')&&!done.cl){done.cl=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");}
-  };
-  /* The scripts wait for the visitor's first scroll, tap, click or key, or 4 seconds after the page has loaded, whichever comes first (November 5 2026, for speed:
-     Google Analytics, the Google Ads tag and Clarity used to start right after load, while the page was still getting ready on a phone). Events queued before then are sent when gtag.js arrives. The idle wait has a 2 s cap (November 19 2026): without one, a page that never goes idle (constant animation) never loaded the tags. */
-  function later(){var go=function(){['scroll','pointerdown','keydown','touchstart'].forEach(function(e){removeEventListener(e,go,true)});clearTimeout(t);(window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:2000})}:setTimeout)(window.__qrsLoadTracking);},t=setTimeout(go,4000);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,go,{capture:true,passive:true,once:true})});}
-  if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
-})();`}
-            </Script>
-          )}
         </SiteChrome>
       </body>
     </html>

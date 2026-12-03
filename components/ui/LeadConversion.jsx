@@ -11,6 +11,9 @@ export default function LeadConversion() {
     if (lead) {
       window.__qrsLead = true; // read by ChatGptPixel: this visit follows a delivered form
       trackLead(lead.source, lead.extra);
+      // Load the tags now instead of waiting for a scroll or 4 seconds: a visitor who closes the tab right away would otherwise take the
+      // conversion with them (the loader still checks the cookie choice)
+      window.__qrsLoadTracking?.();
     }
   }, []);
   return null;

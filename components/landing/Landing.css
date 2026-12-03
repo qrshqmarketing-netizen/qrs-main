@@ -308,3 +308,16 @@ body .lp .lp-hero h1 em{font-style:normal;color:var(--gold-2)}
 @keyframes lpAvIn{from{opacity:.4}to{opacity:1}}
 @media (max-width:900px){.lp-avatars > :is(a,span){width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){.lp-avatars.is-live{animation:none}}
+
+/* Hero call button solid in the secondary color, and on phones the line under the headline and the button come before the form (owner,
+   December 3 2026): eyebrow, offer, line, text, proof, call button, form, check points, review quote. Desktop keeps the copy column's order. */
+body .lp .lp-hero .lp-call-btn{justify-content:center;border:0;background:var(--plum);color:#fff;box-shadow:0 12px 28px -14px rgba(0,0,0,.6)}
+@media (hover:hover){body .lp .lp-hero .lp-call-btn:hover{background:color-mix(in srgb,var(--plum) 84%,#fff);color:#fff}}
+@media (max-width:900px){
+  .lp-sub{display:block;order:4;font-size:15.5px;line-height:1.55}
+  .lp-social{order:5}
+  .lp-call-btn{order:6;justify-self:stretch;width:100%}
+  .lp-hero-form{order:7}
+  .lp-points{order:8}
+  .lp-quote{order:9}
+}
