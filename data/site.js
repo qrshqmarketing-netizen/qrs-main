@@ -143,6 +143,11 @@ export const GA_ID = 'G-CJSKXDJCBF';
 // Google Ads tag (owner, October 26 2026): configured on the same gtag.js as GA_ID (app/layout.js), under the same Analytics consent and only on
 // the live site. Google's consent mode keeps ad_storage denied, so Ads measures without ad cookies (cookieless pings and modelled conversions).
 export const GOOGLE_ADS_ID = 'AW-778824076';
+// The "QRS - W Hollywood" Google Ads account's own tag (December 3 2026: its conversion setup showed AW-18556829836, not the ID above, so that
+// account never received anything from the site's tag). Both are configured; leads are reported to it directly (GOOGLE_ADS_LEAD, lib/tracking.js)
+// as the "Lead form (website, direct)" conversion (Primary, Submit lead forms goal), with no GA4 import in between.
+export const GOOGLE_ADS_ACCOUNT_ID = 'AW-18556829836';
+export const GOOGLE_ADS_LEAD = 'AW-18556829836/uSFZCIDb38QdEIyBy5BF';
 
 // Home page title and description (search results + link previews). Worded after the searches that bring people to the home page in
 // Search Console ("roofing contractor in Los Angeles") and after how Royal Roofing, the competitor that ranks #1 for "roofing company orange county",

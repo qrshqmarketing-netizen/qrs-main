@@ -29,7 +29,7 @@ import StudioMotion from '@/components/studio/StudioMotion';
 import HelpfulTitles from '@/components/ui/HelpfulTitles';
 import { INSTANT_QUOTE_ENABLED } from '@/data/instantQuote';
 import { PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
-import { BUSINESS, CLARITY_ID, GA_ID, GOOGLE_ADS_ID, HOME_DESCRIPTION, SITE_URL, SITE_VERIFICATION } from '@/data/site';
+import { BUSINESS, CLARITY_ID, GA_ID, GOOGLE_ADS_ACCOUNT_ID, GOOGLE_ADS_ID, HOME_DESCRIPTION, SITE_URL, SITE_VERIFICATION } from '@/data/site';
 import { ALLOW_INDEXING, LOAD_TRACKING, openGraphBase, twitterBase } from '@/lib/seo';
 import ThemeScript from '@/components/ui/ThemeScript';
 import HeadScript from '@/components/ui/HeadScript';
@@ -121,6 +121,7 @@ export default async function RootLayout({ children }) {
   gtag('js',new Date());
   gtag('config','${GA_ID}');
   gtag('config','${GOOGLE_ADS_ID}');
+  gtag('config','${GOOGLE_ADS_ACCOUNT_ID}');
   var done={};
   window.__qrsLoadTracking=function(){
     try{c=JSON.parse(localStorage.getItem('qrs-consent'))||c;}catch(e){}
