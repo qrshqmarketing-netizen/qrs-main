@@ -469,14 +469,82 @@ Object.assign(LANDING_PAGES, {
   }),
 });
 
-// The variant for the ad that sent the visitor (or the page's default): { heading, sub, service, tag }
+// The hero headline as the outcome the visitor wants (owner, December 3 2026: "dreamy outcomes", punchy for PPC): the H1, with the offer
+// (FREE ROOF ESTIMATE...) as a pill above it. One word between *stars* is highlighted in gold with a hand-drawn underline. By page, then by the
+// variant's tag; county pages fall back to the residential lines for their variants. Rules as the hero outcome lines (AGENTS.md): the end state
+// in plain words, short, never a guarantee, a number, a price or a response time, nothing the page doesn't back up.
+const DREAMS = {
+  residential: {
+    default: 'Rain outside. *Dry* inside.',
+    repair: 'Hear the rain. Stay *dry*.',
+    replacement: 'A new roof, and *no* surprises.',
+    'tile-relay': 'Keep the tiles you love. *Renew* what’s under them.',
+    tile: 'A tile roof that *looks* right and stays dry.',
+    flat: 'A flat roof that finally *drains*.',
+    shingle: 'Fresh shingles. A roof you can *trust*.',
+    'roof-check': 'Ready for the rain *before* it starts.',
+    inspection: 'Know your roof. *Sleep* easy.',
+  },
+  commercial: {
+    default: 'Keep your building *open*, rain or shine.',
+    repair: 'Tenants stay *dry*. Business stays open.',
+    replacement: 'A new roof while your doors stay *open*.',
+    flat: 'A flat roof that *drains*, season after season.',
+    hoa: 'A roof plan your board can *approve*.',
+    survey: 'Plan the roof budget with *facts*.',
+  },
+  emergency: {
+    default: 'From dripping ceiling to *dry* home.',
+    tarp: 'Covered first. Then *fixed* right.',
+    storm: 'The storm passes. The *damage* gets fixed.',
+    leak: 'From dripping ceiling to *dry* home.',
+    insurance: 'A claim backed by *clear* photos.',
+  },
+  'el-nino': {
+    default: 'Let El Niño *pour*. Your roof is ready.',
+    repair: 'Weak spots fixed *before* the storms.',
+    replacement: 'Ride out El Niño under a *sound* roof.',
+  },
+  'tile-roofing': {
+    default: 'Keep the tiles you love. *Renew* what’s under them.',
+    'tile-relay': 'Keep the tiles you love. *Renew* what’s under them.',
+    repair: 'Broken tiles, *matched* and dry again.',
+    replacement: 'A new tile roof, *built* from the deck up.',
+    inspection: 'Know what’s under your *tiles*.',
+  },
+  'flat-roofing': {
+    default: 'A flat roof that finally *drains*.',
+    repair: 'Leak found at the source. *Dry* again.',
+    torch: 'One fused surface, *sealed* at every edge.',
+    cool: 'A *cooler* roof under the summer sun.',
+    replacement: 'A new flat roof, sloped to *drain*.',
+  },
+  'hoa-apartment-roofing': {
+    default: 'A roof plan your board can *approve*.',
+    repair: 'Residents *dry*. Board relieved.',
+    reserve: 'Roof budgets with *no* surprises.',
+    apartment: 'Tenants stay *happy*. Roofs stay dry.',
+    replacement: 'Matching roofs, one building at a *time*.',
+    hoa: 'A roof plan your board can *approve*.',
+  },
+};
+const COUNTY_DREAMS = {
+  'los-angeles': 'Rain over LA. *Dry* inside.',
+  'orange-county': 'Coast to canyon, a roof that stays *dry*.',
+  riverside: 'Inland heat, *outlasted* by your roof.',
+  'san-bernardino': 'Sun and wind? Your roof *holds*.',
+};
+const dreamFor = (page, tag) =>
+  DREAMS[page.name]?.[tag] || (COUNTY_DREAMS[page.name] && (tag === 'default' ? COUNTY_DREAMS[page.name] : DREAMS.residential[tag])) || DREAMS[page.name]?.default || COUNTY_DREAMS[page.name] || DREAMS.residential.default;
+
+// The variant for the ad that sent the visitor (or the page's default): { dream, offer, heading, sub, service, tag }
 export function pickVariant(page, params = {}) {
-  const base = { offer: page.offer, heading: page.heading, sub: page.sub, service: page.service, tag: 'default', form: {} };
+  const base = { dream: dreamFor(page, 'default'), offer: page.offer, heading: page.heading, sub: page.sub, service: page.service, tag: 'default', form: {} };
   for (const key of ['utm_term', 'utm_content', 'utm_campaign']) {
     const value = String(Array.isArray(params[key]) ? params[key][0] : params[key] || '').toLowerCase().replace(/[+_]/g, ' ');
     if (!value) continue;
     const hit = page.variants.find((v) => v.match.test(value));
-    if (hit) return { ...base, ...hit, service: hit.service || page.service, form: hit.form || {} };
+    if (hit) return { ...base, ...hit, dream: dreamFor(page, hit.tag), service: hit.service || page.service, form: hit.form || {} };
   }
   return base;
 }

@@ -5,6 +5,7 @@ import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
+import HandUnderline from '@/components/ui/HandUnderline';
 import { GoogleLogo, PhoneIcon } from '@/components/ui/icons';
 import PromoRain from '@/components/widgets/PromoRain';
 import { FAQS } from '@/data/faqs';
@@ -37,6 +38,32 @@ function Offer({ text }) {
     .split(/(\*[^*]+\*)/)
     .filter(Boolean)
     .map((part, i) => (part.startsWith('*') ? <em key={i}>{part.slice(1, -1)}</em> : part));
+}
+
+// "Rain outside. *Dry* inside.": the word between stars in gold with a hand-drawn underline that draws itself after load
+function Dream({ text }) {
+  const parts = String(text).split(/(\*[^*]+\*)/).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!part.startsWith('*')) {
+      out.push(part);
+      continue;
+    }
+    // Punctuation right after the highlighted word stays on its line ("OPEN," never leaves the comma behind)
+    const tail = /^[,.!?;:’']+/.exec(parts[i + 1] || '')?.[0] || '';
+    if (tail) parts[i + 1] = parts[i + 1].slice(tail.length);
+    out.push(
+      <span key={i} className="lp-hl-wrap">
+        <u className="lp-hl">
+          {part.slice(1, -1)}
+          <HandUnderline variant={1} animate />
+        </u>
+        {tail}
+      </span>
+    );
+  }
+  return out;
 }
 
 // Recent work as a bento gallery (December 3 2026): six project photos, never links (nothing leads away from the form). Projects that match the
@@ -102,9 +129,12 @@ export default function LandingPage({ page, variant }) {
         {page.storm && <PromoRain rich />}
         <div className="lp-hero-inner">
           <div className="lp-hero-copy">
-            <p className={'lp-eyebrow' + (page.alert ? ' lp-alert' : '')}>{page.eyebrow}</p>
-            <h1 id="lp-title">
+            {/* The offer as a pill above the headline (owner, December 3 2026); the H1 is the outcome the visitor wants (data/pages/landing.js DREAMS) */}
+            <p className={'lp-eyebrow lp-offer' + (page.alert ? ' lp-alert' : '')}>
               <Offer text={variant.offer} />
+            </p>
+            <h1 id="lp-title">
+              <Dream text={variant.dream} />
             </h1>
             <p className="lp-lead">{variant.heading}</p>
             <p className="lp-sub">{variant.sub}</p>
@@ -125,7 +155,10 @@ export default function LandingPage({ page, variant }) {
             </ul>
             {/* Solid, in the secondary (plum) color on every page (owner, December 3 2026) */}
             <a className="btn btn-plum lp-call-btn" href={TEL}>
-              <PhoneIcon /> {page.callFirst ? `Call now: ${PHONE}` : `Call ${PHONE}`}
+              <span>{page.callFirst ? `Call now: ${PHONE}` : `Call ${PHONE}`}</span>
+              <i className="lp-call-ico" aria-hidden="true">
+                <PhoneIcon />
+              </i>
             </a>
             {page.quote && (
               <figure className="lp-quote">
@@ -141,6 +174,7 @@ export default function LandingPage({ page, variant }) {
             <LandingStepper
               page={{ name: page.name, path: page.path, stepper: page.stepper, form: page.form }}
               variant={{ tag: variant.tag, service: variant.service, form: variant.form }}
+              free={/\bfree\b/i.test(variant.offer)}
             />
           </div>
         </div>
