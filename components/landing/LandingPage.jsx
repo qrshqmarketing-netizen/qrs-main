@@ -185,6 +185,9 @@ export default function LandingPage({ page, variant }) {
       <ProofBar strip />
       <TrustLogos />
 
+      {/* The Google reviews right under the Google, BBB and Yelp logos (owner, December 3 2026) */}
+      <ReviewMarquee heading={page.reviewsHeading} text={`${page.proof[0]} from the people we roof for.`} />
+
       {/* The manufacturer certification badges from the Credentials page (data/pages/credentials.js), under the Google, BBB and Yelp logos (the BBB
           seal is in that row, so it isn't repeated here) */}
       {CREDENTIALS_PUBLIC && badges.length > 0 && (
@@ -261,8 +264,6 @@ export default function LandingPage({ page, variant }) {
           </a>
         </div>
       </section>
-
-      <ReviewMarquee heading={page.reviewsHeading} text={`${page.proof[0]} from the people we roof for.`} />
 
       {faqs.length > 0 && <Faq id="lp-faq" heading="Questions, answered" sub="" faqs={faqs} cta={false} />}
 
