@@ -15,6 +15,7 @@ import { adminApi } from './api';
 const NAV = [
   { href: '/admin/', label: 'Dashboard', icon: 'dashboard', exact: true },
   { href: '/admin/leads/', label: 'Leads', icon: 'leads' },
+  { href: '/admin/analytics/', label: 'Analytics', icon: 'chart' },
   { href: '/admin/campaigns/', label: 'Campaigns', icon: 'mail' },
   { href: '/admin/subscribers/', label: 'Subscribers', icon: 'user' },
   { href: '/admin/articles/', label: 'Articles', icon: 'articles', also: ['/admin/posts/', '/admin/new/', '/admin/preview/'] },
