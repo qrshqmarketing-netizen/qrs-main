@@ -433,3 +433,9 @@ main.lp-el-nino .lp-hero{--hero-cinema:radial-gradient(ellipse 95% 85% at 55% 50
 main.lp-el-nino .lp-storm .lp-hero-photo{object-position:50% 78%;transform-origin:50% 78%;filter:brightness(1.12)}
 /* the site's left-aligned studio headings win over the rule above without this */
 html body main.lp :is(.lp-video,.lp-now) h2{text-align:center!important;margin-left:auto;margin-right:auto}
+/* "Step 1" labels as large, solid badges so a homeowner in a hurry sees the order at a glance (owner, December 4 2026) */
+html body main.lp .lp-now-num{align-self:flex-start;display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;background:var(--gold);color:#0b2440;font:800 clamp(18px,1.6vw,21px)/1 var(--font-text),sans-serif;letter-spacing:.06em;box-shadow:0 8px 20px -10px rgba(3,28,56,.45)}
+html body main.lp .lp-now li.is-call .lp-now-num{background:var(--plum);color:#fff}
+html body main.lp .lp-now li{gap:12px}
+html body main.lp .lp-now h3{font-size:clamp(21px,1.8vw,24px)}
+html body main.lp .lp-video-sub{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
