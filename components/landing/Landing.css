@@ -431,3 +431,5 @@ body .lp .lp-hero .lp-call-btn{order:4;font-size:18px}
    damaged roof, the skyline and the homeowner read through it; the left side stays dark enough for the copy */
 main.lp-el-nino .lp-hero{--hero-cinema:radial-gradient(ellipse 95% 85% at 55% 50%,transparent 55%,rgba(2,8,16,.45) 100%),linear-gradient(180deg,rgba(4,18,32,.45) 0%,rgba(4,18,32,.12) 35%,rgba(4,18,32,.05) 70%,rgba(2,8,16,.35) 100%)}
 main.lp-el-nino .lp-storm .lp-hero-photo{object-position:50% 78%;transform-origin:50% 78%;filter:brightness(1.12)}
+/* the site's left-aligned studio headings win over the rule above without this */
+html body main.lp :is(.lp-video,.lp-now) h2{text-align:center!important;margin-left:auto;margin-right:auto}
