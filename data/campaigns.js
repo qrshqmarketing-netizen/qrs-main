@@ -32,4 +32,10 @@ export const GBP_PROFILES = {
     line: 'Roof repair, replacement and maintenance for Vernon’s warehouses and plants, from our local office.',
     cta: 'Request a Roof Survey',
   },
+  'gbp-san-jose': {
+    place: 'San Jose',
+    office: officeIn('san-jose'),
+    line: 'Roofing for San Jose and Santa Clara County homes, from our North San Jose office.',
+    cta: 'Free Estimate',
+  },
 };

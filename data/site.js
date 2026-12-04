@@ -96,11 +96,11 @@ export const OFFICES = [
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=2850+E+46th+St+Unit+B+Vernon+CA+90058',
   },
   // San Jose office (owner, November 5 2026): our Bay Area office, with its own number and hours (Sunday open, Saturday closed, as the owner gave them).
-  // No Google listing link yet: `gbpUrl` is empty, so "Get directions" uses `mapUrl`, and the map is a plain Google Maps embed of the address. Add the
-  // listing's link and embed when it exists. Its page is /service-areas/santa-clara-county/san-jose/.
+  // Its Google listing was verified in December 2026 ("Quality Roofing Specialists - San Jose"): `gbpUrl` and the map embed point at it.
+  // Its page is /service-areas/santa-clara-county/san-jose/.
   {
     name: 'San Jose Office',
-    citySlug: 'san-jose',
+    citySlug: 'san-jose', gbpUrl: 'https://maps.google.com/?cid=4320349177024229897',
     phone: '(408) 317-2095', tel: 'tel:+14083172095', phoneIntl: '+1-408-317-2095',
     address: { street: '1423 Forrestal Ave', city: 'San Jose', region: 'CA', postalCode: '95110', country: 'US' },
     geo: { latitude: 37.360665, longitude: -121.913306 },
@@ -110,7 +110,7 @@ export const OFFICES = [
       { days: ['Sunday'], opens: '10:00', closes: '15:00' },
     ],
     closed: 'Saturday',
-    mapEmbed: 'https://www.google.com/maps?q=1423+Forrestal+Ave,+San+Jose,+CA+95110&output=embed',
+    mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5000!2d-121.9132995!3d37.3606794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fcbee00e00b9f%3A0x3bf4f6afb22e3209!2sQuality%20Roofing%20Specialists%20-%20San%20Jose!5e1!3m2!1sen!2sus!4v1796342000000!5m2!1sen!2sus',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=1423+Forrestal+Ave+San+Jose+CA+95110',
   },
 ];

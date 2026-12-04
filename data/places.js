@@ -14,6 +14,8 @@ export const GOOGLE_PLACES = [
   { slug: 'west-hollywood', name: 'West Hollywood', citySlug: 'west-hollywood', placeId: 'ChIJuebO04MknGwRaxUUEfK_JmI' },
   { slug: 'woodland-hills', name: 'Woodland Hills', citySlug: 'woodland-hills', placeId: 'ChIJRQG9EFydugcRHWjsm7RDVCM' },
   { slug: 'vernon', name: 'Vernon', citySlug: 'vernon', placeId: 'ChIJY-O0LoNSpCER8tDoaQ8hV20' },
+  // San Jose (December 2026): the place ID is built from the listing's Maps feature id 0x808fcbee00e00b9f:0x3bf4f6afb22e3209, the same way as the others
+  { slug: 'san-jose', name: 'San Jose', citySlug: 'san-jose', placeId: 'ChIJnwvgAO7Lj4ARCTIusq_29Ds' },
 ];
 
 // Reviews are whole stars (1 to 5): only reviews at or above this are shown, and only ones with written text
