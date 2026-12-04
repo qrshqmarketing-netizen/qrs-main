@@ -226,6 +226,7 @@ export const ROOF_FINANCING = {
   image: '/images/financing-hero-background.webp',
   imageAlt: 'A roofer reviewing a project with homeowners',
   showReviews: false,
+  financingForm: true, // the financing form under the overview (components/sections/FinancingForm.jsx); the hero's first button scrolls to it
   partners: {
     heading: 'Our Financing Partners',
     intro: 'Financing options are available through these providers for qualifying home roof replacements. Approval is subject to credit review.',
@@ -237,7 +238,7 @@ export const ROOF_FINANCING = {
   hero: {
     intro:
       'Roof financing for a home roof replacement in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Spread the cost into monthly payments through Momnt Financing or Service Financing, subject to credit approval. You get a written scope and price before you apply, so you know exactly what you’re financing. Start with a free roof evaluation.',
-    highlights: ['For home roof replacements', 'Through Momnt Financing or Service Financing', 'Written scope and price come first', 'Example payments in our Instant Quote'],
+    highlights: ['For home roof replacements', 'Through Momnt Financing or Service Financing', 'Written scope and price come first', 'A short financing form, no obligation'],
   },
   overview: {
     paragraphs: [

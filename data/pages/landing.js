@@ -195,16 +195,17 @@ export const LANDING_PAGES = {
     name: 'el-nino',
     metaTitle: 'Free El Niño Roof Inspection in Los Angeles & Orange County',
     metaDescription: 'Book a free El Niño roof inspection in Los Angeles and Orange County: a roofer-led drone evaluation, photos and a written scope before any work.',
-    image: '/images/season-promo-storm-over-los-angeles.webp',
-    imageAlt: 'Storm clouds rolling over the Los Angeles skyline',
+    // Hero background (owner, December 4 2026): a homeowner looking up at a storm-damaged shingle roof, dark clouds over downtown Los Angeles
+    image: '/images/el-nino-storm-hero-homeowner-los-angeles.webp',
+    imageAlt: 'A homeowner looking up at storm-damaged shingles as dark El Niño rain clouds roll over downtown Los Angeles',
     storm: true,
-    // More urgent (owner, November 12 2026): the storms are close, so the page says so and asks for the booking now. No invented deadline, scarcity or
+    // El Niño is here (owner, December 4 2026: say it has arrived, never that it's coming). More urgent (owner, November 12 2026): the storms are close, so the page says so and asks for the booking now. No invented deadline, scarcity or
     // response time: only what the site already says (the forecast, the free evaluation, a roofer who calls to schedule).
     alert: true, // a pulsing dot in front of the eyebrow
-    eyebrow: 'Storm alert: El Niño rain is on the way',
+    eyebrow: 'Storm alert: El Niño is here',
     offer: '*Free* El Niño Roof Evaluation',
-    heading: 'El Niño storms are coming. Is your roof ready?',
-    sub: 'Forecasters expect a very strong El Niño this winter, and the first big storm tests every weak spot on your roof at once. Book your free roofer-led evaluation now and find them before the rain does.',
+    heading: 'El Niño is here. Is your roof ready?',
+    sub: 'El Niño is here, and every big storm tests every weak spot on your roof at once. Book your free roofer-led evaluation now and find them before the next rain does.',
     service: 'Roof inspection / roof check',
     stepper: {
       needs: [
@@ -217,20 +218,42 @@ export const LANDING_PAGES = {
     },
     quote: { name: 'Samuel Mcilwee', text: 'The crew showed up on time, explained everything clearly, and the quality of the work was outstanding.' },
     variants: [
-      { match: /leak|repair|fix|damage|storm/, heading: 'Fix the weak spots before the storms find them.', sub: 'The first big El Niño storm tests every weak spot at once. Book now and a roofer finds where water could get in, shows you photos and gives you a written scope and price for any repair.', service: 'Roof repair', tag: 'repair', offer: 'Fix the Weak Spots: *Free* Roof Evaluation' },
-      { match: /replac|new.?roof|re.?roof/, heading: 'Will your old roof make it through El Niño?', sub: 'Don’t find out in the first big storm. Book now and a roofer looks at your whole roof with drone footage and tells you plainly whether it needs repair, maintenance or replacement, with a written price.', service: 'Roof replacement', tag: 'replacement', offer: 'Will Your Roof Make It? *Free* Evaluation' },
+      { match: /leak|repair|fix|damage|storm/, heading: 'Fix the weak spots before the next storm finds them.', sub: 'El Niño is here, and every big storm tests every weak spot at once. Book now and a roofer finds where water could get in, shows you photos and gives you a written scope and price for any repair.', service: 'Roof repair', tag: 'repair', offer: 'Fix the Weak Spots: *Free* Roof Evaluation' },
+      { match: /replac|new.?roof|re.?roof/, heading: 'Will your old roof make it through El Niño?', sub: 'Don’t find out in the next big storm. Book now and a roofer looks at your whole roof with drone footage and tells you plainly whether it needs repair, maintenance or replacement, with a written price.', service: 'Roof replacement', tag: 'replacement', offer: 'Will Your Roof Make It? *Free* Evaluation' },
     ],
-    points: ['Free roofer-led drone evaluation, booked now', 'Weak spots found before the first big storm', 'Written scope and price before any work', license],
+    points: ['Free roofer-led drone evaluation, booked now', 'Weak spots found before the next big storm', 'Written scope and price before any work', license],
     proof: [reviews, 'Licensed, bonded & insured', 'Family-owned, local crews'],
-    form: { title: 'Get your roof checked before the storms', text: 'Leave your details now and a roofer will call you to schedule your free evaluation.', button: 'Book My Free Evaluation Now', fine: 'Free and no obligation. A roofer calls you to schedule.' },
+    form: { title: 'Get your roof checked before the next storm', text: 'Leave your details now and a roofer will call you to schedule your free evaluation.', button: 'Book My Free Evaluation Now', fine: 'Free and no obligation. A roofer calls you to schedule.' },
     steps: [
-      { title: 'A roofer looks first', text: 'A trained in-house roofer checks your whole roof with drone footage, before the storms arrive.' },
+      { title: 'A roofer looks first', text: 'A trained in-house roofer checks your whole roof with drone footage, before the next storm.' },
       { title: 'Photos and plain English', text: 'You see what we find, explained plainly, with a clear next step: repair, monitor, maintain or replace.' },
       { title: 'A written price, no pressure', text: 'Any work comes with a written scope and price first. You decide with the facts in front of you.' },
     ],
     faqs: { from: 'home', questions: ['Is the roof evaluation free', 'How soon can someone', 'Will I know the price', 'Do you work with insurance', 'What kind of warranty'] },
     reviewsHeading: 'What homeowners say after the job',
-    closing: { heading: 'The storms won’t wait. Neither should your roof.', text: 'Book your free roof evaluation now and know where your roof stands before the rain starts.' },
+    // Under the reviews (owner, December 4 2026): the storm response film (sound on, plays when pressed), then four steps to take now. No response
+    // times, no prices; step 4's button calls.
+    video: {
+      heading: 'What a storm response looks like',
+      text: 'When a storm opens up a roof, a roofer covers the damaged area, the inside of the home is protected, and the permanent repair follows with a written scope and price.',
+      title: 'QRS storm response: covering a storm-damaged roof and protecting the home',
+      poster: '/images/el-nino-storm-response-video-poster.webp',
+      sources: [
+        { src: '/videos/el-nino-storm-response.webm', type: 'video/webm' },
+        { src: '/videos/el-nino-storm-response-h264.mp4', type: 'video/mp4' },
+      ],
+    },
+    nowSteps: {
+      heading: 'El Niño is here: 4 steps to take now',
+      text: 'A few minutes now can save you a ceiling later.',
+      steps: [
+        { title: 'Look at your roof from the ground', text: 'Walk around the house and look for missing, lifted or cracked shingles or tiles, bent flashing and branches or leaves piled in the valleys. Use binoculars or your phone’s zoom, and stay off the roof, especially when it’s wet.' },
+        { title: 'Check inside after every rain', text: 'Look at your ceilings, around skylights and chimneys, and in the attic if you can reach it safely. A new stain, a damp spot or a musty smell is often the first sign of a leak.' },
+        { title: 'Get ready for a leak', text: 'Keep a bucket, towels and plastic sheeting where you can find them. If water comes in, move valuables away, catch the drip and photograph the damage for your insurance.' },
+        { title: 'Call QRS', text: 'Book your free roof evaluation now and a roofer finds the weak spots before the next storm does. Water already coming in? Call us: we take emergency calls after hours and on weekends.', call: true },
+      ],
+    },
+    closing: { heading: 'El Niño is here. Don’t wait for the next storm.', text: 'Book your free roof evaluation now and know where your roof stands before the next rain.' },
   },
 };
 
@@ -505,9 +528,9 @@ const HEROES = {
     insurance: ['Filing a roof claim? Start with *clear* photos.', 'A roofer documents the damage with photos and a written scope and price you can share with your insurance company, and tarps the roof when it’s needed.'],
   },
   'el-nino': {
-    default: ['Is your roof ready for El Niño? Find the weak spots *first*.', 'Forecasters expect a very strong El Niño this winter, and the first big storm tests every weak spot at once. Book a free roofer-led drone evaluation now and see photos of what we find.'],
-    repair: ['Weak spots on your roof? Fix them *before* the storms.', 'The first big El Niño storm tests every weak spot at once. A roofer finds where water could get in, shows you photos and gives you a written price for any repair.'],
-    replacement: ['Will your old roof make it through El Niño? *Know* before it rains.', 'A roofer looks at your whole roof with drone footage and tells you plainly whether it needs repair, maintenance or replacement, with a written price.'],
+    default: ['El Niño is here. Is your roof *ready*?', 'Every big El Niño storm tests every weak spot on your roof at once. Book a free roofer-led drone evaluation now and see photos of what we find.'],
+    repair: ['Weak spots on your roof? Fix them *before* the next storm.', 'El Niño is here, and every big storm tests every weak spot at once. A roofer finds where water could get in, shows you photos and gives you a written price for any repair.'],
+    replacement: ['El Niño is here. Will your old roof make it? *Know* before it rains.', 'A roofer looks at your whole roof with drone footage and tells you plainly whether it needs repair, maintenance or replacement, with a written price.'],
   },
   'tile-roofing': {
     'tile-relay': ['Tiles fine but the roof leaks? We’ll *renew* what’s underneath.', 'A tile lift & relay keeps your sound tiles and replaces the worn underlayment below them. A roofer checks it first and you get a written price before any work.'],

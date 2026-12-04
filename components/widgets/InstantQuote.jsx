@@ -49,7 +49,7 @@ const MAX_FIXES = 5; // map taps per address (see pickBuilding)
 // drawer is mounted and listening for its own buttons.
 // inline: the same four steps as a card in the page instead of the side tab and drawer (the Free Online Roof Estimate page,
 // app/free-roof-estimate/page.js): always open, no tab, shade, close button or focus trap; title/kicker replace the drawer's heading.
-export default function InstantQuote({ openFrom = null, onReady, inline = false, title = 'Instant Quote', kicker = 'Free roof measurement · 30 seconds' }) {
+export default function InstantQuote({ openFrom = null, onReady, inline = false, title = 'Instant Quote', kicker = 'Free roof measurement · 30 seconds', tabTo = null, tabLabel = 'Instant Quote' }) {
   const [open, setOpen] = useState(inline);
   const [step, setStep] = useState(1);
   const [news, setNews] = useState(true); // "email me the latest news": checked by default (owner, November 12 2026), counts only with an email, and a confirmation email still has to be clicked
@@ -328,13 +328,13 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   return (
     <div className={'rm' + (open ? ' open' : '') + (manual ? ' rm-manual' : '') + (inline ? ' rm-inline' : '')} id="rm" data-step={step} ref={rootRef} {...(inline ? { 'data-no-reveal': '' } : {})}>
       {!inline && <>
-      <button className="rm-tab" type="button" id="rmTab" ref={tabRef} aria-controls="rmDrawer" aria-expanded={open} onClick={() => openDrawer()}>
+      <button className="rm-tab" type="button" id="rmTab" ref={tabRef} aria-controls="rmDrawer" aria-expanded={open} onClick={() => (tabTo ? tabTo() : openDrawer())}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 11 12 4l9 7" />
           <path d="M5 10v10h14V10" />
           <path d="M9 20v-5h6v5" />
         </svg>
-        <span>Instant Quote</span>
+        <span>{tabLabel}</span>
       </button>
       <div className="rm-shade" id="rmShade" onClick={closeDrawer}></div>
       </>}

@@ -407,3 +407,27 @@ body .lp .lp-hero .lp-call-btn{order:4;font-size:18px}
   html body main.lp .lp-hero .lp-call-btn .lp-call-ico{width:40px;height:40px;flex:none}
 }
 .lps-hint{color:var(--muted);font-weight:500;font-size:13px}
+
+/* El Niño video and "steps to take now" (owner, December 4 2026; LandingPage.jsx, page.video / page.nowSteps). Mobile first. */
+.lp-video,.lp-now{padding:clamp(48px,7vw,88px) 0;background:var(--paper)}
+.lp-now{background:var(--wash,var(--paper))}
+.lp-video h2,.lp-now h2{text-align:center;margin:0 0 10px}
+.lp-video-sub{max-width:640px;margin:0 auto 28px;text-align:center;color:var(--muted);font-size:17px;line-height:1.6}
+.lp-video-frame{max-width:1040px;margin:0 auto;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:0 30px 70px -36px rgba(3,28,56,.6)}
+.lp-video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.lp-now ol{list-style:none;margin:0 auto;padding:0;max-width:1120px;display:grid;gap:16px}
+.lp-now li{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.lp-now li.is-call{border-color:var(--plum);border-top:3px solid var(--plum)}
+.lp-now-num{font:700 12px/1 var(--font-text),sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.lp-now li.is-call .lp-now-num{color:var(--plum)}
+.lp-now h3{margin:0;font-size:20px;line-height:1.25}
+.lp-now p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+.lp-now .btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+.lp-now .btn svg{width:17px;height:17px}
+@media (min-width:621px){.lp-now ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.lp-now ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* El Niño hero photo (owner, December 4 2026: the homeowner under storm clouds over downtown LA): a lighter shade than the other landing heroes, so the
+   damaged roof, the skyline and the homeowner read through it; the left side stays dark enough for the copy */
+main.lp-el-nino .lp-hero{--hero-cinema:radial-gradient(ellipse 95% 85% at 55% 50%,transparent 55%,rgba(2,8,16,.45) 100%),linear-gradient(180deg,rgba(4,18,32,.45) 0%,rgba(4,18,32,.12) 35%,rgba(4,18,32,.05) 70%,rgba(2,8,16,.35) 100%)}
+main.lp-el-nino .lp-storm .lp-hero-photo{object-position:50% 78%;transform-origin:50% 78%;filter:brightness(1.12)}

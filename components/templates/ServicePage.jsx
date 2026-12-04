@@ -25,6 +25,7 @@ import ServicePageSvc from './ServicePageSvc';
 import ProofBar from '@/components/sections/ProofBar';
 import { ServiceQhHero } from './qhHeroes';
 import PmPacket from '@/components/sections/PmPacket';
+import FinancingForm from '@/components/sections/FinancingForm';
 
 const PROCESS_PHOTOS = {
   tile: [
@@ -157,6 +158,9 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       ) : (
         <Overview paragraphs={page.overview.paragraphs} cta={hub && { label: `Compare All ${hub.label} Options`, href: hub.href }} />
       )}
+      {/* The financing form right under the overview on /roof-financing/ (`financingForm` in the page data; owner, December 4 2026): the hero's first
+          button scrolls here */}
+      {page.financingForm && <FinancingForm />}
       {/* The blog's roof illustration where it explains this service (data/roofDiagrams.js) */}
       <RoofDiagram diagram={diagramFor(crumbs.at(-1).href)} />
       {/* `about`: a short section of the page's own after the story (the commercial replacement page's "Commercial roofing company in Los Angeles") */}

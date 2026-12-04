@@ -186,6 +186,46 @@ export default function LandingPage({ page, variant }) {
       {/* The Google reviews right under the Google, BBB and Yelp logos (owner, December 3 2026) */}
       <ReviewMarquee heading={page.reviewsHeading} text={`${page.proof[0]} from the people we roof for.`} />
 
+      {/* El Niño (owner, December 4 2026): the storm response film under the reviews (plays with sound when pressed; WebM, with an MP4 for older
+          iPhones; nothing loads until it is played), then the steps to take now, the last one a call */}
+      {page.video && (
+        <section className="lp-video" aria-labelledby="lp-video-title">
+          <div className="lp-wrap">
+            <h2 id="lp-video-title">{page.video.heading}</h2>
+            <p className="lp-video-sub">{page.video.text}</p>
+            <div className="lp-video-frame">
+              <video controls playsInline preload="none" poster={page.video.poster} title={page.video.title} width="1280" height="720">
+                {page.video.sources.map((s) => (
+                  <source key={s.src} src={s.src} type={s.type} />
+                ))}
+              </video>
+            </div>
+          </div>
+        </section>
+      )}
+      {page.nowSteps && (
+        <section className="lp-now" aria-labelledby="lp-now-title">
+          <div className="lp-wrap">
+            <h2 id="lp-now-title">{page.nowSteps.heading}</h2>
+            <p className="lp-video-sub">{page.nowSteps.text}</p>
+            <ol>
+              {page.nowSteps.steps.map((s, i) => (
+                <li key={s.title} className={s.call ? 'is-call' : undefined}>
+                  <span className="lp-now-num">Step {i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  {s.call && (
+                    <a className="btn btn-plum" href={TEL}>
+                      <PhoneIcon /> Call {PHONE}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {/* The manufacturer certification badges from the Credentials page (data/pages/credentials.js), under the Google, BBB and Yelp logos (the BBB
           seal is in that row, so it isn't repeated here) */}
       {CREDENTIALS_PUBLIC && badges.length > 0 && (
