@@ -13,7 +13,7 @@ import { rememberLead, trackEvent, trackLead } from '@/lib/tracking';
 // The ad landing pages' hero form, two steps (owner, December 3 2026, after a landing page the owner liked; it replaces the three-step version):
 //  1. "Step 1 of 2 · 50% Complete": what they need (chips; the ad's choice is picked already, `tags` holds the variant tags it answers), name,
 //     phone (required) and email (optional). Next.
-//  2. "Step 2 of 2 · 90% Complete", all optional: the property's address and ZIP in a highlighted card ("for a more accurate estimate"), the
+//  2. "Step 2 of 2 · 90% Complete": the property's street address and ZIP (required, plain fields since December 4 2026), then optional: the
 //     roof type (homes), the property type (commercial, HOA) or whether water is coming in now (emergency; "yes" shows the call button), the
 //     company (commercial), the best time to call and notes. Back and the submit button.
 // Under both: "100% free" (only where the offer is free: never the commercial survey or the $199 Roof Check), "No obligation", "We never sell
@@ -46,6 +46,11 @@ export default function LandingStepper({ page, variant, free = false }) {
   const [step, setStep] = useState(0);
   const [need, setNeed] = useState(preIndex);
   const [pick, setPick] = useState('');
+  // The roof question takes several answers (owner, December 4 2026: a house can have tile and a flat section); "Not sure" stands alone
+  const [roofs, setRoofs] = useState([]);
+  const multi = cfg.second === 'roof';
+  const toggleRoof = (c) =>
+    setRoofs((v) => (v.includes(c) ? v.filter((x) => x !== c) : c === 'Not sure' ? [c] : [...v.filter((x) => x !== 'Not sure'), c]));
   const [when, setWhen] = useState('');
   const [f, setF] = useState({ name: '', phone: '', email: '', address: '', zip: '', company: '', notes: '', website: '' });
   const [news, setNews] = useState(true); // as on QuickLeadForm: "email me the latest news", only counts with an email
@@ -92,10 +97,12 @@ export default function LandingStepper({ page, variant, free = false }) {
   async function submit(e) {
     e.preventDefault();
     if (state.status === 'sending') return;
-    if (f.zip && f.zip.length !== 5) return setState({ status: 'idle', error: 'Please check the ZIP code (5 digits), or leave it empty.' });
+    if (f.address.trim().length < 4) return setState({ status: 'idle', error: 'Please enter the property’s street address.' });
+    if (f.zip.length !== 5) return setState({ status: 'idle', error: 'Please enter the property’s 5-digit ZIP code.' });
     setState({ status: 'sending', error: '' });
     const chosen = cfg.needs[need] || { label: 'Not sure yet', service: variant.service };
-    const roof = cfg.second === 'roof' ? ROOFS.find((r) => r.label === pick)?.value || '' : '';
+    // roofType takes one value (the first chosen); every chosen roof is listed in the message
+    const roof = multi ? ROOFS.find((r) => r.label === roofs[0])?.value || '' : '';
     try {
       const res = await postLead({
         source: 'landing-page',
@@ -109,6 +116,7 @@ export default function LandingStepper({ page, variant, free = false }) {
         message: [
           `Ad landing page: ${page.name}${variant.tag !== 'default' ? ` (${variant.tag})` : ''}.`,
           `Needs: ${chosen.label}`,
+          multi && roofs.length && `Roof type${roofs.length > 1 ? 's' : ''}: ${roofs.join(', ')}`,
           pick && (cfg.second === 'property' || cfg.second === 'community') && `Property: ${pick}`,
           pick && cfg.second === 'urgency' && `Water coming in now: ${pick.startsWith('Yes') ? 'yes' : 'no'}`,
           commercial && f.company.trim() && `Company / property: ${f.company.trim().slice(0, 120)}`,
@@ -143,7 +151,7 @@ export default function LandingStepper({ page, variant, free = false }) {
           <span style={{ width: `${pct}%` }} />
         </div>
         <p className="lps-title">{form.title}</p>
-        <p className="lps-time">{step === 0 ? 'Takes about 30 seconds' : 'Almost done. Everything here is optional.'}</p>
+        <p className="lps-time">{step === 0 ? 'Takes about 30 seconds' : 'Almost done. Where is the property?'}</p>
       </div>
 
       {step === 0 && (
@@ -188,35 +196,33 @@ export default function LandingStepper({ page, variant, free = false }) {
       {step === 1 && (
         <form className="lps-step" method="post" onSubmit={submit} noValidate>
           <p className="lps-sr" ref={title} tabIndex={-1}>
-            Step 2: a few optional details
+            Step 2: the property’s address and a few optional details
           </p>
-          <div className="lps-card">
-            <p className="lps-card-head">
-              <span className="lps-pin" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="10" r="2.6" /></svg>
-              </span>
-              <b>{commercial ? 'Help the roofer plan the survey' : 'Get a more accurate estimate'}</b>
-              <Optional />
-            </p>
-            <p className="lps-card-text">Share the property’s address so the roofer can look it up before calling.</p>
-            <div className="lps-addr">
-              <label className="lps-field">
-                <span className="lps-sr">Street address</span>
-                <input name="address" autoComplete="street-address" value={f.address} onChange={set('address')} placeholder="Street address" maxLength={300} />
-              </label>
-              <label className="lps-field">
-                <span className="lps-sr">ZIP code</span>
-                <input name="zip" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={f.zip} onChange={set('zip')} placeholder="ZIP" />
-              </label>
-            </div>
+          {/* The property's address (owner, December 4 2026): plain required fields like name and phone, no highlighted card */}
+          <div className="lps-addr">
+            <label className="lps-field">
+              <span>Property address</span>
+              <input name="address" autoComplete="street-address" value={f.address} onChange={set('address')} placeholder="Street address" maxLength={300} required />
+            </label>
+            <label className="lps-field">
+              <span>ZIP</span>
+              <input name="zip" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={f.zip} onChange={set('zip')} placeholder="ZIP" required />
+            </label>
           </div>
           <fieldset>
             <legend>
-              {second.title} <Optional />
+              {second.title}
+              {multi && <span className="lps-hint"> Choose all that apply</span>} <Optional />
             </legend>
             <div className="lps-chips">
               {second.choices.map((c) => (
-                <button key={c} type="button" className={'lps-chip' + (c === pick ? ' on' : '')} aria-pressed={c === pick} onClick={() => setPick(c === pick ? '' : c)}>
+                <button
+                  key={c}
+                  type="button"
+                  className={'lps-chip' + ((multi ? roofs.includes(c) : c === pick) ? ' on' : '')}
+                  aria-pressed={multi ? roofs.includes(c) : c === pick}
+                  onClick={() => (multi ? toggleRoof(c) : setPick(c === pick ? '' : c))}
+                >
                   {c}
                 </button>
               ))}

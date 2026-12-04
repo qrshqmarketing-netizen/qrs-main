@@ -406,3 +406,4 @@ body .lp .lp-hero .lp-call-btn{order:4;font-size:18px}
   html body main.lp .lp-hero .lp-call-btn{justify-content:space-between;gap:10px;padding:7px 7px 7px 18px;font-size:clamp(14.5px,4.2vw,17px)}
   html body main.lp .lp-hero .lp-call-btn .lp-call-ico{width:40px;height:40px;flex:none}
 }
+.lps-hint{color:var(--muted);font-weight:500;font-size:13px}
