@@ -16,6 +16,16 @@ export const COMMERCIAL_SERVICES = [
     metaDescription: 'Commercial roof repair in LA & Orange County: leaks traced at drains, parapets and rooftop units, fixed and photo-documented. Request an estimate.',
     image: '/images/projects/commercial-flat-roof-replacement-westminster-92683/commercial-flat-roof-westminster-92683-16.webp', // commercial roofs on every commercial page (owner, November 12 2026): a rooftop unit and its flashed curb
     imageAlt: 'Roofers working around a rooftop unit and its flashed curb on a white low-slope commercial roof',
+    // Supporting section from the Search Console export of December 4 2026 (3 months; ServicePage `about`): the page shows at 20-37 for
+    // commercial roof leak repair (286 impressions), commercial roof repair (Los Angeles / services), commercial property roof repairs and
+    // commercial roofing repairs. Facts only as the site states them; the survey is never called free.
+    about: {
+      heading: 'Commercial Roof Leak Repair in Los Angeles',
+      paragraphs: [
+        'Commercial roof leak repair is most of the repair work we do on low-slope roofs. Our commercial roof repair services cover commercial property of every size across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties: [office buildings](/commercial-roofing/office-buildings/), [retail stores](/commercial-roofing/retail/), [warehouses](/commercial-roofing/warehouses/), [industrial facilities](/commercial-roofing/industrial/) and the buildings [property managers](/commercial-roofing/property-managers/) look after. Most commercial leaks start at a few places: clogged [roof drains and scuppers](/blog/commercial-roof-drains-and-scuppers/), [seams opening up](/blog/flat-roof-seams-opening-up/), [ponding water](/blog/ponding-water-commercial-flat-roof/) and the flashing at rooftop units and parapet walls. Our guide to [finding a leak on a commercial flat roof](/blog/find-a-leak-on-a-commercial-flat-roof/) shows how we trace one.',
+        'Our commercial roofers work from our [Vernon office](/service-areas/la-county/vernon/), in the industrial district near Downtown Los Angeles, and from our offices in West Hollywood, Woodland Hills and San Jose. Recent commercial work includes a [commercial flat roof in Los Angeles 90029](/projects/flat-roof-replacement-los-angeles-90029/) and a [commercial flat roof replacement in Westminster](/projects/commercial-flat-roof-replacement-westminster-92683/). When a roof is worn across the whole surface and another repair won’t hold, we’ll say so and help plan a phased [commercial roof replacement](/commercial-roofing/replacement/), and scheduled [commercial roof maintenance](/commercial-roofing/maintenance/) keeps the next leak from starting. Every repair starts with a roofer-led roof survey and a written scope and price before any work.',
+      ],
+    },
     hero: {
       intro: 'Commercial roof repair starts where the water gets in. A drain, a parapet, a seam or the flashing at rooftop equipment: we trace the leak and fix what failed. Your building stays open, and every repair gets before-and-after photos, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
       highlights: ['Leaks traced to where water enters', 'Drains, parapets and penetrations', 'Photo records for owners and tenants'],

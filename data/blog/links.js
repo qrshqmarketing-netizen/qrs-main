@@ -107,3 +107,38 @@ export const KEEP_READING = {
   // Flat
   'flat-roofs-los-angeles-guide': [B('ponding-water-commercial-flat-roof'), B('torch-down-roofing-app-vs-sbs'), B('cool-roof-southern-california'), B('most-in-demand-commercial-roofing'), '/residential-roofing/flat-roofing/torch-down/'],
 };
+
+// Service pages linked from the articles Google already sends traffic to (December 4 2026, from Search Console, 3 months by page): the service
+// pages that sit past position 12 for their main searches (roof inspection 10.5k impressions at 32, industrial 6k at 29, commercial repair 3.1k
+// at 31, tile roof repair 3k at 21, roof repair 2.7k at 19, roof replacement 2.4k at 26, shingle roof replacement 2.4k at 41) get a link from
+// the articles that rank on page 1 and earn clicks (temporary roof repair 41 clicks at 10, clay vs. concrete 11 at 15, torch-down 10 at 10,
+// stop a leaking roof 8 at 9, wooden roofs 7 at 8, shingle granules 7 at 10, best roofer 5 at 12.5, chimney flashing 6 at 8, attic leak 7 at 7).
+// Listed first so they lead the "Keep reading" box; a link the article's own text already has is skipped (BlogPost.jsx).
+const ROOF_REPAIR = '/roof-repair/';
+const ROOF_REPLACEMENT = '/roof-replacement/';
+const INSPECTION = '/roof-inspection/';
+const EMERGENCY = '/roof-repair/emergency/';
+const SHINGLE_REPLACE = '/residential-roofing/shingle-roofing/replacement/';
+const FLAT_REPAIR = '/residential-roofing/flat-roofing/repair/';
+const COMMERCIAL = '/commercial-roofing/';
+const SERVICE_LINKS = {
+  'temporary-roof-repair-options': [ROOF_REPAIR, TILE_REPAIR, FLAT_REPAIR, INSPECTION],
+  'how-to-stop-a-leaking-roof-now': [ROOF_REPAIR, EMERGENCY, INSPECTION],
+  'clay-vs-concrete-tile-roof': ['/residential-roofing/tile-roofing/', INSPECTION],
+  'torch-down-roofing-app-vs-sbs': [C_REPAIR, INDUSTRIAL, COMMERCIAL, FLAT_REPAIR],
+  'wooden-roof-pros-and-cons': [ROOF_REPLACEMENT, SHINGLE_REPLACE, INSPECTION],
+  'shingle-granules-in-gutter': [SHINGLE_REPLACE, INSPECTION],
+  'shingle-granule-loss': [SHINGLE_REPLACE],
+  'curling-cracked-missing-shingles': [SHINGLE_REPLACE, ROOF_REPAIR],
+  'types-of-asphalt-shingles': [SHINGLE_REPLACE],
+  'architectural-vs-3-tab-shingles': [SHINGLE_REPLACE],
+  'best-roofer-los-angeles': [INSPECTION, ROOF_REPAIR, ROOF_REPLACEMENT, COMMERCIAL],
+  'failing-chimney-flashing': [ROOF_REPAIR, INSPECTION],
+  'how-to-trace-a-roof-leak-in-the-attic': [ROOF_REPAIR, TILE_REPAIR],
+  'roof-insurance-claims-california': [INSPECTION, EMERGENCY, ROOF_REPAIR],
+  'commercial-roof-leak-repair': [C_REPAIR, INDUSTRIAL],
+  'spanish-tile-roof-los-angeles': [TILE_REPAIR],
+};
+for (const [slug, links] of Object.entries(SERVICE_LINKS)) {
+  KEEP_READING[slug] = [...links, ...(KEEP_READING[slug] || []).filter((href) => !links.includes(href))];
+}

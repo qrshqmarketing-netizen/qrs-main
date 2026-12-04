@@ -232,8 +232,8 @@ export const ES = {
   'Keep the site working: your light or dark theme, this cookie choice and the details a request form needs. Always on.':
     'Mantienen el sitio funcionando: su tema claro u oscuro, esta elección de cookies y los datos que necesita un formulario. Siempre activas.',
   'Analytics': 'Analítica',
-  'Google Analytics counts which pages are visited and how people found us, Google Ads and the ChatGPT ads pixel measure which ads bring visits and requests (Google Ads sets a cookie to connect a request to the ad that was clicked), and CallRail may show a tracking phone number so we know how callers found us.':
-    'Google Analytics cuenta qué páginas se visitan y cómo nos encontraron, Google Ads y el píxel de anuncios de ChatGPT miden qué anuncios traen visitas y solicitudes (Google Ads usa una cookie para relacionar una solicitud con el anuncio en que se hizo clic), y CallRail puede mostrar un número de seguimiento para saber cómo nos encontraron quienes llaman.',
+  'Google Analytics counts which pages are visited and how people found us, Google Ads and the ChatGPT ads pixel measure which ads bring visits and requests (each sets a cookie to connect a request to the ad that was clicked), and CallRail may show a tracking phone number so we know how callers found us.':
+    'Google Analytics cuenta qué páginas se visitan y cómo nos encontraron, Google Ads y el píxel de anuncios de ChatGPT miden qué anuncios traen visitas y solicitudes (cada uno usa una cookie para relacionar una solicitud con el anuncio en que se hizo clic), y CallRail puede mostrar un número de seguimiento para saber cómo nos encontraron quienes llaman.',
   'Site improvement': 'Mejora del sitio',
   'Microsoft Clarity records clicks and scrolling (not what you type) so we can see where the site is hard to use.':
     'Microsoft Clarity registra clics y desplazamiento (no lo que usted escribe) para ver dónde el sitio es difícil de usar.',
