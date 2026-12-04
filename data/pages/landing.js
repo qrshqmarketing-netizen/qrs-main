@@ -91,6 +91,7 @@ export const LANDING_PAGES = {
     // the hero and anchored at the top (.lp-commercial .lp-hero-photo in Landing.css), so the loading area along its bottom edge stays out of frame
     image: '/images/recent-work-commercial-flat-roof-drone-view.webp',
     imageAlt: 'Drone view from above of a finished white flat roof on a warehouse',
+    callNote: 'Roofer-led roof survey · Licensed, bonded & insured',
     eyebrow: 'For property managers, owners & HOA boards',
     offer: 'Commercial Roof Survey & *Written Price*',
     heading: 'Commercial roofing that keeps your building running.',
@@ -142,6 +143,7 @@ export const LANDING_PAGES = {
     path: '/lp/emergency/',
     name: 'emergency',
     callFirst: true,
+    callNote: 'Emergency calls after hours & weekends · Licensed, bonded & insured',
     metaTitle: 'Emergency Roof Repair & Roof Tarping in Los Angeles',
     metaDescription: 'Emergency roof repair and roof tarping in Los Angeles and Orange County: a roofer assesses the damage, tarps it when needed and gives you a written price.',
     image: '/images/emergency-roof-repair-hero.webp',
@@ -347,6 +349,7 @@ Object.assign(LANDING_PAGES, {
     metaDescription: 'HOA, condo and apartment roofing: a roofer-led survey of every building, a written scope and price per building or phase, and work phased around residents.',
     image: '/images/shingle-roof-care-multi-family.webp',
     imageAlt: 'Aerial view of a multi-family property with a shingle roof',
+    callNote: 'Roofer-led roof survey · Licensed, bonded & insured',
     eyebrow: 'For HOA boards, property managers & owners',
     offer: 'HOA & Apartment Roofs, *Priced in Writing*',
     heading: 'A report your board can take into a meeting.',
@@ -469,82 +472,89 @@ Object.assign(LANDING_PAGES, {
   }),
 });
 
-// The hero headline as the outcome the visitor wants (owner, December 3 2026: "dreamy outcomes", punchy for PPC): the H1, with the offer
-// (FREE ROOF ESTIMATE...) as a pill above it. One word between *stars* is highlighted in gold with a hand-drawn underline. By page, then by the
-// variant's tag; county pages fall back to the residential lines for their variants. Rules as the hero outcome lines (AGENTS.md): the end state
-// in plain words, short, never a guarantee, a number, a price or a response time, nothing the page doesn't back up.
-const DREAMS = {
+// The hero, problem first (owner, December 4 2026, after an emergency roofing ad page the owner liked): the H1 asks the visitor's problem as a
+// question and answers it with our promise (one word between *stars* in gold with a hand-drawn underline), then one short paragraph in our
+// own voice, a big call button and one proof line under it. By page, then by the variant's tag; county pages fall back to the residential
+// lines for their variants. Only claims the site already makes: no response or arrival times, no "24/7" (we take emergency calls after hours
+// and on weekends), no guarantees, prices only for the $199 Roof Check, and the commercial survey is never called free.
+const HEROES = {
   residential: {
-    default: 'Rain outside. *Dry* inside.',
-    repair: 'Hear the rain. Stay *dry*.',
-    replacement: 'A new roof, and *no* surprises.',
-    'tile-relay': 'Keep the tiles you love. *Renew* what’s under them.',
-    tile: 'A tile roof that *looks* right and stays dry.',
-    flat: 'A flat roof that finally *drains*.',
-    shingle: 'Fresh shingles. A roof you can *trust*.',
-    'roof-check': 'Ready for the rain *before* it starts.',
-    inspection: 'Know your roof. *Sleep* easy.',
+    default: ['Worried about your roof? Get a roofer’s *honest* answer, free.', 'A licensed, family-owned roofing company comes out, flies a drone over your roof and shows you photos of what we find. You get a written scope and price before any work, and no pressure.'],
+    repair: ['Roof leaking? We’ll find where the water *really* gets in.', 'Leaks rarely start right above the stain. A roofer traces the water back to its source, shows you photos and gives you a written price before the repair.'],
+    replacement: ['Need a new roof? Know the full *price* before any work.', 'A roofer looks at your whole roof first. Then you get a written scope and price for the job, built from the deck up by a licensed, bonded and insured contractor.'],
+    'tile-relay': ['Tiles fine but the roof leaks? We’ll *renew* what’s underneath.', 'A tile lift & relay keeps your sound tiles and replaces the worn underlayment below them. A roofer checks it first and you get a written price before any work.'],
+    tile: ['Cracked or slipped tiles? Talk to a *tile* roofer first.', 'A roofer inspects your tile roof with drone footage, shows you photos of the tiles and the underlayment below, and tells you plainly whether it needs a repair, a lift & relay or a new roof.'],
+    flat: ['Flat roof ponding or leaking? We’ll make it *drain* again.', 'A roofer checks the drainage, seams and flashing, shows you photos of what we find and gives you a written scope and price before any work.'],
+    shingle: ['Shingles curling or missing? Get a *straight* answer.', 'A roofer inspects your shingles, flashing and vents with drone footage and tells you plainly whether a repair will do, with a written price before any work.'],
+    'roof-check': ['Rain on the way? Get your roof *sealed* before it starts.', 'One visit where a roofer seals the vents, pipes and flashings. You pay after the visit, no deposit, and the $199 is credited toward the job if you go ahead with a repair or replacement.'],
+    inspection: ['Not sure what shape your roof is in? Find out *free*.', 'A licensed roofer inspects your roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.'],
   },
   commercial: {
-    default: 'Keep your building *open*, rain or shine.',
-    repair: 'Tenants stay *dry*. Business stays open.',
-    replacement: 'A new roof while your doors stay *open*.',
-    flat: 'A flat roof that *drains*, season after season.',
-    hoa: 'A roof plan your board can *approve*.',
-    survey: 'Plan the roof budget with *facts*.',
+    default: ['Roof trouble at your building? Get a *written* plan, not a guess.', 'A roofer surveys your roof, documents it with photos and gives you a written scope and price. The work is planned around your tenants and operations, so the building stays open.'],
+    repair: ['Leak over a tenant’s space? We’ll trace it to the *source*.', 'A roofer finds where the water gets in, documents it with photos and gives your property manager or building engineer a written scope and price before the repair.'],
+    replacement: ['Re-roofing an occupied building? Keep your doors *open*.', 'A roofer-led roof survey, a written scope and price, permits pulled, and the work phased by section around your tenants and operations.'],
+    flat: ['Flat or TPO roof ponding or splitting? Get it *documented*.', 'A roofer surveys the membrane, seams, drains and flashing, photographs what we find and gives you a written scope and price.'],
+    hoa: ['Your board needs a roof plan? Get one it can *approve*.', 'Roof inspections, clear written scopes and photo reports your board and manager can review together before any work.'],
+    survey: ['Budgeting for the roof? Start with the *facts*.', 'A roofer-led roof survey with photos and a written scope, so you plan repairs and budgets with what’s actually on your roof.'],
   },
   emergency: {
-    default: 'From dripping ceiling to *dry* home.',
-    tarp: 'Covered first. Then *fixed* right.',
-    storm: 'The storm passes. The *damage* gets fixed.',
-    leak: 'From dripping ceiling to *dry* home.',
-    insurance: 'A claim backed by *clear* photos.',
+    default: ['Roof leaking right now? Call a *real* roofer, not a call center.', 'A local, family-owned roofing company takes emergency calls after hours and on weekends. We protect the roof, tarp it when needed to stop more water getting in, and make the repair when it’s safe.'],
+    tarp: ['Roof open to the weather? We’ll *cover* it first.', 'When the permanent repair has to wait, we tarp the damaged area to limit more water damage. Then a roofer gives you a written scope and price for the real fix.'],
+    storm: ['Storm or wind damage? Call *now*, even after hours.', 'A roofer inspects the damage and the roof around it, photographs everything, tarps it when needed and gives you a written price for the permanent repair.'],
+    leak: ['Water coming through the ceiling? Call us *now*.', 'Move belongings away from the leak and stay off the roof. A roofer traces where the water is getting in, tarps it when needed and gives you a written price for the repair.'],
+    insurance: ['Filing a roof claim? Start with *clear* photos.', 'A roofer documents the damage with photos and a written scope and price you can share with your insurance company, and tarps the roof when it’s needed.'],
   },
   'el-nino': {
-    default: 'Let El Niño *pour*. Your roof is ready.',
-    repair: 'Weak spots fixed *before* the storms.',
-    replacement: 'Ride out El Niño under a *sound* roof.',
+    default: ['Is your roof ready for El Niño? Find the weak spots *first*.', 'Forecasters expect a very strong El Niño this winter, and the first big storm tests every weak spot at once. Book a free roofer-led drone evaluation now and see photos of what we find.'],
+    repair: ['Weak spots on your roof? Fix them *before* the storms.', 'The first big El Niño storm tests every weak spot at once. A roofer finds where water could get in, shows you photos and gives you a written price for any repair.'],
+    replacement: ['Will your old roof make it through El Niño? *Know* before it rains.', 'A roofer looks at your whole roof with drone footage and tells you plainly whether it needs repair, maintenance or replacement, with a written price.'],
   },
   'tile-roofing': {
-    default: 'Keep the tiles you love. *Renew* what’s under them.',
-    'tile-relay': 'Keep the tiles you love. *Renew* what’s under them.',
-    repair: 'Broken tiles, *matched* and dry again.',
-    replacement: 'A new tile roof, *built* from the deck up.',
-    inspection: 'Know what’s under your *tiles*.',
+    'tile-relay': ['Tiles fine but the roof leaks? We’ll *renew* what’s underneath.', 'A tile lift & relay keeps your sound tiles and replaces the worn underlayment below them. A roofer checks it first and you get a written price before any work.'],
+    default: ['Tile roof leaking? It’s usually what’s *under* the tiles.', 'Clay and concrete tiles often outlast the underlayment below them. A roofer inspects your roof with drone footage, shows you photos and tells you plainly whether it needs a repair, a lift & relay or a new tile roof.'],
+    repair: ['Broken or slipped tiles? We’ll *match* them and stop the leak.', 'A roofer traces the leak, replaces broken tiles with the closest match and checks the underlayment below, with photos and a written price before any repair.'],
+    replacement: ['Time for a new tile roof? See the full *price* first.', 'A roofer looks at your roof first. Then you get a written scope and price for the whole tile roof, built from the deck up by a licensed, bonded and insured contractor.'],
+    inspection: ['What’s under your tiles? Find out *free*.', 'A licensed roofer inspects your tile roof with drone footage, shows you photos of what we find and gives you a written scope and price before any work.'],
   },
   'flat-roofing': {
-    default: 'A flat roof that finally *drains*.',
-    repair: 'Leak found at the source. *Dry* again.',
-    torch: 'One fused surface, *sealed* at every edge.',
-    cool: 'A *cooler* roof under the summer sun.',
-    replacement: 'A new flat roof, sloped to *drain*.',
+    default: ['Flat roof ponding or leaking? We’ll make it *drain* again.', 'A roofer checks the drainage, seams and flashing with drone footage, shows you photos of what we find and gives you a written scope and price for a repair or a new flat roof.'],
+    repair: ['Flat roof leaking? We’ll find the *opening*, not just the stain.', 'Water travels under a flat roof before it shows inside. A roofer traces it to the opening, shows you photos and gives you a written price before any repair.'],
+    torch: ['Need a torch-down roof? It’s all in the *seams*.', 'A base sheet and a cap sheet fused into one surface, after a full tear-off. A roofer looks first and you get a written price before any work.'],
+    cool: ['Top floor too hot? A white roof *reflects* the sun.', 'A roofer checks your flat roof first, then you get a written scope and price for a new roof with a reflective white cap sheet.'],
+    replacement: ['Old flat roof worn out? Get a new one sloped to *drain*.', 'Torn off to the deck, damaged deck replaced, and a new roof built so water leaves it. A written scope and price before any work.'],
   },
   'hoa-apartment-roofing': {
-    default: 'A roof plan your board can *approve*.',
-    repair: 'Residents *dry*. Board relieved.',
-    reserve: 'Roof budgets with *no* surprises.',
-    apartment: 'Tenants stay *happy*. Roofs stay dry.',
-    replacement: 'Matching roofs, one building at a *time*.',
-    hoa: 'A roof plan your board can *approve*.',
+    default: ['Roofs aging across your community? Get a plan your board can *approve*.', 'A roofer inspects every building, carport and common-area roof, photographs it and gives you a written scope and price for each building or phase before any work.'],
+    repair: ['Leak over a unit? We’ll fix it at the *source*.', 'A roofer traces the leak, documents it with photos and gives the manager or board a written scope and price before any repair.'],
+    reserve: ['Roof reserves coming up? Plan with *facts*, not guesses.', 'Every roof inspected and photographed, then phased proposals and long-range budget planning your board can review together.'],
+    apartment: ['Re-roofing with tenants home? We’ll work *around* them.', 'A roofer surveys the roof, documents it with photos and gives you a written scope and price, with the work phased around residents, parking and access.'],
+    replacement: ['Re-roofing the whole community? One building at a *time*.', 'A written scope and price for each building or phase, start dates set ahead for resident notices, and matching roofs from the first building to the last.'],
+    hoa: ['Board meeting coming up? Bring a roof report it can *trust*.', 'Every building, carport and common-area roof inspected and photographed, with a written scope and price your board can review together.'],
   },
 };
-const COUNTY_DREAMS = {
-  'los-angeles': 'Rain over LA. *Dry* inside.',
-  'orange-county': 'Coast to canyon, a roof that stays *dry*.',
-  riverside: 'Inland heat, *outlasted* by your roof.',
-  'san-bernardino': 'Sun and wind? Your roof *holds*.',
+// County pages: their own question; the paragraph is the county page's `sub`
+const COUNTY_HEROES = {
+  'los-angeles': 'Need a roofer in Los Angeles? Get one who *looks* before quoting.',
+  'orange-county': 'Need a roofer in Orange County? Get the price in *writing* first.',
+  riverside: 'Inland heat wearing out your roof? See where, *free*.',
+  'san-bernardino': 'Sun and Santa Ana winds hard on your roof? Get a roofer’s *look*.',
 };
-const dreamFor = (page, tag) =>
-  DREAMS[page.name]?.[tag] || (COUNTY_DREAMS[page.name] && (tag === 'default' ? COUNTY_DREAMS[page.name] : DREAMS.residential[tag])) || DREAMS[page.name]?.default || COUNTY_DREAMS[page.name] || DREAMS.residential.default;
+const heroFor = (page, tag) => {
+  const own = HEROES[page.name]?.[tag];
+  if (own) return own;
+  if (COUNTY_HEROES[page.name]) return tag === 'default' || !HEROES.residential[tag] ? [COUNTY_HEROES[page.name], page.sub] : HEROES.residential[tag];
+  return HEROES[page.name]?.default || HEROES.residential.default;
+};
 
-// The variant for the ad that sent the visitor (or the page's default): { dream, offer, heading, sub, service, tag }
+// The variant for the ad that sent the visitor (or the page's default): { dream (the H1), text (the paragraph), offer, heading, sub, service, tag }
 export function pickVariant(page, params = {}) {
-  const base = { dream: dreamFor(page, 'default'), offer: page.offer, heading: page.heading, sub: page.sub, service: page.service, tag: 'default', form: {} };
+  const hero = (tag) => ({ dream: heroFor(page, tag)[0], text: heroFor(page, tag)[1] });
+  const base = { ...hero('default'), offer: page.offer, heading: page.heading, sub: page.sub, service: page.service, tag: 'default', form: {} };
   for (const key of ['utm_term', 'utm_content', 'utm_campaign']) {
     const value = String(Array.isArray(params[key]) ? params[key][0] : params[key] || '').toLowerCase().replace(/[+_]/g, ' ');
     if (!value) continue;
     const hit = page.variants.find((v) => v.match.test(value));
-    if (hit) return { ...base, ...hit, dream: dreamFor(page, hit.tag), service: hit.service || page.service, form: hit.form || {} };
+    if (hit) return { ...base, ...hit, ...hero(hit.tag), service: hit.service || page.service, form: hit.form || {} };
   }
   return base;
 }

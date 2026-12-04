@@ -372,3 +372,37 @@ body .lp .lp-hero .lp-call-btn .lp-call-ico svg{width:20px;height:20px;color:var
 .lps-trust .t-ok:before{content:"✓";color:var(--gold-ink)}
 .lps-trust .t-lock:before{content:"✓";color:var(--gold-ink)}
 .lp-hl-wrap{white-space:nowrap}
+
+/* ---------- Problem-first hero (owner, December 4 2026, after an emergency roofing ad page the owner liked) ----------
+   The H1 is the visitor's problem as a question with our answer (sentence case, a step smaller than the old offer headline so a full
+   sentence fits), then one short paragraph, the big call button ("Tap to Call Now" on touch screens), one proof line under it, the review
+   proof and quote. Phones: offer pill, headline, paragraph, call button, proof line, social proof, then the form. */
+html body.studio-site main.lp .lp-hero h1{font-size:clamp(30px,8vw,40px)!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important}
+body .lp .lp-hero h1{max-width:22ch}
+.lp-hero .lp-sub{display:block;order:3;max-width:52ch;color:rgba(255,255,255,.92);font-size:16.5px;line-height:1.55}
+body .lp .lp-hero .lp-call-btn{order:4;font-size:18px}
+.lp-call-note{order:5;margin:-4px 0 0;color:rgba(255,255,255,.8);font:600 13.5px/1.4 var(--font-text),sans-serif;letter-spacing:.01em}
+.lp-hero .lp-social{order:6}
+.lp-call-tap{display:none}
+@media (hover:none){.lp-call-tap{display:inline}}
+@media (max-width:900px){
+  .lp-hero .lp-sub{order:3;font-size:16px}
+  body .lp .lp-hero .lp-call-btn{order:4;justify-self:stretch;width:100%}
+  .lp-call-note{order:5;text-align:center}
+  .lp-hero .lp-social{order:6}
+  .lp-hero-form{order:7}
+  .lp-quote{order:8}
+}
+@media (min-width:901px){
+  html body.studio-site main.lp .lp-hero h1{font-size:clamp(40px,3.3vw,54px)!important}
+  .lp-hero .lp-sub{font-size:18px}
+  body .lp .lp-hero .lp-call-btn{justify-self:start;font-size:19px;padding:10px 10px 10px 30px}
+  body .lp .lp-hero .lp-call-btn .lp-call-ico{width:48px;height:48px}
+}
+/* Desktop: the copy column follows the page order (offer, headline, paragraph, call button, proof line, social proof, quote) */
+@media (min-width:901px){html body main.lp .lp-hero .lp-hero-copy > *{order:0}}
+/* Phones: "Tap to Call Now: (310) 340-1643" and its icon fit on one line down to 360px */
+@media (max-width:900px){
+  html body main.lp .lp-hero .lp-call-btn{justify-content:space-between;gap:10px;padding:7px 7px 7px 18px;font-size:clamp(14.5px,4.2vw,17px)}
+  html body main.lp .lp-hero .lp-call-btn .lp-call-ico{width:40px;height:40px;flex:none}
+}
