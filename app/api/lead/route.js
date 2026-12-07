@@ -9,6 +9,7 @@ import { sendAutoReply } from '@/lib/autoReply';
 import { cleanPassword } from '@/lib/adminPassword';
 import { deliverLead, leadChannelSettings, rateLimited } from '@/lib/leads';
 import { postsTableStatus } from '@/lib/postsStore';
+import { chatGptConversionsReady, sendChatGptLead } from '@/lib/chatgptConversions';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clip = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -64,7 +65,7 @@ export async function POST(request) {
   const diagnostic = Boolean(secret) && request.headers.get('x-leads-diagnostic') === secret;
   // ...with "configCheck": true it only reports which channels have their settings on this deployment (nothing is sent or saved)
   // (and whether the blog articles table exists, and how many articles it holds)
-  if (diagnostic && body?.configCheck === true) return Response.json({ ok: true, settings: { ...leadChannelSettings(), dashboardPassword: cleanPassword(process.env.ADMIN_PASSWORD).length >= 12, dashboardPasswordLength: cleanPassword(process.env.ADMIN_PASSWORD).length, dashboardPasswordHadQuotesOrName: cleanPassword(process.env.ADMIN_PASSWORD) !== String(process.env.ADMIN_PASSWORD || '').trim(), articles: await postsTableStatus(), callrail: await callrailStatus() } });
+  if (diagnostic && body?.configCheck === true) return Response.json({ ok: true, settings: { ...leadChannelSettings(), dashboardPassword: cleanPassword(process.env.ADMIN_PASSWORD).length >= 12, dashboardPasswordLength: cleanPassword(process.env.ADMIN_PASSWORD).length, dashboardPasswordHadQuotesOrName: cleanPassword(process.env.ADMIN_PASSWORD) !== String(process.env.ADMIN_PASSWORD || '').trim(), articles: await postsTableStatus(), callrail: await callrailStatus(), chatgptConversions: chatGptConversionsReady() } });
 
   // 'landing-page': the ad landing pages' hero form (components/landing/LandingPage.jsx), its own source in the CRM, the sheet and the email
   const source = ['instant-quote', 'landing-page'].includes(body?.source) ? body.source : 'estimate-form';
@@ -112,6 +113,8 @@ export async function POST(request) {
     return Response.json({ ok: result.delivered, channels: { email: result.email, sheet: result.sheet, database: result.database, crm: result.crm, autoReply }, errors: result.errors });
   }
   if (result.delivered) after(() => confirm().catch((err) => console.error('[autoreply] failed:', err?.message || err)));
+  // ChatGPT ads Conversions API (lib/chatgptConversions.js), with the pixel's event_id so the lead counts once
+  if (result.delivered) after(() => sendChatGptLead(lead, request, body?.eventId).catch((err) => console.error('[chatgpt capi] failed:', err?.message || err)));
   // Local dev with nothing set up: accept the lead (it's in the server log). On the live site, say so when it
   // couldn't be delivered, so the form can ask the visitor to call instead.
   if (result.delivered || (!result.configured && process.env.NODE_ENV !== 'production')) return Response.json({ ok: true });
