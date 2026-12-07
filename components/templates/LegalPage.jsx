@@ -20,7 +20,7 @@ export default function LegalPage({ page, path }) {
             <Rich text={page.intro} />
           </p>
           {page.sections.map((section) => (
-            <section key={section.heading}>
+            <section key={section.heading} id={section.id}>
               <h2>{section.heading}</h2>
               {(section.paragraphs || []).map((p) => (
                 <p key={p}>

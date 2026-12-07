@@ -219,6 +219,7 @@ export const ES = {
   'Copyright': 'Derechos de autor',
   'All Rights Reserved': 'Todos los derechos reservados',
   'Cookie settings': 'Configuración de cookies',
+  'Do Not Sell or Share My Personal Information': 'No vender ni compartir mi información personal',
   'Valley': 'Valle',
   'Monday–Friday 8 am–6 pm': 'De lunes a viernes, de 8 am a 6 pm',
   'Sunday': 'Domingo', 'Monday': 'Lunes', 'Tuesday': 'Martes', 'Wednesday': 'Miércoles', 'Thursday': 'Jueves', 'Friday': 'Viernes', 'Saturday': 'Sábado',
