@@ -8,6 +8,7 @@ import { PHONE, TEL } from '@/data/site';
 import { currentAttribution } from '@/lib/attribution';
 import { postLead } from '@/lib/endpoints';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
+import { rememberChatGptUser } from '@/components/ui/ChatGptPixel';
 import { rememberLead, trackEvent, trackLead } from '@/lib/tracking';
 
 // The ad landing pages' hero form, two steps (owner, December 3 2026, after a landing page the owner liked; it replaces the three-step version):
@@ -130,6 +131,7 @@ export default function LandingStepper({ page, variant, free = false }) {
       if (!res.ok) throw new Error(String(res.status));
       if (news && f.email.trim()) subscribeNewsletter({ email: f.email, name: f.name, source: 'landing-page' }, { keepalive: true }).catch(() => {});
       const extra = { ...lp, lp_need: chosen.label };
+      await rememberChatGptUser({ email: f.email, phone: f.phone, zip: f.zip }); // hashed, for ChatGPT ads matching
       if (!rememberLead(`lp_${page.name}`, extra)) trackLead(`lp_${page.name}`, extra);
       window.location.assign('/thank-you/');
     } catch {

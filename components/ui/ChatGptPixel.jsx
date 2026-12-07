@@ -32,6 +32,7 @@ export default function ChatGptPixel({ pixelId }) {
         const f = d.getElementsByTagName(s)[0];
         f.parentNode.insertBefore(j, f);
       })(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+      window.__qrsOaiPixel = pixelId;
       window.oaiq('init', { pixelId, debug: false });
       // A lead measured before the pixel started (the thank-you page reports it at once) is sent now
       const waiting = window.__qrsOaiLead;
@@ -53,7 +54,49 @@ export default function ChatGptPixel({ pixelId }) {
 }
 
 function sendLead(eventId) {
+  // Customer matching (December 7 2026): Ads Manager showed 14 lead_created events with 0% identifier coverage, so none could be credited
+  // to an ad when the oppref click reference was missing (another device, cookies cleared, Safari's limits). OpenAI's docs: user data goes
+  // in init, hashed, and "if user data becomes available after the first init call ... call init again with the complete user object".
+  // The form saved the SHA-256 hashes (never the raw email or phone) in sessionStorage; they are sent once, with this lead, then deleted.
+  const user = takeChatGptUser();
+  if (user) window.oaiq('init', window.__qrsOaiPixel ? { pixelId: window.__qrsOaiPixel, user } : { user });
   window.oaiq('measure', 'lead_created', { type: 'customer_action' }, { event_id: eventId });
+}
+
+const USER_KEY = 'qrs-oai-user';
+
+async function sha256(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Called by each lead form when it sends a request. Normalized as OpenAI's Measurement Pixel docs say (email: trimmed, lowercase; phone:
+// digits only with the country code, a 10-digit US number gets the leading 1), hashed in the browser, and kept only for the hop to
+// /thank-you/. The raw values never leave the form here; the pixel only sends them if it was allowed to load (Analytics consent).
+export async function rememberChatGptUser({ email, phone, zip } = {}) {
+  try {
+    if (typeof window === 'undefined' || !window.crypto?.subtle) return;
+    const user = { country: 'US' };
+    const em = (email || '').trim().toLowerCase();
+    if (em) user.email_sha256 = await sha256(em);
+    let ph = (phone || '').replace(/\D/g, '').replace(/^0+/, '');
+    if (ph.length === 10) ph = `1${ph}`;
+    if (ph.length >= 11) user.phone_number_sha256 = await sha256(ph);
+    const pc = (zip || '').trim();
+    if (/^[A-Za-z0-9 -]{3,32}$/.test(pc)) user.postal_code = pc;
+    if (user.email_sha256 || user.phone_number_sha256) sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+  } catch {}
+}
+
+function takeChatGptUser() {
+  try {
+    const raw = sessionStorage.getItem(USER_KEY);
+    sessionStorage.removeItem(USER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
 }
 
 // The conversion: a lead was created. Called by LeadConversion on /thank-you/ once per delivered form (never on a reload or a direct visit),

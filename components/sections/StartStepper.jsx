@@ -15,6 +15,7 @@ import { lastPage } from '@/lib/pageTrail';
 import { postLead } from '@/lib/endpoints';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
+import { rememberChatGptUser } from '@/components/ui/ChatGptPixel';
 import { rememberLead, trackEvent, trackLead } from '@/lib/tracking';
 import './RoofCheck.css'; // the offer card and form card styles
 import './StartStepper.css';
@@ -123,6 +124,7 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
       if (news && contact.email.trim()) subscribeNewsletter({ email: contact.email, name: contact.name, source: 'start-form' }, { keepalive: true }).catch(() => {});
       setStatus('sent');
       // Off to the thank-you page, which reports the conversion; if storage is blocked, report it here instead
+      await rememberChatGptUser({ email: contact.email, phone: contact.phone, zip: contact.zip }); // hashed, for ChatGPT ads matching
       if (!rememberLead('estimate_form')) trackLead('estimate_form');
       window.location.assign('/thank-you/');
     } catch {
