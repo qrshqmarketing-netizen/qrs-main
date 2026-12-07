@@ -7,7 +7,7 @@
 
 import { BUSINESS, OFFICES } from '@/data/site';
 
-const UPDATED = 'October 19, 2026';
+const UPDATED = 'December 7, 2026';
 // The phone number and mailing address on the legal pages are the Woodland Hills (Valley) office's (owner, October 19 2026), from OFFICES in data/site.js
 const LEGAL = OFFICES.find((o) => o.citySlug === 'woodland-hills');
 const { street, city, region, postalCode } = LEGAL.address;
@@ -66,7 +66,16 @@ export const PRIVACY_POLICY = {
       heading: 'How we share information',
       paragraphs: [
         'We share information only as needed to run our business: with service providers that work for us (such as hosting, customer management, email, phone and mapping services); with a financing provider if you choose to apply for financing; when the law requires it or to protect our rights and the safety of others; and as part of a merger or sale of the business.',
-        '**We do not sell your personal information, and we do not share it for cross-context behavioral advertising.**',
+        '**We do not sell your personal information.**',
+        '**Advertising audiences.** If you send us a request or contact us, we may share your email address, phone number, name and ZIP code with Google and Meta (Facebook and Instagram) so we can show you our ads, or leave you out of ads you don’t need. The details are encrypted (hashed) on our side before they are sent, Google and Meta use them only to match you to an account you already have, and they delete the details that don’t match. Under California law this can count as “sharing” personal information for cross-context behavioral advertising. You can opt out at any time, as explained below.',
+      ],
+    },
+    {
+      id: 'opt-out',
+      heading: 'Do Not Sell or Share My Personal Information',
+      paragraphs: [
+        `We don’t sell personal information. To opt out of sharing your contact details with Google and Meta for advertising, ${CONTACT} and say “opt out of sharing”. We’ll take you off our advertising lists and leave you off future uploads. You don’t need to create an account, and we only ask for the email or phone number you gave us so we can find you.`,
+        'If your browser sends a Global Privacy Control signal, we treat it as an opt-out of sharing for that browser: our advertising and analytics tools start switched off. To opt out the email and phone number you gave us as well, please contact us as above, because a browser signal can’t tell us who you are.',
       ],
     },
     {
@@ -79,14 +88,14 @@ export const PRIVACY_POLICY = {
         'Get a copy of your personal information',
         'Correct information that’s inaccurate',
         'Delete your personal information, subject to exceptions allowed by law',
-        'Opt out of the sale or sharing of personal information (we don’t sell or share it)',
+        'Opt out of the sale or sharing of personal information (we don’t sell it; see Do Not Sell or Share My Personal Information above to opt out of sharing)',
         'Not be treated differently for using these rights',
       ],
     },
     {
       heading: 'How to make a request',
       paragraphs: [
-        `To use any of these rights, ${CONTACT}. We’ll confirm your identity before acting on a request, and you can have an authorized agent make a request for you. Because we don’t sell or share personal information, we don’t act on Do Not Track or Global Privacy Control signals differently.`,
+        `To use any of these rights, ${CONTACT}. We’ll confirm your identity before acting on a request, and you can have an authorized agent make a request for you. We treat a Global Privacy Control signal as an opt-out of sharing, as described above.`,
       ],
     },
     {

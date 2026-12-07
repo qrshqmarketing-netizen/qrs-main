@@ -377,6 +377,7 @@ export const FOOTER = {
   // Small print under the columns. Privacy shows once PRIVACY_POLICY_URL is set in data/site.js (the cookie notice links there too).
   legal: [
     ...(PRIVACY_POLICY_URL ? [{ label: 'Privacy Policy', href: PRIVACY_POLICY_URL }] : []),
+    ...(PRIVACY_POLICY_URL ? [{ label: 'Do Not Sell or Share My Personal Information', href: PRIVACY_POLICY_URL + '#opt-out' }] : []),
     { label: 'Terms & Conditions', href: '/terms-and-conditions/' },
     { label: 'Accessibility Statement', href: '/accessibility-statement/' },
     { label: 'MCP', href: '/mcp/', newTab: true }, // the site's MCP server, for AI agents; opens in a new tab
