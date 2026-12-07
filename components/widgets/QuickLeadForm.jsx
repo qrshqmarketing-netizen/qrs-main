@@ -6,6 +6,7 @@ import { currentAttribution } from '@/lib/attribution';
 import { postLead } from '@/lib/endpoints';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
+import { rememberChatGptUser } from '@/components/ui/ChatGptPixel';
 import { rememberLead, trackLead } from '@/lib/tracking';
 import './QuickLeadForm.css';
 
@@ -42,6 +43,7 @@ export default function QuickLeadForm({ title = 'Book your free roof evaluation'
       });
       if (!res.ok) throw new Error(String(res.status));
       if (news && f.email.trim()) subscribeNewsletter({ email: f.email, name: f.name, source: 'quick-form' }, { keepalive: true }).catch(() => {});
+      await rememberChatGptUser({ email: f.email, phone: f.phone, zip: f.zip }); // hashed, for ChatGPT ads matching
       if (!rememberLead(leadSource)) trackLead(leadSource);
       window.location.assign('/thank-you/');
     } catch {

@@ -6,6 +6,7 @@ import { FOUND_US_OPTIONS, ROOF_TYPES, SERVICE_OPTIONS } from '@/data/estimateOp
 import { PHONE, TEL } from '@/data/site';
 import { currentAttribution } from '@/lib/attribution';
 import { postLead } from '@/lib/endpoints';
+import { rememberChatGptUser } from '@/components/ui/ChatGptPixel';
 import { rememberLead, trackLead } from '@/lib/tracking';
 import useLang from '@/components/ui/useLang';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
@@ -82,6 +83,7 @@ function Form({ pathname }) {
       // The newsletter checkbox: asks for a confirmation email; never holds up or fails the request
       if (news && f.email.trim()) subscribeNewsletter({ email: f.email, name: f.name, source: 'estimate-form' }, { keepalive: true }).catch(() => {});
       // Off to the thank-you page, which reports the conversion; if storage is blocked, report it here instead
+      await rememberChatGptUser({ email: f.email, phone: f.phone, zip: f.zip }); // hashed, for ChatGPT ads matching
       if (!rememberLead('estimate_form')) trackLead('estimate_form');
       window.location.assign('/thank-you/');
     } catch {
