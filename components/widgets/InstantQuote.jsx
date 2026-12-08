@@ -13,7 +13,8 @@ import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { loadLeaflet, qrsPin } from '@/lib/leaflet';
 import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
-import { fetchRoofImagery } from '@/lib/roofImagery';
+import { fetchRoofImagery, pictureToLatLng, ringArea, ringLength } from '@/lib/roofImagery';
+import OutlineEditor from './OutlineEditor';
 import RoofReport from './RoofReport';
 import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
@@ -262,8 +263,34 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       cancelled = true;
     };
   }, [roof]);
-  const roofImagery = imagery?.roof === roof ? imagery.data : null;
+  const baseImagery = imagery?.roof === roof ? imagery.data : null;
+
+  // The outline as the visitor fixed it by hand (OutlineEditor): points in picture pixels, for this roof only
+  const [edit, setEdit] = useState(null);
+  const [editing, setEditing] = useState(false);
+  const fixed = edit?.roof === roof ? edit.pts : null;
+  const roofImagery = !baseImagery || !fixed || !baseImagery.picture
+    ? baseImagery
+    : {
+        ...baseImagery,
+        outline: fixed.map((p) => pictureToLatLng(baseImagery.picture, p)),
+        picture: { ...baseImagery.picture, outline: fixed },
+        report: baseImagery.report && {
+          ...baseImagery.report,
+          footprintSqft: Math.round(ringArea(fixed) * baseImagery.picture.pixelM ** 2 * 10.7639),
+          edgeFt: Math.round(ringLength(fixed) * baseImagery.picture.pixelM * 3.28084),
+        },
+      };
   const traced = roofImagery?.outline || null;
+  useEffect(() => setEditing(false), [roof]);
+  const saveOutline = (pts) => {
+    const pic = baseImagery.picture;
+    const ratio = ringArea(pts) / Math.max(1, ringArea(pic.outline));
+    const value = Math.max(500, Math.round(roof.sqft * ratio));
+    setEdit({ roof, pts });
+    setSqft((s) => ({ value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
+    setEditing(false);
+  };
 
   useEffect(() => {
     if (step !== 2 || !roof || flat !== false) return;
@@ -487,7 +514,15 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                   {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
                 </svg>
               </button>
+              {editing && baseImagery?.picture && (
+                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} original={baseImagery.picture.outline} onSave={saveOutline} onCancel={() => setEditing(false)} />
+              )}
             </div>
+            {baseImagery?.picture && !editing && (
+              <button type="button" className="rm-adjust rm-measured" onClick={() => setEditing(true)}>
+                {fixed ? 'Adjust the outline again' : 'Outline wrong? Adjust it by hand'}
+              </button>
+            )}
             <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
             <p className="rm-maphint rm-measured">{flat ? 'Gold line: the roof we measured. Wrong building? Tap your roof on the map.' : 'Gold line: the roof we measured. Drag to look around. Wrong building? Tap your roof.'}</p>
             <h3 className="rm-manual-only" id="rmManualTitle" hidden={!manual}>Tell us about your roof</h3>
@@ -668,7 +703,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </div>
             </fieldset>
 
-            <RoofReport roof={roof} imagery={roofImagery} showColors={Boolean(quote?.materials.includes('Shingle'))} />
+            <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={Boolean(fixed)} showColors={Boolean(quote?.materials.includes('Shingle'))} />
 
             <div className="rm-fin">
               <div className="rm-fin-head">

@@ -10,7 +10,7 @@ import { paintPicture } from '@/lib/roofImagery';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
-export default function RoofReport({ roof, imagery, showColors }) {
+export default function RoofReport({ roof, imagery, showColors, areaSqft, adjusted }) {
   const pic = imagery?.picture || null;
   const rep = imagery?.report || null;
   const [color, setColor] = useState(null); // a ROOF_COLORS entry, or null for the roof as it is
@@ -32,9 +32,9 @@ export default function RoofReport({ roof, imagery, showColors }) {
   const facets = roof?.facets || [];
   const rows = roof
     ? [
-        ['Roof area (measured)', fmt(roof.sqft) + ' sq ft'],
-        ['Roofing squares', (roof.sqft / 100).toFixed(1)],
-        ['With 10% for waste', (roof.sqft * 1.1 / 100).toFixed(1) + ' squares'],
+        [adjusted ? 'Roof area (outline adjusted)' : 'Roof area (measured)', fmt(areaSqft || roof.sqft) + ' sq ft'],
+        ['Roofing squares', ((areaSqft || roof.sqft) / 100).toFixed(1)],
+        ['With 10% for waste', ((areaSqft || roof.sqft) * 1.1 / 100).toFixed(1) + ' squares'],
         rep && ['Roof footprint, seen from above', fmt(rep.footprintSqft) + ' sq ft'],
         rep && ['Roof edge, around the outline', fmt(rep.edgeFt) + ' ft'],
         ['Main pitch', roof.rise + '/12'],

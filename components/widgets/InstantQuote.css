@@ -221,3 +221,29 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
   .fre-wide .rm-inline section[data-panel="4"] > *{grid-column:1}
   .fre-wide .rm-inline section[data-panel="4"] > .rr{grid-column:2;grid-row:1 / span 30;margin-top:0}
 }
+
+/* Outline editor (step 2, OutlineEditor.jsx): over the map, also in full screen */
+.rm-adjust{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--navy);font:600 13.5px/1.2 var(--font-text);cursor:pointer}
+@media (hover:hover){.rm-adjust:hover{border-color:var(--gold-ink)}}
+.oe{position:absolute;inset:0;z-index:1001;display:flex;flex-direction:column;background:#0b1622;border-radius:inherit;overflow:hidden}
+.oe-stage{flex:1;min-height:0;display:grid;place-items:center;padding:8px}
+.oe-stage{position:relative}
+.oe-frame{position:absolute;inset:8px;touch-action:none}
+.oe-frame img,.oe-frame svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.oe-frame img{object-fit:contain}
+.oe-poly{fill:rgba(242,182,50,.16);stroke:#f2b632;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.oe-pt{fill:#fff;stroke:#031c38;stroke-width:2;vector-effect:non-scaling-stroke;cursor:grab;outline:none}
+.oe-pt.is-sel,.oe-pt:focus-visible{fill:#f2b632;stroke:#fff}
+.oe-mid{cursor:copy}
+.oe-mid circle{fill:rgba(3,28,56,.75);stroke:#f2b632;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.oe-mid text{fill:#f2b632;font-weight:700;text-anchor:middle;pointer-events:none}
+.oe-bar{padding:8px 10px 10px;background:#031c38;color:#fff}
+.oe-help{margin:0 0 8px;font:13px/1.4 var(--font-text);color:rgba(255,255,255,.85)}
+.oe-num{display:block;color:#f2b632;font-weight:600}
+.oe-btns{display:flex;flex-wrap:wrap;gap:6px}
+.oe-btn{padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:600 13px/1.2 var(--font-text);cursor:pointer}
+.oe-btn:disabled{opacity:.4;cursor:default}
+.oe-save{margin-left:auto;background:#f2b632;border-color:#f2b632;color:#031c38}
+.rm-mapwrap:has(.oe) .rm-full{display:none}
+.rm-mapwrap:not(.is-full):not(:fullscreen):has(.oe){min-height:460px}
+.rm-mapwrap:not(.is-full):not(:fullscreen):has(.oe) .oe{position:absolute}
