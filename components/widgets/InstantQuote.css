@@ -136,6 +136,9 @@ body.rm-lock{overflow:hidden}
 /* Phones: no side tab; the "Get an Instant Quote" buttons (components/ui/QuoteTrigger.jsx) open the drawer */
 @media (max-width:620px){
   .rm-tab{display:none}
+  /* The home page keeps the tab on phones too (owner, December 8 2026), a little slimmer */
+  body:has(main#top.studio) .rm-tab{display:flex;padding:12px 7px;font-size:12px;gap:6px}
+  body:has(main#top.studio) .rm-tab svg{width:16px;height:16px}
 }
 @media (min-width:621px){
   .rm-tab{padding:18px 10px;font-size:14px}
