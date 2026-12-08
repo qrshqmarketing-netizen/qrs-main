@@ -80,6 +80,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   function toggleFull() {
     const el = wrapEl.current;
     if (!el) return;
+    if (mapEl.current) mapEl.current.__qrsQuiet = Date.now(); // the 3D map ignores the tap that reaches it through the button
     if (full) {
       if (document.fullscreenElement) document.exitFullscreen?.();
       setFull(false);
