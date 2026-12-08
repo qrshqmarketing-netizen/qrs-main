@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { flushSync } from 'react-dom';
@@ -17,9 +17,12 @@ import { loadLeaflet, qrsPin } from '@/lib/leaflet';
 import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
 import { fetchRoofImagery, pictureToLatLng, ringArea, ringLength } from '@/lib/roofImagery';
 import OutlineEditor from './OutlineEditor';
+import MapControls from './MapControls';
 import RoofReport from './RoofReport';
 import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
+
+const NO_HOLES = []; // a stable empty list, so the outline memo below doesn't rebuild every render
 
 const STEPS = ['Address', 'Your roof', 'Contact', 'Estimate'];
 const PITCHES = [
@@ -271,25 +274,34 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const [edit, setEdit] = useState(null);
   const [editing, setEditing] = useState(false);
   const fixed = edit?.roof === roof ? edit.pts : null;
-  const roofImagery = !baseImagery || !fixed || !baseImagery.picture
-    ? baseImagery
-    : {
-        ...baseImagery,
-        outline: fixed.map((p) => pictureToLatLng(baseImagery.picture, p)),
-        picture: { ...baseImagery.picture, outline: fixed },
-        report: baseImagery.report && {
-          ...baseImagery.report,
-          footprintSqft: Math.round(ringArea(fixed) * baseImagery.picture.pixelM ** 2 * 10.7639),
-          edgeFt: Math.round(ringLength(fixed) * baseImagery.picture.pixelM * 3.28084),
-        },
-      };
-  const traced = roofImagery?.outline || null;
-  useEffect(() => setEditing(false), [roof]);
-  const saveOutline = (pts) => {
+  const fixedHoles = edit?.roof === roof ? edit.holes || NO_HOLES : NO_HOLES;
+  // Built once per change (not each render), so the maps redraw only when the outline really changes
+  const roofImagery = useMemo(() => {
+    if (!baseImagery || !fixed || !baseImagery.picture) return baseImagery;
     const pic = baseImagery.picture;
-    const ratio = ringArea(pts) / Math.max(1, ringArea(pic.outline));
+    const holesArea = fixedHoles.reduce((n, h) => n + ringArea(h), 0);
+    const holesEdge = fixedHoles.reduce((n, h) => n + ringLength(h), 0);
+    return {
+      ...baseImagery,
+      outline: fixed.map((p) => pictureToLatLng(pic, p)),
+      holes: fixedHoles.map((h) => h.map((p) => pictureToLatLng(pic, p))),
+      picture: { ...pic, outline: fixed, holes: fixedHoles },
+      report: baseImagery.report && {
+        ...baseImagery.report,
+        footprintSqft: Math.round(Math.max(0, ringArea(fixed) - holesArea) * pic.pixelM ** 2 * 10.7639),
+        edgeFt: Math.round((ringLength(fixed) + holesEdge) * pic.pixelM * 3.28084),
+      },
+    };
+  }, [baseImagery, fixed, fixedHoles]);
+  const traced = roofImagery?.outline || null;
+  const tracedHoles = roofImagery?.holes || null;
+  useEffect(() => setEditing(false), [roof]);
+  const saveOutline = (pts, holes = []) => {
+    const pic = baseImagery.picture;
+    const cut = holes.reduce((a, h) => a + ringArea(h), 0);
+    const ratio = Math.max(0.05, ringArea(pts) - cut) / Math.max(1, ringArea(pic.outline));
     const value = Math.max(500, Math.round(roof.sqft * ratio));
-    setEdit({ roof, pts });
+    setEdit({ roof, pts, holes });
     setSqft((s) => ({ value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
     setEditing(false);
   };
@@ -309,9 +321,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
 
   useEffect(() => {
     if (step !== 2 || !roof || flat !== false) return;
-    const t = setTimeout(() => mapEl.current && drawRoof3d(mapEl.current, roof, traced).catch(() => {}), 60);
+    const t = setTimeout(() => mapEl.current && drawRoof3d(mapEl.current, roof, traced, tracedHoles || []).catch(() => {}), 60);
     return () => clearTimeout(t);
-  }, [step, roof, flat, traced]);
+  }, [step, roof, flat, traced, tracedHoles]);
 
   useEffect(() => {
     if (step !== 2 || !roof || flat !== true) return;
@@ -334,7 +346,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       const { map: m, layer } = map.current;
       m.invalidateSize();
       layer.clearLayers();
-      if (traced) L.polygon(traced.map((c) => [c.lat, c.lng]), { color: '#f2b632', weight: 3, fillOpacity: 0.12, interactive: false }).addTo(layer);
+      if (traced) L.polygon([traced.map((c) => [c.lat, c.lng]), ...(tracedHoles || []).map((h) => h.map((c) => [c.lat, c.lng]))], { color: '#f2b632', weight: 3, fillOpacity: 0.12, interactive: false }).addTo(layer);
       else for (const p of roof.planes || []) {
         L.polygon(p.corners.map((c) => [c.lat, c.lng]), { color: '#f2b632', weight: 2, fillOpacity: 0.25, interactive: false }).addTo(layer);
       }
@@ -348,7 +360,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       cancelled = true;
       clearTimeout(t);
     };
-  }, [step, roof, flat, traced]);
+  }, [step, roof, flat, traced, tracedHoles]);
 
   useEffect(
     () => () => {
@@ -529,8 +541,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                   {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
                 </svg>
               </button>
+              <MapControls host={mapEl} wrap={wrapEl} active={step === 2 && flat === false && Boolean(roof) && !editing && !busy} />
               {editing && baseImagery?.picture && (
-                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
+                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
               )}
             </div>
             {baseImagery?.picture && !editing && (

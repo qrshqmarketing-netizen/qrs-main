@@ -247,3 +247,41 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .rm-mapwrap:has(.oe) .rm-full{display:none}
 .rm-mapwrap:not(.is-full):not(:fullscreen):has(.oe){min-height:460px}
 .rm-mapwrap:not(.is-full):not(:fullscreen):has(.oe) .oe{position:absolute}
+
+/* 3D view controls (step 2, MapControls.jsx): a bar along the bottom of the map */
+.mc{position:absolute;left:8px;right:8px;bottom:8px;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:6px;pointer-events:none}
+.mc > *{pointer-events:auto}
+.mc-group{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(3,28,56,.78);backdrop-filter:blur(6px)}
+.mc-btn{display:grid;place-items:center;min-width:32px;height:32px;padding:0;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mc-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mc-txt{padding:0 10px;font:600 12.5px/1 var(--font-text)}
+.mc-btn.is-on{background:#f2b632;color:#031c38}
+@media (hover:hover){.mc-btn:hover{background:rgba(255,255,255,.16)}.mc-btn.is-on:hover{background:#f6c454}}
+.mc-btn:focus-visible,.mc-compass:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.mc-val{min-width:34px;text-align:center;color:rgba(255,255,255,.85);font:600 11.5px/1 var(--font-text);font-variant-numeric:tabular-nums}
+.mc-compass{position:relative;width:44px;height:44px;padding:0;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(3,28,56,.82);cursor:grab;touch-action:none;backdrop-filter:blur(6px)}
+.mc-compass:active{cursor:grabbing}
+.mc-rose{position:absolute;inset:0;display:block;transition:transform .12s linear}
+.mc-rose svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.mc-needle-n{fill:#f2b632}
+.mc-needle-s{fill:rgba(255,255,255,.7)}
+.mc-n{position:absolute;top:-1px;left:50%;transform:translateX(-50%);color:#fff;font:700 8px/1 var(--font-text);font-style:normal}
+.mc-help{position:absolute;left:0;bottom:calc(100% + 8px);width:min(320px,calc(100vw - 48px));padding:12px 14px;border-radius:var(--radius-sm);background:rgba(3,28,56,.94);color:#fff;font:13px/1.4 var(--font-text);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mc-help b{display:inline-block;margin:6px 0 4px;color:#f2b632;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mc-help small{color:rgba(255,255,255,.7)}
+.mc-help dl{margin:0 0 6px}
+.mc-help dl div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px solid rgba(255,255,255,.1)}
+.mc-help dt{font-weight:600;white-space:nowrap}
+.mc-help dd{margin:0;color:rgba(255,255,255,.8);text-align:right}
+.rm-mapwrap:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mc-rose{transition:none}}
+
+/* Cut-outs (negative areas) in the outline editor */
+.oe-hole{fill:rgba(229,72,77,.22);stroke:#fff;stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.oe-hole.is-sel{stroke:#e5484d}
+.oe-pt-hole{fill:#e5484d;stroke:#fff}
+.oe-pt-hole.is-sel,.oe-pt-hole:focus-visible{fill:#fff;stroke:#e5484d}
+.oe.is-placing .oe-frame svg{cursor:crosshair}
+.oe-cut{border-color:#e5484d}
+.oe-cut.is-on{background:#e5484d;color:#fff}
+.rr-outline{fill-rule:evenodd}

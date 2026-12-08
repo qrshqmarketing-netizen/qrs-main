@@ -26,7 +26,12 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
     setSrc(canvas.toDataURL('image/jpeg', 0.9));
   }, [pic, color, showColors]);
 
-  const outline = useMemo(() => (pic ? pic.outline.map(([x, y]) => x + ',' + y).join(' ') : ''), [pic]);
+  // The outline with any cut-outs drawn by hand, as one even-odd path
+  const outline = useMemo(() => {
+    if (!pic) return '';
+    const ring = (pts) => 'M' + pts.map(([x, y]) => x + ' ' + y).join('L') + 'Z';
+    return [pic.outline, ...(pic.holes || [])].filter((r) => r.length > 2).map(ring).join(' ');
+  }, [pic]);
   if (!roof && !showColors) return null;
 
   const facets = roof?.facets || [];
@@ -53,7 +58,7 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
           <div className="rr-frame" style={{ aspectRatio: pic.w + ' / ' + pic.h }}>
             {src && <img src={src} alt={'Your roof from above' + (showColors && color ? ', shown in ' + color.name : '')} />}
             <svg viewBox={`0 0 ${pic.w} ${pic.h}`} aria-hidden="true">
-              <polygon points={outline} className="rr-outline" />
+              <path d={outline} className="rr-outline" fillRule="evenodd" />
               {rep?.items.map((it, i) => (
                 <g key={i} transform={`translate(${it.x} ${it.y})`}>
                   <circle r={Math.max(9, pic.w / 42)} className="rr-dot" />
