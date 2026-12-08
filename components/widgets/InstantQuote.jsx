@@ -494,6 +494,15 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     return roofTypes.includes('Flat') || pitches.includes('Flat') ? sqft.value : 0;
   }, [mix, roof, sqft.value, roofTypes, pitches]);
 
+  // Parapet walls' roofing area (inside face and top, where a height is known): added to the squares and the price
+  const parapetSqft = Math.round(roofImagery?.report?.parapet?.wallSqft || 0);
+  const squaresLine = (area) => {
+    const sq = (n) => Math.max(1, Math.round(n / 100));
+    return parapetSqft > 0
+      ? `About ${sq(area + parapetSqft)} roofing squares with ${fmt(parapetSqft)} sq ft of parapet walls`
+      : `About ${sq(area)} roofing squares`;
+  };
+
   // ----- Step 3 → estimate -----
   const onContact = (e) => {
     e.preventDefault();
@@ -509,6 +518,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       address: roof ? roof.label : address,
       roofTypes,
       sqft: sqft.value,
+      parapetSqft,
       pitches,
       stories,
       layers: showLayers ? layers : '',
@@ -568,7 +578,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const high = ests.length ? Math.max(...ests.map((e) => e.high)) : 0;
   const payments = ests.map((e) => monthly((e.low + e.high) / 2, term));
   const priceMeta = quote
-    ? [fmt(quote.sqft) + ' sq ft', quote.pitches.length ? quote.pitches.join(' + ').toLowerCase() + ' pitch' : '', quote.stories, quote.layers && quote.layers !== 'Not sure' ? quote.layers + ' of shingles' : ''].filter(Boolean).join(' · ')
+    ? [fmt(quote.sqft) + ' sq ft' + (quote.parapetSqft > 0 ? ' + ' + fmt(quote.parapetSqft) + ' sq ft of parapet walls' : ''), quote.pitches.length ? quote.pitches.join(' + ').toLowerCase() + ' pitch' : '', quote.stories, quote.layers && quote.layers !== 'Not sure' ? quote.layers + ' of shingles' : ''].filter(Boolean).join(' · ')
     : '';
   const measuredNote = roof
     ? (DEMO
@@ -677,7 +687,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                   </summary>
                   <dl>
-                    <div className="rm-data-big"><dt>{fixed ? 'Roof area · adjusted' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>About {Math.max(1, Math.round(sqft.value / 100))} roofing squares</small></dd></div>
+                    <div className="rm-data-big"><dt>{fixed ? 'Roof area · adjusted' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
                     <div><dt>Measured pitch</dt><dd>{roof.rise}/12</dd></div>
                     {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.label !== 'Small pieces').length}</dd></div>}
                     {mix && mix.map((x) => <div key={x.material}><dt>{x.material}</dt><dd>{fmt(x.sqft)} sq ft</dd></div>)}
@@ -719,7 +729,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               <div className="rm-stat big">
                 <span id="rmAreaLabel">{manual ? 'Your estimate' : fixed ? 'Total roof area · outline adjusted' : 'Total roof area · measured'}</span>
                 <b id="rmArea">{fmt(sqft.value)} sq ft</b>
-                <small id="rmSquares">About {Math.max(1, Math.round(sqft.value / 100))} roofing squares</small>
+                <small id="rmSquares">{squaresLine(sqft.value)}</small>
               </div>
             </div>
             {mix && (

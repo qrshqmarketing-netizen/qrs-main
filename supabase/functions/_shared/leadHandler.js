@@ -32,6 +32,7 @@ export function quoteSummary(q) {
     clip(q.stories, 20) && `Stories: ${clip(q.stories, 20)}`,
     list(q.roofTypes).length && `Current roof: ${list(q.roofTypes).join(', ')}`,
     clip(q.layers, 20) && `Shingle layers: ${clip(q.layers, 20)}`,
+    num(q.parapetSqft, 200000) && `Parapet walls: ${num(q.parapetSqft, 200000).toLocaleString('en-US')} sq ft (inside face and top)`,
     Array.isArray(q.mix) && q.mix.length && `Marked sections: ${q.mix.slice(0, 3).map((x) => `${clip(x?.material, 12)} ${num(x?.sqft, 200000).toLocaleString('en-US')} sq ft`).join(' + ')}`,
   ]
     .filter(Boolean)

@@ -36,12 +36,14 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
   if (!roof && !showColors) return null;
 
   const facets = roof?.facets || [];
+  const wallSqft = Math.round(rep?.parapet?.wallSqft || 0);
   const rows = roof
     ? [
         [adjusted ? 'Roof area (outline adjusted)' : 'Roof area (measured)', fmt(areaSqft || roof.sqft) + ' sq ft'],
         ...(mix || []).map((x) => [x.material + ' (as marked)', fmt(x.sqft) + ' sq ft']),
-        ['Roofing squares', ((areaSqft || roof.sqft) / 100).toFixed(1)],
-        ['With 10% for waste', ((areaSqft || roof.sqft) * 1.1 / 100).toFixed(1) + ' squares'],
+        wallSqft > 0 && ['Parapet walls (inside face and top)', fmt(wallSqft) + ' sq ft'],
+        [wallSqft > 0 ? 'Roofing squares, parapet walls included' : 'Roofing squares', (((areaSqft || roof.sqft) + wallSqft) / 100).toFixed(1)],
+        ['With 10% for waste', (((areaSqft || roof.sqft) + wallSqft) * 1.1 / 100).toFixed(1) + ' squares'],
         rep && ['Roof footprint, seen from above', fmt(rep.footprintSqft) + ' sq ft'],
         rep && ['Roof edge, around the outline', fmt(rep.edgeFt) + ' ft'],
         ['Main pitch', roof.rise + '/12'],
