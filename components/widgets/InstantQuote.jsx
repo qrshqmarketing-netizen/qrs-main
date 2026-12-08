@@ -87,6 +87,8 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const wrapEl = useRef(null);
   // Full screen: the browser's own full screen where it has one for elements, else (iPhone) the map fills the window with CSS
   const [full, setFull] = useState(false);
+  // The roof data card in the full-screen map: open on wider screens, folded on phones so the map stays in view
+  const [dataOpen, setDataOpen] = useState(true);
   function toggleFull() {
     const el = wrapEl.current;
     if (!el) return;
@@ -95,6 +97,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       if (document.fullscreenElement) document.exitFullscreen?.();
       setFull(false);
     } else {
+      setDataOpen(window.innerWidth >= 621);
       setFull(true);
       el.requestFullscreen?.().catch(() => {});
     }
@@ -618,6 +621,33 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 <button type="button" className="rm-adjust rm-adjust-full" onClick={() => setEditing(true)}>
                   {fixed ? 'Adjust the outline, sections or buildings again' : 'Adjust outline, sections or buildings'}
                 </button>
+              )}
+              {full && roof && !editing && !busy && (
+                <details className="rm-data" open={dataOpen} onToggle={(e) => e.currentTarget.open !== dataOpen && setDataOpen(e.currentTarget.open)} data-lenis-prevent="">
+                  <summary>
+                    Roof data
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </summary>
+                  <dl>
+                    <div className="rm-data-big"><dt>{fixed ? 'Roof area · adjusted' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>About {Math.max(1, Math.round(sqft.value / 100))} roofing squares</small></dd></div>
+                    <div><dt>Measured pitch</dt><dd>{roof.rise}/12</dd></div>
+                    {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.label !== 'Small pieces').length}</dd></div>}
+                    {mix && mix.map((x) => <div key={x.material}><dt>{x.material}</dt><dd>{fmt(x.sqft)} sq ft</dd></div>)}
+                    {roofImagery?.report && <>
+                      <div><dt>Footprint, from above</dt><dd>{fmt(roofImagery.report.footprintSqft)} sq ft</dd></div>
+                      <div><dt>Roof edge</dt><dd>{fmt(roofImagery.report.edgeFt)} ft</dd></div>
+                      {roofImagery.report.heightFt ? <div><dt>Highest point</dt><dd>about {roofImagery.report.heightFt} ft</dd></div> : null}
+                      <div><dt>Solar panels</dt><dd>{roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</dd></div>
+                      <div><dt>Equipment, larger items</dt><dd>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</dd></div>
+                      <div><dt>Small items</dt><dd>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</dd></div>
+                    </>}
+                  </dl>
+                  <p>{roof.date ? `Google imagery, ${roof.date}. ` : ''}Approximate. We confirm every measurement on site.</p>
+                  <button type="button" className="rm-data-save" onClick={() => printRoofReport({ roof, imagery: roofImagery, areaSqft: sqft.value, adjusted: Boolean(fixed), mix, sides: sideGroups })}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+                    Save or print the roof map
+                  </button>
+                </details>
               )}
               <MapControls host={mapEl} wrap={wrapEl} active={step === 2 && flat === false && Boolean(roof) && !editing && !busy} />
               {editing && baseImagery?.picture && (

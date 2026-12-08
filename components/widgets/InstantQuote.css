@@ -326,3 +326,26 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .rm-mapwrap.is-full .rm-adjust-full,.rm-mapwrap:fullscreen .rm-adjust-full{display:inline-flex;position:absolute;z-index:1000;margin:0;top:max(14px,env(safe-area-inset-top));left:14px;max-width:calc(100% - 90px);min-height:46px;background:rgba(3,28,56,.82);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 @media (hover:hover){.rm-mapwrap.is-full .rm-adjust-full:hover,.rm-mapwrap:fullscreen .rm-adjust-full:hover{background:rgba(3,28,56,.95);border-color:var(--gold)}}
 .rm-print{margin:4px 0 14px}
+
+/* Roof data card in the full-screen map (step 2), in the style of the 3D view controls */
+.rm-data{position:absolute;z-index:1000;left:14px;top:max(14px,env(safe-area-inset-top));width:min(272px,calc(100% - 28px));max-height:calc(100% - 150px);overflow:auto;padding:0;border-radius:var(--radius-sm);background:rgba(3,28,56,.78);color:#fff;backdrop-filter:blur(6px);font:13px/1.35 var(--font-text);overscroll-behavior:contain}
+.rm-adjust-full ~ .rm-data{top:calc(max(14px,env(safe-area-inset-top)) + 58px)}
+.rm-data summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;list-style:none;cursor:pointer;color:#f2b632;font:600 12px/1 var(--font-text);letter-spacing:.06em;text-transform:uppercase}
+.rm-data summary::-webkit-details-marker{display:none}
+.rm-data summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.rm-data[open] summary svg{transform:rotate(180deg)}
+.rm-data summary:focus-visible,.rm-data-save:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.rm-data dl{margin:0;padding:0 14px}
+.rm-data dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-top:1px solid rgba(255,255,255,.12)}
+.rm-data dt{color:rgba(255,255,255,.78)}
+.rm-data dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rm-data .rm-data-big{display:block;border-top:0;padding-top:0}
+.rm-data .rm-data-big dt{font-size:11.5px}
+.rm-data .rm-data-big dd{margin-top:2px;text-align:left;font-size:22px;line-height:1.15}
+.rm-data .rm-data-big small{display:block;font-size:11.5px;font-weight:400;color:rgba(255,255,255,.7)}
+.rm-body .rm-data p{margin:4px 14px 10px;color:rgba(255,255,255,.62);font-size:11px;line-height:1.4}
+.rm-data-save{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);min-height:38px;margin:0 14px 14px;padding:8px 12px;border:0;border-radius:999px;background:#f2b632;color:#031c38;font:600 13px/1 var(--font-text);cursor:pointer}
+.rm-data-save svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.rm-data-save:hover{background:#f6c454}}
+@media (prefers-reduced-motion:reduce){.rm-data summary svg{transition:none}}
+.rm-mapwrap.is-full .leaflet-top.leaflet-left,.rm-mapwrap:fullscreen .leaflet-top.leaflet-left{top:auto;bottom:14px} /* the flat map's zoom buttons move out from under the roof data card */
