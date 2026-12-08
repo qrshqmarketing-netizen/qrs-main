@@ -19,6 +19,7 @@ import { fetchRoofImagery, pictureToLatLng, ringArea, ringLength } from '@/lib/r
 import OutlineEditor from './OutlineEditor';
 import MapControls from './MapControls';
 import RoofReport from './RoofReport';
+import { printRoofReport } from '@/lib/printRoofReport';
 import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, priceMix, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
 
@@ -853,6 +854,27 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </div>
             </fieldset>
 
+            {roof && (
+              <button
+                type="button"
+                className="rm-adjust rm-print"
+                onClick={() =>
+                  printRoofReport({
+                    roof,
+                    imagery: roofImagery,
+                    areaSqft: sqft.value,
+                    adjusted: Boolean(fixed),
+                    mix: quote?.mix,
+                    sides: sideGroups,
+                    estimates: ests.map((e) => ({ label: e.label, range: money(e.low) + ' – ' + money(e.high) })),
+                    priceMeta,
+                  })
+                }
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg>
+                Print or save the roof map and report
+              </button>
+            )}
             <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={Boolean(fixed)} mix={quote?.mix} showColors={Boolean(quote?.materials.includes('Shingle') || quote?.mix?.some((x) => x.material === 'Shingle'))} />
 
             <div className="rm-fin">

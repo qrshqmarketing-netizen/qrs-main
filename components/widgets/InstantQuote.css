@@ -322,3 +322,4 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .rm-adjust-full{display:none}
 .rm-mapwrap.is-full .rm-adjust-full,.rm-mapwrap:fullscreen .rm-adjust-full{display:inline-flex;position:absolute;z-index:1000;margin:0;top:max(14px,env(safe-area-inset-top));left:14px;max-width:calc(100% - 90px);min-height:46px;background:rgba(3,28,56,.82);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 @media (hover:hover){.rm-mapwrap.is-full .rm-adjust-full:hover,.rm-mapwrap:fullscreen .rm-adjust-full:hover{background:rgba(3,28,56,.95);border-color:var(--gold)}}
+.rm-print{margin:4px 0 14px}
