@@ -24,7 +24,7 @@ export const PAGE_ENTRANCES = false;
 
 // The subtle scroll reveals (components/ui/RevealSections.jsx): parts of each page fade up a few pixels, once, as they scroll into view.
 // They never touch the hero or anything above the fold, skip visitors who ask for reduced motion, and shift nothing. false switches them off.
-export const SCROLL_REVEALS = true;
+export const SCROLL_REVEALS = false; // off December 7 2026: text shows at once (owner)
 
 // The El Niño landing page (app/el-nino-roof-check/page.js) that the promo's button opens. Every link to it is tagged with utm_source=website,
 // utm_campaign=el-nino-2026 and a utm_medium that says which piece was clicked: modal-timed (the popup 15 seconds after the page loads),
@@ -41,6 +41,6 @@ export const STUDIO_THEME = true;
 
 // The three scroll effects of components/studio/StudioMotion.jsx (each can be switched off on its own; none runs for visitors who ask for reduced motion):
 // headings (and the home page's big statement) slide up word by word out of a mask, photos drift a little inside their frames, and the mouse wheel and trackpad glide.
-export const LINE_REVEALS = true;
+export const LINE_REVEALS = false; // off December 7 2026: headings show at once (owner)
 export const IMAGE_PARALLAX = true;
 export const SMOOTH_SCROLL = true;

@@ -21,34 +21,25 @@ const CLIPS = ['inset(0 0 100% 0)', 'inset(100% 0 0 0)', 'inset(0 100% 0 0)', 'i
 const GROUPS = [
   // home
   ['.trust-logos ul', ':scope > li', 'pop', 140],
-  ['.st-cats', ':scope > .st-cat', 'tile', 160],
   ['.st-rows', ':scope > li', 'row', 90],
-  ['.st-links-grid', ':scope > li', 'tile', 70],
   ['.partner-logos-grid', ':scope > *', 'pop', 120],
-  ['.art-grid', ':scope > .art-card', 'tile', 160],
   ['.spi-list', ':scope > li', 'slide', 80],
   // service and hub pages
-  ['.sv-cards', ':scope > *', 'tile', 110],
   ['.sv-stats', ':scope > *', 'pop', 120],
   ['.sv-list', ':scope > li', 'slide', 110],
   ['.process-list', ':scope > li', 'slide', 110],
   ['.qh-stats', ':scope > *', 'pop', 120],
-  ['.qh-finder-grid', ':scope > *', 'tile', 110],
   // location pages
   ['.lc-cols', ':scope > *', 'rise', 130],
-  ['.lc-cards', ':scope > *', 'tile', 130],
-  ['.lc-quotes', ':scope > *', 'tile', 130],
-  ['.office-grid', ':scope > *', 'tile', 140],
   // company pages
   ['.abr-num-grid', ':scope > *', 'pop', 110],
-  ['.abr-team', ':scope > *', 'tile', 110],
   ['.abr-steps', ':scope > *', 'rise', 120],
   ['.cr-logos', ':scope > *', 'pop', 110],
   // every page
   ['.final-actions', ':scope > *', 'rise', 120],
   ['.final-trust', ':scope > li', 'rise', 90],
 ];
-const COUNTERS = '.trust-logos .tl-label, .rmq-sub, .sv-stat b, .qh-stats b, .abr-num-grid dt';
+const COUNTERS = '.sv-stat b, .qh-stats b, .abr-num-grid dt';
 const MAX_ITEMS = 16; // a longer list (the area explorer, the blog list) keeps the plain fade
 
 export default function SiteEffects() {

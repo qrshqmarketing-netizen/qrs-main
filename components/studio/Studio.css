@@ -231,3 +231,5 @@ main.studio .section,main.studio .faq,main.studio .latest-articles{background-im
 @media (hover:hover){.st-links-grid a:hover{border-color:var(--gold)}.st-links-grid a:hover i{transform:translateX(4px);color:var(--ink)}}
 @media (min-width:621px){.st-links-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 @media (min-width:1101px){.st-links-grid{grid-template-columns:repeat(3,1fr)}}
+/* Answer-first facts paragraph under the belief statement (December 7 2026) */
+.st-intro .st-facts{max-width:52rem;margin:18px 0 4px;font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:var(--muted)}
