@@ -323,7 +323,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     big.sort((a, b) => b.sqft - a.sqft);
     if (small.count) big.push(small);
     return big.map((g) => {
-      const lo = Math.min(...g.rises), hi = Math.max(...g.rises);
+      // Leave out near-vertical readings (walls or tree edges Google took for a roof section; over 14/12), as summarize does
+      const rises = g.rises.filter((r) => r <= 14);
+      const lo = Math.min(...(rises.length ? rises : g.rises)), hi = Math.max(...(rises.length ? rises : g.rises));
       return { ...g, pitch: g.label === 'Flat parts' ? 'Flat' : lo === hi ? `${lo}/12 pitch` : `${lo}–${hi}/12 pitch` };
     });
   }, [roof]);
