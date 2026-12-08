@@ -1,0 +1,166 @@
+'use client';
+
+// Instant Quote, step 4: the roof report (measurements, roof sections and what's on the roof, read from Google's imagery by
+// lib/roofImagery.js) on a top-down picture of the roof, and, when Shingle is being compared, a shingle color picker that repaints the
+// roof in that picture. Everything here is an estimate from imagery and says so; nothing is sent anywhere.
+
+import { useEffect, useMemo, useState } from 'react';
+import { ROOF_COLORS } from '@/data/roofColors';
+import { paintPicture } from '@/lib/roofImagery';
+
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+export default function RoofReport({ roof, imagery, showColors }) {
+  const pic = imagery?.picture || null;
+  const rep = imagery?.report || null;
+  const [color, setColor] = useState(null); // a ROOF_COLORS entry, or null for the roof as it is
+  const [src, setSrc] = useState(null);
+
+  useEffect(() => {
+    if (!showColors) setColor(null);
+  }, [showColors]);
+
+  useEffect(() => {
+    if (!pic) return setSrc(null);
+    const canvas = paintPicture(pic, showColors && color ? color.hex : null);
+    setSrc(canvas.toDataURL('image/jpeg', 0.9));
+  }, [pic, color, showColors]);
+
+  const outline = useMemo(() => (pic ? pic.outline.map(([x, y]) => x + ',' + y).join(' ') : ''), [pic]);
+  if (!roof && !showColors) return null;
+
+  const facets = roof?.facets || [];
+  const rows = roof
+    ? [
+        ['Roof area (measured)', fmt(roof.sqft) + ' sq ft'],
+        ['Roofing squares', (roof.sqft / 100).toFixed(1)],
+        ['With 10% for waste', (roof.sqft * 1.1 / 100).toFixed(1) + ' squares'],
+        rep && ['Roof footprint, seen from above', fmt(rep.footprintSqft) + ' sq ft'],
+        rep && ['Roof edge, around the outline', fmt(rep.edgeFt) + ' ft'],
+        ['Main pitch', roof.rise + '/12'],
+        ['Roof sections', String(facets.length)],
+        rep?.heightFt && ['Highest point above the ground', 'about ' + rep.heightFt + ' ft'],
+        roof.date && ['Imagery from', roof.date],
+      ].filter(Boolean)
+    : [];
+
+  return (
+    <section className="rr" aria-labelledby="rrTitle">
+      <h4 id="rrTitle">{roof ? 'Your roof report' : 'Pick a shingle color'}</h4>
+
+      {pic && (
+        <figure className="rr-pic">
+          <div className="rr-frame" style={{ aspectRatio: pic.w + ' / ' + pic.h }}>
+            {src && <img src={src} alt={'Your roof from above' + (showColors && color ? ', shown in ' + color.name : '')} />}
+            <svg viewBox={`0 0 ${pic.w} ${pic.h}`} aria-hidden="true">
+              <polygon points={outline} className="rr-outline" />
+              {rep?.items.map((it, i) => (
+                <g key={i} transform={`translate(${it.x} ${it.y})`}>
+                  <circle r={Math.max(9, pic.w / 42)} className="rr-dot" />
+                  <text dy="0.35em" style={{ fontSize: Math.max(10, pic.w / 46) }}>{i + 1}</text>
+                </g>
+              ))}
+            </svg>
+          </div>
+          <figcaption>
+            {showColors && color ? color.name + ' · ' : ''}From Google aerial imagery. Numbers mark raised items found on the roof.
+          </figcaption>
+        </figure>
+      )}
+
+      {showColors && (
+        <div className="rr-colors">
+          <p className="rr-sub">
+            {pic ? 'Tap a color to see it on your roof.' : 'Shingle colors we install.'} Every one is a cool roof color rated SRI 20 or higher.
+          </p>
+          <div className="rr-swatches" role="radiogroup" aria-label="Shingle color">
+            <button type="button" role="radio" aria-checked={!color} className={'rr-sw rr-orig' + (!color ? ' on' : '')} onClick={() => setColor(null)}>
+              <i aria-hidden="true" />
+              <span>{pic ? 'Original' : 'None'}</span>
+            </button>
+            {ROOF_COLORS.map((c) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={color?.id === c.id}
+                key={c.id}
+                className={'rr-sw' + (color?.id === c.id ? ' on' : '')}
+                onClick={() => setColor(c)}
+              >
+                <i aria-hidden="true" style={{ background: c.hex }} />
+                <span>{c.name}</span>
+              </button>
+            ))}
+          </div>
+          <p className="rr-note">Colors on screen are approximate. We bring physical samples to your free roof evaluation.</p>
+        </div>
+      )}
+
+      {roof && (
+        <>
+          <dl className="rr-table">
+            {rows.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {facets.length > 0 && (
+            <details className="rr-more">
+              <summary>Roof sections ({facets.length})</summary>
+              <table className="rr-facets">
+                <thead>
+                  <tr><th>#</th><th>Area</th><th>Pitch</th><th>Faces</th></tr>
+                </thead>
+                <tbody>
+                  {facets.map((f, i) => (
+                    <tr key={i}>
+                      <td>{i + 1}</td>
+                      <td>{fmt(f.sqft)} sq ft</td>
+                      <td>{f.rise}/12</td>
+                      <td>{f.facing.replace('-facing', '')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          )}
+
+          {rep && (
+            <div className="rr-on">
+              <h5>On the roof</h5>
+              <ul>
+                <li>
+                  {rep.panels
+                    ? `Solar panels on about ${fmt(rep.panels.sqft)} sq ft of the roof. Panels have to come off for a full roof replacement; ask us how we work around them.`
+                    : 'No solar panels found on the imagery.'}
+                </li>
+                <li>
+                  {rep.items.length
+                    ? `${rep.items.length} raised item${rep.items.length > 1 ? 's' : ''} found (chimneys, vents, AC units or skylights). Each one needs flashing on a new roof.`
+                    : 'No raised items found on the imagery.'}
+                </li>
+              </ul>
+              {rep.items.length > 0 && (
+                <ol className="rr-items">
+                  {rep.items.map((it, i) => (
+                    <li key={i}>
+                      <b>{i + 1}</b> {it.kind === 'large' ? 'Larger item' : 'Small item'}, about {it.sizeFt[0]} × {it.sizeFt[1]} ft, {it.riseFt} ft above the roof
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+
+          <p className="rr-note">
+            Read from satellite imagery and Google&rsquo;s roof data, so every number here is approximate. Trees, shade and the imagery date can
+            hide or change things, and small pipes and vents often don&rsquo;t show. A roofer checks it all at your free roof evaluation.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}

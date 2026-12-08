@@ -24,7 +24,17 @@ export const QUOTE_PAGE = {
     'Example monthly payments',
     'Exact price in writing after a free roof evaluation',
   ],
-  toolTitle: 'Online roof estimate',
+  toolTitle: 'Free Online Roof Estimate',
+  toolLead: 'Your free online roof estimate starts with the address. We measure the roof from satellite imagery: no ladder, no visit needed yet.',
+  // The only section under the estimator (owner, December 8 2026): what the numbers are and aren't
+  disclaimer: {
+    heading: 'For education and ballpark estimates only',
+    paragraphs: [
+      'This free online roof estimate is an educational tool. It gives a rough guess (a ballpark range) from satellite imagery, Google roof data and typical prices, so you can plan and compare roofing materials before anyone visits.',
+      'It is not a quote, a bid, an offer or a contract, and it is not a roof inspection. Measurements, pitch, roof items and colors are read from imagery and can be off: trees, shade, additions and the date of the imagery all change what it sees. Prices change with materials, access, permits, the condition of the deck and what we find on site.',
+      'The example monthly payments are for illustration only and are not an offer of credit; financing is subject to credit approval. Your actual price comes in a written scope after a free roof evaluation by a roofer on site.',
+    ],
+  },
   toolKicker: 'Free roof measurement · 30 seconds',
 
   steps: {

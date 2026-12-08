@@ -156,7 +156,7 @@ body.rm-lock{overflow:hidden}
 .rm-inline .rm-head{padding:18px 20px}
 .rm-inline .rm-body{flex:none;overflow:visible;padding:22px 20px 24px;overscroll-behavior:auto}
 .rm-inline .rm-steps{padding:14px 20px 0}
-html body.studio-site main .rm-inline .rm-head h2{margin:0;color:#fff;font:600 1.25rem/1.3 var(--font-head)!important;letter-spacing:-.01em!important;text-transform:none!important;text-align:left}
+html body.studio-site main .rm-inline .rm-head :is(h1,h2){margin:0;color:#fff;font:600 1.25rem/1.3 var(--font-head)!important;letter-spacing:-.01em!important;text-transform:none!important;text-align:left}
 html body.studio-site main .rm-inline .rm-body h3{margin:0 0 6px;color:var(--navy);font:600 1.45rem/1.2 var(--font-head)!important;letter-spacing:-.01em!important;text-align:left}
 @media (min-width:621px){
   .rm-inline .rm-head{padding:20px 28px}
@@ -175,3 +175,49 @@ html body.studio-site main .rm-inline .rm-body h3{margin:0 0 6px;color:var(--nav
 .rm-mapwrap:fullscreen{background:#000}
 .rm-mapwrap.is-full .rm-map,.rm-mapwrap:fullscreen .rm-map{height:100%;border-radius:0}
 .rm-mapwrap.is-full .rm-full{top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px}
+
+/* Roof report and shingle color picker (step 4, RoofReport.jsx) */
+.rr{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--navy);font:600 1.15rem/1.3 var(--font-head)!important;letter-spacing:-.01em!important;text-transform:none!important;text-align:left}
+.rr h5{margin:16px 0 6px;color:var(--navy);font:700 13px/1.3 var(--font-text);letter-spacing:.08em;text-transform:uppercase}
+.rr-pic{margin:0 0 12px}
+.rr-frame{position:relative;width:100%;border-radius:var(--radius-sm);overflow:hidden;background:#1d2b3a}
+.rr-frame img,.rr-frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rr-outline{fill:none;stroke:#f2b632;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.rr-dot{fill:#f2b632;stroke:#031c38;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.rr-frame text{fill:#031c38;font:700 12px var(--font-text);text-anchor:middle}
+.rr-pic figcaption{margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.4}
+.rr-sub{margin:0 0 10px;color:var(--ink);font-size:14px;line-height:1.5}
+.rr-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.rr-sw{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:1px solid var(--line);border-radius:var(--radius-sm);background:transparent;color:var(--ink);font:500 11.5px/1.25 var(--font-text);text-align:center;cursor:pointer;min-height:44px}
+.rr-sw i{width:38px;height:38px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 9px)!important;background-blend-mode:multiply}
+.rr-orig i{background:linear-gradient(135deg,#fff 0 45%,#c33 45% 55%,#fff 55%)!important;background-blend-mode:normal}
+.rr-sw.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+@media (hover:hover){.rr-sw:hover{border-color:var(--gold)}}
+.rr-sw:focus-visible{outline:3px solid var(--focus-ring,var(--gold));outline-offset:2px}
+.rr-note{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.rr-colors{margin-bottom:14px}
+.rr-table{display:grid;margin:0;border-top:1px solid var(--line)}
+.rr-table div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rr-table dt{color:var(--muted)}
+.rr-table dd{margin:0;color:var(--ink);font-weight:700;text-align:right}
+.rr-more{margin-top:10px}
+.rr-more summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:14px;padding:6px 0}
+.rr-facets{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.rr-facets th,.rr-facets td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+.rr-facets th{color:var(--muted);font-weight:600}
+.rr-on ul{margin:0;padding-left:18px;color:var(--ink);font-size:14px;line-height:1.55}
+.rr-items{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px;color:var(--ink)}
+.rr-items b{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:#f2b632;color:#031c38;font-size:11.5px}
+
+/* The free-roof-estimate page: the card at full width, steps 2 and 4 in two columns on wide screens */
+@media (min-width:1000px){
+  .fre-wide .rm-inline section[data-panel="1"],.fre-wide .rm-inline section[data-panel="3"]{max-width:640px;margin-inline:auto}
+  .fre-wide .rm-inline section[data-panel="2"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:32px;align-items:start}
+  .fre-wide .rm-inline section[data-panel="2"] > *{grid-column:2}
+  .fre-wide .rm-inline section[data-panel="2"] > .rm-mapwrap{grid-column:1;grid-row:1 / span 30;position:sticky;top:calc(var(--hd-h,68px) + 16px)}
+  .fre-wide .rm-inline .rm-mapwrap:not(.is-full) .rm-map{height:min(560px,70svh)}
+  .fre-wide .rm-inline section[data-panel="4"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:32px;align-items:start}
+  .fre-wide .rm-inline section[data-panel="4"] > *{grid-column:1}
+  .fre-wide .rm-inline section[data-panel="4"] > .rr{grid-column:2;grid-row:1 / span 30;margin-top:0}
+}

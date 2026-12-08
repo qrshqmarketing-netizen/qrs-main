@@ -13,7 +13,8 @@ import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { loadLeaflet, qrsPin } from '@/lib/leaflet';
 import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
-import { fetchRoofOutline } from '@/lib/roofOutline';
+import { fetchRoofImagery } from '@/lib/roofImagery';
+import RoofReport from './RoofReport';
 import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
 
@@ -51,7 +52,7 @@ const MAX_FIXES = 5; // map taps per address (see pickBuilding)
 // drawer is mounted and listening for its own buttons.
 // inline: the same four steps as a card in the page instead of the side tab and drawer (the Free Online Roof Estimate page,
 // app/free-roof-estimate/page.js): always open, no tab, shade, close button or focus trap; title/kicker replace the drawer's heading.
-export default function InstantQuote({ openFrom = null, onReady, inline = false, title = 'Instant Quote', kicker = 'Free roof measurement · 30 seconds', tabTo = null, tabLabel = 'Instant Quote' }) {
+export default function InstantQuote({ openFrom = null, onReady, inline = false, titleTag = 'h2', lead = '', title = 'Instant Quote', kicker = 'Free roof measurement · 30 seconds', tabTo = null, tabLabel = 'Instant Quote' }) {
   const [open, setOpen] = useState(inline);
   const [step, setStep] = useState(1);
   const [news, setNews] = useState(true); // "email me the latest news": checked by default (owner, November 12 2026), counts only with an email, and a confirmation email still has to be clicked
@@ -247,21 +248,22 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     return () => window.removeEventListener('qrs-3d-failed', off);
   }, []);
 
-  // The roof's own outline, traced from Google's roof mask (lib/roofOutline.js): one extra Solar API request per measured building
-  const [outline, setOutline] = useState(null);
+  // What Google's imagery says about the roof (lib/roofImagery.js): its traced outline for the map, a top-down picture and the roof report
+  // for step 4. One extra Solar API request (data layers) per measured building.
+  const [imagery, setImagery] = useState(null);
   useEffect(() => {
-    setOutline(null);
     if (!roof || DEMO) return;
     let cancelled = false;
-    fetchRoofOutline(roof.center, roof.bounds).then(
-      (o) => !cancelled && setOutline({ roof, points: o }),
-      () => {} // no outline: the sections stay on the map
+    fetchRoofImagery(roof.center, roof.bounds).then(
+      (data) => !cancelled && setImagery({ roof, data }),
+      () => {} // nothing read: the map keeps the roof sections and the report shows the measurements only
     );
     return () => {
       cancelled = true;
     };
   }, [roof]);
-  const traced = outline?.roof === roof ? outline.points : null;
+  const roofImagery = imagery?.roof === roof ? imagery.data : null;
+  const traced = roofImagery?.outline || null;
 
   useEffect(() => {
     if (step !== 2 || !roof || flat !== false) return;
@@ -432,7 +434,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
         <header className="rm-head">
           <div>
             <span>{kicker}</span>
-            {inline ? <h2 id="rmTitle">{title}</h2> : <b id="rmTitle">{title}</b>}
+            {inline ? (titleTag === 'h1' ? <h1 id="rmTitle">{title}</h1> : <h2 id="rmTitle">{title}</h2>) : <b id="rmTitle">{title}</b>}
           </div>
           {!inline && (
             <button className="rm-x" type="button" id="rmClose" ref={closeRef} aria-label="Close instant quote" onClick={closeDrawer}>
@@ -451,7 +453,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
           <section data-panel="1" hidden={step !== 1}>
             <span className="rm-demo" id="rmDemo" hidden={!DEMO}>Demo mode</span>
             <h3>Where's the roof?</h3>
-            <p>We measure it from satellite imagery. No ladder, no visit needed yet.</p>
+            <p>{lead || 'We measure it from satellite imagery. No ladder, no visit needed yet.'}</p>
             <form id="rmAddrForm" onSubmit={onAddress}>
               <div className="field">
                 <label htmlFor="rmAddr">Property address</label>
@@ -665,6 +667,8 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 ))}
               </div>
             </fieldset>
+
+            <RoofReport roof={roof} imagery={roofImagery} showColors={Boolean(quote?.materials.includes('Shingle'))} />
 
             <div className="rm-fin">
               <div className="rm-fin-head">
