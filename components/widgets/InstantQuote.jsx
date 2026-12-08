@@ -1,6 +1,8 @@
 'use client';
 
 import { Fragment, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { flushSync } from 'react-dom';
 import { CloseIcon } from '@/components/ui/icons';
 import { FINANCE, FINANCING_URL, PRICING } from '@/data/instantQuote';
@@ -441,14 +443,27 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   return (
     <div className={'rm' + (open ? ' open' : '') + (manual ? ' rm-manual' : '') + (inline ? ' rm-inline' : '')} id="rm" data-step={step} ref={rootRef} {...(inline ? { 'data-no-reveal': '' } : {})}>
       {!inline && <>
-      <button className="rm-tab" type="button" id="rmTab" ref={tabRef} aria-controls="rmDrawer" aria-expanded={open} onClick={() => (tabTo ? tabTo() : openDrawer())}>
+      {/* The side tab opens the Free Online Roof Estimate page (owner, December 8 2026); other Instant Quote buttons still open the drawer.
+          On the financing page it scrolls to the financing form instead (tabTo). */}
+      {tabTo ? (
+        <button className="rm-tab" type="button" id="rmTab" ref={tabRef} onClick={tabTo}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 11 12 4l9 7" />
           <path d="M5 10v10h14V10" />
           <path d="M9 20v-5h6v5" />
         </svg>
         <span>{tabLabel}</span>
-      </button>
+        </button>
+      ) : (
+        <Link className="rm-tab" href={QUOTE_PAGE_PATH} id="rmTab" ref={tabRef}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 11 12 4l9 7" />
+          <path d="M5 10v10h14V10" />
+          <path d="M9 20v-5h6v5" />
+        </svg>
+        <span>{tabLabel}</span>
+        </Link>
+      )}
       <div className="rm-shade" id="rmShade" onClick={closeDrawer}></div>
       </>}
 
