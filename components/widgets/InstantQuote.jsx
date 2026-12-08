@@ -12,6 +12,8 @@ import { postLead } from '@/lib/endpoints';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { loadLeaflet, qrsPin } from '@/lib/leaflet';
+import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
+import { fetchRoofOutline } from '@/lib/roofOutline';
 import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
 
@@ -72,6 +74,36 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const closeRef = useRef(null);
   const contactRef = useRef(null);
   const mapEl = useRef(null);
+  const wrapEl = useRef(null);
+  // Full screen: the browser's own full screen where it has one for elements, else (iPhone) the map fills the window with CSS
+  const [full, setFull] = useState(false);
+  function toggleFull() {
+    const el = wrapEl.current;
+    if (!el) return;
+    if (full) {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      setFull(false);
+    } else {
+      setFull(true);
+      el.requestFullscreen?.().catch(() => {});
+    }
+  }
+  useEffect(() => {
+    const sync = () => {
+      if (!document.fullscreenElement) setFull(false);
+    };
+    const esc = (e) => e.key === 'Escape' && setFull(false);
+    document.addEventListener('fullscreenchange', sync);
+    window.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('fullscreenchange', sync);
+      window.removeEventListener('keydown', esc);
+    };
+  }, []);
+  useEffect(() => {
+    const t = setTimeout(() => map.current?.map.invalidateSize(), 80);
+    return () => clearTimeout(t);
+  }, [full]);
   const map = useRef(null); // { map, layer }
   const busyRef = useRef(false);
   const pickRef = useRef(null); // the latest pickBuilding, for the map's click handler
@@ -204,14 +236,60 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     if (q) measure(() => geocode(q));
   };
 
-  // Satellite view fitted to the roof, with one pin on the building's center
+  // The roof: Google's photorealistic 3D view with the roof sections the Solar API found outlined (lib/roof3d.js), or, without it,
+  // a flat satellite map with the same sections outlined and one pin on the building's center
+  const [flat, setFlat] = useState(null); // null until the browser says whether 3D can run (same on the server and the first render)
   useEffect(() => {
-    if (step !== 2 || !roof) return;
+    setFlat((f) => f || !can3d());
+    const off = () => setFlat(true);
+    window.addEventListener('qrs-3d-failed', off);
+    return () => window.removeEventListener('qrs-3d-failed', off);
+  }, []);
+
+  // The roof's own outline, traced from Google's roof mask (lib/roofOutline.js): one extra Solar API request per measured building
+  const [outline, setOutline] = useState(null);
+  useEffect(() => {
+    setOutline(null);
+    if (!roof || DEMO) return;
+    let cancelled = false;
+    fetchRoofOutline(roof.center, roof.bounds).then(
+      (o) => !cancelled && setOutline({ roof, points: o }),
+      () => {} // no outline: the sections stay on the map
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [roof]);
+  const traced = outline?.roof === roof ? outline.points : null;
+
+  useEffect(() => {
+    if (step !== 2 || !roof || flat !== false) return;
+    let cancelled = false;
+    const t = setTimeout(() => {
+      if (cancelled || !mapEl.current) return;
+      show3d(mapEl.current, roof, (p) => pickRef.current?.(p)).catch(() => !cancelled && setFlat(true));
+    }, 20);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [step, roof, flat]);
+
+  useEffect(() => {
+    if (step !== 2 || !roof || flat !== false) return;
+    const t = setTimeout(() => mapEl.current && drawRoof3d(mapEl.current, roof, traced).catch(() => {}), 60);
+    return () => clearTimeout(t);
+  }, [step, roof, flat, traced]);
+
+  useEffect(() => {
+    if (step !== 2 || !roof || flat !== true) return;
     let cancelled = false;
     const t = setTimeout(async () => {
       const L = await loadLeaflet().catch(() => null);
       if (cancelled || !L || !mapEl.current) return;
       if (!map.current) {
+        mapEl.current.__qrsMap3d?.remove();
+        mapEl.current.__qrsMap3d = null;
         const m = L.map(mapEl.current, { scrollWheelZoom: false, maxZoom: 21 });
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
           maxNativeZoom: 19,
@@ -224,6 +302,10 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       const { map: m, layer } = map.current;
       m.invalidateSize();
       layer.clearLayers();
+      if (traced) L.polygon(traced.map((c) => [c.lat, c.lng]), { color: '#f2b632', weight: 3, fillOpacity: 0.12, interactive: false }).addTo(layer);
+      else for (const p of roof.planes || []) {
+        L.polygon(p.corners.map((c) => [c.lat, c.lng]), { color: '#f2b632', weight: 2, fillOpacity: 0.25, interactive: false }).addTo(layer);
+      }
       const point = [roof.center.latitude, roof.center.longitude];
       L.marker(point, { icon: qrsPin(L), interactive: false, keyboard: false }).addTo(layer);
       // A house fills the map at zoom 20; a larger building zooms out just enough to show the whole roof
@@ -234,12 +316,13 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       cancelled = true;
       clearTimeout(t);
     };
-  }, [step, roof]);
+  }, [step, roof, flat, traced]);
 
   useEffect(
     () => () => {
       map.current?.map.remove();
       map.current = null;
+      mapEl.current?.__qrsMap3d?.remove();
     },
     []
   );
@@ -394,9 +477,16 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
 
           {/* Step 2: measurements */}
           <section data-panel="2" hidden={step !== 2}>
-            <div className={'rm-map rm-measured' + (busy ? ' is-busy' : '')} id="rmMap" ref={mapEl} role="img" aria-label="Satellite view of the property with a pin on the roof" aria-busy={busy}></div>
+            <div className={'rm-mapwrap rm-measured' + (full ? ' is-full' : '')} ref={wrapEl}>
+              <div className={'rm-map' + (busy ? ' is-busy' : '')} id="rmMap" ref={mapEl} role="img" aria-label={flat ? 'Satellite view of the property with the roof outlined' : '3D view of the property with the roof outlined'} aria-busy={busy}></div>
+              <button type="button" className="rm-full" onClick={toggleFull} aria-pressed={full} aria-label={full ? 'Exit full screen' : 'View the map full screen'}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+                </svg>
+              </button>
+            </div>
             <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
-            <p className="rm-maphint rm-measured">Wrong building? Tap your roof on the map.</p>
+            <p className="rm-maphint rm-measured">{flat ? 'Gold line: the roof we measured. Wrong building? Tap your roof on the map.' : 'Gold line: the roof we measured. Drag to look around. Wrong building? Tap your roof.'}</p>
             <h3 className="rm-manual-only" id="rmManualTitle" hidden={!manual}>Tell us about your roof</h3>
             <p className="rm-manual-only" hidden={!manual}>An approximation is fine. We confirm every detail on site.</p>
             <div className="rm-stats">
