@@ -237,6 +237,9 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .oe-mid{cursor:copy}
 .oe-mid circle{fill:rgba(3,28,56,.75);stroke:#f2b632;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .oe-mid text{fill:#f2b632;font-weight:700;text-anchor:middle;pointer-events:none}
+.oe-minus{cursor:pointer}
+.oe-minus circle{fill:#c0392b;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.oe-minus text{fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none}
 .oe-bar{padding:8px 10px 10px;background:#031c38;color:#fff}
 .oe-help{margin:0 0 8px;font:13px/1.4 var(--font-text);color:rgba(255,255,255,.85)}
 .oe-num{display:block;color:#f2b632;font-weight:600}
@@ -285,3 +288,28 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .oe-cut{border-color:#e5484d}
 .oe-cut.is-on{background:#e5484d;color:#fff}
 .rr-outline{fill-rule:evenodd}
+
+/* Material sections (outline editor, step 2 and the report): a part of the roof in another material, e.g. torch-down flat on shingles */
+.oe-sec{stroke-width:2.5;vector-effect:non-scaling-stroke;cursor:pointer}
+.oe-sec-flat,.rr-sec-flat{fill:rgba(255,255,255,.28);stroke:#fff}
+.oe-sec-shingle,.rr-sec-shingle{fill:rgba(91,141,239,.3);stroke:#5b8def}
+.oe-sec-tile,.rr-sec-tile{fill:rgba(224,122,79,.3);stroke:#e07a4f}
+.oe-sec.is-sel{stroke-dasharray:8 5}
+.oe-sec-label{fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(3,28,56,.85);stroke-width:3px}
+.oe-pt-sec{fill:#5b8def;stroke:#fff}
+.oe-pt-sec.is-sel,.oe-pt-sec:focus-visible{fill:#fff;stroke:#5b8def}
+.oe-mats{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font:600 12px/1 var(--font-text);color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.06em}
+.oe-mats-sep{margin-left:10px}
+.oe-chip{padding:6px 11px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:600 12.5px/1 var(--font-text);text-transform:none;letter-spacing:0;cursor:pointer}
+.oe-chip.is-on{background:#f2b632;border-color:#f2b632;color:#031c38}
+.oe-chip-sec.is-on{background:#5b8def;border-color:#5b8def;color:#fff}
+.oe-sec-add{border-color:#5b8def}
+.oe-sec-add.is-on{background:#5b8def;color:#fff}
+.rr-sec{stroke-width:2;vector-effect:non-scaling-stroke}
+.rm-mix{margin:-4px 0 12px;font:600 13.5px/1.4 var(--font-text);color:var(--muted)}
+.rm-mix b{color:var(--ink)}
+/* Other buildings added by hand (a detached garage, an ADU): a gold edge around the material's color */
+.oe-sec.oe-extra{stroke:#f2b632;stroke-width:3}
+.oe-extra-add{border-color:#f2b632}
+.oe-extra-add.is-on{background:#f2b632;color:#031c38}
+.rr-extra{stroke:#f2b632;stroke-width:2.2}

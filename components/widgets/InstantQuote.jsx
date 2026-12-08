@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { flushSync } from 'react-dom';
 import { CloseIcon } from '@/components/ui/icons';
-import { FINANCE, FINANCING_URL, PRICING } from '@/data/instantQuote';
+import { FINANCE, FINANCING_URL, PRICING, SHINGLE_LAYERS } from '@/data/instantQuote';
 import { FOUND_US_OPTIONS } from '@/data/estimateOptions';
 import { currentAttribution } from '@/lib/attribution';
 import { trackLead } from '@/lib/tracking';
@@ -19,9 +19,10 @@ import { fetchRoofImagery, pictureToLatLng, ringArea, ringLength } from '@/lib/r
 import OutlineEditor from './OutlineEditor';
 import MapControls from './MapControls';
 import RoofReport from './RoofReport';
-import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, styleOf, summarize } from '@/lib/roofQuote';
+import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, priceMix, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
 
+const SECTION_COLORS = { Flat: '#ffffff', Shingle: '#5b8def', Tile: '#e07a4f' };
 const NO_HOLES = []; // a stable empty list, so the outline memo below doesn't rebuild every render
 
 const STEPS = ['Address', 'Your roof', 'Contact', 'Estimate'];
@@ -70,6 +71,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const [pitches, setPitches] = useState([]); // several allowed, e.g. a conventional roof with a flat section
   const [roofTypes, setRoofTypes] = useState(['Not sure']);
   const [stories, setStories] = useState('');
+  const [layers, setLayers] = useState(''); // old shingle layers to tear off (owner, December 8 2026)
   const [quote, setQuote] = useState(null);
   const [term, setTerm] = useState(FINANCE.defaultTerm);
 
@@ -275,33 +277,68 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const [editing, setEditing] = useState(false);
   const fixed = edit?.roof === roof ? edit.pts : null;
   const fixedHoles = edit?.roof === roof ? edit.holes || NO_HOLES : NO_HOLES;
+  const fixedSections = edit?.roof === roof ? edit.sections || NO_HOLES : NO_HOLES; // material sections: [{ pts, material }]
+  const fixedMain = edit?.roof === roof ? edit.main : null;
+  const fixedExtras = edit?.roof === roof ? edit.extras || NO_HOLES : NO_HOLES; // other buildings added by hand: [{ pts, material }]
   // Built once per change (not each render), so the maps redraw only when the outline really changes
   const roofImagery = useMemo(() => {
     if (!baseImagery || !fixed || !baseImagery.picture) return baseImagery;
     const pic = baseImagery.picture;
     const holesArea = fixedHoles.reduce((n, h) => n + ringArea(h), 0);
     const holesEdge = fixedHoles.reduce((n, h) => n + ringLength(h), 0);
+    const extraArea = fixedExtras.reduce((n, x) => n + ringArea(x.pts), 0);
+    const extraEdge = fixedExtras.reduce((n, x) => n + ringLength(x.pts), 0);
     return {
       ...baseImagery,
       outline: fixed.map((p) => pictureToLatLng(pic, p)),
       holes: fixedHoles.map((h) => h.map((p) => pictureToLatLng(pic, p))),
-      picture: { ...pic, outline: fixed, holes: fixedHoles },
+      sections: [
+        ...fixedSections.map((x) => ({ material: x.material, pts: x.pts.map((p) => pictureToLatLng(pic, p)) })),
+        ...fixedExtras.map((x) => ({ material: x.material, extra: true, pts: x.pts.map((p) => pictureToLatLng(pic, p)) })),
+      ],
+      picture: { ...pic, outline: fixed, holes: fixedHoles, sections: [...fixedSections, ...fixedExtras.map((x) => ({ ...x, extra: true }))] },
       report: baseImagery.report && {
         ...baseImagery.report,
-        footprintSqft: Math.round(Math.max(0, ringArea(fixed) - holesArea) * pic.pixelM ** 2 * 10.7639),
-        edgeFt: Math.round((ringLength(fixed) + holesEdge) * pic.pixelM * 3.28084),
+        footprintSqft: Math.round((Math.max(0, ringArea(fixed) - holesArea) + extraArea) * pic.pixelM ** 2 * 10.7639),
+        edgeFt: Math.round((ringLength(fixed) + holesEdge + extraEdge) * pic.pixelM * 3.28084),
       },
     };
-  }, [baseImagery, fixed, fixedHoles]);
+  }, [baseImagery, fixed, fixedHoles, fixedSections, fixedExtras]);
   const traced = roofImagery?.outline || null;
   const tracedHoles = roofImagery?.holes || null;
+  const tracedSections = roofImagery?.sections || null;
+  // A roof marked in sections of different materials: each material's share of the roof (from above), applied to the roof size
+  const mix = useMemo(() => {
+    if (!fixed || (!fixedSections.length && !fixedExtras.length) || !fixedMain) return null;
+    const total = Math.max(1, ringArea(fixed) - fixedHoles.reduce((n, h) => n + ringArea(h), 0));
+    const share = {};
+    let used = 0;
+    for (const x of fixedSections) {
+      const a = ringArea(x.pts);
+      share[x.material] = (share[x.material] || 0) + a;
+      used += a;
+    }
+    share[fixedMain] = (share[fixedMain] || 0) + Math.max(0, total - used);
+    for (const x of fixedExtras) share[x.material] = (share[x.material] || 0) + ringArea(x.pts);
+    const sum = Object.values(share).reduce((n, a) => n + a, 0) || 1;
+    const parts = ['Shingle', 'Tile', 'Flat'].filter((m) => share[m] > 0).map((m) => ({ material: m, sqft: Math.round((sqft.value * share[m]) / sum) }));
+    return parts.length > 1 ? parts : null; // one material all over: priced as a whole roof
+  }, [fixed, fixedHoles, fixedSections, fixedExtras, fixedMain, sqft.value]);
   useEffect(() => setEditing(false), [roof]);
-  const saveOutline = (pts, holes = []) => {
+  const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = []) => {
     const pic = baseImagery.picture;
     const cut = holes.reduce((a, h) => a + ringArea(h), 0);
-    const ratio = Math.max(0.05, ringArea(pts) - cut) / Math.max(1, ringArea(pic.outline));
+    const added = extras.reduce((a, x) => a + ringArea(x.pts), 0); // other buildings add their area
+    const ratio = (Math.max(0.05, ringArea(pts) - cut) + added) / Math.max(1, ringArea(pic.outline));
     const value = Math.max(500, Math.round(roof.sqft * ratio));
-    setEdit({ roof, pts, holes });
+    setEdit({ roof, pts, holes, sections, main, extras });
+    if (sections.length || extras.length) {
+      // What's on the roof now follows the marked materials, and a flat section adds the flat pitch
+      const marked = [...sections, ...extras];
+      const mats = ['Tile', 'Shingle', 'Flat'].filter((m) => m === main || marked.some((x) => x.material === m));
+      setRoofTypes(mats);
+      if (mats.includes('Flat')) setPitches((list) => (list.includes('Flat') ? list : PITCH_VALUES.filter((v) => v === 'Flat' || list.includes(v))));
+    }
     setSqft((s) => ({ value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
     setEditing(false);
   };
@@ -321,9 +358,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
 
   useEffect(() => {
     if (step !== 2 || !roof || flat !== false) return;
-    const t = setTimeout(() => mapEl.current && drawRoof3d(mapEl.current, roof, traced, tracedHoles || []).catch(() => {}), 60);
+    const t = setTimeout(() => mapEl.current && drawRoof3d(mapEl.current, roof, traced, tracedHoles || [], tracedSections || []).catch(() => {}), 60);
     return () => clearTimeout(t);
-  }, [step, roof, flat, traced, tracedHoles]);
+  }, [step, roof, flat, traced, tracedHoles, tracedSections]);
 
   useEffect(() => {
     if (step !== 2 || !roof || flat !== true) return;
@@ -346,6 +383,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       const { map: m, layer } = map.current;
       m.invalidateSize();
       layer.clearLayers();
+      for (const x of tracedSections || []) L.polygon(x.pts.map((c) => [c.lat, c.lng]), { color: x.extra ? '#f2b632' : SECTION_COLORS[x.material] || '#fff', fillColor: SECTION_COLORS[x.material] || '#fff', weight: x.extra ? 3 : 2, fillOpacity: 0.25, interactive: false }).addTo(layer);
       if (traced) L.polygon([traced.map((c) => [c.lat, c.lng]), ...(tracedHoles || []).map((h) => h.map((c) => [c.lat, c.lng]))], { color: '#f2b632', weight: 3, fillOpacity: 0.12, interactive: false }).addTo(layer);
       else for (const p of roof.planes || []) {
         L.polygon(p.corners.map((c) => [c.lat, c.lng]), { color: '#f2b632', weight: 2, fillOpacity: 0.25, interactive: false }).addTo(layer);
@@ -360,7 +398,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       cancelled = true;
       clearTimeout(t);
     };
-  }, [step, roof, flat, traced, tracedHoles]);
+  }, [step, roof, flat, traced, tracedHoles, tracedSections]);
 
   useEffect(
     () => () => {
@@ -370,6 +408,14 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     },
     []
   );
+
+  // The layers question shows while shingles are (or may be) on the roof
+  const showLayers = roofTypes.includes('Shingle') || roofTypes.includes('Not sure') || Boolean(mix?.some((x) => x.material === 'Shingle'));
+  // Every price shown: the roof as marked (when it was marked in sections), then each whole-roof material being compared
+  const estimatesFor = (q) => [
+    ...(q.mix ? [{ material: 'As marked', ...priceMix(q, q.mix) }] : []),
+    ...q.materials.map((material) => ({ material, ...priceFor(q, material) })),
+  ];
 
   // ----- Step 3 → estimate -----
   const onContact = (e) => {
@@ -388,15 +434,15 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       sqft: sqft.value,
       pitches,
       stories,
-      materials: current.length ? current : [flatOnly ? 'Flat' : 'Shingle'],
+      layers: showLayers ? layers : '',
+      mix,
+      // A roof marked in sections is priced as marked; the whole-roof materials stay to compare
+      materials: mix ? [] : current.length ? current : [flatOnly ? 'Flat' : 'Shingle'],
       measured: roof ? { sqft: roof.sqft, pitch: roof.rise + '/12', sections: roof.facets.length } : null,
     };
     // Sent to the lead endpoint: one estimate per material, with the example monthly payment
     q.termYears = term;
-    q.estimates = q.materials.map((material) => {
-      const est = priceFor(q, material);
-      return { material, low: est.low, high: est.high, monthly: Math.round(monthly((est.low + est.high) / 2, term)) };
-    });
+    q.estimates = estimatesFor(q).map((est) => ({ material: est.material, low: est.low, high: est.high, monthly: Math.round(monthly((est.low + est.high) / 2, term)) }));
     setQuote(q);
     // The newsletter checkbox (owner, November 12 2026): a confirmation email is requested; it never affects the estimate
     if (news && String(q.email || '').trim()) subscribeNewsletter({ email: q.email, name: q.name, source: 'instant-quote' }, { keepalive: true }).catch(() => {});
@@ -411,6 +457,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     flushSync(() => {
       setAddress('');
       setStories('');
+      setLayers('');
       setRoofTypes(['Not sure']);
       setRoof(null);
       setStep(1);
@@ -439,12 +486,12 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
 
   const manual = !roof;
   // Step 4: one price range per material being compared, plus the overall range across them
-  const ests = quote ? quote.materials.map((material) => ({ material, ...priceFor(quote, material) })) : [];
+  const ests = quote ? estimatesFor(quote) : [];
   const low = ests.length ? Math.min(...ests.map((e) => e.low)) : 0;
   const high = ests.length ? Math.max(...ests.map((e) => e.high)) : 0;
   const payments = ests.map((e) => monthly((e.low + e.high) / 2, term));
   const priceMeta = quote
-    ? [fmt(quote.sqft) + ' sq ft', quote.pitches.length ? quote.pitches.join(' + ').toLowerCase() + ' pitch' : '', quote.stories].filter(Boolean).join(' · ')
+    ? [fmt(quote.sqft) + ' sq ft', quote.pitches.length ? quote.pitches.join(' + ').toLowerCase() + ' pitch' : '', quote.stories, quote.layers && quote.layers !== 'Not sure' ? quote.layers + ' of shingles' : ''].filter(Boolean).join(' · ')
     : '';
   const measuredNote = roof
     ? (DEMO
@@ -543,12 +590,12 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </button>
               <MapControls host={mapEl} wrap={wrapEl} active={step === 2 && flat === false && Boolean(roof) && !editing && !busy} />
               {editing && baseImagery?.picture && (
-                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
+                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
               )}
             </div>
             {baseImagery?.picture && !editing && (
               <button type="button" className="rm-adjust rm-measured" onClick={() => setEditing(true)}>
-                {fixed ? 'Adjust the outline again' : 'Outline wrong? Adjust it by hand'}
+                {fixed ? 'Adjust the outline, sections or buildings again' : 'Adjust the outline, mark material sections or add a garage or ADU'}
               </button>
             )}
             <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
@@ -562,6 +609,11 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 <small id="rmSquares">About {Math.max(1, Math.round(sqft.value / 100))} roofing squares</small>
               </div>
             </div>
+            {mix && (
+              <p className="rm-mix rm-measured">
+                Marked: {mix.map((x, i) => <Fragment key={x.material}>{i ? ' + ' : ''}<b>{x.material}</b> {fmt(x.sqft)} sq ft</Fragment>)}
+              </p>
+            )}
             <div className="field rm-range">
               <label htmlFor="rmSqft">
                 Roof size <output id="rmSqftOut" htmlFor="rmSqft">{fmt(sqft.value)} sq ft</output>
@@ -601,6 +653,16 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 {STORIES.map((s) => <option key={s}>{s}</option>)}
               </select>
             </div>
+            {showLayers && (
+              <div className="field rm-stories">
+                <label htmlFor="rmLayers">Layers of shingles on the roof now</label>
+                <select id="rmLayers" value={layers} onChange={(e) => setLayers(e.target.value)}>
+                  <option value="">Choose…</option>
+                  {SHINGLE_LAYERS.map((s) => <option key={s}>{s}</option>)}
+                </select>
+                <small>Each extra layer is one more to tear off. Not sure? We check at the edge of the roof on site.</small>
+              </div>
+            )}
             <details className="rm-facets rm-measured">
               <summary id="rmFacetSum">{roof ? `See all ${roof.facets.length} roof sections` : 'See each section'}</summary>
               <ul id="rmList">
@@ -692,7 +754,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             </h3>
 
             <div className="rm-price" aria-live="polite">
-              <span id="rmPriceLabel">{ests.length === 1 ? ests[0].label : ests.length ? 'Roof replacement: ' + quote.materials.join(', ') : 'Roof replacement'}</span>
+              <span id="rmPriceLabel">{ests.length === 1 ? ests[0].label : ests.length ? 'Roof replacement: ' + ests.map((e) => e.material).join(', ') : 'Roof replacement'}</span>
               <b id="rmPrice">{ests.length ? money(low) + ' – ' + money(high) : '—'}</b>
               {ests.length > 1 && (
                 <dl className="rm-compare">
@@ -722,7 +784,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                       checked={quote.materials.includes(material)}
                       onChange={() => setQuote((q) => {
                         const next = toggle(q.materials, material, MATERIALS);
-                        return next.length ? { ...q, materials: next } : q; // always compare at least one
+                        return next.length || q.mix ? { ...q, materials: next } : q; // always at least one price
                       })}
                     />
                     <label htmlFor={`rmMat${i}`}>{material}</label>
@@ -731,7 +793,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </div>
             </fieldset>
 
-            <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={Boolean(fixed)} showColors={Boolean(quote?.materials.includes('Shingle'))} />
+            <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={Boolean(fixed)} mix={quote?.mix} showColors={Boolean(quote?.materials.includes('Shingle') || quote?.mix?.some((x) => x.material === 'Shingle'))} />
 
             <div className="rm-fin">
               <div className="rm-fin-head">

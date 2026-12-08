@@ -10,7 +10,7 @@ import { paintPicture } from '@/lib/roofImagery';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
-export default function RoofReport({ roof, imagery, showColors, areaSqft, adjusted }) {
+export default function RoofReport({ roof, imagery, showColors, areaSqft, adjusted, mix = null }) {
   const pic = imagery?.picture || null;
   const rep = imagery?.report || null;
   const [color, setColor] = useState(null); // a ROOF_COLORS entry, or null for the roof as it is
@@ -38,6 +38,7 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
   const rows = roof
     ? [
         [adjusted ? 'Roof area (outline adjusted)' : 'Roof area (measured)', fmt(areaSqft || roof.sqft) + ' sq ft'],
+        ...(mix || []).map((x) => [x.material + ' (as marked)', fmt(x.sqft) + ' sq ft']),
         ['Roofing squares', ((areaSqft || roof.sqft) / 100).toFixed(1)],
         ['With 10% for waste', ((areaSqft || roof.sqft) * 1.1 / 100).toFixed(1) + ' squares'],
         rep && ['Roof footprint, seen from above', fmt(rep.footprintSqft) + ' sq ft'],
@@ -58,6 +59,9 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
           <div className="rr-frame" style={{ aspectRatio: pic.w + ' / ' + pic.h }}>
             {src && <img src={src} alt={'Your roof from above' + (showColors && color ? ', shown in ' + color.name : '')} />}
             <svg viewBox={`0 0 ${pic.w} ${pic.h}`} aria-hidden="true">
+              {(pic.sections || []).map((x, i) => (
+                <path key={'s' + i} d={'M' + x.pts.map(([px, py]) => px + ' ' + py).join('L') + 'Z'} className={'rr-sec rr-sec-' + x.material.toLowerCase() + (x.extra ? ' rr-extra' : '')} />
+              ))}
               <path d={outline} className="rr-outline" fillRule="evenodd" />
               {rep?.items.map((it, i) => (
                 <g key={i} transform={`translate(${it.x} ${it.y})`}>

@@ -31,6 +31,10 @@ export const WASTE = 1.1; // +10% for cuts, starter and ridge
 export const PITCH_ADJ = { Flat: 1, Low: 1, Conventional: 1.08, Steep: 1.25, 'Not sure': 1.08 };
 export const STORY_ADJ = { '1 story': 1, '2 stories': 1.06, '3+ stories': 1.12, '': 1 };
 export const MIN_JOB = 3500; // smallest job you quote
+// Extra old shingle layers to tear off (owner, December 8 2026): added to the shingle price per sq ft for each layer beyond the first
+// ("2 layers" = one extra, "3+ layers" = two). A starting figure for the extra tear-off and disposal: the owner should check it.
+export const SHINGLE_LAYERS = ['1 layer', '2 layers', '3+ layers', 'Not sure'];
+export const LAYER_ADD = { low: 1, high: 1.75 };
 
 // ----- Financing (the owner's terms, October 2026) -----
 // apr: the example loan's APR %; terms: loan terms in years. An optional `promo: { months, label, note }` adds a 0% line beside the example payment
