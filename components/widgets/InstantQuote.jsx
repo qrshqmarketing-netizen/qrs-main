@@ -515,7 +515,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 </svg>
               </button>
               {editing && baseImagery?.picture && (
-                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} original={baseImagery.picture.outline} onSave={saveOutline} onCancel={() => setEditing(false)} />
+                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
               )}
             </div>
             {baseImagery?.picture && !editing && (

@@ -5,12 +5,16 @@
 // points back in picture pixels; InstantQuote.jsx turns them into map points and scales the roof size by the change in area.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { paintPicture, ringArea } from '@/lib/roofImagery';
+import { paintPicture, ringArea, simplify } from '@/lib/roofImagery';
 
 const FT2 = 10.7639;
 
-export default function OutlineEditor({ picture, start, original, onSave, onCancel }) {
-  const [pts, setPts] = useState(() => start.map((p) => [...p]));
+// The traced outline follows the mask pixel by pixel; for hand editing it is cut down to its real corners (about 1 m tolerance)
+const corners = (pic, pts) => simplify(pts, 1 / pic.pixelM).map((p) => [...p]);
+
+export default function OutlineEditor({ picture, start, original, edited, onSave, onCancel }) {
+  const [pts, setPts] = useState(() => (edited ? start.map((p) => [...p]) : corners(picture, start)));
+  const [k, setK] = useState(1); // picture pixels per screen pixel, so the handles keep one size on screen
   const [sel, setSel] = useState(null);
   const [src, setSrc] = useState(null);
   const svg = useRef(null);
@@ -20,7 +24,19 @@ export default function OutlineEditor({ picture, start, original, onSave, onCanc
     setSrc(paintPicture(picture, null).toDataURL('image/jpeg', 0.9));
   }, [picture]);
 
-  const r = Math.max(6, picture.w / 70); // handle size in picture pixels
+  useEffect(() => {
+    const el = svg.current;
+    if (!el) return;
+    const fit = () => {
+      const b = el.getBoundingClientRect();
+      if (b.width && b.height) setK(Math.max(picture.w / b.width, picture.h / b.height));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [picture]);
+  const r = 7 * k; // handle radius: 7 screen pixels
 
   const toPic = (e) => {
     const m = svg.current.getScreenCTM();
@@ -124,7 +140,7 @@ export default function OutlineEditor({ picture, start, original, onSave, onCanc
         </p>
         <div className="oe-btns">
           <button type="button" className="oe-btn" onClick={remove} disabled={sel == null || pts.length <= 3}>Remove corner</button>
-          <button type="button" className="oe-btn" onClick={() => { setPts(original.map((p) => [...p])); setSel(null); }}>Reset</button>
+          <button type="button" className="oe-btn" onClick={() => { setPts(corners(picture, original)); setSel(null); }}>Reset</button>
           <button type="button" className="oe-btn" onClick={onCancel}>Cancel</button>
           <button type="button" className="oe-btn oe-save" onClick={() => onSave(pts)} disabled={pts.length < 3 || area < 10}>Save outline</button>
         </div>
