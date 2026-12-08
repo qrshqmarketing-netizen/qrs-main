@@ -74,6 +74,36 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const closeRef = useRef(null);
   const contactRef = useRef(null);
   const mapEl = useRef(null);
+  const wrapEl = useRef(null);
+  // Full screen: the browser's own full screen where it has one for elements, else (iPhone) the map fills the window with CSS
+  const [full, setFull] = useState(false);
+  function toggleFull() {
+    const el = wrapEl.current;
+    if (!el) return;
+    if (full) {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      setFull(false);
+    } else {
+      setFull(true);
+      el.requestFullscreen?.().catch(() => {});
+    }
+  }
+  useEffect(() => {
+    const sync = () => {
+      if (!document.fullscreenElement) setFull(false);
+    };
+    const esc = (e) => e.key === 'Escape' && setFull(false);
+    document.addEventListener('fullscreenchange', sync);
+    window.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('fullscreenchange', sync);
+      window.removeEventListener('keydown', esc);
+    };
+  }, []);
+  useEffect(() => {
+    const t = setTimeout(() => map.current?.map.invalidateSize(), 80);
+    return () => clearTimeout(t);
+  }, [full]);
   const map = useRef(null); // { map, layer }
   const busyRef = useRef(false);
   const pickRef = useRef(null); // the latest pickBuilding, for the map's click handler
@@ -447,7 +477,14 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
 
           {/* Step 2: measurements */}
           <section data-panel="2" hidden={step !== 2}>
-            <div className={'rm-map rm-measured' + (busy ? ' is-busy' : '')} id="rmMap" ref={mapEl} role="img" aria-label={flat ? 'Satellite view of the property with the roof sections outlined' : '3D view of the property with the roof sections outlined'} aria-busy={busy}></div>
+            <div className={'rm-mapwrap rm-measured' + (full ? ' is-full' : '')} ref={wrapEl}>
+              <div className={'rm-map' + (busy ? ' is-busy' : '')} id="rmMap" ref={mapEl} role="img" aria-label={flat ? 'Satellite view of the property with the roof outlined' : '3D view of the property with the roof outlined'} aria-busy={busy}></div>
+              <button type="button" className="rm-full" onClick={toggleFull} aria-pressed={full} aria-label={full ? 'Exit full screen' : 'View the map full screen'}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+                </svg>
+              </button>
+            </div>
             <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
             <p className="rm-maphint rm-measured">{flat ? 'Gold line: the roof we measured. Wrong building? Tap your roof on the map.' : 'Gold line: the roof we measured. Drag to look around. Wrong building? Tap your roof.'}</p>
             <h3 className="rm-manual-only" id="rmManualTitle" hidden={!manual}>Tell us about your roof</h3>
