@@ -611,6 +611,11 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                   {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
                 </svg>
               </button>
+              {baseImagery?.picture && !editing && (
+                <button type="button" className="rm-adjust rm-adjust-full" onClick={() => setEditing(true)}>
+                  {fixed ? 'Adjust the outline, sections or buildings again' : 'Adjust outline, sections or buildings'}
+                </button>
+              )}
               <MapControls host={mapEl} wrap={wrapEl} active={step === 2 && flat === false && Boolean(roof) && !editing && !busy} />
               {editing && baseImagery?.picture && (
                 <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
