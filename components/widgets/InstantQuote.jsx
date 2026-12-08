@@ -529,7 +529,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             <p className="rm-manual-only" hidden={!manual}>An approximation is fine. We confirm every detail on site.</p>
             <div className="rm-stats">
               <div className="rm-stat big">
-                <span id="rmAreaLabel">{manual ? 'Your estimate' : 'Total roof area · measured'}</span>
+                <span id="rmAreaLabel">{manual ? 'Your estimate' : fixed ? 'Total roof area · outline adjusted' : 'Total roof area · measured'}</span>
                 <b id="rmArea">{fmt(sqft.value)} sq ft</b>
                 <small id="rmSquares">About {Math.max(1, Math.round(sqft.value / 100))} roofing squares</small>
               </div>
