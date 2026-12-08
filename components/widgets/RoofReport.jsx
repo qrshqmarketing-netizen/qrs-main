@@ -8,6 +8,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ROOF_COLORS } from '@/data/roofColors';
 import { paintPicture } from '@/lib/roofImagery';
 import { EDGE_TYPES, EDGE_COLOR, ftIn } from '@/lib/roofEdges';
+import { measureShort, measureText, TOOLS } from '@/lib/roofMeasure';
+import { likelyMaterial } from '@/lib/roofShape';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
@@ -72,6 +74,16 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
               {(pic.lines || []).filter((l) => l.ft > 0.5).map((l, i) => (
                 <line key={'e' + i} x1={l.a[0]} y1={l.a[1]} x2={l.b[0]} y2={l.b[1]} className="rr-edge" style={{ stroke: EDGE_COLOR[l.type], strokeWidth: Math.max(3, pic.w / 160) }} />
               ))}
+              {(pic.measures || []).filter((m) => m.result).map((m) => {
+                const sw = pic.w / 170;
+                const [lx, ly] = m.tool === 'area' ? [m.pts.reduce((a, p) => a + p[0], 0) / m.pts.length, m.pts.reduce((a, p) => a + p[1], 0) / m.pts.length] : m.pts.length > 1 ? [(m.pts[0][0] + m.pts[1][0]) / 2, (m.pts[0][1] + m.pts[1][1]) / 2] : m.pts[0];
+                return (
+                  <g key={'m' + m.id} className="rr-ms">
+                    {m.tool === 'area' ? <path d={'M' + m.pts.map((p) => p.join(' ')).join('L') + 'Z'} style={{ strokeWidth: sw }} /> : m.pts.length > 1 ? <line x1={m.pts[0][0]} y1={m.pts[0][1]} x2={m.pts[1][0]} y2={m.pts[1][1]} style={{ strokeWidth: sw }} /> : <circle cx={lx} cy={ly} r={sw * 2} />}
+                    <text x={lx} y={ly} dy="-0.6em" style={{ fontSize: pic.w / 36, strokeWidth: pic.w / 160 }}>{measureShort(m)}</text>
+                  </g>
+                );
+              })}
               {rep?.items.map((it, i) => (
                 <g key={i} transform={`translate(${it.x} ${it.y})`}>
                   <circle r={Math.max(9, pic.w / 42)} className="rr-dot" />
@@ -188,6 +200,13 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
                     ? `${rep.items.length} raised item${rep.items.length > 1 ? 's' : ''} found (chimneys, vents, AC units or skylights). Each one needs flashing on a new roof.`
                     : 'No raised items found on the imagery.'}
                 </li>
+                {likelyMaterial(rep, roof?.rise || 0) && <li>Likely roof material: {likelyMaterial(rep, roof?.rise || 0)} (from the colors on the roof and its pitch).</li>}
+                {rep.trees && (rep.trees.overSqft > 0 || rep.trees.nearSqft > 0) && (
+                  <li>Trees: about {fmt(rep.trees.overSqft)} sq ft of branches over the roof and {fmt(rep.trees.nearSqft)} sq ft against its edge. Branches drop leaves and hold moisture; a tree service can trim them back.</li>
+                )}
+                {rep.lowSpots?.length > 0 && (
+                  <li>{rep.lowSpots.length} possible low spot{rep.lowSpots.length > 1 ? 's' : ''} on the flat part of the roof, where water may stand after rain (up to about {Math.max(...rep.lowSpots.map((x) => x.depthIn))} in. deep).</li>
+                )}
               </ul>
               {rep.items.length > 0 && (
                 <ol className="rr-items">
@@ -198,6 +217,17 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
                   ))}
                 </ol>
               )}
+            </div>
+          )}
+
+          {pic?.measures?.some((m) => m.result) && (
+            <div className="rr-on">
+              <h5>Measurements</h5>
+              <ol className="rr-items">
+                {pic.measures.filter((m) => m.result).map((m, i) => (
+                  <li key={m.id}><b>{i + 1}</b> {TOOLS.find(([k]) => k === m.tool)?.[1]}: {measureText(m)}</li>
+                ))}
+              </ol>
             </div>
           )}
 

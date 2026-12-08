@@ -6,6 +6,7 @@ import LeadEditor from '@/components/admin/LeadEditor';
 import PageHead from '@/components/admin/PageHead';
 import { isAdmin } from '@/lib/adminAuth';
 import { getLead, LEAD_STATUSES } from '@/lib/adminLeads';
+import { listMeasurements } from '@/lib/roofMeasurements';
 
 // /admin/leads/<id>/: one lead. Call, email, Edit and Delete buttons, the status and notes the team keeps (LeadEditor), then everything the lead sent: the job
 // details, their message, the Instant Quote estimate, the chat transcript and where they came from (page, campaign tags).
@@ -31,6 +32,8 @@ export default async function LeadPage({ params }) {
   if (!lead) notFound();
   const received = new Date(lead.created_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Los_Angeles' });
   const name = lead.name || lead.phone || lead.email || 'Lead';
+  // Roof measurements linked to this lead (/admin/measure/); none, or no table yet, shows just the button
+  const measurements = await listMeasurements({ leadId: lead.id, limit: 10 }).catch(() => []);
 
   return (
     <div className="adm-page">
@@ -50,6 +53,9 @@ export default async function LeadPage({ params }) {
                 <AdminIcon name="mail" /> Email
               </a>
             )}
+            <Link className="adm-btn" href={`/admin/measure/new/?lead=${lead.id}`}>
+              <AdminIcon name="ruler" /> Measure this roof
+            </Link>
             <Link className="adm-btn" href={`/admin/leads/${lead.id}/edit/`}>
               <AdminIcon name="edit" /> Edit
             </Link>
@@ -70,6 +76,21 @@ export default async function LeadPage({ params }) {
               ))}
             </dl>
           </section>
+          {measurements.length > 0 && (
+            <section className="adm-card">
+              <h2>Roof measurements</h2>
+              <ul className="adm-dl">
+                {measurements.map((m) => (
+                  <li key={m.id}>
+                    <Link href={`/admin/measure/${m.id}/`}>{m.name || m.address}</Link>
+                    {m.summary?.sqft ? ` · ${Math.round(m.summary.sqft).toLocaleString('en-US')} sq ft` : ''}
+                    {m.summary?.squares ? ` · ${m.summary.squares} squares` : ''}
+                    {m.summary?.pitch != null ? ` · ${m.summary.pitch}/12` : ''}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {lead.message && (
             <section className="adm-card">
               <h2>Message</h2>

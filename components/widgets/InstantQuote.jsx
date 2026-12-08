@@ -15,8 +15,9 @@ import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { loadLeaflet, qrsPin } from '@/lib/leaflet';
 import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
-import { fetchRoofImagery, pictureToLatLng, ringArea, ringLength } from '@/lib/roofImagery';
-import { EDGE_TYPES, applyEdgeEdits, classifyEdges, edgeTotals, parapetSummary, solarSummary } from '@/lib/roofEdges';
+import { fetchRoofImagery } from '@/lib/roofImagery';
+import { EDGE_TYPES } from '@/lib/roofEdges';
+import { likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
 import OutlineEditor from './OutlineEditor';
 import MapControls from './MapControls';
 import RoofReport from './RoofReport';
@@ -298,52 +299,13 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const fixedExtras = edit?.roof === roof ? edit.extras || NO_HOLES : NO_HOLES; // other buildings added by hand: [{ pts, material }]
   const fixedSolar = edit?.roof === roof ? edit.solar || null : null; // solar panel areas marked by hand: [pts]
   const fixedEdges = edit?.roof === roof ? edit.edges || NO_HOLES : NO_HOLES; // edge types set by hand: [{ type, h }] per outline edge
-  // Built once per change (not each render), so the maps redraw only when the outline really changes
-  const shapedImagery = useMemo(() => {
-    if (!baseImagery || !fixed || !baseImagery.picture) return baseImagery;
-    const pic = baseImagery.picture;
-    const holesArea = fixedHoles.reduce((n, h) => n + ringArea(h), 0);
-    const holesEdge = fixedHoles.reduce((n, h) => n + ringLength(h), 0);
-    const extraArea = fixedExtras.reduce((n, x) => n + ringArea(x.pts), 0);
-    const extraEdge = fixedExtras.reduce((n, x) => n + ringLength(x.pts), 0);
-    return {
-      ...baseImagery,
-      outline: fixed.map((p) => pictureToLatLng(pic, p)),
-      holes: fixedHoles.map((h) => h.map((p) => pictureToLatLng(pic, p))),
-      sections: [
-        ...fixedSections.map((x) => ({ material: x.material, pts: x.pts.map((p) => pictureToLatLng(pic, p)) })),
-        ...fixedExtras.map((x) => ({ material: x.material, extra: true, pts: x.pts.map((p) => pictureToLatLng(pic, p)) })),
-      ],
-      picture: { ...pic, outline: fixed, holes: fixedHoles, sections: [...fixedSections, ...fixedExtras.map((x) => ({ ...x, extra: true }))] },
-      report: baseImagery.report && {
-        ...baseImagery.report,
-        footprintSqft: Math.round((Math.max(0, ringArea(fixed) - holesArea) + extraArea) * pic.pixelM ** 2 * 10.7639),
-        edgeFt: Math.round((ringLength(fixed) + holesEdge + extraEdge) * pic.pixelM * 3.28084),
-      },
-    };
-  }, [baseImagery, fixed, fixedHoles, fixedSections, fixedExtras]);
-  // The roof's edges (eaves, rakes, flat roof edges, parapet walls, wall flashing) and the solar panel areas, for the report: read from the
-  // height model along the outline (lib/roofEdges.js), redone for an outline fixed by hand, with the edge types set by hand
-  const roofImagery = useMemo(() => {
-    const im = shapedImagery;
-    if (!im?.picture) return im;
-    const pic = im.picture, ctx = baseImagery?.edgeCtx;
-    let lines = pic.lines || null;
-    if (fixed && ctx) {
-      const { x: cx, y: cy } = ctx.crop;
-      const sh = (pts) => pts.map(([x, y]) => [x + cx, y + cy]);
-      const outer = applyEdgeEdits(classifyEdges(ctx, [{ pts: sh(fixed) }]), fixedEdges, roof?.rise || 0);
-      const rest = classifyEdges(ctx, [...fixedHoles.map((h) => ({ pts: sh(h), hole: true })), ...fixedExtras.map((x) => ({ pts: sh(x.pts) }))]);
-      lines = [...outer, ...rest].map((l) => ({ ...l, a: [l.a[0] - cx, l.a[1] - cy], b: [l.b[0] - cx, l.b[1] - cy] }));
-    }
-    const solarRings = fixedSolar || pic.panelRings || [];
-    const solar = solarSummary(solarRings, pic.pixelM, roof?.rise || 0);
-    return {
-      ...im,
-      picture: { ...pic, lines, solar: solarRings },
-      report: im.report && { ...im.report, edges: lines ? edgeTotals(lines) : null, parapet: lines ? parapetSummary(lines) : null, solar },
-    };
-  }, [shapedImagery, baseImagery, fixed, fixedHoles, fixedExtras, fixedEdges, fixedSolar, roof]);
+  const fixedMeasures = edit?.roof === roof ? edit.measures || NO_HOLES : NO_HOLES; // measurements (lib/roofMeasure.js)
+  // The imagery with the hand edits laid over it (lib/roofShape.js, shared with the team's measuring workspace). Built once per change, so
+  // the maps redraw only when the outline really changes.
+  const roofImagery = useMemo(
+    () => shapeRoof(baseImagery, roof, edit?.roof === roof ? edit : null),
+    [baseImagery, roof, edit]
+  );
   // The roof sections grouped by the way they face, small slivers folded together, for the "roof breakdown" list
   const sideGroups = useMemo(() => {
     if (!roof?.facets?.length) return [];
@@ -373,30 +335,12 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const tracedHoles = roofImagery?.holes || null;
   const tracedSections = roofImagery?.sections || null;
   // A roof marked in sections of different materials: each material's share of the roof (from above), applied to the roof size
-  const mix = useMemo(() => {
-    if (!fixed || (!fixedSections.length && !fixedExtras.length) || !fixedMain) return null;
-    const total = Math.max(1, ringArea(fixed) - fixedHoles.reduce((n, h) => n + ringArea(h), 0));
-    const share = {};
-    let used = 0;
-    for (const x of fixedSections) {
-      const a = ringArea(x.pts);
-      share[x.material] = (share[x.material] || 0) + a;
-      used += a;
-    }
-    share[fixedMain] = (share[fixedMain] || 0) + Math.max(0, total - used);
-    for (const x of fixedExtras) share[x.material] = (share[x.material] || 0) + ringArea(x.pts);
-    const sum = Object.values(share).reduce((n, a) => n + a, 0) || 1;
-    const parts = ['Shingle', 'Tile', 'Flat'].filter((m) => share[m] > 0).map((m) => ({ material: m, sqft: Math.round((sqft.value * share[m]) / sum) }));
-    return parts.length > 1 ? parts : null; // one material all over: priced as a whole roof
-  }, [fixed, fixedHoles, fixedSections, fixedExtras, fixedMain, sqft.value]);
+  const mix = useMemo(() => mixFor(edit?.roof === roof ? edit : null, sqft.value), [edit, roof, sqft.value]);
   useEffect(() => setEditing(false), [roof]);
   const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = [], more = {}) => {
-    const pic = baseImagery.picture;
-    const cut = holes.reduce((a, h) => a + ringArea(h), 0);
-    const added = extras.reduce((a, x) => a + ringArea(x.pts), 0); // other buildings add their area
-    const ratio = (Math.max(0.05, ringArea(pts) - cut) + added) / Math.max(1, ringArea(pic.outline));
-    const value = Math.max(500, Math.round(roof.sqft * ratio));
-    setEdit({ roof, pts, holes, sections, main, extras, solar: more.solar || [], edges: more.edges || [] });
+    const next = { roof, pts, holes, sections, main, extras, solar: more.solar || [], edges: more.edges || [], measures: more.measures || [] };
+    const value = sizeFor(roof, baseImagery.picture, next);
+    setEdit(next);
     if (sections.length || extras.length) {
       // What's on the roof now follows the marked materials, and a flat section adds the flat pitch
       const marked = [...sections, ...extras];
@@ -702,6 +646,10 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                       <div><dt>Solar panels</dt><dd>{roofImagery.report.solar ? `about ${fmt(roofImagery.report.solar.sqft)} sq ft, ${roofImagery.report.solar.panels} panels` : roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</dd></div>
                       <div><dt>Equipment, larger items</dt><dd>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</dd></div>
                       <div><dt>Small items</dt><dd>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</dd></div>
+                      {likelyMaterial(roofImagery.report, roof?.rise || 0) && <div><dt>Likely material</dt><dd>{likelyMaterial(roofImagery.report, roof?.rise || 0)}</dd></div>}
+                      <div><dt>Trees over the roof</dt><dd>{roofImagery.report.trees ? `about ${fmt(roofImagery.report.trees.overSqft)} sq ft` : 'none found'}</dd></div>
+                      {roofImagery.report.lowSpots?.length > 0 && <div><dt>Possible low spots</dt><dd>{roofImagery.report.lowSpots.length}</dd></div>}
+                      {roofImagery.report.measures?.length > 0 && <div><dt>Measurements</dt><dd>{roofImagery.report.measures.length}</dd></div>}
                     </>}
                   </dl>
                   <p>{roof.date ? `Google imagery, ${roof.date}. ` : ''}Approximate. We confirm every measurement on site.</p>
@@ -713,7 +661,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               )}
               <MapControls host={mapEl} wrap={wrapEl} active={step === 2 && flat === false && Boolean(roof) && !editing && !busy} />
               {editing && baseImagery?.picture && (
-                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startSolar={fixedSolar} startEdges={fixedEdges} edgeCtx={baseImagery.edgeCtx} rise={roof?.rise || 0} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
+                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startSolar={fixedSolar} startEdges={fixedEdges} startMeasures={fixedMeasures} facets={roofImagery?.picture?.facets} report={baseImagery.report} edgeCtx={baseImagery.edgeCtx} rise={roof?.rise || 0} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
               )}
             </div>
             {baseImagery?.picture && !editing && (
@@ -820,6 +768,22 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                       </span>
                       <em>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</em>
                     </li>
+                    {likelyMaterial(roofImagery.report, roof?.rise || 0) && (
+                      <li>
+                        <span>Likely roof material<small>From the colors on the roof and its pitch</small></span>
+                        <em>{likelyMaterial(roofImagery.report, roof?.rise || 0)}</em>
+                      </li>
+                    )}
+                    <li>
+                      <span>Trees over the roof<small>Branches over it or against its edge</small></span>
+                      <em>{roofImagery.report.trees ? `about ${fmt(roofImagery.report.trees.overSqft)} sq ft over, ${fmt(roofImagery.report.trees.nearSqft)} at the edge` : 'none found'}</em>
+                    </li>
+                    {roofImagery.report.lowSpots?.length > 0 && (
+                      <li>
+                        <span>Possible low spots<small>Flat parts where water may stand</small></span>
+                        <em>{roofImagery.report.lowSpots.length}</em>
+                      </li>
+                    )}
                   </ul>
                 ) : (
                   <p className="rm-fnote">Reading the aerial photo for solar panels and equipment…</p>
