@@ -313,3 +313,8 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .oe-extra-add{border-color:#f2b632}
 .oe-extra-add.is-on{background:#f2b632;color:#031c38}
 .rr-extra{stroke:#f2b632;stroke-width:2.2}
+/* Roof breakdown (step 2) */
+.rm-facets .rm-fh{margin:12px 0 2px;font:700 .72rem/1.2 var(--font-ui,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rm-facets li span{display:flex;flex-direction:column}
+.rm-facets li small{font-size:.78rem;color:var(--muted);font-weight:400}
+.rm-facets .rm-fnote{margin:8px 0 0;font-size:.78rem;color:var(--muted)}

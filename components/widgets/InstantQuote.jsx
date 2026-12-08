@@ -304,6 +304,29 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       },
     };
   }, [baseImagery, fixed, fixedHoles, fixedSections, fixedExtras]);
+  // The roof sections grouped by the way they face, small slivers folded together, for the "roof breakdown" list
+  const sideGroups = useMemo(() => {
+    if (!roof?.facets?.length) return [];
+    const total = roof.facets.reduce((a, f) => a + f.sqft, 0) || 1;
+    const by = new Map();
+    for (const f of roof.facets) {
+      const key = f.facing === 'Flat section' ? 'Flat parts' : f.facing.replace('-facing', '-facing side');
+      const g = by.get(key) || { label: key, sqft: 0, count: 0, rises: [] };
+      g.sqft += f.sqft; g.count += 1; g.rises.push(f.rise);
+      by.set(key, g);
+    }
+    const big = []; const small = { label: 'Small pieces', sqft: 0, count: 0, rises: [] };
+    for (const g of by.values()) {
+      if (g.sqft >= total * 0.03) big.push(g);
+      else { small.sqft += g.sqft; small.count += g.count; small.rises.push(...g.rises); }
+    }
+    big.sort((a, b) => b.sqft - a.sqft);
+    if (small.count) big.push(small);
+    return big.map((g) => {
+      const lo = Math.min(...g.rises), hi = Math.max(...g.rises);
+      return { ...g, pitch: g.label === 'Flat parts' ? 'Flat' : lo === hi ? `${lo}/12 pitch` : `${lo}–${hi}/12 pitch` };
+    });
+  }, [roof]);
   const traced = roofImagery?.outline || null;
   const tracedHoles = roofImagery?.holes || null;
   const tracedSections = roofImagery?.sections || null;
@@ -663,17 +686,47 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 <small>Each extra layer is one more to tear off. Not sure? We check at the edge of the roof on site.</small>
               </div>
             )}
-            <details className="rm-facets rm-measured">
-              <summary id="rmFacetSum">{roof ? `See all ${roof.facets.length} roof sections` : 'See each section'}</summary>
-              <ul id="rmList">
-                {roof?.facets.map((f, i) => (
-                  <li key={i}>
-                    {f.facing + ' · ' + f.rise + '/12'}
-                    <em>{fmt(f.sqft)} sq ft</em>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            {roof && (
+              <details className="rm-facets rm-measured">
+                <summary id="rmFacetSum">See the roof breakdown</summary>
+                <h4 className="rm-fh">Roof sides</h4>
+                <ul id="rmList">
+                  {sideGroups.map((g) => (
+                    <li key={g.label}>
+                      <span>
+                        {g.label}
+                        <small>{g.pitch}{g.count > 1 ? ` · ${g.count} sections` : ''}</small>
+                      </span>
+                      <em>{fmt(g.sqft)} sq ft</em>
+                    </li>
+                  ))}
+                </ul>
+                <h4 className="rm-fh">On the roof</h4>
+                {roofImagery?.report ? (
+                  <ul>
+                    <li>
+                      <span>Solar panels</span>
+                      <em>{roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</em>
+                    </li>
+                    <li>
+                      <span>
+                        Equipment and larger items<small>AC units, skylights, hatches</small>
+                      </span>
+                      <em>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</em>
+                    </li>
+                    <li>
+                      <span>
+                        Small items<small>Vents, pipes, chimneys</small>
+                      </span>
+                      <em>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</em>
+                    </li>
+                  </ul>
+                ) : (
+                  <p className="rm-fnote">Reading the aerial photo for solar panels and equipment…</p>
+                )}
+                <p className="rm-fnote">From Google imagery, so approximate. Small pipes and vents often don&rsquo;t show; a roofer checks on site.</p>
+              </details>
+            )}
             <fieldset className="rm-types">
               <legend>
                 What's on the roof now? <small>Pick all that apply</small>
