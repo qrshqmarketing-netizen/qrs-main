@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { flushSync } from 'react-dom';
 import { CloseIcon } from '@/components/ui/icons';
-import { FINANCE, FINANCING_URL, PRICING, SHINGLE_LAYERS } from '@/data/instantQuote';
+import { COATING, FINANCE, FINANCING_URL, PRICING, SHINGLE_LAYERS } from '@/data/instantQuote';
 import { FOUND_US_OPTIONS } from '@/data/estimateOptions';
 import { currentAttribution } from '@/lib/attribution';
 import { trackLead } from '@/lib/tracking';
@@ -16,11 +16,12 @@ import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { loadLeaflet, qrsPin } from '@/lib/leaflet';
 import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
 import { fetchRoofImagery, pictureToLatLng, ringArea, ringLength } from '@/lib/roofImagery';
+import { EDGE_TYPES, applyEdgeEdits, classifyEdges, edgeTotals, parapetSummary, solarSummary } from '@/lib/roofEdges';
 import OutlineEditor from './OutlineEditor';
 import MapControls from './MapControls';
 import RoofReport from './RoofReport';
 import { printRoofReport } from '@/lib/printRoofReport';
-import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceFor, priceMix, styleOf, summarize } from '@/lib/roofQuote';
+import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceCoating, priceFor, priceMix, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
 
 const SECTION_COLORS = { Flat: '#ffffff', Shingle: '#5b8def', Tile: '#e07a4f' };
@@ -89,6 +90,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const [full, setFull] = useState(false);
   // The roof data card in the full-screen map: open on wider screens, folded on phones so the map stays in view
   const [dataOpen, setDataOpen] = useState(true);
+  // The roof report's print and save buttons are for signed-in team members only (owner, December 8 2026): asked once, when a roof is measured
+  const [teamUser, setTeamUser] = useState(false);
+  const askedTeam = useRef(false);
   function toggleFull() {
     const el = wrapEl.current;
     if (!el) return;
@@ -275,6 +279,14 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     };
   }, [roof]);
   const baseImagery = imagery?.roof === roof ? imagery.data : null;
+  useEffect(() => {
+    if (!roof || askedTeam.current) return;
+    askedTeam.current = true;
+    fetch('/api/admin/me/', { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setTeamUser(Boolean(d?.admin)))
+      .catch(() => {});
+  }, [roof]);
 
   // The outline as the visitor fixed it by hand (OutlineEditor): points in picture pixels, for this roof only
   const [edit, setEdit] = useState(null);
@@ -284,8 +296,10 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const fixedSections = edit?.roof === roof ? edit.sections || NO_HOLES : NO_HOLES; // material sections: [{ pts, material }]
   const fixedMain = edit?.roof === roof ? edit.main : null;
   const fixedExtras = edit?.roof === roof ? edit.extras || NO_HOLES : NO_HOLES; // other buildings added by hand: [{ pts, material }]
+  const fixedSolar = edit?.roof === roof ? edit.solar || null : null; // solar panel areas marked by hand: [pts]
+  const fixedEdges = edit?.roof === roof ? edit.edges || NO_HOLES : NO_HOLES; // edge types set by hand: [{ type, h }] per outline edge
   // Built once per change (not each render), so the maps redraw only when the outline really changes
-  const roofImagery = useMemo(() => {
+  const shapedImagery = useMemo(() => {
     if (!baseImagery || !fixed || !baseImagery.picture) return baseImagery;
     const pic = baseImagery.picture;
     const holesArea = fixedHoles.reduce((n, h) => n + ringArea(h), 0);
@@ -308,6 +322,28 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       },
     };
   }, [baseImagery, fixed, fixedHoles, fixedSections, fixedExtras]);
+  // The roof's edges (eaves, rakes, flat roof edges, parapet walls, wall flashing) and the solar panel areas, for the report: read from the
+  // height model along the outline (lib/roofEdges.js), redone for an outline fixed by hand, with the edge types set by hand
+  const roofImagery = useMemo(() => {
+    const im = shapedImagery;
+    if (!im?.picture) return im;
+    const pic = im.picture, ctx = baseImagery?.edgeCtx;
+    let lines = pic.lines || null;
+    if (fixed && ctx) {
+      const { x: cx, y: cy } = ctx.crop;
+      const sh = (pts) => pts.map(([x, y]) => [x + cx, y + cy]);
+      const outer = applyEdgeEdits(classifyEdges(ctx, [{ pts: sh(fixed) }]), fixedEdges, roof?.rise || 0);
+      const rest = classifyEdges(ctx, [...fixedHoles.map((h) => ({ pts: sh(h), hole: true })), ...fixedExtras.map((x) => ({ pts: sh(x.pts) }))]);
+      lines = [...outer, ...rest].map((l) => ({ ...l, a: [l.a[0] - cx, l.a[1] - cy], b: [l.b[0] - cx, l.b[1] - cy] }));
+    }
+    const solarRings = fixedSolar || pic.panelRings || [];
+    const solar = solarSummary(solarRings, pic.pixelM, roof?.rise || 0);
+    return {
+      ...im,
+      picture: { ...pic, lines, solar: solarRings },
+      report: im.report && { ...im.report, edges: lines ? edgeTotals(lines) : null, parapet: lines ? parapetSummary(lines) : null, solar },
+    };
+  }, [shapedImagery, baseImagery, fixed, fixedHoles, fixedExtras, fixedEdges, fixedSolar, roof]);
   // The roof sections grouped by the way they face, small slivers folded together, for the "roof breakdown" list
   const sideGroups = useMemo(() => {
     if (!roof?.facets?.length) return [];
@@ -354,13 +390,13 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     return parts.length > 1 ? parts : null; // one material all over: priced as a whole roof
   }, [fixed, fixedHoles, fixedSections, fixedExtras, fixedMain, sqft.value]);
   useEffect(() => setEditing(false), [roof]);
-  const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = []) => {
+  const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = [], more = {}) => {
     const pic = baseImagery.picture;
     const cut = holes.reduce((a, h) => a + ringArea(h), 0);
     const added = extras.reduce((a, x) => a + ringArea(x.pts), 0); // other buildings add their area
     const ratio = (Math.max(0.05, ringArea(pts) - cut) + added) / Math.max(1, ringArea(pic.outline));
     const value = Math.max(500, Math.round(roof.sqft * ratio));
-    setEdit({ roof, pts, holes, sections, main, extras });
+    setEdit({ roof, pts, holes, sections, main, extras, solar: more.solar || [], edges: more.edges || [] });
     if (sections.length || extras.length) {
       // What's on the roof now follows the marked materials, and a flat section adds the flat pitch
       const marked = [...sections, ...extras];
@@ -444,7 +480,19 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const estimatesFor = (q) => [
     ...(q.mix ? [{ material: 'As marked', ...priceMix(q, q.mix) }] : []),
     ...q.materials.map((material) => ({ material, ...priceFor(q, material) })),
+    ...(q.coating && q.flatSqft > 0 ? [{ material: 'Coating', ...priceCoating(q, q.flatSqft, q.coatRate || COATING.rate) }] : []),
   ];
+  // The flat part of the roof, for the coating price: the flat sections as marked, else Google's flat roof sections' share of the roof,
+  // else the whole roof when only Flat is picked
+  const flatSqft = useMemo(() => {
+    const marked = mix?.find((x) => x.material === 'Flat');
+    if (marked) return marked.sqft;
+    const f = (roof?.facets || []).filter((x) => x.rise <= 14);
+    const total = f.reduce((t, x) => t + x.sqft, 0);
+    const flatShare = total ? f.filter((x) => x.rise < 2).reduce((t, x) => t + x.sqft, 0) / total : 0;
+    if (flatShare > 0.02) return Math.round(sqft.value * flatShare);
+    return roofTypes.includes('Flat') || pitches.includes('Flat') ? sqft.value : 0;
+  }, [mix, roof, sqft.value, roofTypes, pitches]);
 
   // ----- Step 3 → estimate -----
   const onContact = (e) => {
@@ -619,7 +667,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </button>
               {baseImagery?.picture && !editing && (
                 <button type="button" className="rm-adjust rm-adjust-full" onClick={() => setEditing(true)}>
-                  {fixed ? 'Adjust the outline, sections or buildings again' : 'Adjust outline, sections or buildings'}
+                  {fixed ? 'Adjust the outline, edges or solar again' : 'Adjust outline, edges, sections or solar'}
                 </button>
               )}
               {full && roof && !editing && !busy && (
@@ -637,26 +685,30 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                       <div><dt>Footprint, from above</dt><dd>{fmt(roofImagery.report.footprintSqft)} sq ft</dd></div>
                       <div><dt>Roof edge</dt><dd>{fmt(roofImagery.report.edgeFt)} ft</dd></div>
                       {roofImagery.report.heightFt ? <div><dt>Highest point</dt><dd>about {roofImagery.report.heightFt} ft</dd></div> : null}
-                      <div><dt>Solar panels</dt><dd>{roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</dd></div>
+                      {roofImagery.report.edges && EDGE_TYPES.filter(([k]) => k !== 'unknown' && roofImagery.report.edges[k] > 0.5).map(([k, label]) => (
+                        <div key={k}><dt>{label}</dt><dd>{fmt(roofImagery.report.edges[k])} ft</dd></div>
+                      ))}
+                      {roofImagery.report.parapet?.avgFt ? <div><dt>Parapet height</dt><dd>about {roofImagery.report.parapet.avgFt.toFixed(1)} ft</dd></div> : null}
+                      <div><dt>Solar panels</dt><dd>{roofImagery.report.solar ? `about ${fmt(roofImagery.report.solar.sqft)} sq ft, ${roofImagery.report.solar.panels} panels` : roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</dd></div>
                       <div><dt>Equipment, larger items</dt><dd>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</dd></div>
                       <div><dt>Small items</dt><dd>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</dd></div>
                     </>}
                   </dl>
                   <p>{roof.date ? `Google imagery, ${roof.date}. ` : ''}Approximate. We confirm every measurement on site.</p>
-                  <button type="button" className="rm-data-save" onClick={() => printRoofReport({ roof, imagery: roofImagery, areaSqft: sqft.value, adjusted: Boolean(fixed), mix, sides: sideGroups })}>
+                  {teamUser && <button type="button" className="rm-data-save" onClick={() => printRoofReport({ roof, imagery: roofImagery, areaSqft: sqft.value, adjusted: Boolean(fixed), mix, sides: sideGroups })}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
                     Save or print the roof map
-                  </button>
+                  </button>}
                 </details>
               )}
               <MapControls host={mapEl} wrap={wrapEl} active={step === 2 && flat === false && Boolean(roof) && !editing && !busy} />
               {editing && baseImagery?.picture && (
-                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
+                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startSolar={fixedSolar} startEdges={fixedEdges} edgeCtx={baseImagery.edgeCtx} rise={roof?.rise || 0} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
               )}
             </div>
             {baseImagery?.picture && !editing && (
               <button type="button" className="rm-adjust rm-measured" onClick={() => setEditing(true)}>
-                {fixed ? 'Adjust the outline, sections or buildings again' : 'Adjust the outline, mark material sections or add a garage or ADU'}
+                {fixed ? 'Adjust the outline, edges, sections or solar panels again' : 'Adjust the outline and edges, mark sections and solar panels, or add a garage or ADU'}
               </button>
             )}
             <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
@@ -881,10 +933,38 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     <label htmlFor={`rmMat${i}`}>{material}</label>
                   </Fragment>
                 ))}
+                {quote && teamUser && flatSqft > 0 && (
+                  <>
+                    <input
+                      type="checkbox"
+                      name="rmMat"
+                      id="rmMatCoat"
+                      checked={Boolean(quote.coating)}
+                      onChange={() => setQuote((q) => ({ ...q, coating: !q.coating, flatSqft, coatRate: q.coatRate || COATING.rate }))}
+                    />
+                    <label htmlFor="rmMatCoat">Coating (flat)</label>
+                  </>
+                )}
               </div>
+              {quote?.coating && teamUser && flatSqft > 0 && (
+                <div className="rm-coat">
+                  <label htmlFor="rmCoatRate">
+                    Coating price <b>${(quote.coatRate || COATING.rate).toFixed(2)}</b> per sq ft <small>on {fmt(flatSqft)} sq ft of flat roof</small>
+                  </label>
+                  <input
+                    type="range"
+                    id="rmCoatRate"
+                    min={COATING.min}
+                    max={COATING.max}
+                    step={COATING.step}
+                    value={quote.coatRate || COATING.rate}
+                    onChange={(e) => { const v = Number(e.target.value); setQuote((q) => ({ ...q, coatRate: v, flatSqft })); }}
+                  />
+                </div>
+              )}
             </fieldset>
 
-            {roof && (
+            {roof && teamUser && (
               <button
                 type="button"
                 className="rm-adjust rm-print"

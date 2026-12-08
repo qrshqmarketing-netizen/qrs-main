@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ROOF_COLORS } from '@/data/roofColors';
 import { paintPicture } from '@/lib/roofImagery';
+import { EDGE_TYPES, EDGE_COLOR, ftIn } from '@/lib/roofEdges';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
@@ -63,6 +64,12 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
                 <path key={'s' + i} d={'M' + x.pts.map(([px, py]) => px + ' ' + py).join('L') + 'Z'} className={'rr-sec rr-sec-' + x.material.toLowerCase() + (x.extra ? ' rr-extra' : '')} />
               ))}
               <path d={outline} className="rr-outline" fillRule="evenodd" />
+              {(pic.solar || []).map((pts, i) => (
+                <path key={'p' + i} d={'M' + pts.map(([px, py]) => px + ' ' + py).join('L') + 'Z'} className="rr-solar" />
+              ))}
+              {(pic.lines || []).filter((l) => l.ft > 0.5).map((l, i) => (
+                <line key={'e' + i} x1={l.a[0]} y1={l.a[1]} x2={l.b[0]} y2={l.b[1]} className="rr-edge" style={{ stroke: EDGE_COLOR[l.type], strokeWidth: Math.max(3, pic.w / 160) }} />
+              ))}
               {rep?.items.map((it, i) => (
                 <g key={i} transform={`translate(${it.x} ${it.y})`}>
                   <circle r={Math.max(9, pic.w / 42)} className="rr-dot" />
@@ -73,7 +80,16 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
           </div>
           <figcaption>
             {showColors && color ? color.name + ' · ' : ''}From Google aerial imagery. Numbers mark raised items found on the roof.
+            {pic.lines?.length ? ' Colored lines are the roof edges, by type.' : ''}
           </figcaption>
+          {pic.lines?.length > 0 && rep?.edges && (
+            <ul className="rr-key">
+              {EDGE_TYPES.filter(([k]) => rep.edges[k] > 0.5).map(([k, label]) => (
+                <li key={k}><i style={{ background: EDGE_COLOR[k] }} aria-hidden="true" />{label}</li>
+              ))}
+              {pic.solar?.length > 0 && <li><i style={{ background: '#7fb8ff' }} aria-hidden="true" />Solar panels</li>}
+            </ul>
+          )}
         </figure>
       )}
 
@@ -116,6 +132,23 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
             ))}
           </dl>
 
+          {rep?.edges && (
+            <dl className="rr-table rr-edges">
+              {EDGE_TYPES.filter(([k]) => rep.edges[k] > 0.5).map(([k, label]) => (
+                <div key={k}>
+                  <dt>{label}</dt>
+                  <dd>{ftIn(rep.edges[k])}</dd>
+                </div>
+              ))}
+              {rep.parapet && (
+                <div>
+                  <dt>Parapet wall height</dt>
+                  <dd>{rep.parapet.avgFt ? (rep.parapet.minFt && rep.parapet.maxFt - rep.parapet.minFt > 0.4 ? `${rep.parapet.minFt.toFixed(1)}–${rep.parapet.maxFt.toFixed(1)} ft` : `about ${rep.parapet.avgFt.toFixed(1)} ft`) : 'measured on site'}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+
           {facets.length > 0 && (
             <details className="rr-more">
               <summary>Roof sections ({facets.length})</summary>
@@ -142,9 +175,11 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
               <h5>On the roof</h5>
               <ul>
                 <li>
-                  {rep.panels
-                    ? `Solar panels on about ${fmt(rep.panels.sqft)} sq ft of the roof. Panels have to come off for a full roof replacement; ask us how we work around them.`
-                    : 'No solar panels found on the imagery.'}
+                  {rep.solar
+                    ? `Solar panels on about ${fmt(rep.solar.sqft)} sq ft of the roof (about ${rep.solar.panels} panels). Panels have to come off for a full roof replacement; ask us how we work around them.`
+                    : rep.panels
+                      ? `Solar panels on about ${fmt(rep.panels.sqft)} sq ft of the roof. Panels have to come off for a full roof replacement; ask us how we work around them.`
+                      : 'No solar panels found on the imagery.'}
                 </li>
                 <li>
                   {rep.items.length

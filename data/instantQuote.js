@@ -27,6 +27,11 @@ export const PRICING = {
   'Lift & Relay': { label: 'Tile lift & relay', low: 8, high: 11 },
   Flat: { label: 'Flat roof replacement', low: 7.5, high: 10 },
 };
+// Flat roof coating (owner, December 8 2026): a "Coating" choice in the estimate when the roof has flat parts, priced on the flat area only,
+// with a slider that adjusts the rate per sq ft (shown to signed-in team members only for now: the site's pages still say QRS doesn't
+// apply coatings). rate is where the slider starts; the price line runs from rate x spread[0] to rate x spread[1]. Starting figures: the
+// owner should set the real rate.
+export const COATING = { label: 'Flat roof coating', rate: 3.75, min: 1.5, max: 8, step: 0.25, spread: [0.9, 1.15] };
 export const WASTE = 1.1; // +10% for cuts, starter and ridge
 export const PITCH_ADJ = { Flat: 1, Low: 1, Conventional: 1.08, Steep: 1.25, 'Not sure': 1.08 };
 export const STORY_ADJ = { '1 story': 1, '2 stories': 1.06, '3+ stories': 1.12, '': 1 };

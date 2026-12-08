@@ -349,3 +349,31 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 @media (hover:hover){.rm-data-save:hover{background:#f6c454}}
 @media (prefers-reduced-motion:reduce){.rm-data summary svg{transition:none}}
 .rm-mapwrap.is-full .leaflet-top.leaflet-left,.rm-mapwrap:fullscreen .leaflet-top.leaflet-left{top:auto;bottom:14px} /* the flat map's zoom buttons move out from under the roof data card */
+
+/* Outline editor: edges by type and solar panel areas (owner, December 8 2026) */
+.oe-edge{cursor:pointer}
+.oe-edge line{vector-effect:none;stroke-linecap:round}
+.oe-edge-hit{stroke:transparent}
+.oe-edge.is-sel line:last-child{filter:drop-shadow(0 0 3px #fff)}
+.oe-sec.oe-solar{fill:rgba(20,40,90,.45);stroke:#7fb8ff;stroke-width:2.5;stroke-dasharray:4 3}
+.oe-pt-solar{fill:#7fb8ff;stroke:#fff}
+.oe-pt-solar.is-sel,.oe-pt-solar:focus-visible{fill:#fff;stroke:#7fb8ff}
+.oe-solar-add{border-color:#7fb8ff}
+.oe-solar-add.is-on{background:#7fb8ff;color:#031c38}
+.oe-chip-edge{display:inline-flex;align-items:center;gap:6px}
+.oe-chip-edge i{width:10px;height:10px;border-radius:2px;flex:none}
+.oe-chip-edge.is-on{background:#fff;border-color:#fff;color:#031c38}
+.oe-h{display:inline-flex;align-items:center;gap:6px;margin-left:6px;text-transform:none;letter-spacing:0;font-size:12.5px;color:#fff}
+.oe-h input{width:64px;padding:5px 8px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font:600 16px/1 var(--font-text)}
+/* Step 4 report: edge lines and solar areas on the picture */
+.rr-edge{stroke-linecap:round;fill:none}
+.rr-solar{fill:rgba(20,40,90,.35);stroke:#7fb8ff;stroke-width:2;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.rr-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+.rr-key li{display:flex;align-items:center;gap:6px}
+.rr-key i{width:14px;height:4px;border-radius:2px}
+.rr-edges{margin-top:14px}
+/* Flat roof coating price slider (team members only) */
+.rm-coat{margin-top:12px;padding:10px 12px;border:1.5px solid #d7e0e8;border-radius:12px;background:var(--paper)}
+.rm-coat label{display:block;margin:0 0 6px;color:var(--navy);font-size:13px;font-weight:600}
+.rm-coat label small{display:block;color:var(--muted);font-weight:500}
+.rm-coat input[type=range]{width:100%;position:static;opacity:1;height:auto;accent-color:#f2b632}
