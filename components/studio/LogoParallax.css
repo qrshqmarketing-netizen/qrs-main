@@ -4,9 +4,12 @@ body.studio-site{isolation:isolate}
 }
 .qrs-logo-parallax-fallback{
   background:url('/images/logo/qrs-mark-gold.svg') no-repeat calc(100% + clamp(100px,14vw,240px)) 48vh/clamp(560px,74vw,1100px) auto;
-  opacity:.07;transition:opacity .35s ease;
+  opacity:.05;transition:opacity .35s ease;
 }
-.qrs-logo-parallax-canvas{display:block;opacity:.56}
+.qrs-logo-parallax-canvas{display:block;opacity:.45}
 body.qrs-logo-webgl .qrs-logo-parallax-fallback{opacity:0}
+@media (max-width:700px){
+  .qrs-logo-parallax-fallback{background-position:calc(100% + 36vw) 48vh;background-size:118vw auto}
+}
 @media (prefers-reduced-motion:reduce){.qrs-logo-parallax-fallback{transition:none}}
 @media print{.qrs-logo-parallax-fallback,.qrs-logo-parallax-canvas{display:none}}

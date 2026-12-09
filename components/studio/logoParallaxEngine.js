@@ -51,7 +51,7 @@ export async function createLogoParallax(canvas, { reducedMotion = false, svgUrl
     emissive: '#5b3b09',
     emissiveIntensity: 0.28,
     transparent: true,
-    opacity: 0.62,
+    opacity: 0.42,
     side: THREE.DoubleSide,
   });
   const mark = new THREE.Group();
@@ -77,7 +77,7 @@ export async function createLogoParallax(canvas, { reducedMotion = false, svgUrl
   let progress = 0.5;
 
   const draw = () => {
-    const scale = Math.min(width * 0.74 / 700, height * 1.4 / 368);
+    const scale = Math.min(width * (width < 700 ? 1.22 : 0.74) / 700, height * 1.4 / 368);
     mark.scale.set(scale, -scale, scale);
     mark.position.set(width * 0.27, (0.5 - progress) * height * 0.2, 0);
     mark.rotation.set(0.12 + (progress - 0.5) * 0.12, -0.22 + (progress - 0.5) * 0.28, 0.035);
