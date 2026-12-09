@@ -54,6 +54,7 @@ export default async function SpanishHomePage() {
           <QhHero
             lang={lang}
             where={th(lang, 'Family-owned · Licensed since {year}', { year: new Date(BUSINESS.licenseSince).getUTCFullYear() })}
+            areas={false}
             title={h1}
             text={text}
             checks={HERO_ANNOTATIONS.home.slice(0, 3).map((p) => t(lang, p))}

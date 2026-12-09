@@ -227,3 +227,6 @@ body.studio-site main:not(.lp) .qh-form-card{border-top:2px solid var(--gold)}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-card :is(h3,p){color:var(--ink)}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-card small,:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-big{color:var(--gold-ink)}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-card .qh-offer-sub{color:var(--muted)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .check-card :is(.price,h2,h3,b,strong){color:var(--navy)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .check-card p,:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .check-card .check-points div{color:var(--ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .check-card .check-points b{color:var(--gold-ink)}
