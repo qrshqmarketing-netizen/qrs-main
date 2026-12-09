@@ -224,3 +224,7 @@ body.studio-site main:not(.lp) .qh-form-card{border-top:2px solid var(--gold)}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-body time{color:var(--gold-ink)}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-card .art-over,:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-top .art-media .art-over{color:#fff!important}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-card .art-media:after{background:linear-gradient(180deg,rgba(2,20,40,0) 28%,rgba(2,20,40,.5) 58%,rgba(2,20,40,.9))}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-card{background:var(--paper);border-color:var(--line);color:var(--ink);box-shadow:none}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-card :is(h3,p){color:var(--ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-card small,:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-big{color:var(--gold-ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .qh-offer-card .qh-offer-sub{color:var(--muted)}
