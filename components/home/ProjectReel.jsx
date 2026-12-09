@@ -17,18 +17,19 @@ const workOf = (title = '') => {
 
 // A project page reduced to what the reel shows (keeps the page payload small)
 export const toReel = (p) => ({
-  href: p.path,
+  href: p.path || p.href,
   title: p.title,
   label: p.label || p.title,
   place: (p.place || '').replace(/,\s*CA\b/, '').trim(), // "Northeast Los Angeles 90065"
   image: p.image,
-  alt: p.imageAlt || '',
+  alt: p.imageAlt || p.alt || '',
   photos: Array.isArray(p.photos) ? p.photos.length : p.photos || 0,
   description: p.description || '',
   work: workOf(p.title),
 });
 
-export default function ProjectReel({ projects, label = 'Featured projects', heading = 'Roofs we have finished, from tear-off to the __last row__', lang = 'en' }) {
+// Also on the service and hub pages (StudioProjects passes them here, December 9 2026), with id and allLink as StudioProjects had them.
+export default function ProjectReel({ projects, label = 'Featured projects', heading = 'Roofs we have finished, from tear-off to the __last row__', lang = 'en', id, allLink = true }) {
   const T = (x) => t(lang, x);
   if (!projects?.length) return null;
   const labels = {
@@ -42,7 +43,7 @@ export default function ProjectReel({ projects, label = 'Featured projects', hea
     reel: T('Featured projects'),
   };
   return (
-    <section className="pr" aria-labelledby="pr-heading" data-no-reveal="">
+    <section className="pr" id={id} aria-labelledby="pr-heading" data-no-reveal="">
       <div className="container">
         <div className="pr-head">
           <div>
@@ -51,9 +52,11 @@ export default function ProjectReel({ projects, label = 'Featured projects', hea
               <Mark text={T(heading)} />
             </h2>
           </div>
-          <SiteLink className="pr-all" href="/projects/">
-            {T('See all projects')} <ArrowRight />
-          </SiteLink>
+          {allLink && (
+            <SiteLink className="pr-all" href="/projects/">
+              {T('See all projects')} <ArrowRight />
+            </SiteLink>
+          )}
         </div>
         <ProjectReelSlider projects={projects.map(toReel)} labels={labels} />
       </div>

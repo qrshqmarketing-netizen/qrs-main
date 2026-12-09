@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import QuoteTrigger from '@/components/ui/QuoteTrigger';
 import SiteLink from '@/components/ui/SiteLink';
 import { PhoneIcon } from '@/components/ui/icons';
@@ -23,6 +24,10 @@ export default function FinalCta({
   const isCall = cta.href.startsWith('tel:');
   return (
     <section className="final">
+      {/* A job photo, barely there under the navy (owner, December 9 2026: "faintly see it, with a cinematic feel"); lazy, decorative */}
+      <div className="final-photo" aria-hidden="true">
+        <Image src="/images/los-angeles-drone-view.webp" alt="" fill sizes="100vw" quality={55} loading="lazy" />
+      </div>
       <div className="final-pattern" aria-hidden="true" />
       <div className="container final-inner">
         <h2><Mark text={T(heading)} /></h2>

@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import './globals.css';
 import './dark-theme.css'; // dark theme colors, toggled from the header and saved in local storage
 import '@/components/studio/StudioSite.css'; // the studio look for every page (STUDIO_THEME in data/promo.js)
+import '@/components/cinema/Cinema.css'; // the projects reel's cinematic look for the sections every page shares (December 9 2026)
 
 import { Big_Shoulders, EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';

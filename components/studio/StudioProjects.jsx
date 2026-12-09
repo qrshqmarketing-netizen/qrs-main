@@ -5,6 +5,7 @@ import Mark from '@/components/ui/Mark';
 import SiteLink from '@/components/ui/SiteLink';
 import { ArrowRight } from '@/components/ui/icons';
 import StudioProjectIndex from './StudioProjectIndex';
+import ProjectReel from '@/components/home/ProjectReel';
 import './Studio.css';
 
 // Projects as large photos that stack: each card is pinned just below the header while the next one scrolls up over it, so the cards pile on top of each
@@ -32,6 +33,11 @@ const toRow = (p) => ({ path: p.path || p.href, title: p.title, label: p.label |
 export default function StudioProjects({ projects, label = 'Featured projects', heading = 'Roofs we have finished, from tear-off to the __last row__', allLink = true, more, id, layout = 'cards', lang = 'en' }) {
   const T = (x) => t(lang, x); // Spanish on /es/ (data/i18n/es.js); project names stay as written
   if (!projects?.length) return null;
+  // The stacked cards are now the cinematic reel (owner, December 9 2026: the home page's Featured projects design on the sub pages), whenever
+  // every project has its own page; a list of photos without pages (city pages) keeps the stacked cards or the list.
+  if (layout === 'cards' && !more && projects.every((p) => p.path || p.href)) {
+    return <ProjectReel projects={projects} label={label} heading={heading} lang={lang} id={id} allLink={allLink} />;
+  }
   return (
     <section className="st-section st-projects tinted" id={id}>
       <div className="container">

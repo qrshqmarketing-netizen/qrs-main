@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import BbbBadge from '@/components/ui/BbbBadge';
 import PreferredSource from '@/components/ui/PreferredSource';
 import NewsletterSignup from '@/components/ui/NewsletterSignup';
@@ -26,6 +27,10 @@ const links = (list) =>
 export default function Footer() {
   return (
     <footer>
+      {/* A neighborhood from above, barely there under the navy (owner, December 9 2026); lazy, decorative */}
+      <div className="ft-photo" aria-hidden="true">
+        <Image src="/images/home-hero-shingle-neighborhood-drone-view.webp" alt="" fill sizes="100vw" quality={55} loading="lazy" />
+      </div>
       <div className="container">
         <HideOnStart>
           <div className="ft-top">

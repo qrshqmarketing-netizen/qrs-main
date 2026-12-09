@@ -1,4 +1,5 @@
-/* The home page in the Featured projects reel's design language (owner, December 9 2026: "apply the same design theory to the other content
+/* The home page's own sections in the Featured projects reel's design language (the sections every page shares are in
+   components/cinema/Cinema.css). Originally (owner, December 9 2026: "apply the same design theory to the other content
    sections ... keeping the same content and SEO, just designed better"). Every rule is scoped to main.cin (app/page.js and app/es/page.js), so the
    shared components keep their look on other pages, and no component's HTML changes: same words, headings and links.
    The language: dark cinematic bands (deep navy-black, soft blue and gold glows, a faint film grain) alternating with light editorial ones; gold
@@ -15,12 +16,12 @@ main.cin{
 }
 
 /* ---------- Shared: labels, headings ---------- */
-main.cin .st-label,main.cin .rmq-label{color:var(--gold-ink);letter-spacing:.18em}
-main.cin :is(.st-services,.st-links,.rmq,.articles,.faq,.area,.partner-logos) h2{letter-spacing:.005em}
+main.cin .st-label{color:var(--gold-ink);letter-spacing:.18em}
+main.cin :is(.st-services,.st-links) h2{letter-spacing:.005em}
 
 /* ---------- Dark cinematic bands ----------
    The theme tokens are switched on the band itself, so the components inside (cards, rows, borders, muted text) follow without new markup. */
-main.cin :is(.st-services,#repair-replacement,.rmq,.articles){
+main.cin :is(.st-services,#repair-replacement){
   --paper:#0b1828;--wash:#08131f;--navy:#f4f7fb;--navy-2:#dfe7f1;--ink:#e6edf5;--muted:rgba(230,237,245,.62);--line:rgba(255,255,255,.12);
   --gold-ink:var(--gold);--surface-navy:#0e2238;
   position:relative;isolation:isolate;color:var(--ink);
@@ -30,10 +31,7 @@ main.cin :is(.st-services,#repair-replacement,.rmq,.articles){
     radial-gradient(45% 40% at 0% 100%,rgba(212,181,114,.12),transparent 70%),
     linear-gradient(180deg,#050b14 0%,#071322 55%,#050b14 100%);
 }
-main.cin :is(.st-services,#repair-replacement,.rmq,.articles) :is(h2,h3){color:#fff}
-/* The reviews band and the projects reel below it read as one dark block */
-main.cin .rmq{padding-bottom:clamp(40px,5vw,64px)}
-main.cin .rmq + .pr{padding-top:clamp(40px,5vw,64px)}
+main.cin :is(.st-services,#repair-replacement) :is(h2,h3){color:#fff}
 
 /* ---------- Who we are (light, editorial) ---------- */
 main.cin .st-intro{padding:clamp(88px,11vw,152px) 0}
@@ -95,68 +93,6 @@ main.cin #repair-replacement .st-links-grid a{background:rgba(255,255,255,.035);
   main.cin .st-links-grid a:hover:after{width:100%}
 }
 
-/* ---------- Reviews (dark) ---------- */
-main.cin .rmq{padding-top:clamp(80px,9vw,124px)}
-main.cin .rmq-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
-main.cin .rmq-card blockquote,main.cin .rmq-card p{color:rgba(230,237,245,.86)}
-@media (hover:hover){main.cin .rmq-card:hover{border-color:rgba(212,181,114,.55);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}}
-
-/* ---------- Service area map and financing partners (light) ---------- */
-main.cin .area{padding:clamp(80px,9vw,124px) 0}
-main.cin .area .container > h2{text-align:left!important;margin-left:0!important;max-width:22ch}
-main.cin .area .area-sub{margin:18px 0 clamp(32px,4vw,48px)!important;max-width:62ch;text-align:left!important;font:400 17px/1.6 var(--font-text),sans-serif;color:var(--muted)}
-main.cin .area .sa-wrap{box-shadow:0 30px 80px -40px rgba(3,8,16,.45),0 0 0 1px color-mix(in srgb,var(--gold) 30%,var(--line))}
-main.cin .partner-logos.tile-pattern{background:var(--paper)}
-main.cin .partner-logo-card{border:1px solid var(--line);box-shadow:none}
-
-/* ---------- Articles (dark): film stills that come alive on hover ---------- */
-main.cin .articles{padding:clamp(80px,9vw,124px) 0}
-main.cin .articles .container > h2{text-align:left!important;margin-left:0!important;max-width:22ch;margin-bottom:clamp(32px,4vw,48px)}
-main.cin .art-all{text-align:left!important}
-main.cin .art-card{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1);overflow:hidden}
-main.cin .art-media img{filter:saturate(.75) brightness(.85)}
-main.cin .art-body h3,main.cin .art-body h3 a{color:#fff}
-main.cin .art-body time{color:var(--gold)}
-main.cin .art-all a{color:#fff}
-@media (hover:hover){
-  main.cin .art-grid:has(.art-card:hover) .art-card:not(:hover){opacity:.55}
-  main.cin .art-card:hover{transform:translateY(-6px);border-color:rgba(212,181,114,.5);box-shadow:0 30px 70px -30px rgba(0,0,0,.85)}
-  main.cin .art-card:hover .art-media img{filter:none;transform:scale(1.06)}
-}
-
-/* ---------- FAQ (light, editorial): numbered questions, answers open smoothly ---------- */
-main.cin .faq{padding:clamp(80px,9vw,124px) 0}
-main.cin .faq-list{counter-reset:cin-q}
-main.cin .faq-item{counter-increment:cin-q}
-main.cin .faq-item summary:before{content:counter(cin-q,decimal-leading-zero);flex:none;min-width:2.1em;font:400 1.35em/1 var(--font-heading),Georgia,serif;color:var(--gold-ink)}
-main.cin .faq-item[open]{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
-main.cin .faq .container > h2{text-align:left!important;margin-left:0!important;max-width:16ch}
-main.cin .faq .faq-sub{text-align:left!important;margin:14px 0 0!important;max-width:38ch;color:var(--muted)}
-main.cin .faq-item summary{justify-content:flex-start;text-align:left;font:400 clamp(19px,1.6vw,23px)/1.3 var(--font-heading),Georgia,serif;letter-spacing:0}
-main.cin .faq-item summary:after{margin-left:auto;flex:none}
-main.cin .faq-item p{max-width:68ch;padding-left:calc(18px + 2.1 * 1.35em)}
-@media (min-width:1101px){
-  /* a two-column spread: the heading on the left, the numbered questions on the right */
-  main.cin .faq .container{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(40px,5vw,96px);align-items:start}
-  main.cin .faq .container > h2{grid-column:1;grid-row:1}
-  main.cin .faq .faq-sub{grid-column:1;grid-row:2;align-self:start}
-  main.cin .faq .faq-list{grid-column:2;grid-row:1 / span 3;margin-top:0}
-  main.cin .faq .faq-cta{grid-column:1;grid-row:3;text-align:left}
-}
-
-/* ---------- Request form: the offer card as a dark film card ---------- */
-main.cin .check-card{
-  --ink:#e6edf5;--muted:rgba(230,237,245,.66);--line:rgba(255,255,255,.14);--navy:#fff;--gold-ink:var(--gold);
-  color:var(--ink);border-radius:var(--radius);
-  background:var(--cin-grain),radial-gradient(70% 60% at 100% 0%,rgba(29,95,174,.3),transparent 70%),linear-gradient(180deg,#071322,#050b14);
-  box-shadow:0 30px 80px -30px rgba(3,8,16,.6),0 0 0 1px rgba(212,181,114,.25);
-}
-main.cin .check-card :is(h2,h3,b,strong,.price){color:#fff}
-main.cin .form-card{border-top:2px solid var(--gold)}
-
-/* ---------- Closing call to action: the same film grain over its navy ---------- */
-main.cin .final{background-image:var(--cin-grain)}
-
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion:no-preference){
   main.cin .st-cat{transition:flex-grow 1s var(--cin-ease),box-shadow .6s ease}
@@ -168,13 +104,6 @@ main.cin .final{background-image:var(--cin-grain)}
   main.cin .st-links-grid li{transition:opacity .45s ease}
   main.cin .st-links-grid a{transition:transform .6s var(--cin-out),box-shadow .6s ease,border-color .3s ease}
   main.cin .st-links-grid a:after{transition:width .8s var(--cin-ease)}
-  main.cin .art-card{transition:transform .7s var(--cin-out),box-shadow .7s ease,border-color .3s ease,opacity .45s ease}
-  main.cin .art-media img{transition:filter .8s ease,transform 1.4s var(--cin-out)}
-  main.cin .rmq-card{transition:border-color .3s ease,box-shadow .5s ease}
-  /* answers slide open (browsers with ::details-content; others open at once) */
-  main.cin .faq-item{interpolate-size:allow-keywords}
-  main.cin .faq-item::details-content{block-size:0;overflow:hidden;transition:block-size .6s var(--cin-ease),content-visibility .6s allow-discrete}
-  main.cin .faq-item[open]::details-content{block-size:auto}
 }
 @keyframes cinPush{from{transform:scale(1.12) translate3d(1%,1%,0)}to{transform:scale(1.02)}}
-@media print{main.cin :is(.st-services,#repair-replacement,.rmq,.articles){background:none;color:#000}}
+@media print{main.cin :is(.st-services,#repair-replacement){background:none;color:#000}}

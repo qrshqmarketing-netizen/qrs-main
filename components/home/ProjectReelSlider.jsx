@@ -49,7 +49,7 @@ export default function ProjectReelSlider({ projects, labels }) {
     root.current?.querySelector('.pr-panel.on .pr-cta')?.focus({ preventScroll: true });
   }, [active]);
 
-  const running = !reduced && !userPaused && !held && inView && !tabHidden;
+  const running = n > 1 && !reduced && !userPaused && !held && inView && !tabHidden; // one project: nothing to move to
 
   const onKeyDown = (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -134,6 +134,7 @@ export default function ProjectReelSlider({ projects, labels }) {
         })}
       </ol>
 
+      {n > 1 && (
       <div className="pr-ctrl">
         <p className="pr-count" aria-live="polite">
           <b>{pad(active + 1)}</b> / {pad(n)}
@@ -170,6 +171,7 @@ export default function ProjectReelSlider({ projects, labels }) {
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }

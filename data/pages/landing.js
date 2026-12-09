@@ -231,16 +231,17 @@ export const LANDING_PAGES = {
     ],
     faqs: { from: 'home', questions: ['Is the roof evaluation free', 'How soon can someone', 'Will I know the price', 'Do you work with insurance', 'What kind of warranty'] },
     reviewsHeading: 'What homeowners say after the job',
-    // Under the reviews (owner, December 4 2026): the storm response film (sound on, plays when pressed), then four steps to take now. No response
-    // times, no prices; step 4's button calls.
+    // Under the reviews: the storm response film (sound on, plays when pressed), then four steps to take now. No response times, no prices;
+    // step 4's button calls. Film swapped December 9 2026 (owner): a real storm call on December 1 in the canyons above Westlake Village
+    // (road closures, a mudslide, the roof tarped by our roofer Santos, the leak stopped), 1:32.
     video: {
       heading: 'What a storm response looks like',
-      text: 'When a storm opens up a roof, a roofer covers the damaged area, the inside of the home is protected, and the permanent repair follows with a written scope and price.',
-      title: 'QRS storm response: covering a storm-damaged roof and protecting the home',
-      poster: '/images/el-nino-storm-response-video-poster.webp',
+      text: 'December 1: the storm closed the roads into the canyons, a mudslide came down near the house, and our roofer still got there, covered the roof and stopped the leak.',
+      title: 'QRS storm response in the hills above Westlake Village: covering a leaking roof during the December 1 storm',
+      poster: '/images/el-nino-storm-response-v2-poster.webp',
       sources: [
-        { src: '/videos/el-nino-storm-response.webm', type: 'video/webm' },
-        { src: '/videos/el-nino-storm-response-h264.mp4', type: 'video/mp4' },
+        { src: '/videos/el-nino-storm-response-v2.webm', type: 'video/webm' },
+        { src: '/videos/el-nino-storm-response-v2-h264.mp4', type: 'video/mp4' },
       ],
     },
     nowSteps: {

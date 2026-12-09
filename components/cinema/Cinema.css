@@ -1,0 +1,171 @@
+/* The Featured projects reel's design language for the sections every page shares (owner, December 9 2026: "now apply to the sub pages, starting
+   with the global components on the home page"): reviews (ReviewMarquee) and articles (LatestArticles) as dark cinematic bands, the FAQ as a
+   numbered editorial list (a two-column spread from 1101px) whose answers slide open, the request form's offer card as a dark film card, the
+   service area map and the financing logos framed and left-aligned, and the film grain on the closing call to action. Project cards on service and
+   hub pages became the reel itself (StudioProjects → ProjectReel). Imported once in app/layout.js; every rule starts with
+   `body.studio-site main:not(.lp)`, so the ad landing pages (main.lp) keep their own design, and no component's HTML changed. The home page's own sections (intro,
+   services, link sections) are in components/home/HomeCinema.css. Motion only without reduced motion. */
+
+body.studio-site main:not(.lp){
+  --cin-ease:cubic-bezier(.76,0,.24,1);
+  --cin-out:cubic-bezier(.17,.84,.44,1);
+  --cin-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Labels and headings ---------- */
+body.studio-site main:not(.lp) .rmq-label{color:var(--gold-ink);letter-spacing:.18em}
+body.studio-site main:not(.lp) :is(.rmq,.articles,.faq,.area,.partner-logos) h2{letter-spacing:.005em}
+
+/* ---------- Dark cinematic bands: the theme tokens are switched on the band, so the cards inside follow ---------- */
+body.studio-site main:not(.lp) :is(.rmq,.articles){
+  --paper:#0b1828;--wash:#08131f;--navy:#f4f7fb;--navy-2:#dfe7f1;--ink:#e6edf5;--muted:rgba(230,237,245,.62);--line:rgba(255,255,255,.12);
+  --gold-ink:var(--gold);--surface-navy:#0e2238;
+  position:relative;isolation:isolate;color:var(--ink);
+  background:
+    var(--cin-grain),
+    radial-gradient(55% 45% at 88% 0%,rgba(29,95,174,.26),transparent 70%),
+    radial-gradient(45% 40% at 0% 100%,rgba(212,181,114,.12),transparent 70%),
+    linear-gradient(180deg,#050b14 0%,#071322 55%,#050b14 100%);
+}
+body.studio-site main:not(.lp) :is(.rmq,.articles) :is(h2,h3){color:#fff}
+body.studio-site main:not(.lp) .rmq + .pr{padding-top:clamp(40px,5vw,64px)}
+body.studio-site main:not(.lp) .rmq:has(+ .pr){padding-bottom:clamp(40px,5vw,64px)}
+body.studio-site main:not(.lp) .pr + .rmq{padding-top:clamp(40px,5vw,64px)!important}
+body.studio-site main:not(.lp) .pr:has(+ .rmq){padding-bottom:clamp(40px,5vw,64px)}
+
+/* ---------- Reviews (dark) ---------- */
+body.studio-site main:not(.lp) .rmq{padding-top:clamp(80px,9vw,124px)}
+body.studio-site main:not(.lp) .rmq-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+body.studio-site main:not(.lp) .rmq-card blockquote,body.studio-site main:not(.lp) .rmq-card p{color:rgba(230,237,245,.86)}
+@media (hover:hover){body.studio-site main:not(.lp) .rmq-card:hover{border-color:rgba(212,181,114,.55);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}}
+
+/* ---------- Service area map and financing partners (light) ---------- */
+body.studio-site main:not(.lp) .area{padding:clamp(80px,9vw,124px) 0}
+body.studio-site main:not(.lp) .area .container > h2{text-align:left!important;margin-left:0!important;max-width:22ch}
+body.studio-site main:not(.lp) .area .area-sub{margin:18px 0 clamp(32px,4vw,48px)!important;max-width:62ch;text-align:left!important;font:400 17px/1.6 var(--font-text),sans-serif;color:var(--muted)}
+body.studio-site main:not(.lp) .area .sa-wrap{box-shadow:0 30px 80px -40px rgba(3,8,16,.45),0 0 0 1px color-mix(in srgb,var(--gold) 30%,var(--line))}
+body.studio-site main:not(.lp) .partner-logos.tile-pattern{background:var(--paper)}
+body.studio-site main:not(.lp) .partner-logo-card{border:1px solid var(--line);box-shadow:none}
+
+/* ---------- Articles (dark): film stills that come alive on hover ---------- */
+body.studio-site main:not(.lp) .articles{padding:clamp(80px,9vw,124px) 0}
+body.studio-site main:not(.lp) .articles .container > h2{text-align:left!important;margin-left:0!important;max-width:22ch;margin-bottom:clamp(32px,4vw,48px)}
+body.studio-site main:not(.lp) .art-all{text-align:left!important}
+body.studio-site main:not(.lp) .art-card{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1);overflow:hidden}
+body.studio-site main:not(.lp) .art-media img{filter:saturate(.75) brightness(.85)}
+body.studio-site main:not(.lp) .art-body h3,body.studio-site main:not(.lp) .art-body h3 a{color:#fff}
+body.studio-site main:not(.lp) .art-body time{color:var(--gold)}
+body.studio-site main:not(.lp) .art-all a{color:#fff}
+@media (hover:hover){
+  body.studio-site main:not(.lp) .art-grid:has(.art-card:hover) .art-card:not(:hover){opacity:.55}
+  body.studio-site main:not(.lp) .art-card:hover{transform:translateY(-6px);border-color:rgba(212,181,114,.5);box-shadow:0 30px 70px -30px rgba(0,0,0,.85)}
+  body.studio-site main:not(.lp) .art-card:hover .art-media img{filter:none;transform:scale(1.06)}
+}
+
+/* ---------- FAQ (light, editorial): numbered questions, answers open smoothly ---------- */
+body.studio-site main:not(.lp) .faq{padding:clamp(80px,9vw,124px) 0}
+body.studio-site main:not(.lp) .faq-list{counter-reset:cin-q}
+body.studio-site main:not(.lp) .faq-item{counter-increment:cin-q}
+body.studio-site main:not(.lp) .faq-item summary:before{content:counter(cin-q,decimal-leading-zero);flex:none;min-width:2.1em;font:400 1.35em/1 var(--font-heading),Georgia,serif;color:var(--gold-ink)}
+body.studio-site main:not(.lp) .faq-item[open]{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+body.studio-site main:not(.lp) .faq .container > h2{text-align:left!important;margin-left:0!important;max-width:16ch}
+body.studio-site main:not(.lp) .faq .faq-sub{text-align:left!important;margin:14px 0 0!important;max-width:38ch;color:var(--muted)}
+body.studio-site main:not(.lp) .faq-item summary{justify-content:flex-start;text-align:left;font:400 clamp(19px,1.6vw,23px)/1.3 var(--font-heading),Georgia,serif;letter-spacing:0}
+body.studio-site main:not(.lp) .faq-item summary:after{margin-left:auto;flex:none}
+body.studio-site main:not(.lp) .faq-item p{max-width:68ch;padding-left:calc(18px + 2.1 * 1.35em)}
+@media (min-width:1101px){
+  /* a two-column spread: the heading on the left, the numbered questions on the right */
+  body.studio-site main:not(.lp) .faq .container{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(40px,5vw,96px);align-items:start}
+  body.studio-site main:not(.lp) .faq .container > h2{grid-column:1;grid-row:1}
+  body.studio-site main:not(.lp) .faq .faq-sub{grid-column:1;grid-row:2;align-self:start}
+  body.studio-site main:not(.lp) .faq .faq-list{grid-column:2;grid-row:1 / span 3;margin-top:0}
+  body.studio-site main:not(.lp) .faq .faq-cta{grid-column:1;grid-row:3;text-align:left}
+}
+
+/* ---------- Request form: the offer card as a dark film card ---------- */
+body.studio-site main:not(.lp) .check-card{
+  --ink:#e6edf5;--muted:rgba(230,237,245,.66);--line:rgba(255,255,255,.14);--navy:#fff;--gold-ink:var(--gold);
+  color:var(--ink);border-radius:var(--radius);
+  background:var(--cin-grain),radial-gradient(70% 60% at 100% 0%,rgba(29,95,174,.3),transparent 70%),linear-gradient(180deg,#071322,#050b14);
+  box-shadow:0 30px 80px -30px rgba(3,8,16,.6),0 0 0 1px rgba(212,181,114,.25);
+}
+body.studio-site main:not(.lp) .check-card :is(h2,h3,b,strong,.price){color:#fff}
+body.studio-site main:not(.lp) .form-card{border-top:2px solid var(--gold)}
+
+/* ---------- Closing call to action: the same film grain over its navy ---------- */
+body.studio-site main:not(.lp) .final{background-image:var(--cin-grain)}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  body.studio-site main:not(.lp) .art-card{transition:transform .7s var(--cin-out),box-shadow .7s ease,border-color .3s ease,opacity .45s ease}
+  body.studio-site main:not(.lp) .art-media img{transition:filter .8s ease,transform 1.4s var(--cin-out)}
+  body.studio-site main:not(.lp) .rmq-card{transition:border-color .3s ease,box-shadow .5s ease}
+  /* answers slide open (browsers with ::details-content; others open at once) */
+  body.studio-site main:not(.lp) .faq-item{interpolate-size:allow-keywords}
+  body.studio-site main:not(.lp) .faq-item::details-content{block-size:0;overflow:hidden;transition:block-size .6s var(--cin-ease),content-visibility .6s allow-discrete}
+  body.studio-site main:not(.lp) .faq-item[open]::details-content{block-size:auto}
+}
+@media print{body.studio-site main:not(.lp) :is(.rmq,.articles){background:none;color:#000}}
+
+/* A jump button between the reviews and the articles sits on the same dark film, so the two bands read as one */
+body.studio-site main:not(.lp) .rmq + .jump-cta-band:has(+ .articles){
+  --ink:#e6edf5;--navy:#fff;--line:rgba(255,255,255,.2);--muted:rgba(230,237,245,.7);
+  padding-block:8px 0;background:#050b14;box-shadow:0 0 0 100vmax #050b14;clip-path:inset(0 -100vmax);color:var(--ink)
+}
+body.studio-site main:not(.lp) .rmq + .jump-cta-band:has(+ .articles) a:not(.btn){color:#fff}
+
+/* ---------- The reviews section of every template (service and hub sv-, city and county lc-, company pages qh-) as the same dark band ---------- */
+body.studio-site main:not(.lp) section#reviews:is(.sv-section,.lc-section,.qh-reviews){
+  --paper:#0b1828;--wash:#08131f;--navy:#f4f7fb;--navy-2:#dfe7f1;--ink:#e6edf5;--muted:rgba(230,237,245,.62);--line:rgba(255,255,255,.12);
+  --gold-ink:var(--gold);
+  position:relative;isolation:isolate;color:var(--ink);
+  background:
+    var(--cin-grain),
+    radial-gradient(55% 45% at 88% 0%,rgba(29,95,174,.26),transparent 70%),
+    radial-gradient(45% 40% at 0% 100%,rgba(212,181,114,.12),transparent 70%),
+    linear-gradient(180deg,#050b14 0%,#071322 55%,#050b14 100%)!important;
+}
+body.studio-site main:not(.lp) section#reviews:is(.sv-section,.lc-section,.qh-reviews) :is(h2,h3,.qh-score b){color:#fff!important}
+body.studio-site main:not(.lp) :is(.sv-review,.lc-quote){background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+body.studio-site main:not(.lp) :is(.sv-review,.lc-quote) blockquote{color:rgba(230,237,245,.86)}
+body.studio-site main:not(.lp) .qh-reviews blockquote{font-family:var(--font-heading),Georgia,serif;font-weight:400;color:#fff}
+@media (hover:hover){body.studio-site main:not(.lp) :is(.sv-review,.lc-quote):hover{border-color:rgba(212,181,114,.55);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}}
+@media (prefers-reduced-motion:no-preference){body.studio-site main:not(.lp) :is(.sv-review,.lc-quote){transition:border-color .3s ease,box-shadow .5s ease}}
+@media print{body.studio-site main:not(.lp) section#reviews{background:none!important;color:#000}}
+
+/* ---------- Project rows (city and county pages): serif names, a gold line that runs under the row on hover, the floating photo framed ---------- */
+body.studio-site main:not(.lp) .spi-name{font:400 clamp(20px,1.9vw,27px)/1.2 var(--font-heading),Georgia,serif;letter-spacing:0}
+body.studio-site main:not(.lp) .spi-row:before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--gold)}
+body.studio-site main:not(.lp) .spi-preview{box-shadow:0 30px 80px -30px rgba(3,8,16,.6),0 0 0 1px rgba(212,181,114,.35)}
+@media (hover:hover){body.studio-site main:not(.lp) .spi-row:hover:before{width:100%}}
+@media (prefers-reduced-motion:no-preference){body.studio-site main:not(.lp) .spi-row:before{transition:width .8s var(--cin-ease)}}
+
+/* ---------- City and county FAQ (LocFaq): the same numbered editorial list as the FAQ on the other pages ---------- */
+body.studio-site main:not(.lp) .lc-acc-faq{counter-reset:cin-q;gap:0;border-top:1px solid var(--line)}
+body.studio-site main:not(.lp) .lc-acc-faq details{counter-increment:cin-q;background:none!important;border:0;border-bottom:1px solid var(--line);border-radius:0}
+body.studio-site main:not(.lp) .lc-acc-faq details[open]{border-bottom-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+body.studio-site main:not(.lp) .lc-acc-faq summary{justify-content:flex-start;padding:20px 4px;text-align:left;color:var(--navy)!important;font:400 clamp(19px,1.6vw,23px)/1.3 var(--font-heading),Georgia,serif}
+body.studio-site main:not(.lp) .lc-acc-faq summary:before{content:counter(cin-q,decimal-leading-zero);flex:none;min-width:2.1em;font:400 1.35em/1 var(--font-heading),Georgia,serif;color:var(--gold-ink)}
+body.studio-site main:not(.lp) .lc-acc-faq summary:after{margin-left:auto;color:var(--gold-ink)}
+body.studio-site main:not(.lp) .lc-acc-faq details > div{max-width:68ch;padding:0 4px 22px calc(20px + 2.1 * 1.35 * clamp(19px,1.6vw,23px));color:var(--ink)}
+body.studio-site main:not(.lp) .lc-acc-faq details[open] a{color:var(--navy)}
+body.studio-site main:not(.lp) #faq.lc-section h2{text-align:left}
+@media (prefers-reduced-motion:no-preference){
+  body.studio-site main:not(.lp) .lc-acc-faq details{interpolate-size:allow-keywords}
+  body.studio-site main:not(.lp) .lc-acc-faq details::details-content{block-size:0;overflow:hidden;transition:block-size .6s var(--cin-ease),content-visibility .6s allow-discrete}
+  body.studio-site main:not(.lp) .lc-acc-faq details[open]::details-content{block-size:auto}
+}
+
+/* ---------- Company pages' FAQ beside the form (QhStart): numbered serif questions ---------- */
+body.studio-site main:not(.lp) .qh-faq{counter-reset:cin-q}
+body.studio-site main:not(.lp) .qh-faq details{counter-increment:cin-q}
+body.studio-site main:not(.lp) .qh-faq details[open]{border-bottom-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+body.studio-site main:not(.lp) .qh-faq summary{display:flex;align-items:baseline;gap:14px;font:400 clamp(18px,1.5vw,21px)/1.3 var(--font-heading),Georgia,serif;color:var(--navy)}
+body.studio-site main:not(.lp) .qh-faq summary:before{content:counter(cin-q,decimal-leading-zero);flex:none;min-width:2em;font:400 1.2em/1 var(--font-heading),Georgia,serif;color:var(--gold-ink)}
+body.studio-site main:not(.lp) .qh-faq details p{padding-left:calc(14px + 2 * 1.2 * clamp(18px,1.5vw,21px))}
+body.studio-site main:not(.lp) .qh-form-card{border-top:2px solid var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  body.studio-site main:not(.lp) .qh-faq details{interpolate-size:allow-keywords}
+  body.studio-site main:not(.lp) .qh-faq details::details-content{block-size:0;overflow:hidden;transition:block-size .6s var(--cin-ease),content-visibility .6s allow-discrete}
+  body.studio-site main:not(.lp) .qh-faq details[open]::details-content{block-size:auto}
+}
