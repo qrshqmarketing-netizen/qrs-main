@@ -129,16 +129,6 @@ body.studio-site .related-links h2{font:600 12px/1.3 var(--font-text),sans-serif
 body.studio-site .post{padding-top:96px}
 body.studio-site .legal{padding-top:96px}
 
-/* A large, low contrast QRS mark stays fixed behind the page as visitors scroll. */
-:root body.studio-site{
-  background-image:
-    linear-gradient(color-mix(in srgb,var(--site-background,#fff) 94%,transparent),color-mix(in srgb,var(--site-background,#fff) 94%,transparent)),
-    url('/images/logo/qrs-mark-gold.svg');
-  background-repeat:no-repeat,no-repeat;
-  background-position:0 0,calc(100% + clamp(100px,14vw,240px)) 48vh;
-  background-size:100% 100%,clamp(560px,74vw,1100px) auto;
-  background-attachment:scroll,fixed;
-}
 @media (min-width:901px){body.studio-site .post{padding-top:150px}body.studio-site .legal{padding-top:126px}}
 body.studio-site .post-inner{max-width:860px}
 body.studio-site .post .eyebrow{margin-top:0}

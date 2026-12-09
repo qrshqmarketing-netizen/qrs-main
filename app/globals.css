@@ -29,7 +29,6 @@
   --ink:#10243a;
   --muted:#5a6b82; /* secondary text; ~5.4:1 on white and ~5.1:1 on --wash, both pass WCAG AA */
   --paper:#fff; /* card and section surfaces (dark theme: app/dark-theme.css) */
-  --site-background:#fff;
   --surface-navy:var(--navy); /* navy bands, cards and buttons: stays dark navy in the dark theme while --navy text turns light */
   --surface-navy-2:var(--navy-2);
   --wash:#f5f8fb;

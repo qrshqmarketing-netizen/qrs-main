@@ -28,6 +28,7 @@ import RoofAssistant from '@/components/widgets/RoofAssistant';
 import RevealSections from '@/components/ui/RevealSections';
 import SiteEffects from '@/components/ui/SiteEffects';
 import StudioMotion from '@/components/studio/StudioMotion';
+import LogoParallax from '@/components/studio/LogoParallax';
 import HelpfulTitles from '@/components/ui/HelpfulTitles';
 import { INSTANT_QUOTE_ENABLED } from '@/data/instantQuote';
 import { PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
@@ -148,6 +149,7 @@ export default async function RootLayout({ children }) {
       </head>
       {/* Pages show up at once: no heading fade-ups unless PAGE_ENTRANCES is on; the subtle scroll reveals are SCROLL_REVEALS (globals.css) */}
       <body className={[PAGE_ENTRANCES ? '' : 'no-entrance', STUDIO_THEME ? 'studio-site' : ''].filter(Boolean).join(' ') || undefined}>
+        {STUDIO_THEME && <LogoParallax />}
         <SiteChrome>
           <Header />
           {SCROLL_REVEALS && <RevealSections />}
