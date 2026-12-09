@@ -2,13 +2,13 @@
    Always a dark stage (both themes): a navy radial backdrop with a faint blueprint grid and a warm low glow, the WebGL canvas over it, and glass
    cards and labels on top. Labels with data-anchor are moved by the engine (translate3d from the stage's top-left); the tag inside points down at
    its spot with a short gold stem. Only the active station's group shows (fades). Mobile first. */
-.hw-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);color:#fff;background:#06172b;aspect-ratio:4/3;contain:layout paint;
-  --hw-glass:rgba(8,24,44,.58);--hw-line:rgba(255,255,255,.14);--hw-gold:#e0c68a}
+.hw-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);color:#fff;background:#062d57;aspect-ratio:4/3;contain:layout paint;
+  --hw-glass:rgba(6,36,70,.62);--hw-line:rgba(212,181,114,.2);--hw-gold:#e0c68a}
 .hw-backdrop{position:absolute;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(120% 70% at 50% 100%,rgba(212,181,114,.16),transparent 60%),
-    radial-gradient(90% 80% at 30% 0%,rgba(40,90,150,.35),transparent 70%),
-    linear-gradient(180deg,#0a2442 0%,#06172b 60%,#041120 100%)}
+    radial-gradient(120% 70% at 50% 100%,rgba(212,181,114,.18),transparent 60%),
+    radial-gradient(90% 80% at 30% 0%,rgba(10,57,105,.5),transparent 70%),
+    linear-gradient(180deg,#0a3969 0%,#062d57 58%,#041b36 100%)}
 .hw-backdrop:after{content:"";position:absolute;inset:0;opacity:.5;
   background:
     repeating-linear-gradient(0deg,rgba(160,190,230,.08) 0 1px,transparent 1px 32px),

@@ -1,7 +1,7 @@
 /* ---------- Home page from the owner's homepage file (QrsHome.jsx, November 6 2026) ----------
    The file's layout and styling in the site's theme: navy and gold from the site, colors from the theme tokens so dark mode follows, the site's
    heading and body fonts. Mobile first: base rules are phones, min-width queries add. Everything is scoped to main.qh. */
-:is(main.qh,main .qh-scope){--qh-navy:#062d57;--qh-deep:#031c38;--qh-soft:#0d3d70;--qh-sun:var(--gold,#f0b43c);--qh-sun-hover:var(--gold-2,#ffc556);--qh-sun-ink:#231700;--qh-gut:clamp(20px,4vw,48px);background:var(--paper);color:var(--ink)}
+:is(main.qh,main .qh-scope){--qh-navy:#062d57;--qh-deep:#041c38;--qh-soft:#0a3969;--qh-sun:var(--gold,#d4b572);--qh-sun-hover:var(--gold-2,#e0c68a);--qh-sun-ink:#1b1406;--qh-gut:clamp(20px,4vw,48px);background:var(--paper);color:var(--ink)}
 /* The same side margins as the header bar and the footer card: max(16px, 4.44vw), and within 1680px on very wide screens (Header.css, Footer.css) */
 :is(main.qh,main .qh-scope) .qh-wrap{padding-left:max(16px,4.44vw,calc((100% - 1680px) / 2));padding-right:max(16px,4.44vw,calc((100% - 1680px) / 2))}
 :is(main.qh,main .qh-scope) .qh-section{padding:clamp(64px,9vw,120px) 0}
@@ -31,7 +31,7 @@
 :is(main.qh,main .qh-scope) .qh-hero{position:relative;color:#fff;background:var(--qh-deep);overflow:hidden;isolation:isolate}
 /* The hero's background: a dark blue gradient (owner, November 6 2026; it replaced the drone video), deep navy at the left behind the copy,
    brand blue toward the top right, with a soft glow behind the roof layers */
-:is(main.qh,main .qh-scope) .qh-hero{background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(29,95,174,.55) 0%,rgba(29,95,174,0) 70%),linear-gradient(115deg,#021428 0%,#031c38 38%,#062d57 70%,#0d3d70 100%)}
+:is(main.qh,main .qh-scope) .qh-hero{background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(10,57,105,.55) 0%,rgba(6,45,87,0) 70%),linear-gradient(115deg,#031830 0%,#041e3c 38%,#062d57 70%,#0a3969 100%)}
 :is(main.qh,main .qh-scope) .qh-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 64px);pointer-events:none}
 :is(main.qh,main .qh-scope) .qh-hero-in{display:grid;gap:48px;align-items:center;min-height:min(86svh,760px);padding-top:calc(var(--hd-h,60px) + 48px);padding-bottom:64px}
 :is(main.qh,main .qh-scope) .qh-where{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:600;color:#cfe0f2}
@@ -281,7 +281,7 @@
 :root[data-theme="dark"] :is(main.qh,main .qh-scope) .qh-stats b{color:#fff}
 :is(main.qh,main .qh-scope) .qh-stats span{margin-top:10px;font-size:14.5px;color:var(--muted)}
 :is(main.qh,main .qh-scope) .qh-offer{background:var(--wash)}
-:is(main.qh,main .qh-scope) .qh-offer-card{padding:clamp(28px,3vw,40px);border-radius:10px;background:linear-gradient(150deg,#031c38,#0d3d70);color:#fff}
+:is(main.qh,main .qh-scope) .qh-offer-card{padding:clamp(28px,3vw,40px);border-radius:10px;background:linear-gradient(155deg,#062d57 0%,#041c38 100%);border:1px solid rgba(212,181,114,.3);color:#fff}
 :is(main.qh,main .qh-scope) .qh-offer-card small{display:block;margin-bottom:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--qh-sun)}
 :is(main.qh,main .qh-scope) .qh-offer-card h3{color:#fff;font-size:22px}
 :is(main.qh,main .qh-scope) .qh-offer-big{margin:14px 0 0;font:900 clamp(48px,5vw,72px)/1 var(--font-heading,var(--font-text)),sans-serif;color:var(--qh-sun)}
@@ -308,7 +308,7 @@
 :is(main.qh,main .qh-scope) .qh-leak-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 :is(main.qh,main .qh-scope) .qh-leak-tag{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:6px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
 :is(main.qh,main .qh-scope) .qh-leak-src{right:0;top:2%;background:var(--qh-sun);color:var(--qh-sun-ink)}
-:is(main.qh,main .qh-scope) .qh-leak-mid{left:50%;top:76%;background:rgba(3,28,56,.75);border:1px solid rgba(124,196,255,.5);color:#cfe8ff;font-weight:600;font-size:13px}
+:is(main.qh,main .qh-scope) .qh-leak-mid{left:50%;top:76%;background:rgba(4,28,56,.82);border:1px solid rgba(212,181,114,.5);color:#f3e5c4;font-weight:600;font-size:13px}
 :is(main.qh,main .qh-scope) .qh-leak-spot{left:4%;top:72%;background:#fff;color:var(--qh-navy)}
 :is(main.qh,main .qh-scope) .qh-leak-cap{margin:14px 0 0;text-align:center;font-size:14px;color:#9fb8d2}
 :is(main.qh,main .qh-scope) .qh-leak-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0;padding:0;list-style:none}
@@ -350,7 +350,7 @@
 :is(main.qh,main .qh-scope) .qh-rr-s4{background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(0,0,0,.4) 13px 15px),repeating-linear-gradient(90deg,#3f4650 0 22px,#353b44 22px 24px),#3f4650}
 :is(main.qh,main .qh-scope) .qh-rr-line{position:absolute;top:0;bottom:0;left:100%;width:3px;background:var(--qh-sun);box-shadow:0 0 16px 3px rgba(240,180,60,.6);opacity:0}
 :is(main.qh,main .qh-scope) .qh-rr-wall{position:relative;display:flex;justify-content:space-around;align-items:center;margin:0 9%;height:clamp(70px,13vw,120px);border:2px solid rgba(255,255,255,.35);border-top:0;background:rgba(255,255,255,.05)}
-:is(main.qh,main .qh-scope) .qh-rr-wall b{width:16%;height:44%;border:2px solid rgba(255,255,255,.3);border-radius:2px;background:rgba(124,196,255,.12)}
+:is(main.qh,main .qh-scope) .qh-rr-wall b{width:16%;height:44%;border:2px solid rgba(255,255,255,.3);border-radius:2px;background:rgba(212,181,114,.12)}
 :is(main.qh,main .qh-scope) .qh-rr-wall b:nth-child(2){height:70%;align-self:flex-end;border-bottom:0;width:13%}
 :is(main.qh,main .qh-scope) .qh-rr-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 0;padding:0;list-style:none;counter-reset:rr}
 :is(main.qh,main .qh-scope) .qh-rr-steps li{counter-increment:rr;text-align:center;font-size:12.5px;font-weight:700;line-height:1.25;color:#dbe7f3}
@@ -371,9 +371,9 @@
 /* Service Areas hero: the service area map with office and city pins */
 :is(main.qh,main .qh-scope) .qh-area{position:relative;max-width:560px;width:100%;margin:0 auto}
 :is(main.qh,main .qh-scope) .qh-area-map{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-:is(main.qh,main .qh-scope) .qh-area-county{fill:rgba(124,196,255,.10);stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-linejoin:round}
-:is(main.qh,main .qh-scope) .qh-area-c1{fill:rgba(124,196,255,.16)}
-:is(main.qh,main .qh-scope) .qh-area-c3{fill:rgba(124,196,255,.07)}
+:is(main.qh,main .qh-scope) .qh-area-county{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.52);stroke-width:1.4;stroke-linejoin:round}
+:is(main.qh,main .qh-scope) .qh-area-c1{fill:rgba(212,181,114,.14)}
+:is(main.qh,main .qh-scope) .qh-area-c3{fill:rgba(255,255,255,.04)}
 :is(main.qh,main .qh-scope) .qh-area-label{fill:#9fb8d2;font:700 11px var(--font-text),sans-serif;letter-spacing:.08em;text-transform:uppercase}
 :is(main.qh,main .qh-scope) .qh-area-city{fill:#fff;stroke:var(--qh-deep);stroke-width:1.5}
 :is(main.qh,main .qh-scope) .qh-area-office{fill:var(--qh-sun);stroke:var(--qh-deep);stroke-width:2}
@@ -1383,8 +1383,8 @@ main.qh.abr{--abr-inset:0px !important}
 :is(main.qh,main .qh-scope) .qh-offer-card .qh-btn{max-width:100%;white-space:normal;text-align:center;line-height:1.2}
 
 /* Service Areas hero map: Santa Clara County as an inset in the empty top-right corner (owner, November 9 2026) */
-:is(main.qh,main .qh-scope) .qh-area-inset-box{fill:rgba(2,20,40,.55);stroke:rgba(255,255,255,.28);stroke-width:1;stroke-dasharray:4 4}
-:is(main.qh,main .qh-scope) .qh-area-inset-county{fill:rgba(124,196,255,.14)}
+:is(main.qh,main .qh-scope) .qh-area-inset-box{fill:rgba(4,24,48,.62);stroke:rgba(212,181,114,.34);stroke-width:1;stroke-dasharray:4 4}
+:is(main.qh,main .qh-scope) .qh-area-inset-county{fill:rgba(212,181,114,.14)}
 
 /* Home hero with the background video (owner, November 9 2026): the photo, then the video fading in over it, under a navy shade that is darkest
    behind the copy at the left (and evenly dark on phones, where the copy runs full width) */
@@ -1496,18 +1496,18 @@ main.qh.abr{--abr-inset:0px !important}
 :is(main.qh,main .qh-scope) .qh-areas a{color:#fff;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--qh-sun) 70%,transparent);text-underline-offset:3px}
 @media (hover:hover){:is(main.qh,main .qh-scope) .qh-areas a:hover{color:var(--qh-sun)}}
 
-/* Hero colors (owner, December 3 2026). (1) The video/photo hero's overlay is black, not the primary blue. (2) The blue heroes get a burst of
-   lighter blue, offset to the right: a bright core plus a wide halo over the primary blue gradient, one tuning for each theme. */
-:is(main.qh,main .qh-scope) .qh-hero.qh-hero-media,:is(main.qh,main .qh-scope) .qh-hero-bg{background:#000}
-:is(main.qh,main .qh-scope) .qh-hero-media:before{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.72) 100%)}
+/* Hero colors: (1) The video/photo hero's overlay is rich deep navy-black for contrast. (2) Non-media heroes use the primary footer navy (#062d57)
+   with a warm gold glow and deep navy depth instead of bright blue. */
+:is(main.qh,main .qh-scope) .qh-hero.qh-hero-media,:is(main.qh,main .qh-scope) .qh-hero-bg{background:#03152a}
+:is(main.qh,main .qh-scope) .qh-hero-media:before{background:linear-gradient(180deg,rgba(4,22,44,.62) 0%,rgba(4,22,44,.78) 100%)}
 @media (min-width:901px){
-  :is(main.qh,main .qh-scope) .qh-hero-media:before{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.25) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,transparent 75%,rgba(0,0,0,.45) 100%)}
+  :is(main.qh,main .qh-scope) .qh-hero-media:before{background:linear-gradient(90deg,rgba(4,22,44,.9) 0%,rgba(4,22,44,.7) 45%,rgba(4,22,44,.25) 100%),linear-gradient(180deg,rgba(4,22,44,.38) 0%,transparent 30%,transparent 75%,rgba(4,22,44,.48) 100%)}
 }
 :is(main.qh,main .qh-scope) .qh-hero:not(.qh-hero-media){background:
-  radial-gradient(circle at 80% 42%,rgba(150,205,255,.55) 0%,rgba(96,170,245,.32) 14%,rgba(60,135,225,0) 34%),
-  radial-gradient(ellipse 70% 85% at 82% 44%,rgba(70,145,235,.6) 0%,rgba(40,110,205,.3) 40%,rgba(29,95,174,0) 72%),
-  linear-gradient(115deg,#03224a 0%,#063068 40%,#0b4a92 75%,#1d5fae 100%)}
+  radial-gradient(circle at 80% 42%,rgba(212,181,114,.18) 0%,rgba(212,181,114,.06) 22%,transparent 48%),
+  radial-gradient(ellipse 70% 85% at 82% 44%,rgba(10,57,105,.58) 0%,rgba(6,45,87,.26) 45%,transparent 72%),
+  linear-gradient(115deg,#031830 0%,#062d57 52%,#0a3969 100%)}
 :root[data-theme="dark"] :is(main.qh,main .qh-scope) .qh-hero:not(.qh-hero-media){background:
-  radial-gradient(circle at 80% 42%,rgba(110,175,250,.38) 0%,rgba(70,140,230,.2) 14%,rgba(45,110,210,0) 34%),
-  radial-gradient(ellipse 70% 85% at 82% 44%,rgba(45,115,215,.45) 0%,rgba(29,95,174,.2) 40%,rgba(29,95,174,0) 72%),
-  linear-gradient(115deg,#010d1c 0%,#021730 40%,#042a52 75%,#0a3a6e 100%)}
+  radial-gradient(circle at 80% 42%,rgba(212,181,114,.16) 0%,rgba(212,181,114,.05) 22%,transparent 48%),
+  radial-gradient(ellipse 70% 85% at 82% 44%,rgba(10,57,105,.48) 0%,rgba(6,45,87,.22) 45%,transparent 72%),
+  linear-gradient(115deg,#021224 0%,#041e3c 52%,#062d57 100%)}

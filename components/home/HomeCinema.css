@@ -19,17 +19,18 @@ main.cin{
 main.cin .st-label{color:var(--gold-ink);letter-spacing:.18em}
 main.cin :is(.st-services,.st-links) h2{letter-spacing:.005em}
 
-/* ---------- Dark cinematic bands ----------
-   The theme tokens are switched on the band itself, so the components inside (cards, rows, borders, muted text) follow without new markup. */
+/* ---------- Dark cinematic bands: anchored in primary footer navy (#062d57) and gold ---------- */
 main.cin :is(.st-services,#repair-replacement){
-  --paper:#0b1828;--wash:#08131f;--navy:#f4f7fb;--navy-2:#dfe7f1;--ink:#e6edf5;--muted:rgba(230,237,245,.62);--line:rgba(255,255,255,.12);
-  --gold-ink:var(--gold);--surface-navy:#0e2238;
+  --paper:#08274a;--wash:#051e3a;--navy:#f4f7fb;--navy-2:#dfe7f1;--ink:#e8eef6;--muted:rgba(232,238,246,.68);--line:rgba(212,181,114,.16);
+  --gold-ink:var(--gold);--surface-navy:#062d57;
   position:relative;isolation:isolate;color:var(--ink);
+  border-top:1px solid rgba(212,181,114,.16);
+  border-bottom:1px solid rgba(212,181,114,.16);
   background:
     var(--cin-grain),
-    radial-gradient(55% 45% at 88% 0%,rgba(29,95,174,.26),transparent 70%),
-    radial-gradient(45% 40% at 0% 100%,rgba(212,181,114,.12),transparent 70%),
-    linear-gradient(180deg,#050b14 0%,#071322 55%,#050b14 100%);
+    radial-gradient(55% 45% at 88% 0%,rgba(10,57,105,.52),transparent 70%),
+    radial-gradient(45% 40% at 0% 100%,rgba(212,181,114,.15),transparent 70%),
+    linear-gradient(180deg,#041c38 0%,#062d57 52%,#041c38 100%);
 }
 main.cin :is(.st-services,#repair-replacement) :is(h2,h3){color:#fff}
 
@@ -43,12 +44,12 @@ main.cin .st-intro .st-facts{margin-top:34px;padding-left:20px;border-left:2px s
 /* ---------- Services (dark): the three property cards open like the reel ---------- */
 main.cin .st-services{padding:clamp(80px,9vw,128px) 0}
 main.cin .st-cats{counter-reset:cin-cat}
-main.cin .st-cat{counter-increment:cin-cat;background:#0b1626;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+main.cin .st-cat{counter-increment:cin-cat;background:#05203e;box-shadow:0 0 0 1px rgba(212,181,114,.16)}
 main.cin .st-cat img{filter:saturate(.85) brightness(.85)}
-main.cin .st-cat:after{background:linear-gradient(0deg,rgba(3,8,16,.94) 0%,rgba(3,8,16,.55) 42%,rgba(3,8,16,.05) 72%)}
+main.cin .st-cat:after{background:linear-gradient(0deg,rgba(4,22,44,.94) 0%,rgba(4,22,44,.52) 42%,rgba(4,22,44,.05) 72%)}
 main.cin .st-cat-body:before{content:counter(cin-cat,decimal-leading-zero);display:block;margin-bottom:4px;font:400 clamp(44px,5vw,72px)/.9 var(--font-heading),Georgia,serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.85)}
 main.cin .st-cat-body b{font:400 clamp(26px,2.3vw,34px)/1.08 var(--font-heading),Georgia,serif;letter-spacing:0}
-main.cin .st-cat .st-round{border-color:rgba(212,181,114,.6)}
+main.cin .st-cat .st-round{border-color:rgba(212,181,114,.65)}
 @media (min-width:901px){
   main.cin .st-cats{display:flex;gap:12px;height:clamp(460px,62svh,620px)}
   main.cin .st-cat{flex:1 1 0;min-width:0;min-height:0}
@@ -58,7 +59,7 @@ main.cin .st-cat .st-round{border-color:rgba(212,181,114,.6)}
 }
 @media (min-width:901px) and (hover:hover){
   main.cin .st-cats:hover .st-cat{flex-grow:.85}
-  main.cin .st-cats .st-cat:hover,main.cin .st-cats .st-cat:focus-visible{flex-grow:1.55;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(212,181,114,.4)}
+  main.cin .st-cats .st-cat:hover,main.cin .st-cats .st-cat:focus-visible{flex-grow:1.55;box-shadow:0 30px 80px -30px rgba(2,12,26,.85),0 0 0 1px rgba(212,181,114,.48)}
   main.cin .st-cats:hover .st-cat:not(:hover) img{filter:saturate(.25) brightness(.5)}
   main.cin .st-cats .st-cat:hover img{filter:none}
 }
@@ -72,13 +73,14 @@ main.cin .st-rows a:before{content:"";position:absolute;left:0;bottom:-1px;heigh
 main.cin .st-rows li.on a:before{width:100%}
 main.cin .st-row-t b{font:400 clamp(22px,2.4vw,32px)/1.12 var(--font-heading),Georgia,serif;letter-spacing:0}
 @media (min-width:901px){
-  main.cin .st-preview{box-shadow:0 30px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(212,181,114,.25);background:#0b1626}
-  main.cin .st-preview:before,main.cin .st-preview:after{content:"";position:absolute;left:0;right:0;z-index:2;height:16px;background:#02060c}
+  main.cin .st-preview{box-shadow:0 30px 80px -30px rgba(2,12,26,.85),0 0 0 1px rgba(212,181,114,.3);background:#05203e}
+  main.cin .st-preview:before,main.cin .st-preview:after{content:"";position:absolute;left:0;right:0;z-index:2;height:16px;background:#03152a}
   main.cin .st-preview:before{top:0}main.cin .st-preview:after{bottom:0}
 }
 
 /* ---------- Link sections: numbered cards; hovering one dims the rest ---------- */
 main.cin .st-links{padding:clamp(80px,9vw,124px) 0}
+main.cin .st-links-text a{color:var(--navy);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gold) 70%,transparent);text-underline-offset:3px}
 main.cin .st-links-grid{counter-reset:cin-link}
 main.cin .st-links-grid li{counter-increment:cin-link}
 main.cin .st-links-grid a{overflow:hidden;padding:68px 52px 26px 24px;background:var(--paper)}
@@ -86,10 +88,10 @@ main.cin .st-links-grid a:before{content:counter(cin-link,decimal-leading-zero);
 main.cin .st-links-grid a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold)}
 main.cin .st-links-grid b{font:400 22px/1.2 var(--font-heading),Georgia,serif;letter-spacing:0;color:var(--navy)}
 main.cin .st-links-grid i{top:24px}
-main.cin #repair-replacement .st-links-grid a{background:rgba(255,255,255,.035);backdrop-filter:blur(4px)}
+main.cin #repair-replacement .st-links-grid a{background:rgba(6,45,87,.42);border-color:rgba(212,181,114,.18);backdrop-filter:blur(4px)}
 @media (hover:hover){
   main.cin .st-links-grid:has(a:hover) li:not(:hover){opacity:.5}
-  main.cin .st-links-grid a:hover{transform:translateY(-4px);box-shadow:0 24px 60px -30px rgba(0,0,0,.55)}
+  main.cin .st-links-grid a:hover{transform:translateY(-4px);border-color:rgba(212,181,114,.55);box-shadow:0 24px 60px -30px rgba(2,12,26,.45)}
   main.cin .st-links-grid a:hover:after{width:100%}
 }
 

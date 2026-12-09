@@ -4,11 +4,11 @@
    cream fades. Margins as in the reference: gutters of 4.44% of the width (16px at least), content up to 1680px, sections inset one column of
    a 12-column grid from 1200px. Scoped to main.svc; classes start with sv-. Mobile first. */
 main.svc{
-  --sv-deep:#031a33;--sv-navy:#062d57;--sv-blue:#1d5fae;--sv-sky:#6fb2ea;--sv-cream:#f3e5c4;--sv-cream-2:#fbf4e3;
+  --sv-deep:#041c38;--sv-navy:#062d57;--sv-blue:#0a3969;--sv-sky:#d4b572;--sv-cream:#f3e5c4;--sv-cream-2:#fbf4e3;
   --sv-gut:max(16px,4.44vw);--sv-cw:min(calc(100vw - 2 * var(--sv-gut)),1680px);--sv-inset:0px;
   overflow-x:clip;
 }
-:root[data-theme="dark"] main.svc{--sv-cream:#2a2838;--sv-cream-2:#151b2b}
+:root[data-theme="dark"] main.svc{--sv-cream:#0d2745;--sv-cream-2:#061b34}
 @media (min-width:1200px){main.svc{--sv-inset:calc(var(--sv-cw) / 12)}}
 .sv-wrap{max-width:calc(1680px + 2 * var(--sv-gut));margin:0 auto;padding-left:calc(var(--sv-gut) + var(--sv-inset));padding-right:calc(var(--sv-gut) + var(--sv-inset));box-sizing:border-box}
 
@@ -35,7 +35,7 @@ body.studio-site main.svc .sv-subhead{margin:0 0 18px;font-size:clamp(19px,2vw,2
 
 /* ---------- Hero: deep navy → blue → cream, the copy left, the WebGL roof frame behind it at the right, the badges at the bottom ---------- */
 .sv-hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:calc(60px + clamp(36px,6vw,80px)) 0 0;
-  background:linear-gradient(180deg,var(--sv-deep) 0%,var(--sv-navy) 14%,var(--sv-blue) 46%,#9db8d6 66%,var(--sv-cream) 84%,var(--sv-cream-2) 100%)}
+  background:linear-gradient(180deg,var(--sv-deep) 0%,var(--sv-navy) 26%,var(--sv-blue) 52%,#cfd8e4 72%,var(--sv-cream) 86%,var(--sv-cream-2) 100%)}
 @media (min-width:1240px){.sv-hero{padding-top:calc(68px + clamp(48px,6vw,96px))}}
 .sv-gl{position:absolute;z-index:-1;inset:0 0 auto auto;width:100%;height:min(560px,70%);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
 .sv-gl.on{opacity:.45}
@@ -84,9 +84,9 @@ body.studio-site main.svc .sv-trust h2{font-size:clamp(28px,4vw,46px);margin:0;t
 .sv-trust-copy > p{margin:16px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
 .sv-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .sv-stat{border-radius:var(--radius);padding:24px 20px;color:#fff;background:linear-gradient(160deg,var(--sv-navy) 0%,var(--sv-blue) 100%)}
-.sv-stat:nth-child(2){background:linear-gradient(160deg,var(--sv-blue) 0%,var(--sv-sky) 140%)}
+.sv-stat:nth-child(2){background:linear-gradient(160deg,var(--sv-deep) 0%,var(--sv-navy) 75%,rgba(212,181,114,.32) 155%);border:1px solid rgba(212,181,114,.28)}
 .sv-stat:nth-child(3){background:linear-gradient(160deg,#3a1630 0%,var(--plum) 100%)}
-.sv-stat:nth-child(4){background:linear-gradient(160deg,#c9a65e 0%,var(--sv-cream) 120%);color:#10243a}
+.sv-stat:nth-child(4){background:linear-gradient(160deg,#c9a65e 0%,#ebd6a4 120%);color:#062d57}
 .sv-stat b{display:block;font:800 clamp(38px,4.6vw,58px)/1 var(--font-heading,var(--font-text)),var(--font-text),sans-serif;letter-spacing:-.04em}
 .sv-stat span{display:block;margin-top:10px;font-size:14.5px;line-height:1.45;opacity:.9}
 @media (min-width:901px){.sv-trust{grid-template-columns:1fr 1fr}}
@@ -103,7 +103,7 @@ body.studio-site main.svc .sv-trust h2{font-size:clamp(28px,4vw,46px);margin:0;t
 .sv-offer{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
 body.studio-site main.svc .sv-offer h2{font-size:clamp(28px,4vw,46px);margin:0;text-align:left!important}
 .sv-offer-copy > p{margin:16px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
-.sv-price{border-radius:var(--radius);padding:30px;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(135deg,var(--sv-navy),var(--sv-blue),var(--gold)) border-box;border:2px solid transparent}
+.sv-price{border-radius:var(--radius);padding:30px;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(135deg,var(--sv-navy),var(--gold),var(--sv-blue)) border-box;border:2px solid transparent}
 .sv-price small{display:block;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
 body.studio-site main.svc .sv-price h3{margin:8px 0 0;font-size:26px;font-weight:700;color:var(--navy)}
 .sv-price-big{margin:14px 0 6px;font:800 clamp(40px,4.6vw,56px)/1 var(--font-heading,var(--font-text)),var(--font-text),sans-serif;letter-spacing:-.04em;color:var(--navy)}
@@ -128,7 +128,7 @@ body.studio-site main.svc .sv-price h3{margin:8px 0 0;font-size:26px;font-weight
 @media (hover:hover){.sv-rel:hover{transform:translateY(-5px)}}
 .sv-rel b{font:700 21px/1.2 var(--font-heading,var(--font-text)),var(--font-text),sans-serif;letter-spacing:-.02em}
 .sv-rel-ico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--sv-navy),var(--sv-blue))}
-.sv-rel-feat{background:linear-gradient(180deg,var(--sv-navy) 0%,var(--sv-blue) 60%,#c9a65e 140%);border-color:transparent;color:#fff}
+.sv-rel-feat{background:linear-gradient(165deg,var(--sv-navy) 0%,var(--sv-deep) 72%,rgba(212,181,114,.32) 145%);border-color:rgba(212,181,114,.32);color:#fff}
 .sv-rel-feat .sv-rel-ico{background:rgba(255,255,255,.18)}
 .sv-rel-feat .sv-arrow{color:#fff}
 @media (min-width:621px){.sv-related{grid-template-columns:repeat(2,1fr)}}

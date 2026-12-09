@@ -144,7 +144,7 @@ function buildGeometries(kind) {
   return [geometry];
 }
 
-export function createSvcRoof(canvas, { reducedMotion = false, gold = '#d4b572', blue = '#1d5fae', kind = 'home' } = {}) {
+export function createSvcRoof(canvas, { reducedMotion = false, gold = '#d4b572', blue = '#0a3969', kind = 'home' } = {}) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });

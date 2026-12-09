@@ -57,6 +57,7 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
 
   return (
     <section className="rr" aria-labelledby="rrTitle">
+      {roof && <div className="rr-watermark" aria-hidden="true">Guestimate Only</div>}
       <h4 id="rrTitle">{roof ? 'Your roof report' : 'Pick a shingle color'}</h4>
 
       {pic && (

@@ -6,12 +6,12 @@
 
 main.loc{
   --lc-gut:max(16px,4.44vw);--lc-cw:min(calc(100vw - 2 * var(--lc-gut)),1680px);--lc-inset:0px;
-  --lc-g1:#fbf4e3;--lc-g2:#eef0ec;--lc-g3:#c7dcf2;--lc-g4:#8dbbec;--lc-g5:#4f93dd;
+  --lc-g1:#fbf4e3;--lc-g2:#f5efe3;--lc-g3:#e4e8ef;--lc-g4:#cdd6e3;--lc-g5:#b2c1d6;
   --lc-ink:#062d57;--lc-dark:#062d57;--lc-dark-ink:#fff;--lc-wash:#f6f1e6;
   background:var(--paper)
 }
 :root[data-theme="dark"] main.loc{
-  --lc-g1:#0b2440;--lc-g2:#0d2c4f;--lc-g3:#10396a;--lc-g4:#164b8a;--lc-g5:#1d5fae;
+  --lc-g1:#041b36;--lc-g2:#052242;--lc-g3:#062d57;--lc-g4:#083363;--lc-g5:#0a3969;
   --lc-ink:#fff;--lc-dark:#d4b572;--lc-dark-ink:#062d57;--lc-wash:color-mix(in srgb,var(--paper) 92%,#fff)
 }
 @media (min-width:1200px){main.loc{--lc-inset:calc(var(--lc-cw) / 12)}}
@@ -49,7 +49,7 @@ main.loc .lc-hero h1{margin:14px 0 0;color:var(--lc-ink);text-align:left;font-si
 .lc-card b{display:block;font-size:13px;font-weight:600}
 .lc-card small{display:block;color:#4b5b6e;margin-top:2px}
 .lc-card i{margin-left:auto;font-style:normal;font-family:var(--font-glyph);color:#062d57;background:#d4b572;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex-shrink:0}
-.lc-dot{width:10px;height:10px;border-radius:50%;background:#1d5fae;flex-shrink:0;box-shadow:0 0 0 4px rgba(29,95,174,.15)}
+.lc-dot{width:10px;height:10px;border-radius:50%;background:#062d57;flex-shrink:0;box-shadow:0 0 0 4px rgba(6,45,87,.16)}
 .lc-card-a{left:4%;top:30%}
 .lc-card-b{left:34%;top:52%}
 .lc-card-c{left:12%;top:74%}

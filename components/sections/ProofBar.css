@@ -27,7 +27,7 @@
 
 /* Strip variant: the navy band right under every hero (owner, October 28 2026: moved from above the header, with larger type): a horizontal marquee of the points (ProofMarquee.jsx), with each heading (an h4)
    and its line side by side, and a gold diamond between points. Phones first. */
-.proofbar.proofbar-strip{background:#03192e;border-top:1px solid rgba(212,181,114,.42);border-bottom:0}
+.proofbar.proofbar-strip{background:var(--surface-navy);border-top:1px solid rgba(212,181,114,.45);border-bottom:1px solid rgba(212,181,114,.2)}
 .pm{
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);

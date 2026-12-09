@@ -5,10 +5,12 @@
   --pr-dwell:7s;
   position:relative;isolation:isolate;overflow:hidden;color:#fff;
   padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,112px);
+  border-top:1px solid rgba(212,181,114,.16);
+  border-bottom:1px solid rgba(212,181,114,.16);
   background:
-    radial-gradient(60% 50% at 85% 0%,rgba(29,95,174,.28),transparent 70%),
-    radial-gradient(50% 45% at 0% 100%,rgba(212,181,114,.14),transparent 70%),
-    linear-gradient(180deg,#050b14 0%,#071322 55%,#050b14 100%);
+    radial-gradient(60% 50% at 85% 0%,rgba(10,57,105,.52),transparent 70%),
+    radial-gradient(50% 45% at 0% 100%,rgba(212,181,114,.16),transparent 70%),
+    linear-gradient(180deg,#041c38 0%,#062d57 54%,#041c38 100%);
 }
 /* Film grain over the whole band */
 .pr:after{
@@ -34,11 +36,11 @@ main .pr .pr-head h2{margin:0;max-width:22ch;text-align:left;color:#fff}
 /* Track and panels (phones: stacked; the open one is tall, the rest are slim bars; the total height never changes, so nothing below moves) */
 .pr-track{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .pr-panel{
-  position:relative;overflow:hidden;border-radius:var(--radius);background:#0b1626;
+  position:relative;overflow:hidden;border-radius:var(--radius);background:#05203e;
   height:64px;flex:none;
   transition:height .9s var(--pr-ease),flex-grow 1s var(--pr-ease),box-shadow .6s ease;
 }
-.pr-panel.on{height:clamp(440px,128vw,580px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(212,181,114,.28)}
+.pr-panel.on{height:clamp(440px,128vw,580px);box-shadow:0 30px 80px -30px rgba(2,12,26,.85),0 0 0 1px rgba(212,181,114,.38)}
 .pr-media{position:absolute;inset:0;overflow:hidden}
 .pr-media .pr-img{object-fit:cover;transform:scale(1.1);filter:saturate(.25) brightness(.5) contrast(1.05);transition:filter 1s ease,transform 1.4s var(--pr-ease)}
 .pr-panel.on .pr-img{filter:none;animation:prPush calc(var(--pr-dwell) + 2s) cubic-bezier(.2,.6,.3,1) both}
@@ -46,9 +48,9 @@ main .pr .pr-head h2{margin:0;max-width:22ch;text-align:left;color:#fff}
 .pr-reel[data-run="0"] .pr-panel.on .pr-img{animation-play-state:paused}
 
 /* Shade and letterbox bars: the open panel gets a 2.39:1 cinema frame sliding in from the top and bottom */
-.pr-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(3,8,16,.95) 0%,rgba(3,8,16,.78) 48%,rgba(3,8,16,.45) 72%,rgba(3,8,16,0) 92%),linear-gradient(180deg,rgba(3,8,16,.45),transparent 30%)}
-@media (min-width:901px){.pr-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(3,8,16,.95) 0%,rgba(3,8,16,.78) 34%,rgba(3,8,16,.32) 58%,rgba(3,8,16,0) 78%),linear-gradient(180deg,rgba(3,8,16,.45),transparent 30%)}}
-.pr-panel:before,.pr-panel:after{content:"";position:absolute;left:0;right:0;z-index:2;height:0;background:#02060c;pointer-events:none;transition:height .9s var(--pr-ease) .25s}
+.pr-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(4,22,44,.95) 0%,rgba(4,22,44,.76) 48%,rgba(4,22,44,.42) 72%,rgba(4,22,44,0) 92%),linear-gradient(180deg,rgba(4,22,44,.45),transparent 30%)}
+@media (min-width:901px){.pr-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(4,22,44,.95) 0%,rgba(4,22,44,.76) 34%,rgba(4,22,44,.32) 58%,rgba(4,22,44,0) 78%),linear-gradient(180deg,rgba(4,22,44,.45),transparent 30%)}}
+.pr-panel:before,.pr-panel:after{content:"";position:absolute;left:0;right:0;z-index:2;height:0;background:#03152a;pointer-events:none;transition:height .9s var(--pr-ease) .25s}
 .pr-panel:before{top:0}.pr-panel:after{bottom:0}
 .pr-panel.on:before,.pr-panel.on:after{height:clamp(10px,1.6vw,22px)}
 
@@ -75,7 +77,7 @@ html body.studio-site main .pr .pr-title{margin:0 0 10px;color:#fff;font-family:
 .pr-desc{margin:0 0 16px;max-width:52ch;font-size:15px;line-height:1.55;color:rgba(255,255,255,.78);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pr-meta{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pr-meta li{padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font:500 12px/1 var(--font-text),sans-serif;color:rgba(255,255,255,.86);background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
-.pr-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;background:var(--gold);color:#0b1626;font:600 15px/1 var(--font-btn,var(--font-text)),sans-serif;transition:gap .3s ease,background .3s ease}
+.pr-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;background:var(--gold);color:#062d57;font:600 15px/1 var(--font-btn,var(--font-text)),sans-serif;transition:gap .3s ease,background .3s ease}
 @media (hover:hover){.pr-cta:hover{gap:18px;background:#e7cc8c}}
 
 /* The whole slim panel is a button that opens it */
