@@ -399,9 +399,13 @@ body.studio-site .hero.hero.hero:not(:has(.hero-has-aside)) .hero-notes{flex-dir
   body.studio-site .hero.hero.hero:not(:has(.hero-has-aside)) .hero-actions{grid-column:2;grid-row:4;align-self:end;justify-self:end;justify-content:flex-end;margin:0}
   body.studio-site .hero.hero.hero:not(:has(.hero-has-aside)) .hero-notes{grid-column:2;grid-row:5;justify-self:end;align-items:flex-end;margin:16px 0 0}
 }
-/* Sub-page hero overlay (owner, October 13 2026): only the home hero's dark shade (the same gradient as `.promo.promo-landing:before` in
-   SeasonPromo.css), no colored light: the breathing glows (.hero-breath: plum, gold, blue) and the gold glow (.hero-glow) are off */
-body.studio-site .hero.hero.hero .hero-roof-texture:after{background:linear-gradient(180deg,rgba(4,14,26,.72) 0%,rgba(4,14,26,.5) 40%,rgba(4,14,26,.4) 62%,rgba(4,14,26,.88) 100%)}
+/* Sub-page hero: cinematic navy depth with restrained gold and plum light from the brand palette. */
+body.studio-site .hero.hero.hero .hero-roof-texture:after{
+  background:
+    radial-gradient(58% 78% at 84% 18%,rgba(212,181,114,.18) 0%,rgba(212,181,114,.06) 38%,transparent 74%),
+    radial-gradient(55% 76% at 10% 78%,rgba(107,37,69,.2) 0%,rgba(6,45,87,.07) 48%,transparent 80%),
+    linear-gradient(180deg,rgba(3,18,35,.2) 0%,rgba(3,18,35,.14) 28%,rgba(3,18,35,.52) 64%,rgba(3,18,35,.9) 100%);
+}
 body.studio-site .hero .hero-breath,body.studio-site .hero .hero-glow{display:none}
 /* Phones: the sub-page hero is as tall as its content (no minimum height); from 901px it keeps the tall photo hero */
 @media (max-width:900px){
