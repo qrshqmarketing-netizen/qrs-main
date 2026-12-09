@@ -130,7 +130,7 @@ body.studio-site .post{padding-top:96px}
 body.studio-site .legal{padding-top:96px}
 
 /* A large, low contrast QRS mark stays fixed behind the page as visitors scroll. */
-body.studio-site{
+:root body.studio-site{
   background-image:
     linear-gradient(color-mix(in srgb,var(--site-background,#fff) 94%,transparent),color-mix(in srgb,var(--site-background,#fff) 94%,transparent)),
     url('/images/logo/qrs-mark-gold.svg');
