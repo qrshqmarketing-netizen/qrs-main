@@ -1518,3 +1518,32 @@ main.qh.abr{--abr-inset:0px !important}
   radial-gradient(circle at 80% 42%,rgba(212,181,114,.16) 0%,rgba(212,181,114,.05) 22%,transparent 48%),
   radial-gradient(ellipse 70% 85% at 82% 44%,rgba(10,57,105,.48) 0%,rgba(6,45,87,.22) 45%,transparent 72%),
   linear-gradient(115deg,#021224 0%,#041e3c 52%,#062d57 100%)}
+
+/* Home video hero: keep the message in a compact left column so the motion
+   footage has an open, unobstructed area beside it on wide screens. */
+main.home-page .qh-hero-media .qh-hero-in{
+  min-height:min(90svh,860px);
+  padding-top:calc(var(--hd-h,60px) + 72px);
+  padding-bottom:76px;
+}
+main.home-page .qh-hero-media .qh-where{margin-bottom:14px;font-size:14px}
+main.home-page .qh-hero-media h1{max-width:15ch;margin-bottom:16px;font-size:clamp(36px,9vw,48px);line-height:1.03}
+main.home-page .qh-hero-media .qh-hero-text{max-width:48ch;font-size:16px;line-height:1.5}
+main.home-page .qh-hero-media .qh-actions{gap:10px 14px;margin:22px 0 18px}
+main.home-page .qh-hero-media .qh-checks{gap:8px 18px;font-size:13px}
+@media (min-width:901px){
+  main.home-page .qh-hero-media .qh-hero-in{
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    gap:clamp(28px,5vw,84px);
+    min-height:min(94svh,920px);
+    padding-top:calc(var(--hd-h,68px) + 108px);
+    padding-bottom:92px;
+  }
+  main.home-page .qh-hero-media .qh-hero-in>div:first-child{grid-column:1;max-width:680px}
+  main.home-page .qh-hero-media h1{max-width:14ch;font-size:clamp(48px,4.25vw,66px)}
+  main.home-page .qh-hero-media .qh-hero-text{max-width:44ch;font-size:17px}
+  main.home-page .qh-hero-media:before{
+    background:linear-gradient(90deg,rgba(2,16,32,.76) 0%,rgba(2,16,32,.52) 30%,rgba(2,16,32,.16) 48%,transparent 62%),
+      linear-gradient(180deg,rgba(2,16,32,.24) 0%,transparent 22%,transparent 76%,rgba(2,16,32,.28) 100%);
+  }
+}
