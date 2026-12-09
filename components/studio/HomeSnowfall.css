@@ -1,0 +1,5 @@
+.home-snowfall{position:fixed;inset:0;z-index:50;display:block;width:100vw;height:100vh;height:100dvh;pointer-events:none;opacity:.76}
+body.studio-site main.home-page :is(h1,h2){text-shadow:0 0 .7px rgba(255,255,255,.42),0 0 16px rgba(241,247,255,.16)}
+:root[data-theme="dark"] body.studio-site main.home-page :is(h1,h2){text-shadow:0 0 1px rgba(255,255,255,.5),0 0 18px rgba(241,247,255,.2)}
+@media (prefers-reduced-motion:reduce){.home-snowfall{opacity:.42}}
+@media print{.home-snowfall{display:none}}

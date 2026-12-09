@@ -11,7 +11,7 @@ import '@/components/home/QrsHome.css';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import StudioIntro from '@/components/studio/StudioIntro';
-import HolidayGreeting from '@/components/studio/HolidayGreeting';
+import HomeSnowfall from '@/components/studio/HomeSnowfall';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import ProjectReel from '@/components/home/ProjectReel';
 import '@/components/home/HomeCinema.css';
@@ -49,7 +49,8 @@ export default async function SpanishHomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
-      <main id="top" className="studio cin" lang={LANGS.es.code}>
+      <main id="top" className="studio cin home-page" lang={LANGS.es.code}>
+        <HomeSnowfall />
         {/* The new-theme video hero, as on the English home page (owner, November 10 2026), in Spanish (QhHero lang="es") */}
         <div className="qh-scope">
           <QhHero
@@ -65,7 +66,6 @@ export default async function SpanishHomePage() {
         </div>
         <ProofBar strip lang={lang} />
         <TrustLogos lang={lang} />
-        <HolidayGreeting lang={lang} />
         <StudioIntro lang={lang} />
         <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} />
         <StudioHowWeWork />

@@ -13,7 +13,7 @@ import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
-import HolidayGreeting from '@/components/studio/HolidayGreeting';
+import HomeSnowfall from '@/components/studio/HomeSnowfall';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import ProjectReel from '@/components/home/ProjectReel';
 import '@/components/home/HomeCinema.css';
@@ -98,7 +98,8 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION, faqs })} />
-      <main id="top" className="studio cin">
+      <main id="top" className="studio cin home-page">
+        <HomeSnowfall />
         {/* The new-theme hero with the background video (owner, November 10 2026: the studio home's content and meta came back, the hero stayed).
             Its styles are scoped to main.qh or a .qh-scope wrapper (QrsHome.css), so only this hero takes the new theme. */}
         <div className="qh-scope">
@@ -115,7 +116,6 @@ export default async function HomePage() {
         <ProofBar strip />
         {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
         <TrustLogos />
-        <HolidayGreeting />
         <StudioIntro />
         <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} heading="Roof repair, replacement and inspection for every __home__ and building" />
         {/* Commercial and industrial pages, then the repair and replacement pages, as plain links (owner, November 10 2026, from the home page
