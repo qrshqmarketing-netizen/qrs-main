@@ -187,6 +187,10 @@ body.studio-site main:not(.lp) .qh-form-card{border-top:2px solid var(--gold)}
 }
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) :is(.rmq,.articles) :is(h2,h3){color:var(--navy)!important}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq-card{background:var(--paper);border-color:var(--line);color:var(--ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq-card :is(blockquote,p){color:var(--ink)!important}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq-card .tst-name{color:var(--navy)!important}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq-card .tst-date{color:var(--muted)!important}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq-card .rmq-more{color:var(--gold-ink)!important}
 :root:not([data-theme="dark"]) body.studio-site main:not(.lp) section#reviews:is(.sv-section,.lc-section,.qh-reviews){
   --paper:#fff;--wash:#f5f8fb;--navy:#062d57;--navy-2:#0a3969;--ink:#10243a;--muted:#5a6b82;--line:#e4eaf0;--gold-ink:#826a35;
   color:var(--ink);border-color:var(--line);background:var(--wash)!important;
