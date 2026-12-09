@@ -4,6 +4,7 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#092442;          /* cards and white sections, anchored to primary navy */
+  --site-background:#041529;
   --wash:#061b34;           /* alternating deep-navy sections */
   --navy:#eef3f9;           /* headings and navy text */
   --navy-2:#d5e1ee;
