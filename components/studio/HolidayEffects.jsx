@@ -21,21 +21,35 @@ export default function HolidayEffects() {
     let timeoutId;
     let scrollFrame = 0;
     let sectionTargets = [];
+    let heroTargets = [];
+    let garlandItems = [];
+    let snowbankItems = [];
+    let snowDepth = 4;
     let mutationObserver;
 
     const placeGarlands = () => {
-      const sections = [...document.querySelectorAll('main section')].filter((section) => !section.parentElement.closest('section'));
+      const heroSelector = '.hero,.qh-hero,.st-hero,.hg-hero,.pd-hero,.promo-home,.sv-hero,.lp-hero,.ty-hero';
+      heroTargets = [...document.querySelectorAll(`main :is(${heroSelector})`)];
+      const sections = [...document.querySelectorAll('main section')].filter((section) => !section.parentElement.closest('section') && !section.matches(heroSelector));
       const stride = Math.max(2, Math.ceil(sections.length / 5));
       sectionTargets = sections.filter((_, index) => index > 0 && index % stride === 0);
       const footer = document.querySelector('footer');
       const targets = [...sectionTargets, ...(footer ? [footer] : [])];
-      trimLayer.replaceChildren(...targets.map(() => {
+      garlandItems = targets.map(() => {
         const item = document.createElement('div');
         item.className = 'holiday-garland';
         item.setAttribute('aria-hidden', 'true');
         item.innerHTML = GARLAND_SVG;
         return item;
-      }));
+      });
+      snowbankItems = heroTargets.map(() => {
+        const item = document.createElement('div');
+        item.className = 'holiday-snowbank';
+        item.setAttribute('aria-hidden', 'true');
+        item.style.height = `${snowDepth}px`;
+        return item;
+      });
+      trimLayer.replaceChildren(...garlandItems, ...snowbankItems);
       updateGarlandPositions();
     };
 
@@ -43,12 +57,18 @@ export default function HolidayEffects() {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        const targets = [...sectionTargets, ...(document.querySelector('footer') ? [document.querySelector('footer')] : [])];
-        [...trimLayer.children].forEach((item, index) => {
+        const footer = document.querySelector('footer');
+        const targets = [...sectionTargets, ...(footer ? [footer] : [])];
+        garlandItems.forEach((item, index) => {
           const target = targets[index];
           if (!target) return;
           const top = target.tagName === 'FOOTER' ? target.getBoundingClientRect().top - 10 : target.getBoundingClientRect().bottom - 13;
           item.style.transform = `translate3d(0,${Math.round(top)}px,0)`;
+        });
+        snowbankItems.forEach((item, index) => {
+          const target = heroTargets[index];
+          if (!target) return;
+          item.style.transform = `translate3d(0,${Math.round(target.getBoundingClientRect().bottom - snowDepth)}px,0)`;
         });
       });
     };
@@ -60,8 +80,10 @@ export default function HolidayEffects() {
         stage = createHolidaySnow(canvas, {
           reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           onBuild: (amount) => {
-            document.documentElement.style.setProperty('--hero-snow-height', `${(amount * 11).toFixed(2)}px`);
+            snowDepth = amount * 44;
+            document.documentElement.style.setProperty('--hero-snow-height', `${snowDepth.toFixed(2)}px`);
             document.documentElement.style.setProperty('--footer-snow-height', `${(amount * 19).toFixed(2)}px`);
+            snowbankItems.forEach((item) => { item.style.height = `${snowDepth.toFixed(2)}px`; });
           },
         });
         if (!stage || cancelled) {
