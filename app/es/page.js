@@ -11,6 +11,7 @@ import '@/components/home/QrsHome.css';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import StudioIntro from '@/components/studio/StudioIntro';
+import HolidayGreeting from '@/components/studio/HolidayGreeting';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import ProjectReel from '@/components/home/ProjectReel';
 import '@/components/home/HomeCinema.css';
@@ -64,6 +65,7 @@ export default async function SpanishHomePage() {
         </div>
         <ProofBar strip lang={lang} />
         <TrustLogos lang={lang} />
+        <HolidayGreeting lang={lang} />
         <StudioIntro lang={lang} />
         <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} />
         <StudioHowWeWork />

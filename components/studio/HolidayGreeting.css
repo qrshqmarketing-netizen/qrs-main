@@ -1,0 +1,20 @@
+.holiday-greeting{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(44px,7vw,76px) 0;
+  border-block:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));
+  background:radial-gradient(ellipse 64% 120% at 50% 50%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 76%),var(--paper);
+}
+.holiday-greeting-inner{display:grid;grid-template-columns:1fr;justify-items:center;gap:12px;text-align:center}
+.holiday-greeting-copy{max-width:760px}
+.holiday-greeting-label{margin:0 0 12px;color:var(--gold-ink);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+body.studio-site main .holiday-greeting h2{margin:0 0 12px;color:var(--navy);font-size:clamp(30px,4.5vw,44px);font-weight:500;letter-spacing:-.035em;text-align:center}
+.holiday-greeting-copy > p:last-child{margin:0;color:var(--ink);font-size:clamp(15px,1.5vw,17px);line-height:1.7}
+.holiday-greeting-star{color:var(--gold-ink);font:400 23px/1 var(--font-glyph);opacity:.78}
+.holiday-greeting-star-last{display:none}
+:root[data-theme="dark"] .holiday-greeting{
+  background:radial-gradient(ellipse 64% 120% at 50% 50%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 76%),var(--paper);
+}
+@media (min-width:621px){
+  .holiday-greeting-inner{grid-template-columns:1fr minmax(0,760px) 1fr;gap:20px}
+  .holiday-greeting-star-last{display:block}
+}
