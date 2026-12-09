@@ -14,7 +14,8 @@ import TrustLogos from '@/components/sections/TrustLogos';
 import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
-import StudioProjects from '@/components/studio/StudioProjects';
+import ProjectReel from '@/components/home/ProjectReel';
+import '@/components/home/HomeCinema.css';
 import StudioServices from '@/components/studio/StudioServices';
 import StudioLinks from '@/components/studio/StudioLinks';
 import JsonLd from '@/components/ui/JsonLd';
@@ -96,7 +97,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION, faqs })} />
-      <main id="top" className="studio">
+      <main id="top" className="studio cin">
         {/* The new-theme hero with the background video (owner, November 10 2026: the studio home's content and meta came back, the hero stayed).
             Its styles are scoped to main.qh or a .qh-scope wrapper (QrsHome.css), so only this hero takes the new theme. */}
         <div className="qh-scope">
@@ -137,7 +138,7 @@ export default async function HomePage() {
             The shingle colors moved to the shingle roofing page; "Giving back" (on the About page) and the careers band were taken off. */}
         <StudioHowWeWork />
         <ReviewMarquee heading="Roofing reviews from the people we work for" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
-        <StudioProjects heading="Roofing projects we have finished in __Los Angeles__ & Orange County" projects={LATEST_PROJECTS.slice(0, 3)} more={LATEST_PROJECTS.slice(3, 8)} />
+        <ProjectReel heading="Roofing projects we have finished in __Los Angeles__ & Orange County" projects={LATEST_PROJECTS.slice(0, 8)} />
         {!promo.active && <PromoSection />}
         <ServiceArea allAreasLink />
         <PartnerLogos {...ROOF_FINANCING.partners} />

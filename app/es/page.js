@@ -12,7 +12,8 @@ import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
-import StudioProjects from '@/components/studio/StudioProjects';
+import ProjectReel from '@/components/home/ProjectReel';
+import '@/components/home/HomeCinema.css';
 import StudioServices from '@/components/studio/StudioServices';
 import JsonLd from '@/components/ui/JsonLd';
 import { ES_HOME_FAQS, ES_HOME_META } from '@/data/i18n/esHome';
@@ -47,7 +48,7 @@ export default async function SpanishHomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
-      <main id="top" className="studio" lang={LANGS.es.code}>
+      <main id="top" className="studio cin" lang={LANGS.es.code}>
         {/* The new-theme video hero, as on the English home page (owner, November 10 2026), in Spanish (QhHero lang="es") */}
         <div className="qh-scope">
           <QhHero
@@ -69,7 +70,7 @@ export default async function SpanishHomePage() {
           heading={t(lang, 'What people say after the job')}
           text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })}
         />
-        <StudioProjects lang={lang} projects={LATEST_PROJECTS.slice(0, 3)} more={LATEST_PROJECTS.slice(3, 8)} />
+        <ProjectReel lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
         <ServiceArea allAreasLink />
         <PartnerLogos {...partners} heading={t(lang, partners.heading)} intro={t(lang, partners.intro)} />
         <LatestArticles lang={lang} posts={await homeArticles()} heading="Featured Roofing __Articles__" />
