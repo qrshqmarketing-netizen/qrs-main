@@ -420,3 +420,19 @@ body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:no
 @media (prefers-reduced-motion:reduce){.hd-seg-link{transition:none}}
 /* The menu bar, its cells and the menu panel keep Poppins (--font-ui) now that body text is Open Sans (owner, December 1 2026) */
 html body .site-header :is(.hd-link,.hd-cta,.hd-phone,.hd-seg-link,.hd-row,.hd-lang,.hd-panel-foot a){font-family:var(--font-ui),var(--font-text),sans-serif!important}
+
+/* Float the shared menu over every opening hero (including the QH home hero).
+   The bar is fully clear at the top in either theme; its theme glass returns
+   as soon as Header.jsx adds data-scrolled. */
+body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open){
+  position:fixed;top:0;left:0;right:0;--hd-ink:#fff;--hd-line:rgba(255,255,255,.2);color:#fff;background:transparent
+}
+body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-bar{
+  background:transparent!important;border-bottom-color:transparent!important
+}
+body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-bar:before{
+  display:none!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important
+}
+body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-brand .brand-img-light{display:none!important}
+body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-brand .brand-img-dark{display:block!important}
+body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) :is(.brand-word,.brand-sub){color:#fff!important}
