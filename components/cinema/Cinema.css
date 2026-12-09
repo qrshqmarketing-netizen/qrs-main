@@ -178,3 +178,49 @@ body.studio-site main:not(.lp) .qh-form-card{border-top:2px solid var(--gold)}
   body.studio-site main:not(.lp) .qh-faq details::details-content{block-size:0;overflow:hidden;transition:block-size .6s var(--cin-ease),content-visibility .6s allow-discrete}
   body.studio-site main:not(.lp) .qh-faq details[open]::details-content{block-size:auto}
 }
+
+/* Light theme final pass: keep shared, full-width content bands on light surfaces.
+   This comes after the cinematic theme rules so every page template gets the same result. */
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) :is(.rmq,.articles){
+  --paper:#fff;--wash:#f5f8fb;--navy:#062d57;--navy-2:#0a3969;--ink:#10243a;--muted:#5a6b82;--line:#e4eaf0;--gold-ink:#826a35;
+  color:var(--ink);border-color:var(--line);background:var(--wash)!important;
+}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) :is(.rmq,.articles) :is(h2,h3){color:var(--navy)!important}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq-card{background:var(--paper);border-color:var(--line);color:var(--ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) section#reviews:is(.sv-section,.lc-section,.qh-reviews){
+  --paper:#fff;--wash:#f5f8fb;--navy:#062d57;--navy-2:#0a3969;--ink:#10243a;--muted:#5a6b82;--line:#e4eaf0;--gold-ink:#826a35;
+  color:var(--ink);border-color:var(--line);background:var(--wash)!important;
+}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) section#reviews:is(.sv-section,.lc-section,.qh-reviews) :is(h2,h3,.qh-score b){color:var(--navy)!important}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) :is(.sv-review,.lc-quote){background:var(--paper);border-color:var(--line);color:var(--ink);backdrop-filter:none}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) :is(.sv-review,.lc-quote) blockquote{color:var(--ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) :is(.check-card,.final,.difference,.band-navy,.why,.proofbar.proofbar-strip){
+  color:var(--ink);background:var(--paper);border-color:var(--line);
+}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) :is(.final,.difference,.band-navy,.proofbar.proofbar-strip) :is(h2,h3,h4,.eyebrow,p,span,li){color:var(--ink);text-shadow:none}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .band-navy .band-points li{background:var(--wash);border-color:var(--line)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .check-card{
+  --ink:#10243a;--muted:#5a6b82;--line:#e4eaf0;--navy:#062d57;--gold-ink:#826a35;
+  background:var(--wash);box-shadow:none;
+}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .check-card :is(h2,h3,b,strong,.price){color:var(--navy)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .final-photo{display:none}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .why{background:var(--wash)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .why canvas{display:none}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .proofbar.proofbar-strip{border-color:var(--line)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .pm :is(h4,span){color:var(--navy)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .pm-item:after{background:var(--gold-ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq + .jump-cta-band:has(+ .articles){background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);color:var(--ink);--ink:#10243a;--navy:#062d57;--line:#e4eaf0;--muted:#5a6b82;--gold-ink:#826a35}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .rmq + .jump-cta-band:has(+ .articles) a:not(.btn){color:var(--navy)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .testimonials{
+  --paper:#fff;--wash:#f5f8fb;--navy:#062d57;--navy-2:#0a3969;--ink:#10243a;--muted:#5a6b82;--line:#e4eaf0;--gold-ink:#826a35;
+  color:var(--ink);background:var(--paper);
+}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .testimonials :is(h2,p,blockquote,.tst-name,.tst-date,.tst-links a){color:var(--navy)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .testimonials .tst-date,:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .testimonials .tst-links a{color:var(--muted)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-card{background:var(--paper);border-color:var(--line);color:var(--ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-body{background:var(--paper);color:var(--ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-body h3,:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-body h3 a{color:var(--navy)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-body time{color:var(--gold-ink)}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-card .art-over,:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-top .art-media .art-over{color:#fff!important}
+:root:not([data-theme="dark"]) body.studio-site main:not(.lp) .art-card .art-media:after{background:linear-gradient(180deg,rgba(2,20,40,0) 28%,rgba(2,20,40,.5) 58%,rgba(2,20,40,.9))}
