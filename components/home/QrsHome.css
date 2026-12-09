@@ -1403,8 +1403,12 @@ main.qh.abr{--abr-inset:0px !important}
   :is(main.qh,main .qh-scope) .qh-hero-media .qh-hero-in{min-height:min(100svh,1000px);padding-top:calc(var(--hd-h,60px) + 140px);padding-bottom:150px}
 }
 
-/* Home hero: omit the county line and let the video/photo show without a gradient shade. */
-:is(main.qh,main .qh-scope) .qh-hero-media:before{display:none}
+/* Home hero: a cinematic edge shade keeps the headline readable while the middle stays clear. */
+:is(main.qh,main .qh-scope) .qh-hero-media:before{
+  display:block;
+  background:linear-gradient(90deg,rgba(2,20,40,.52) 0%,rgba(2,20,40,.24) 28%,rgba(2,20,40,.03) 58%,rgba(2,20,40,.12) 100%),
+    linear-gradient(180deg,rgba(2,20,40,.24) 0%,transparent 24%,transparent 72%,rgba(2,20,40,.3) 100%);
+}
 
 /* Realistic hero houses (owner, November 11 2026): the wall is an SVG in the .qh-rr-wall box, the Roof Replacement stages and the shingle color
    texture are SVGs filling their roof boxes (the color still cycles on the div behind the texture) */
