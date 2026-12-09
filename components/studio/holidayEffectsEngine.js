@@ -6,13 +6,13 @@ function makeFlakeTexture() {
   canvas.height = 32;
   const ctx = canvas.getContext('2d');
   const glow = ctx.createRadialGradient(16, 16, 0, 16, 16, 15);
-  glow.addColorStop(0, 'rgba(255,255,255,.3)');
+  glow.addColorStop(0, 'rgba(255,255,255,.34)');
   glow.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 32, 32);
   ctx.translate(16, 16);
-  ctx.strokeStyle = 'rgba(255,255,255,.96)';
-  ctx.lineWidth = 1.15;
+  ctx.strokeStyle = 'rgba(255,255,255,.98)';
+  ctx.lineWidth = 1.25;
   ctx.lineCap = 'round';
   for (let arm = 0; arm < 6; arm += 1) {
     ctx.save();
@@ -69,7 +69,7 @@ function createLayer({ count, size, speed, drift, opacity, color, texture, width
   return { geometry, material, points: new THREE.Points(geometry, material), speeds, drifts, phases };
 }
 
-export function createHomeSnowfall(canvas, { reducedMotion = false } = {}) {
+export function createHolidaySnow(canvas, { reducedMotion = false, onBuild = () => {} } = {}) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -90,6 +90,13 @@ export function createHomeSnowfall(canvas, { reducedMotion = false } = {}) {
   let raf = 0;
   let last = 0;
   let clock = 0;
+  let buildClock = reducedMotion ? 32 : 0;
+  let lastBuildUpdate = 0;
+  const updateBuild = (elapsed) => {
+    const progress = Math.min(1, elapsed / 240);
+    onBuild(0.1 + 0.9 * (progress * progress * (3 - 2 * progress)));
+  };
+  updateBuild(buildClock);
 
   const makeLayers = () => {
     layers.forEach(({ geometry, material, points }) => {
@@ -97,13 +104,12 @@ export function createHomeSnowfall(canvas, { reducedMotion = false } = {}) {
       geometry.dispose();
       material.dispose();
     });
-    const small = width < 700;
-    const density = small ? 0.72 : 1;
+    const density = width < 700 ? 0.7 : 1;
     layers = [
-      createLayer({ count: Math.round(100 * density), size: 2.2, speed: 13, drift: 5, opacity: 0.34, color: '#e9f2fb', texture, width, height, z: -260 }),
-      createLayer({ count: Math.round(145 * density), size: 3.7, speed: 25, drift: 12, opacity: 0.43, color: '#f3f8ff', texture, width, height, z: -120 }),
-      createLayer({ count: Math.round(112 * density), size: 6.2, speed: 37, drift: 19, opacity: 0.5, color: '#ffffff', texture, width, height, z: 0 }),
-      createLayer({ count: Math.round(18 * density), size: 3.4, speed: 12, drift: 4, opacity: 0.24, color: '#efd49b', texture, width, height, z: 30 }),
+      createLayer({ count: Math.round(82 * density), size: 3.4, speed: 13, drift: 5, opacity: 0.36, color: '#e9f2fb', texture, width, height, z: -260 }),
+      createLayer({ count: Math.round(120 * density), size: 5.4, speed: 25, drift: 12, opacity: 0.45, color: '#f3f8ff', texture, width, height, z: -120 }),
+      createLayer({ count: Math.round(94 * density), size: 8.2, speed: 37, drift: 19, opacity: 0.5, color: '#ffffff', texture, width, height, z: 0 }),
+      createLayer({ count: Math.round(16 * density), size: 4.6, speed: 12, drift: 4, opacity: 0.25, color: '#efd49b', texture, width, height, z: 30 }),
     ];
     layers.forEach((layer) => scene.add(layer.points));
   };
@@ -111,6 +117,11 @@ export function createHomeSnowfall(canvas, { reducedMotion = false } = {}) {
   const draw = (dt = 0) => {
     if (dt && !reducedMotion) {
       clock += dt;
+      buildClock += dt;
+      if (clock - lastBuildUpdate > 1.3) {
+        updateBuild(buildClock);
+        lastBuildUpdate = clock;
+      }
       layers.forEach((layer) => {
         const position = layer.geometry.attributes.position;
         const values = position.array;
@@ -119,8 +130,8 @@ export function createHomeSnowfall(canvas, { reducedMotion = false } = {}) {
           const y = x + 1;
           values[y] -= layer.speeds[i] * dt;
           values[x] += (layer.drifts[i] + Math.sin(clock * 0.72 + layer.phases[i]) * layer.drifts[i] * 0.4) * dt;
-          if (values[y] < -height / 2 - 16) {
-            values[y] = height / 2 + 16;
+          if (values[y] < -height / 2 - 18) {
+            values[y] = height / 2 + 18;
             values[x] = (Math.random() - 0.5) * width;
           }
           if (values[x] > width / 2 + 12) values[x] = -width / 2 - 12;
