@@ -41,7 +41,7 @@ const COMMERCIAL = {
   label: 'Where leaks start',
   heading: 'Where commercial roofs __leak__',
   text: 'Most leaks begin at details, not in the middle of an intact membrane. Condensate from an air conditioner or a plumbing leak can look the same, so a roofer checks those too.',
-  article: { label: 'Read: commercial roof leak repair', href: '/blog/commercial-roof-leak-repair/' },
+  article: { label: 'Commercial roof leak repair', href: '/commercial-roofing/repair/' },
 };
 const FLAT = {
   ...COMMERCIAL,
@@ -54,7 +54,7 @@ const TILE = {
   label: 'Where leaks start',
   heading: 'Why tile roofs leak when the tiles look __fine__',
   text: 'Tile is designed to shed water, but wind-driven rain and water moving beneath the tiles can still reach the details below. The underlayment, flashing and drainage have to work together.',
-  article: { label: 'Read: tile roof underlayment', href: '/blog/tile-roof-underlayment/' },
+  article: { label: 'Read: tile lift and relay vs. a new tile roof', href: '/blog/tile-lift-and-relay-vs-new-tile-roof/' },
 };
 
 const HOME = {
@@ -82,4 +82,9 @@ export const DIAGRAM_PAGES = {
   '/residential-roofing/tile-roofing/lift-and-relay/': TILE,
 };
 
-export const diagramFor = (path) => DIAGRAM_PAGES[path] || null;
+// A diagram's "Read" link is left out on the page it points to (the commercial diagram links to Commercial Roof Repair).
+export const diagramFor = (path) => {
+  const d = DIAGRAM_PAGES[path];
+  if (!d) return null;
+  return d.article?.href === path ? { ...d, article: null } : d;
+};

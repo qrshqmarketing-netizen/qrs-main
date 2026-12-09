@@ -280,7 +280,7 @@ export const HEADER_DROPDOWNS = [
         { label: 'Roof Insurance Claims', href: '/blog/roof-insurance-claims-california/' },
       ] },
       { title: 'Guides', links: [
-        { label: 'Tile Roof Guide', href: '/blog/tile-roof-guide-southern-california/' },
+        { label: 'Spanish Tile Roofs', href: '/blog/spanish-tile-roof-los-angeles/' },
         { label: 'Flat Roof Guide', href: '/blog/flat-roofs-los-angeles-guide/' },
         { label: 'Asphalt Shingle Guide', href: '/blog/asphalt-shingle-roof-guide/' },
         { label: 'Roof Replacement Guide', href: '/blog/roof-replacement-guide/' },

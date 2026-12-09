@@ -234,7 +234,7 @@ export function LocRoofTypes({ place }) {
 export function LocReplacement({ place, permit, replacements = 0, commercial }) {
   const start = commercial ? 'starts with a roofer-led roof survey' : 'starts with a free roof evaluation';
   const permitLine = permit
-    ? ` We pull the permit with ${permit.name}${permit.guide ? ' (our [guide to roofing permits](/blog/roofing-permits-los-angeles/) explains the rules)' : ''}, and the inspection is booked when the roof is done.`
+    ? ` We pull the permit with ${permit.name}${permit.guide ? ' (our [roof replacement guide](/blog/roof-replacement-guide/) explains permits and paperwork)' : ''}, and the inspection is booked when the roof is done.`
     : ' We pull the permit with the local building department, and the inspection is booked when the roof is done.';
   const proof = replacements > 0 ? ` So far our roofers have replaced ${replacements === 1 ? 'one roof' : `${replacements} roofs`} in and around ${place}; ${replacements === 1 ? 'it is' : 'each is'} listed under [the projects below](#projects) with photos and how the work was done.` : '';
   return (

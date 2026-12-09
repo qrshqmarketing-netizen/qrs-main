@@ -13,21 +13,21 @@ const R = '/residential-roofing/';
 export const BLOG_REDIRECTS = {
   'flat-roof-repair-contractors': `${R}flat-roofing/repair/`,
   'commercial-roof-repair-services': '/commercial-roofing/repair/',
-  'signs-of-storm-damage': '/blog/roof-storm-damage-signs/', // rewritten as a new blog post
-  'signs-of-a-leaky-roof': '/blog/roof-leak-source/', // covered by the new roof leak post
+  'signs-of-storm-damage': '/roof-repair/emergency/',
+  'signs-of-a-leaky-roof': '/blog/how-to-find-a-roof-leak/', // covered by the roof leak guide
   'roof-coating-applications': `${R}flat-roofing/`,
-  'storm-damage-roof-repair-boost-home': '/blog/roof-storm-damage-signs/', // covered by the new storm damage post
+  'storm-damage-roof-repair-boost-home': '/roof-repair/emergency/',
   'guide-to-roof-repair-vs-replacement': '/blog/roof-restoration-vs-replacement/', // covered by the new restoration vs replacement post
   'how-to-repair-a-tiled-roof': `${R}tile-roofing/repair/`,
   '5-temporary-roof-repair-options': '/blog/temporary-roof-repair-options/', // rewritten as a new blog post
-  '5-winter-roof-repair-tips': '/blog/roof-maintenance-checklist/', // covered by the new maintenance checklist
+  '5-winter-roof-repair-tips': '/roof-maintenance-plans/',
   'asphalt-shingle-roof-repair': `${R}shingle-roofing/repair/`,
   '6-diy-roof-repair-tips': '/roof-repair/',
-  '5-tips-roof-maintenance': '/blog/roof-maintenance-checklist/', // covered by the new maintenance checklist
+  '5-tips-roof-maintenance': '/roof-maintenance-plans/',
   'how-to-keep-your-roof-cool': `${R}flat-roofing/replacement/`,
   '5-signs-damaged-asphalt-shingle-roof': `${R}shingle-roofing/repair/`,
   'tile-roofs-frequently-asked-questions': `${R}tile-roofing/`,
-  'how-to-prolong-the-life-of-your-roof': '/blog/roof-maintenance-checklist/', // covered by the new maintenance checklist
+  'how-to-prolong-the-life-of-your-roof': '/roof-maintenance-plans/',
   '5-musts-reliable-roofing-specialist': '/about-us/',
   'wooden-roofing-pros-cons': '/blog/wooden-roof-pros-and-cons/', // rewritten as a new blog post
   'how-to-remove-mold-from-roof': '/roof-maintenance-plans/',
@@ -37,8 +37,43 @@ export const BLOG_REDIRECTS = {
   'asphalt-shingles-faqs': `${R}shingle-roofing/`,
 };
 
+// Articles retired from the site (owner, December 9 2026: "I don't want articles that don't get traffic"). Search Console, November 9 to
+// December 8 2026: each had zero clicks after at least 30 days live, or competed with a stronger page for the same searches (cannibalization,
+// marked). Each goes for good (permanent redirect) to the most relevant page that gets clicks. The rows stay in the Supabase table and the
+// dashboard; HIDDEN_POSTS in lib/postsStore.js keeps them off the site. Remove a row to bring an article back.
+export const RETIRED_POSTS = {
+  'roof-repair-cost': '/roof-repair/',
+  'how-to-vet-commercial-roofing-near-me': '/commercial-roofing/',
+  'top-qualities-shingle-roofers-los-angeles-orange-county': '/blog/best-roofer-los-angeles/',
+  'prepare-a-commercial-roof-for-el-nino': '/blog/prepare-your-roof-for-el-nino/',
+  'commercial-roof-repair-company': '/commercial-roofing/',
+  'how-to-choose-a-shingle-roofer-los-angeles': '/blog/best-roofer-los-angeles/',
+  'roofing-permits-los-angeles': '/blog/roof-replacement-guide/',
+  'tile-roof-reset-vs-repair': '/blog/tile-lift-and-relay-vs-new-tile-roof/',
+  'how-to-choose-a-commercial-roofing-company-los-angeles': '/commercial-roofing/',
+  'how-to-choose-a-roofer-los-angeles-ca': '/blog/best-roofer-los-angeles/',
+  'roof-warranty-explained': '/blog/roof-replacement-guide/',
+  'stop-a-roof-leak': '/blog/how-to-stop-a-leaking-roof-now/', // also cannibalized: the stronger article holds "stop roof leak"
+  'tile-roof-guide-southern-california': '/blog/spanish-tile-roof-los-angeles/',
+  'most-in-demand-commercial-roofing': '/blog/tpo-vs-epdm-vs-modified-bitumen/',
+  'how-to-pay-for-a-new-roof': '/roof-financing/',
+  'cool-roof-southern-california': '/residential-roofing/shingle-roofing/',
+  'wildfire-resistant-roof-los-angeles': '/blog/wooden-roof-pros-and-cons/',
+  'how-to-choose-a-commercial-roofing-contractor': '/commercial-roofing/',
+  'commercial-roof-leak-repair': '/commercial-roofing/repair/', // cannibalization: outranked the Commercial Roof Repair page for "commercial roof leak repair"
+  'commercial-roof-replacement-planning': '/commercial-roofing/',
+  'tpo-roofing-pros-and-cons': '/blog/tpo-vs-epdm-vs-modified-bitumen/',
+  'commercial-roof-inspection-checklist': '/commercial-roofing/maintenance/',
+  'roof-maintenance-checklist': '/roof-maintenance-plans/',
+  'roof-storm-damage-signs': '/roof-repair/emergency/',
+  'tile-roof-underlayment': '/blog/tile-lift-and-relay-vs-new-tile-roof/',
+  'roof-leak-source': '/blog/how-to-find-a-roof-leak/', // cannibalization: split "how to find a roof leak" / "is my roof leaking" with the stronger guide
+  'shingle-granule-loss': '/blog/shingle-granules-in-gutter/', // cannibalization: competed with the granules article that gets the clicks
+};
+
 export const REDIRECTS = [
   ['/financing/', '/roof-financing/'],
+  ...Object.entries(RETIRED_POSTS).map(([slug, to]) => [`/blog/${slug}/`, to]),
   // Pages renamed, merged or moved on the new site (October 2026): one inspection page and one maintenance page
   // (with one-time tune-ups) for every roof type, singular /repair/ slugs, residential pages under
   // /residential-roofing/, and every project under /projects/. Specific addresses come before the catch-alls.

@@ -61,7 +61,7 @@ export const SHINGLE_CONTENT = {
         heading: 'Shingle Roof Replacement in Los Angeles',
         paragraphs: [
           'Shingle roof replacement in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties starts with a free roof evaluation: a roofer looks at the roof first, and you get a written scope and price before any work. Most home shingle replacements take 3 to 5 days. Want a ballpark first? Our [free online roof estimate](/free-roof-estimate/) measures your roof from satellite imagery.',
-          'Our guides walk you through the job: [what’s under your shingles](/blog/whats-under-your-shingles/) and the line items in a quote, [how to prepare your home](/blog/prepare-for-a-roof-replacement/), [what happens on replacement day](/blog/roof-replacement-day-hour-by-hour/), [how to pick a shingle color](/blog/how-to-pick-a-shingle-color/) and [roofing permits in Los Angeles](/blog/roofing-permits-los-angeles/).',
+          'Our guides walk you through the job: [what’s under your shingles](/blog/whats-under-your-shingles/) and the line items in a quote, [how to prepare your home](/blog/prepare-for-a-roof-replacement/), [what happens on replacement day](/blog/roof-replacement-day-hour-by-hour/), [how to pick a shingle color](/blog/how-to-pick-a-shingle-color/) and the full [roof replacement guide](/blog/roof-replacement-guide/).',
           'See our shingle replacements on real homes in [Los Angeles 90048](/projects/shingle-roof-replacement-los-angeles-90048/), [Burbank](/projects/shingle-roof-replacement-burbank-91501/) and [Ladera Heights](/projects/shingle-roof-replacement-ladera-heights-90056/), or find your city on our [service area map](/service-areas/).',
         ],
       },

@@ -433,7 +433,7 @@ export function HomeRepair({ lang = 'en' }) {
       <div className="container">
         <div className="hg-row-head">
           <h2 id="hg-repair">{T('Fix the leak where it starts.')}</h2>
-          <SiteLink className="hg-arrow" href="/blog/roof-leak-source/">{T('How we find a leak')} <span aria-hidden="true">→</span></SiteLink>
+          <SiteLink className="hg-arrow" href="/blog/how-to-find-a-roof-leak/">{T('How we find a leak')} <span aria-hidden="true">→</span></SiteLink>
         </div>
         <div className="hg-tiles">
           <div className="hg-tile">
@@ -740,7 +740,7 @@ export function HomeOffers({ lang = 'en' }) {
 const GUIDES = [
   { href: '/blog/roof-replacement-guide/', label: 'Roof replacement', title: 'The Roof Replacement Guide: From First Inspection to Final Walkthrough', text: 'Repair or replace, comparing bids line by line, permits, tear-off day, timelines and warranties.', image: '/images/blog/roof-replacement-guide.webp' },
   { href: '/blog/asphalt-shingle-roof-guide/', label: 'Shingle roofs', title: 'Asphalt Shingle Roofs: The Complete SoCal Guide', text: 'How sun and heat age shingles, why the attic matters and what a roof built from the deck up includes.', image: '/images/blog/asphalt-shingle-roof-guide.webp' },
-  { href: '/blog/tile-roof-guide-southern-california/', label: 'Tile roofs', title: 'Tile Roof Guide for Southern California Homeowners', text: 'Why the underlayment wears out before the tiles, and what to do about it.', image: '/images/blog/tile-roof-guide-southern-california.webp' },
+  { href: '/blog/flat-roofs-los-angeles-guide/', label: 'Flat roofs', title: 'Flat Roofs in Los Angeles: The Complete Guide', text: 'Torch-down, cap sheets, drainage and parapets: what keeps a flat roof dry.', image: '/images/blog/flat-roofs-los-angeles-guide.webp' },
 ];
 
 export function HomeGuides({ lang = 'en' }) {

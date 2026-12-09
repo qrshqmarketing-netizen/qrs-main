@@ -21,7 +21,7 @@ export const GLOSSARY_PAGE = {
       terms: [
         { term: 'Roof deck (sheathing)', def: 'The layer of plywood or boards fastened to the rafters that everything else is built on. A full tear-off exposes it, so damaged sections can be replaced before the new roof goes on.' },
         { term: 'Rafters and trusses', def: 'The wood framing that holds up the roof deck and sets the shape and slope of the roof.' },
-        { term: 'Underlayment', def: 'The water-resistant layer between the roof deck and the shingles or tile. It is the roof’s second line of defense, and on a tile roof it does most of the waterproofing.', href: '/blog/tile-roof-underlayment/' },
+        { term: 'Underlayment', def: 'The water-resistant layer between the roof deck and the shingles or tile. It is the roof’s second line of defense, and on a tile roof it does most of the waterproofing.', href: '/blog/tile-lift-and-relay-vs-new-tile-roof/' },
         { term: 'Ridge', def: 'The top edge where two roof slopes meet. It is covered with ridge caps.' },
         { term: 'Hip', def: 'The sloped edge where two roof planes meet on the outside of a corner, running from the ridge down to the eave.' },
         { term: 'Valley', def: 'The channel where two roof slopes meet on the inside of a corner. Valleys carry a lot of water, so they are a common place for leaks and debris.' },
@@ -40,7 +40,7 @@ export const GLOSSARY_PAGE = {
     {
       title: 'Flashing and details',
       terms: [
-        { term: 'Flashing', def: 'Metal or membrane pieces that seal the joints where the roof meets a wall, chimney, skylight, vent or another roof plane. Most leaks start at flashing, not in the middle of a roof.', href: '/blog/roof-leak-source/' },
+        { term: 'Flashing', def: 'Metal or membrane pieces that seal the joints where the roof meets a wall, chimney, skylight, vent or another roof plane. Most leaks start at flashing, not in the middle of a roof.', href: '/blog/how-to-find-a-roof-leak/' },
         { term: 'Step flashing', def: 'Small L-shaped pieces woven in with each course of shingles where a sloped roof meets a wall.' },
         { term: 'Counter flashing', def: 'Flashing set into the wall or chimney that laps over the step or base flashing below it, so water can’t get behind it.' },
         { term: 'Drip edge', def: 'A metal strip along the eaves and rakes that guides water off the roof edge and protects the deck’s edge.' },
@@ -71,10 +71,10 @@ export const GLOSSARY_PAGE = {
         { term: 'Modified bitumen', def: 'An asphalt roofing membrane strengthened with polymers, laid in rolls on flat roofs. APP and SBS are the two main types.', href: '/blog/torch-down-roofing-app-vs-sbs/' },
         { term: 'Torch-down roofing', def: 'Modified bitumen sheets bonded to the roof by heating them with a torch, so the layers fuse into one waterproof surface.', href: '/blog/torch-down-roofing-app-vs-sbs/' },
         { term: 'Base sheet and cap sheet', def: 'The two layers of a modified bitumen roof: the base sheet goes down first, the cap sheet is the finished, often granulated, top layer.' },
-        { term: 'TPO', def: 'Thermoplastic polyolefin: a single-ply membrane, usually white, whose seams are welded with hot air. Common on commercial flat roofs.', href: '/blog/tpo-roofing-pros-and-cons/' },
+        { term: 'TPO', def: 'Thermoplastic polyolefin: a single-ply membrane, usually white, whose seams are welded with hot air. Common on commercial flat roofs.', href: '/blog/tpo-vs-epdm-vs-modified-bitumen/' },
         { term: 'Built-up roof (BUR)', def: 'An older flat roof made of alternating layers of asphalt and felt, often finished with gravel.' },
-        { term: 'Cool roof', def: 'A roof surface that reflects more sunlight and gives off heat more easily than a standard roof, which keeps the roof and the rooms below cooler.', href: '/blog/cool-roof-southern-california/' },
-        { term: 'Class A fire rating', def: 'The highest fire rating a roof covering can get in standard fire tests. Clay and concrete tile and most asphalt shingles can reach it.', href: '/blog/wildfire-resistant-roof-los-angeles/' },
+        { term: 'Cool roof', def: 'A roof surface that reflects more sunlight and gives off heat more easily than a standard roof, which keeps the roof and the rooms below cooler.', href: '/residential-roofing/shingle-roofing/' },
+        { term: 'Class A fire rating', def: 'The highest fire rating a roof covering can get in standard fire tests. Clay and concrete tile and most asphalt shingles can reach it.', href: '/blog/wooden-roof-pros-and-cons/' },
       ],
     },
     {
@@ -85,7 +85,7 @@ export const GLOSSARY_PAGE = {
         { term: 'Granule loss', def: 'Asphalt shingles shedding their mineral surface, which leaves the shingle exposed to the sun. Granules washing off the roof and bare, dark patches are signs of an aging roof.' },
         { term: 'Nail pop', def: 'A roofing nail that has backed out and lifted the shingle above it, leaving a path for water.' },
         { term: 'Slipped tile', def: 'A roof tile that has moved out of place, often because its fastener or the batten under it has failed.' },
-        { term: 'Wind-lifted shingle', def: 'A shingle whose seal has broken in the wind, so its edge can flap, crease or tear off.', href: '/blog/roof-storm-damage-signs/' },
+        { term: 'Wind-lifted shingle', def: 'A shingle whose seal has broken in the wind, so its edge can flap, crease or tear off.', href: '/roof-repair/emergency/' },
       ],
     },
     {

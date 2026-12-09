@@ -34,7 +34,7 @@ export default function ReplacementNearYou() {
           </h2>
           <p>
             <Rich
-              text={`Looking for roof replacement near you? These are ${total} roofs our roofers have replaced, grouped by county, each with its photos and how the work was done. We work from offices in ${list(officeLinks())}, and we pull the permit with your city’s building department, or the county’s in unincorporated areas. Our [guide to roofing permits](/blog/roofing-permits-los-angeles/) explains how that works.`}
+              text={`Looking for roof replacement near you? These are ${total} roofs our roofers have replaced, grouped by county, each with its photos and how the work was done. We work from offices in ${list(officeLinks())}, and we pull the permit with your city’s building department, or the county’s in unincorporated areas. Our [roof replacement guide](/blog/roof-replacement-guide/) explains permits and paperwork.`}
             />
           </p>
         </div>
