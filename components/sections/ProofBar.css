@@ -28,15 +28,6 @@
 /* Strip variant: the navy band right under every hero (owner, October 28 2026: moved from above the header, with larger type): a horizontal marquee of the points (ProofMarquee.jsx), with each heading (an h4)
    and its line side by side, and a gold diamond between points. Phones first. */
 .proofbar.proofbar-strip{background:var(--surface-navy);border-top:1px solid rgba(212,181,114,.45);border-bottom:1px solid rgba(212,181,114,.2)}
-.proofbar-holiday-trim{height:25px;overflow:hidden;position:relative;margin-top:-2px;opacity:.9;pointer-events:none}
-.proofbar-holiday-trim:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.025))}
-.proofbar-holiday-trim svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
-.pht-wire{fill:none;stroke:#87682d;stroke-width:1;opacity:.8}
-.pht-tinsel{fill:none;stroke:#c2a567;stroke-width:2;stroke-dasharray:1 3;stroke-linecap:round;opacity:.9}
-.pht-ornaments{fill:#962b39;stroke:#e0c989;stroke-width:.8}
-.pht-ornaments circle{fill:#dfbd71;stroke:#fff0ca;stroke-width:.65}
-.pht-holly{fill:#1a503c;stroke:#cfb16c;stroke-width:.55}
-.pht-holly circle{fill:#a32a38;stroke:#f2dfa9;stroke-width:.55}
 .pm{
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
@@ -54,5 +45,4 @@
   .pm h4{font-size:21px}
   .pm span{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){.proofbar-holiday-trim svg{filter:none}}
 .pm-track{will-change:transform}
