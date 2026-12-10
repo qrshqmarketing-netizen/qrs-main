@@ -82,7 +82,7 @@ export default function HolidayEffects() {
           onBuild: (amount) => {
             snowDepth = amount * 44;
             document.documentElement.style.setProperty('--hero-snow-height', `${snowDepth.toFixed(2)}px`);
-            document.documentElement.style.setProperty('--footer-snow-height', `${(amount * 19).toFixed(2)}px`);
+            document.documentElement.style.setProperty('--footer-snow-height', `${(amount * 24).toFixed(2)}px`);
             snowbankItems.forEach((item) => { item.style.height = `${snowDepth.toFixed(2)}px`; });
           },
         });

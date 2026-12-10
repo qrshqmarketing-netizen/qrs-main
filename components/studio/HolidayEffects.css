@@ -17,9 +17,9 @@ body.studio-site main :is(.hero .hero-inner,.qh-hero-in,.st-hero-inner,.hg-hero,
   padding-bottom:max(72px,calc(var(--hero-snow-height,4px) + 28px))!important
 }
 footer:before{
-  content:"";position:absolute;z-index:2;top:0;left:0;width:100%;height:min(var(--footer-snow-height,0px),19px);pointer-events:none;
+  content:"";position:absolute;z-index:2;top:-1px;left:0;width:100%;height:calc(min(var(--footer-snow-height,0px),24px) + 1px);pointer-events:none;
   background:linear-gradient(180deg,#fff 0%,#f4f8fb 76%,rgba(244,248,251,.6) 100%);
-  clip-path:polygon(0 54%,4% 35%,9% 58%,14% 25%,21% 56%,27% 37%,34% 62%,40% 24%,47% 54%,54% 32%,61% 62%,68% 26%,75% 57%,82% 34%,89% 62%,95% 28%,100% 52%,100% 100%,0 100%);
+  clip-path:polygon(0 12%,4% 2%,8% 9%,13% 0%,18% 12%,24% 3%,30% 13%,36% 1%,42% 10%,48% 0%,54% 12%,60% 3%,66% 14%,72% 1%,78% 11%,84% 2%,90% 14%,96% 0%,100% 10%,100% 100%,0 100%);
   filter:drop-shadow(0 3px 4px rgba(0,0,0,.28));
 }
 @media (prefers-reduced-motion:reduce){.holiday-snow{opacity:.48}.holiday-garland{will-change:auto}}
