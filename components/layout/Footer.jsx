@@ -21,6 +21,10 @@ const links = (list) =>
     </SiteLink>
   ));
 
+const ABOUT_QRS_PROMPT = 'Tell me about Quality Roofing Specialists based on https://qualityroofingspecialists.com';
+const CHATGPT_ABOUT_QRS = `https://chatgpt.com/?q=${encodeURIComponent(ABOUT_QRS_PROMPT)}`;
+const CLAUDE_ABOUT_QRS = `https://claude.ai/new?q=${encodeURIComponent(ABOUT_QRS_PROMPT)}`;
+
 // The studio-style footer with the large QUALITY word (restored November 10 2026, owner; the email, BBB seal and preferred source button kept from the later card footer).
 // The studio-style footer: solid primary navy (owner, October 28 2026: the neighborhood photo is gone), the phone number large with the three offices beside it, the logo and link
 // columns under a hairline, and the small print last. The request page (/start/) keeps only the small print (HideOnStart).
@@ -87,6 +91,12 @@ export default function Footer() {
               </nav>
             ))}
           </div>
+
+          <nav className="ft-ai" aria-label="Ask an AI about QRS">
+            <span>Ask your AI about QRS</span>
+            <a href={CHATGPT_ABOUT_QRS} target="_blank" rel="noopener noreferrer">ChatGPT <span aria-hidden="true">↗</span></a>
+            <a href={CLAUDE_ABOUT_QRS} target="_blank" rel="noopener noreferrer">Claude <span aria-hidden="true">↗</span></a>
+          </nav>
         </HideOnStart>
         <div className="ft-copy">
           <span>
