@@ -1,0 +1,156 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import './HolidayEffects.css';
+
+// Seasonal WebGL snow plus small garland dividers at a few section breaks.
+export default function HolidayEffects() {
+  const canvasRef = useRef(null);
+  const trimRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const trimLayer = trimRef.current;
+    if (!canvas || !trimLayer) return undefined;
+
+    let cancelled = false;
+    let stage = null;
+    let resizeObserver;
+    let loadHandler;
+    let idleId;
+    let timeoutId;
+    let scrollFrame = 0;
+    let sectionTargets = [];
+    let heroTargets = [];
+    let garlandItems = [];
+    let snowbankItems = [];
+    let snowDepth = 4;
+    let mutationObserver;
+
+    const placeGarlands = () => {
+      const heroSelector = '.hero,.qh-hero,.st-hero,.hg-hero,.pd-hero,.promo-home,.sv-hero,.lp-hero,.ty-hero';
+      heroTargets = [...document.querySelectorAll(`main :is(${heroSelector})`)];
+      const sections = [...document.querySelectorAll('main section')].filter((section) => !section.parentElement.closest('section') && !section.matches(heroSelector));
+      const stride = Math.max(2, Math.ceil(sections.length / 5));
+      sectionTargets = sections.filter((_, index) => index > 0 && index % stride === 0);
+      const footer = document.querySelector('footer');
+      const targets = [...sectionTargets, ...(footer ? [footer] : [])];
+      garlandItems = targets.map(() => {
+        const item = document.createElement('div');
+        item.className = 'holiday-garland';
+        item.setAttribute('aria-hidden', 'true');
+        item.innerHTML = GARLAND_SVG;
+        return item;
+      });
+      snowbankItems = heroTargets.map(() => {
+        const item = document.createElement('div');
+        item.className = 'holiday-snowbank';
+        item.setAttribute('aria-hidden', 'true');
+        item.style.height = `${snowDepth}px`;
+        return item;
+      });
+      trimLayer.replaceChildren(...garlandItems, ...snowbankItems);
+      updateGarlandPositions();
+    };
+
+    const updateGarlandPositions = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const footer = document.querySelector('footer');
+        const targets = [...sectionTargets, ...(footer ? [footer] : [])];
+        garlandItems.forEach((item, index) => {
+          const target = targets[index];
+          if (!target) return;
+          const top = target.tagName === 'FOOTER' ? target.getBoundingClientRect().top - 10 : target.getBoundingClientRect().bottom - 13;
+          item.style.transform = `translate3d(0,${Math.round(top)}px,0)`;
+        });
+        snowbankItems.forEach((item, index) => {
+          const target = heroTargets[index];
+          if (!target) return;
+          item.style.transform = `translate3d(0,${Math.round(target.getBoundingClientRect().bottom - snowDepth)}px,0)`;
+        });
+      });
+    };
+
+    const start = async () => {
+      try {
+        const { createHolidaySnow } = await import('./holidayEffectsEngine');
+        if (cancelled) return;
+        stage = createHolidaySnow(canvas, {
+          reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          onBuild: (amount) => {
+            snowDepth = amount * 44;
+            document.documentElement.style.setProperty('--hero-snow-height', `${snowDepth.toFixed(2)}px`);
+            document.documentElement.style.setProperty('--footer-snow-height', `${(amount * 24).toFixed(2)}px`);
+            snowbankItems.forEach((item) => { item.style.height = `${snowDepth.toFixed(2)}px`; });
+          },
+        });
+        if (!stage || cancelled) {
+          stage?.destroy();
+          return;
+        }
+      } catch {
+        // The static garlands and light frost on headings remain if WebGL is unavailable.
+      }
+    };
+
+    const later = () => {
+      if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(start, { timeout: 1800 });
+      else timeoutId = window.setTimeout(start, 400);
+    };
+    placeGarlands();
+    window.addEventListener('scroll', updateGarlandPositions, { passive: true });
+    window.addEventListener('resize', placeGarlands, { passive: true });
+    resizeObserver = new ResizeObserver(placeGarlands);
+    const main = document.querySelector('main');
+    if (main) resizeObserver.observe(main);
+    const footer = document.querySelector('footer');
+    if (footer) resizeObserver.observe(footer);
+    mutationObserver = new MutationObserver((mutations) => {
+      // The garland layer is our own fixed overlay. Ignore its DOM updates so
+      // rebuilding the dividers cannot trigger another rebuild indefinitely.
+      if (mutations.some(({ target }) => target !== trimLayer && !trimLayer.contains(target))) placeGarlands();
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+    if (document.readyState === 'complete') later();
+    else {
+      loadHandler = later;
+      window.addEventListener('load', loadHandler, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      if (loadHandler) window.removeEventListener('load', loadHandler);
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timeoutId) window.clearTimeout(timeoutId);
+      if (scrollFrame) cancelAnimationFrame(scrollFrame);
+      window.removeEventListener('scroll', updateGarlandPositions);
+      window.removeEventListener('resize', placeGarlands);
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
+      stage?.destroy();
+      document.documentElement.style.removeProperty('--hero-snow-height');
+      document.documentElement.style.removeProperty('--footer-snow-height');
+      trimLayer.replaceChildren();
+    };
+  }, []);
+
+  return (
+    <>
+      <div className="holiday-garland-layer" ref={trimRef} aria-hidden="true" />
+      <canvas className="holiday-snow" ref={canvasRef} aria-hidden="true" />
+    </>
+  );
+}
+
+const GARLAND_SVG = `<svg viewBox="0 0 1200 54" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+  <path class="garland-wire" d="M0 5 C170 45 250 48 400 16 S650 -1 800 25 1030 48 1200 7"/>
+  <path class="garland-tinsel" d="M0 7 C170 47 250 50 400 18 S650 1 800 27 1030 50 1200 9"/>
+  <g class="garland-ornaments">
+    <path d="M230 35v7m0 0c-8 0-11 5-11 10a11 8 0 0 0 22 0c0-5-3-10-11-10z"/><path d="M600 14v9m0 0c-9 0-12 6-12 12a12 9 0 0 0 24 0c0-6-3-12-12-12z"/><path d="M960 35v7m0 0c-8 0-11 5-11 10a11 8 0 0 0 22 0c0-5-3-10-11-10z"/>
+    <circle cx="230" cy="52" r="3"/><circle cx="600" cy="35" r="3.4"/><circle cx="960" cy="52" r="3"/>
+  </g>
+  <g class="garland-holly" transform="translate(42 11)"><path d="M0 18c8-14 17-16 24-14-1 8-6 14-16 17 12-2 18 1 21 8-9 3-17 0-23-7-2 11-8 16-17 15 1-9 5-15 13-19-9 3-16 0-21-7 7-6 15-6 25-2z"/><circle cx="1" cy="18" r="3"/><circle cx="7" cy="13" r="3"/><circle cx="8" cy="21" r="3"/></g>
+  <g class="garland-holly" transform="translate(1158 11) scale(-1 1)"><path d="M0 18c8-14 17-16 24-14-1 8-6 14-16 17 12-2 18 1 21 8-9 3-17 0-23-7-2 11-8 16-17 15 1-9 5-15 13-19-9 3-16 0-21-7 7-6 15-6 25-2z"/><circle cx="1" cy="18" r="3"/><circle cx="7" cy="13" r="3"/><circle cx="8" cy="21" r="3"/></g>
+</svg>`;
