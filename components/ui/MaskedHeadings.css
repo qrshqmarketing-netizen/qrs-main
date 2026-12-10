@@ -1,0 +1,5 @@
+.masked-heading-word{position:relative;display:inline-block;color:inherit}
+.masked-heading-word:after{content:attr(data-word);position:absolute;inset:0;color:transparent;background:linear-gradient(112deg,var(--masked-ink) 0%,color-mix(in srgb,var(--gold) 62%,var(--masked-ink)) 46%,var(--masked-ink) 100%);background-clip:text;-webkit-background-clip:text;clip-path:inset(0 100% 0 0);transition:clip-path .72s cubic-bezier(.18,.78,.25,1);transition-delay:var(--masked-delay,0ms);pointer-events:none}
+main [data-masked-heading="in"] .masked-heading-word:after{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.masked-heading-word:after{display:none}}
+@media print{.masked-heading-word:after{display:none}}

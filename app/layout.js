@@ -31,6 +31,7 @@ import StudioMotion from '@/components/studio/StudioMotion';
 import LogoParallax from '@/components/studio/LogoParallax';
 import HolidayEffects from '@/components/studio/HolidayEffects';
 import HelpfulTitles from '@/components/ui/HelpfulTitles';
+import MaskedHeadings from '@/components/ui/MaskedHeadings';
 import { INSTANT_QUOTE_ENABLED } from '@/data/instantQuote';
 import { PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
 import { BUSINESS, CLARITY_ID, GA_ID, GOOGLE_ADS_ACCOUNT_ID, GOOGLE_ADS_ID, HOME_DESCRIPTION, OPENAI_PIXEL_ID, SITE_URL, SITE_VERIFICATION } from '@/data/site';
@@ -159,6 +160,7 @@ export default async function RootLayout({ children }) {
           <SiteEffects />
           <StudioMotion />
           <HelpfulTitles />
+          <MaskedHeadings />
         </SiteChrome>
         {children}
         <SiteChrome>
