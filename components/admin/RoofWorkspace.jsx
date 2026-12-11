@@ -14,7 +14,7 @@ import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
 import { fetchRoofImagery } from '@/lib/roofImagery';
 import { EDGE_TYPES, ftIn } from '@/lib/roofEdges';
 import { buildingInsights, DEMO, fmt, geocode, summarize } from '@/lib/roofQuote';
-import { editFromMap, editToMap, likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
+import { autoMaterials, editFromMap, editToMap, likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
 import { useExtraSizes } from '@/lib/useExtraSizes';
 import { printRoofReport } from '@/lib/printRoofReport';
 import OutlineEditor from '@/components/widgets/OutlineEditor';
@@ -102,7 +102,13 @@ export default function RoofWorkspace({ saved = null, lead = null, startAddress 
   const pic = base?.picture || null;
   const extraSizes = useExtraSizes(roof, pic, edit?.extras);
   const sqft = roof ? sizeFor(roof, pic, edit, extraSizes) : 0;
-  const mix = useMemo(() => mixFor(edit, roof, pic, extraSizes), [edit, roof, pic, extraSizes]);
+  // As marked by hand, else the materials found on their own (autoMaterials: Google's sections and the picture's colors)
+  const mix = useMemo(() => {
+    const m = mixFor(edit, roof, pic, extraSizes);
+    if (m) return m;
+    const found = autoMaterials(roof, pic);
+    return found ? found.map((x) => ({ material: x.material, sqft: Math.round(x.share * sqft), auto: true })) : null;
+  }, [edit, roof, pic, extraSizes, sqft]);
   const withExtras = Boolean(roof && sqft > roof.sqft);
   const rep = shaped?.report || null;
   const wallSqft = Math.round(rep?.parapet?.wallSqft || 0);

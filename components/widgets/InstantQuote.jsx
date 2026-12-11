@@ -18,7 +18,7 @@ import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
 import { fetchRoofImagery, latLngToPixel, simplify, traceRing } from '@/lib/roofImagery';
 import { fetchParcel, splitByLot } from '@/lib/parcel';
 import { EDGE_TYPES } from '@/lib/roofEdges';
-import { likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
+import { autoMaterials, likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
 import { useExtraSizes } from '@/lib/useExtraSizes';
 import OutlineEditor from './OutlineEditor';
 import MapControls from './MapControls';
@@ -355,12 +355,27 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     setSqft((s) => (s.value === value ? s : { value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
   }, [extraSizes, roof, baseImagery, fixedExtras]);
   // The materials as marked, on Google's size; scaled to the slider when the visitor moved it
+  // Found on their own from Google's roof sections and the picture's colors (lib/roofShape.js autoMaterials: a flat roof with tile slopes is
+  // Flat + Tile), used while the visitor's "What's on the roof now" still has all of them (or "Not sure") and nothing was marked by hand
+  const found = useMemo(() => autoMaterials(roof, baseImagery?.picture), [roof, baseImagery]);
   const mix = useMemo(() => {
     const m = mixFor(edit?.roof === roof ? edit : null, roof, baseImagery?.picture, extraSizes);
-    if (!m) return null;
+    if (!m) {
+      if (!found || !(roofTypes.includes('Not sure') || found.every((x) => roofTypes.includes(x.material)))) return null;
+      return found.map((x) => ({ material: x.material, sqft: Math.round(x.share * sqft.value), auto: true }));
+    }
     const total = m.reduce((t, x) => t + x.sqft, 0) || 1;
     return m.map((x) => ({ ...x, sqft: Math.round((x.sqft * sqft.value) / total) }));
-  }, [edit, roof, baseImagery, extraSizes, sqft.value]);
+  }, [edit, roof, baseImagery, extraSizes, sqft.value, found, roofTypes]);
+  // Once per roof: "What's on the roof now" and the pitch follow the materials found (a tile slope adds its own pitch)
+  const foundDone = useRef(null);
+  useEffect(() => {
+    if (!found || foundDone.current === roof) return;
+    foundDone.current = roof;
+    setRoofTypes(['Tile', 'Shingle', 'Flat'].filter((m) => found.some((x) => x.material === m)));
+    const styles = found.map((x) => (x.material === 'Flat' ? 'Flat' : styleOf(Math.round(x.rise))));
+    setPitches((list) => PITCH_VALUES.filter((v) => list.includes(v) || styles.includes(v)));
+  }, [found, roof]);
   useEffect(() => setEditing(false), [roof]);
   // Roofs right next to the house that Google found (lib/roofImagery.js picture.nearby: a detached garage, an ADU, a shed, or a neighbor's
   // roof): listed in step 2 for the visitor to add, as roof added by hand (edit.extras), so they show on the maps and in the outline editor
@@ -404,7 +419,8 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   }, [baseImagery, parcel, roof]);
   // The detected roofs cut along the lot line (a garage built against the neighbor's, as at 1930 S Longwood Ave, is two pieces)
   const pieces = useMemo(
-    () => (lotPx && nearby.length ? splitByLot(baseImagery.picture, nearby, lotPx, traceRing, simplify) : nearby),
+    // big: bigger than 80% of the house or cut off at the picture's edge, offered only for its part inside the lot lines
+    () => (lotPx && nearby.length ? splitByLot(baseImagery.picture, nearby, lotPx, traceRing, simplify) : nearby.filter((n) => !n.big)),
     [lotPx, nearby, baseImagery]
   );
   const onLot = (n) => Boolean(lotPx && n.lot);
@@ -503,7 +519,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const showLayers = roofTypes.includes('Shingle') || roofTypes.includes('Not sure') || Boolean(mix?.some((x) => x.material === 'Shingle'));
   // Every price shown: the roof as marked (when it was marked in sections), then each whole-roof material being compared
   const estimatesFor = (q) => [
-    ...(q.mix ? [{ material: 'As marked', ...priceMix(q, q.mix) }] : []),
+    ...(q.mix ? [{ material: q.mix[0]?.auto ? 'As found' : 'As marked', ...priceMix(q, q.mix) }] : []),
     ...q.materials.map((material) => ({ material, ...priceFor(q, material) })),
     ...(q.coating && q.flatSqft > 0 ? [{ material: 'Coating', ...priceCoating(q, q.flatSqft, q.coatRate || COATING.rate) }] : []),
   ];
@@ -787,9 +803,12 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                           {lotPx ? (onLot(n) ? 'On your lot' : 'Next door (outside your lot)') : 'Detached roof ' + (i + 1)}
                           <small>about {fmt(Math.round((n.sqft * (roof?.factor || 1)) / 10) * 10)} sq ft · {Math.max(1, Math.round(n.gapM * 3.28084))} ft from the house</small>
                         </span>
-                        <button type="button" className={added ? 'on' : ''} aria-pressed={added} onClick={() => toggleNearby(n)}>
-                          {added ? <><i className="rm-check" aria-hidden="true">✓</i> Added</> : 'Add'}
-                        </button>
+                        {/* no Add button on a roof outside the county's lot lines (owner, December 11 2026) */}
+                        {!(lotPx && !onLot(n)) && (
+                          <button type="button" className={added ? 'on' : ''} aria-pressed={added} onClick={() => toggleNearby(n)}>
+                            {added ? <><i className="rm-check" aria-hidden="true">✓</i> Added</> : 'Add'}
+                          </button>
+                        )}
                       </li>
                     );
                   })}
@@ -806,7 +825,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             )}
             {mix && (
               <p className="rm-mix rm-measured">
-                Marked: {mix.map((x, i) => <Fragment key={x.material}>{i ? ' + ' : ''}<b>{x.material}</b> {fmt(x.sqft)} sq ft</Fragment>)}
+                {mix[0]?.auto ? 'Found on the roof: ' : 'Marked: '}{mix.map((x, i) => <Fragment key={x.material}>{i ? ' + ' : ''}<b>{x.material}</b> {fmt(x.sqft)} sq ft</Fragment>)}
               </p>
             )}
             <div className="field rm-range">
