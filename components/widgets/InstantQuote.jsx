@@ -18,6 +18,7 @@ import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
 import { fetchRoofImagery } from '@/lib/roofImagery';
 import { EDGE_TYPES } from '@/lib/roofEdges';
 import { likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
+import { useExtraSizes } from '@/lib/useExtraSizes';
 import OutlineEditor from './OutlineEditor';
 import MapControls from './MapControls';
 import RoofReport from './RoofReport';
@@ -127,6 +128,8 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const busyRef = useRef(false);
   const pickRef = useRef(null); // the latest pickBuilding, for the map's click handler
   const fixes = useRef(0); // map taps used for this address
+  // Google could only estimate where this address sits on the street, so the building we measured may be a neighbor's (see geocode)
+  const [unsure, setUnsure] = useState(false);
   const openerRef = useRef(null);
   const stepRef = useRef(step); // latest values for timers
   const openRef = useRef(open);
@@ -221,6 +224,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     try {
       const pt = await getPoint();
       applyRoof(summarize(await buildingInsights(pt.lat, pt.lng), pt.label, pt));
+      setUnsure(pt.precise === false);
     } catch (e) {
       setError(ERRORS[e] || ERRORS.api);
     } finally {
@@ -239,6 +243,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     try {
       const pt = { lat: latlng.lat, lng: latlng.lng };
       applyRoof(summarize(await buildingInsights(pt.lat, pt.lng), roof.label, pt));
+      setUnsure(false);
     } catch {
       // no roof data at that spot: keep what's shown
     } finally {
@@ -337,11 +342,25 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const tracedHoles = roofImagery?.holes || null;
   const tracedSections = roofImagery?.sections || null;
   // A roof marked in sections of different materials: each material's share of the roof (from above), applied to the roof size
-  const mix = useMemo(() => mixFor(edit?.roof === roof ? edit : null, sqft.value), [edit, roof, sqft.value]);
+  // Other buildings drawn by hand, measured in Google's data (lib/useExtraSizes.js); the size follows when a lookup comes back
+  const extraSizes = useExtraSizes(roof, baseImagery?.picture, fixedExtras);
+  const extrasSqft = roof && baseImagery?.picture && fixedExtras.length ? sizeFor(roof, baseImagery.picture, { extras: fixedExtras }, extraSizes) - roof.sqft : 0;
+  useEffect(() => {
+    if (!roof || !baseImagery?.picture || !fixedExtras.length) return;
+    const value = sizeFor(roof, baseImagery.picture, { extras: fixedExtras }, extraSizes);
+    setSqft((s) => (s.value === value ? s : { value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
+  }, [extraSizes, roof, baseImagery, fixedExtras]);
+  // The materials as marked, on Google's size; scaled to the slider when the visitor moved it
+  const mix = useMemo(() => {
+    const m = mixFor(edit?.roof === roof ? edit : null, roof, baseImagery?.picture, extraSizes);
+    if (!m) return null;
+    const total = m.reduce((t, x) => t + x.sqft, 0) || 1;
+    return m.map((x) => ({ ...x, sqft: Math.round((x.sqft * sqft.value) / total) }));
+  }, [edit, roof, baseImagery, extraSizes, sqft.value]);
   useEffect(() => setEditing(false), [roof]);
   const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = [], more = {}) => {
     const next = { roof, pts, holes, sections, main, extras, solar: more.solar || [], edges: more.edges || [], measures: more.measures || [] };
-    const value = sizeFor(roof, baseImagery.picture, next);
+    const value = sizeFor(roof, baseImagery.picture, next, extraSizes);
     setEdit(next);
     if (sections.length || extras.length) {
       // What's on the roof now follows the marked materials, and a flat section adds the flat pitch
@@ -633,7 +652,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                   </summary>
                   <dl>
-                    <div className="rm-data-big"><dt>{fixed ? 'Roof area · adjusted' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
+                    <div className="rm-data-big"><dt>{extrasSqft > 0 ? 'Roof area · with other buildings' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
                     <div><dt>Measured pitch</dt><dd>{roof.rise}/12</dd></div>
                     {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.count > 0 && g.label !== 'Small pieces').length}</dd></div>}
                     {mix && mix.map((x) => <div key={x.material}><dt>{x.material}</dt><dd>{fmt(x.sqft)} sq ft</dd></div>)}
@@ -655,7 +674,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     </>}
                   </dl>
                   <p>{roof.date ? `Google imagery, ${roof.date}. ` : ''}Approximate. We confirm every measurement on site.</p>
-                  {teamUser && <button type="button" className="rm-data-save" onClick={() => printRoofReport({ roof, imagery: roofImagery, areaSqft: sqft.value, adjusted: Boolean(fixed), mix, sides: sideGroups })}>
+                  {teamUser && <button type="button" className="rm-data-save" onClick={() => printRoofReport({ roof, imagery: roofImagery, areaSqft: sqft.value, adjusted: extrasSqft > 0, mix, sides: sideGroups })}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
                     Save or print the roof map
                   </button>}
@@ -672,14 +691,20 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </button>
             )}
             <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
+            {unsure && (
+              <p className="rm-unsure rm-measured" role="status">
+                <b>Is the gold outline on your roof?</b> We couldn&rsquo;t pin this exact address, so we measured the building nearest to it. If it&rsquo;s a neighbor&rsquo;s, tap your roof on the map.
+              </p>
+            )}
             <p className="rm-maphint rm-measured">{flat ? 'Gold line: the roof we measured. Wrong building? Tap your roof on the map.' : 'Gold line: the roof we measured. Drag to look around. Wrong building? Tap your roof.'}</p>
             <h3 className="rm-manual-only" id="rmManualTitle" hidden={!manual}>Tell us about your roof</h3>
             <p className="rm-manual-only" hidden={!manual}>An approximation is fine. We confirm every detail on site.</p>
             <div className="rm-stats">
               <div className="rm-stat big">
-                <span id="rmAreaLabel">{manual ? 'Your estimate' : fixed ? 'Total roof area · outline adjusted' : 'Total roof area · measured'}</span>
+                <span id="rmAreaLabel">{manual ? 'Your estimate' : extrasSqft > 0 ? 'Total roof area · measured + other buildings' : 'Total roof area · measured'}</span>
                 <b id="rmArea">{fmt(sqft.value)} sq ft</b>
                 <small id="rmSquares">{squaresLine(sqft.value)}</small>
+                {!manual && extrasSqft > 0 && <small className="rm-extras-note">Includes {fmt(extrasSqft)} sq ft for the other buildings you added</small>}
               </div>
             </div>
             {mix && (
@@ -949,7 +974,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     roof,
                     imagery: roofImagery,
                     areaSqft: sqft.value,
-                    adjusted: Boolean(fixed),
+                    adjusted: extrasSqft > 0,
                     mix: quote?.mix,
                     sides: sideGroups,
                     estimates: ests.map((e) => ({ label: e.label, range: money(e.low) + ' – ' + money(e.high) })),
@@ -961,7 +986,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 Print or save the roof map and report
               </button>
             )}
-            <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={Boolean(fixed)} mix={quote?.mix} showColors={Boolean(quote?.materials.includes('Shingle') || quote?.mix?.some((x) => x.material === 'Shingle'))} />
+            <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={extrasSqft > 0} mix={quote?.mix} showColors={Boolean(quote?.materials.includes('Shingle') || quote?.mix?.some((x) => x.material === 'Shingle'))} />
 
             <div className="rm-fin">
               <div className="rm-fin-head">

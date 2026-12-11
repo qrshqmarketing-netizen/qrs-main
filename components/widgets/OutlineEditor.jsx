@@ -2,7 +2,8 @@
 
 // Instant Quote, step 2: fix the traced roof outline by hand on Google's top-down picture of the roof. Drag a corner to move it,
 // drag a small gold "+" between two corners to add one, select a corner and press Remove (or Delete) to take it away. Save sends the
-// points back in picture pixels; InstantQuote.jsx turns them into map points and scales the roof size by the change in area.
+// points back in picture pixels; InstantQuote.jsx turns them into map points. The roof size stays Google's measurement (lib/roofShape.js sizeFor): the outline places
+// the edges, materials and solar areas, and only other buildings add to the size.
 // "Add a cut-out" then a tap inside the outline drops a square hole (a courtyard, a light well, an open patio) that is taken off the
 // area; its corners move, add and go like the outline's, and "Remove cut-out" deletes the selected one.
 // Material sections (owner, December 8 2026): "Main roof" sets what most of the roof is (Shingle, Tile or Flat); "Add a section" then a
@@ -264,10 +265,8 @@ export default function OutlineEditor({ picture, start, startHoles = [], startSe
     return MATS.filter((k) => m[k] > 0).map((k) => [k, m[k]]);
   }, [rings, tags, main, area]); // eslint-disable-line react-hooks/exhaustive-deps
   const selTag = sel ? tags[sel.r] : null;
-  const before = useMemo(() => ringArea(original), [original]);
   const sq = picture.pixelM * picture.pixelM * FT2;
   const total = area + extraArea;
-  const change = before ? Math.round((total / before - 1) * 100) : 0;
   const path = (pts) => 'M' + pts.map((p) => p.join(' ')).join('L') + 'Z';
   // The measurements' results (and the one being drawn), recomputed as points move
   const results = useMemo(() => (edgeCtx ? measures.map((m) => ({ ...m, result: measure(edgeCtx, picture, m) })) : []), [measures, edgeCtx, picture]);
@@ -495,10 +494,10 @@ export default function OutlineEditor({ picture, start, startHoles = [], startSe
                   ? 'Tap where a solar array is, then drag its corners to fit around the panels. Esc cancels.'
               : <>Drag a corner to move it. Drag a <b>+</b> to add a corner. Tap a corner, then its <b>−</b> (or double-click it) to remove it.{edgeLines ? <> Tap an edge to set its type (and a parapet&rsquo;s height).</> : null}</>}
           <span className="oe-num">
-            Roof {Math.round(total * sq).toLocaleString('en-US')} sq ft from above
-            {cut ? ` (outline ${Math.round(ringArea(outer) * sq).toLocaleString('en-US')} minus ${Math.round(cut * sq).toLocaleString('en-US')} cut out)` : ''}
-            {extraArea ? ` (${extras.length === 1 ? 'other building' : extras.length + ' other buildings'} ${Math.round(extraArea * sq).toLocaleString('en-US')} included)` : ''}
-            {change ? ` · ${change > 0 ? '+' : ''}${change}%` : ''}
+            Outline {Math.round(total * sq).toLocaleString('en-US')} sq ft from above
+            {cut ? ` (minus ${Math.round(cut * sq).toLocaleString('en-US')} cut out)` : ''}
+            {extraArea ? ` · ${extras.length === 1 ? 'other building' : extras.length + ' other buildings'} added (measured from Google's data where it has them)` : ''}
+            {' · moving the outline doesn’t change the roof size'}
             {byMat.length > 1 && <> · {byMat.map(([m, a]) => m + ' ' + Math.round(a * sq).toLocaleString('en-US')).join(' + ')}</>}
             {solarInfo ? ` · Solar ${Math.round(solarInfo.sqft).toLocaleString('en-US')} sq ft, about ${solarInfo.panels} panels` : ''}
           </span>

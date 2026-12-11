@@ -15,6 +15,7 @@ import { fetchRoofImagery } from '@/lib/roofImagery';
 import { EDGE_TYPES, ftIn } from '@/lib/roofEdges';
 import { buildingInsights, DEMO, fmt, geocode, summarize } from '@/lib/roofQuote';
 import { editFromMap, editToMap, likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
+import { useExtraSizes } from '@/lib/useExtraSizes';
 import { printRoofReport } from '@/lib/printRoofReport';
 import OutlineEditor from '@/components/widgets/OutlineEditor';
 import MapControls from '@/components/widgets/MapControls';
@@ -99,8 +100,10 @@ export default function RoofWorkspace({ saved = null, lead = null, startAddress 
 
   const shaped = useMemo(() => shapeRoof(base, roof, edit), [base, roof, edit]);
   const pic = base?.picture || null;
-  const sqft = roof ? sizeFor(roof, pic, edit) : 0;
-  const mix = useMemo(() => mixFor(edit, sqft), [edit, sqft]);
+  const extraSizes = useExtraSizes(roof, pic, edit?.extras);
+  const sqft = roof ? sizeFor(roof, pic, edit, extraSizes) : 0;
+  const mix = useMemo(() => mixFor(edit, roof, pic, extraSizes), [edit, roof, pic, extraSizes]);
+  const withExtras = Boolean(roof && sqft > roof.sqft);
   const rep = shaped?.report || null;
   const wallSqft = Math.round(rep?.parapet?.wallSqft || 0);
   const material = rep ? likelyMaterial(rep, roof?.rise || 0) : null;
@@ -190,10 +193,10 @@ export default function RoofWorkspace({ saved = null, lead = null, startAddress 
     router.push('/admin/measure/');
   }
 
-  const print = () => printRoofReport({ roof, imagery: shaped, areaSqft: sqft, adjusted: Boolean(edit?.pts), mix, sides });
+  const print = () => printRoofReport({ roof, imagery: shaped, areaSqft: sqft, adjusted: withExtras, mix, sides });
   const rows = roof
     ? [
-        [edit?.pts ? 'Roof area (adjusted)' : 'Roof area (measured)', `${fmt(sqft)} sq ft`],
+        [withExtras ? 'Roof area (measured + other buildings)' : 'Roof area (measured)', `${fmt(sqft)} sq ft`],
         ['Squares', `${((sqft + wallSqft) / 100).toFixed(1)}${wallSqft ? ' with parapets' : ''}`],
         ['Main pitch', `${roof.rise}/12`],
         ...(mix || []).map((x) => [x.material + ' (marked)', `${fmt(x.sqft)} sq ft`]),
@@ -263,7 +266,7 @@ export default function RoofWorkspace({ saved = null, lead = null, startAddress 
             {shaped && (
               <details className="adm-card rw-report">
                 <summary>Full roof report</summary>
-                <RoofReport roof={roof} imagery={shaped} areaSqft={sqft} adjusted={Boolean(edit?.pts)} mix={mix} showColors={false} />
+                <RoofReport roof={roof} imagery={shaped} areaSqft={sqft} adjusted={withExtras} mix={mix} showColors={false} />
               </details>
             )}
           </div>

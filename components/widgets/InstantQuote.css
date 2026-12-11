@@ -65,6 +65,10 @@ body.rm-lock{overflow:hidden}
 .rm-map.is-busy{opacity:.55}
 .rm-map.leaflet-container{cursor:pointer}
 .rm-maphint{margin:-4px 0 12px;color:var(--muted);font-size:13px}
+/* the address could only be placed along the street: ask the visitor to check the building (InstantQuote.jsx unsure) */
+.rm-unsure{margin:-4px 0 12px;padding:10px 12px;border:1px solid var(--gold);border-left-width:4px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--gold) 12%,transparent);font-size:13.5px;line-height:1.45;color:var(--ink)}
+.rm-unsure b{display:block;margin-bottom:2px}
+.rm-extras-note{margin-top:4px;color:var(--gold-ink)!important}
 .rm-addr{margin:10px 0 14px!important;color:var(--navy)!important;font-weight:700}
 .rm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .rm-stat{padding:12px 14px;border-radius:var(--radius-sm);background:var(--wash)}

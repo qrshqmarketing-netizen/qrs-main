@@ -41,7 +41,7 @@ export default function RoofReport({ roof, imagery, showColors, areaSqft, adjust
   const wallSqft = Math.round(rep?.parapet?.wallSqft || 0);
   const rows = roof
     ? [
-        [adjusted ? 'Roof area (outline adjusted)' : 'Roof area (measured)', fmt(areaSqft || roof.sqft) + ' sq ft'],
+        [adjusted ? 'Roof area (measured + other buildings)' : 'Roof area (measured)', fmt(areaSqft || roof.sqft) + ' sq ft'],
         ...(mix || []).map((x) => [x.material + ' (as marked)', fmt(x.sqft) + ' sq ft']),
         wallSqft > 0 && ['Parapet walls (inside face and top)', fmt(wallSqft) + ' sq ft'],
         [wallSqft > 0 ? 'Roofing squares, parapet walls included' : 'Roofing squares', (((areaSqft || roof.sqft) + wallSqft) / 100).toFixed(1)],
