@@ -84,7 +84,7 @@ export default function LocationsPage() {
       />
       <div className="lc-keep">
         <Offices sub="Our offices serve homes and businesses across Los Angeles County, Orange County and the Inland Empire. Each office has its own number, or call our main line." />
-        <ServiceArea heading="Check Your ZIP Code" sub="Enter your ZIP code to confirm we cover your address, or pick your city from the list." />
+        <ServiceArea heading="Check Your ZIP Code" sub="Enter your ZIP code to confirm we cover your address, or pick your city from the list." premium />
       </div>
       <LocReviews path={LOCATIONS_LINK.href} place="your area" />
       <LocFaq heading="Service Area FAQs" sub="Straight answers about where we work." faqs={page.faqs} />

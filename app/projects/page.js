@@ -1,7 +1,5 @@
 import { QhHero, QhProjectWall } from '@/components/home/QrsSections';
 import ProjectMap from '@/components/sections/ProjectMap';
-import RoofCheck from '@/components/sections/RoofCheck';
-import TrustLogos from '@/components/sections/TrustLogos';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, PROJECTS_LINK } from '@/data/catalog';
 import { MID_WILSHIRE_PROJECT } from '@/data/pages/mid-wilshire-project';
@@ -26,8 +24,8 @@ const schema = pageJsonLd({
 
 // Projects page in the new home page's theme (owner, November 6 2026; components/home/QrsSections.jsx, QrsHome.css): the dark blue hero with the
 // breadcrumb trail, the H1 (the heading with its outcome line inside it, as before), the page's intro and its own visual, a tilted wall of every
-// project's cover photo drifting in three columns (each a link to its project), the manufacturer logos, then the review logos, the project map
-// with every project, and the request form. Same meta, H1, structured data, photos and links as before.
+// project's cover photo drifting in three columns (each a link to its project), then the project map with every project. The manufacturer
+// logos, the review logos and the request form were taken off (owner, December 11 2026: just the hero and the map).
 export default function ProjectsPage() {
   return (
     <main id="top" className="qh projects-hub">
@@ -42,13 +40,9 @@ export default function ProjectsPage() {
           </>
         }
         text={page.hero.intro}
-        badges
         visual={<QhProjectWall projects={PROJECT_PAGES} />}
       />
-      {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
-      <TrustLogos />
       <ProjectMap projects={PROJECT_PAGES} heading="Find roofing projects near you" />
-      <RoofCheck tone="white" />
     </main>
   );
 }

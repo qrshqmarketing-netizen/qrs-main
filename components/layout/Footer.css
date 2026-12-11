@@ -72,12 +72,6 @@ footer .container > .ft-copy:first-child{margin-top:0;border-top:0;padding-top:0
 .ft-call a.ft-email{display:inline-block;margin-top:12px;font-size:16px;color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .ft-bbb{display:inline-block;margin-top:14px;line-height:0;border-radius:10px}
 .ft-bbb:focus-visible{outline:3px solid rgba(212,181,114,.85);outline-offset:3px}
-.ft-ai{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;margin-top:34px;padding:18px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.82)}
-.ft-ai>span{font-size:14px;font-weight:600;letter-spacing:.02em;color:#fff}
-.ft-ai a{display:inline-flex;align-items:center;gap:7px;color:var(--gold-2);font-size:14px;font-weight:600;text-decoration:none;transition:color .2s ease}
-.ft-ai a span{font-family:var(--font-glyph);font-size:16px;transition:transform .2s ease}
-.ft-ai a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
-@media (hover:hover){.ft-ai a:hover{color:#fff}.ft-ai a:hover span{transform:translate(2px,-2px)}}
 
 /* Photo background (owner, December 9 2026): a neighborhood from above, faintly visible under the navy with a cinematic grade (cool, dark,
    vignette, film grain), fading out at the top where it meets the closing call to action. Decorative and lazy. */
