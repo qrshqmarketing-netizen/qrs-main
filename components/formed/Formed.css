@@ -477,3 +477,15 @@ html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :
   color:inherit!important;
 }
 html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(p,li,.faq-sub){color:rgba(255,255,255,.78)!important}
+
+/* 7. Hero overlay (owner, December 11 2026): every hero gets one black shade, solid at the bottom and fading to transparent at the top. Home:
+      over the video; sub pages: over the blue panel (no photo) or the photo (studio heroes, project covers). Tune the stops in --fm-hero-fade. */
+body.fm-site{--fm-hero-fade:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.66) 18%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.14) 75%,rgba(0,0,0,0) 100%)}
+body.fm-site main:not(.lp) .qh-hero.qh-hero-media:before{background:var(--fm-hero-fade)!important}
+body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media),
+body.fm-site main:not(.lp) .hero-background-fallback{background:var(--fm-hero-fade),var(--fm-blue)!important}
+body.fm-site main:not(.lp) :is(.hero-roof-texture,.pd-hero-shade):after,
+body.fm-site main:not(.lp) .pd-hero-shade{background:var(--fm-hero-fade)!important}
+/* The see-through header over a hero gets its own soft shade, so the links stay readable over the hero's clear top (the shade fades out
+   below the bar and goes away once the page scrolls or the menu opens, when the frosted bar takes over). */
+body.fm-site:has(main :is(.qh-hero,.hero,.pd-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open){background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 70%,rgba(0,0,0,0) 100%)}
