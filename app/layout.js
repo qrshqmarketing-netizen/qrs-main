@@ -32,7 +32,7 @@ import StudioMotion from '@/components/studio/StudioMotion';
 import HolidayEffects from '@/components/studio/HolidayEffects';
 import HelpfulTitles from '@/components/ui/HelpfulTitles';
 import { INSTANT_QUOTE_ENABLED } from '@/data/instantQuote';
-import { FORMED_THEME, PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
+import { FORMED_THEME, HOLIDAY_DECOR, PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
 import FormedMotion from '@/components/formed/FormedMotion';
 import { BUSINESS, CLARITY_ID, GA_ID, GOOGLE_ADS_ACCOUNT_ID, GOOGLE_ADS_ID, HOME_DESCRIPTION, OPENAI_PIXEL_ID, SITE_URL, SITE_VERIFICATION } from '@/data/site';
 import { ALLOW_INDEXING, LOAD_TRACKING, openGraphBase, twitterBase } from '@/lib/seo';
@@ -153,7 +153,7 @@ export default async function RootLayout({ children }) {
       </head>
       {/* Pages show up at once: no heading fade-ups unless PAGE_ENTRANCES is on; the subtle scroll reveals are SCROLL_REVEALS (globals.css) */}
       <body className={[PAGE_ENTRANCES ? '' : 'no-entrance', STUDIO_THEME ? 'studio-site' : '', STUDIO_THEME && FORMED_THEME ? 'fm-site' : ''].filter(Boolean).join(' ') || undefined}>
-        {STUDIO_THEME && <HolidayEffects />}
+        {STUDIO_THEME && HOLIDAY_DECOR && <HolidayEffects />}
         <SiteChrome>
           <Header />
           {SCROLL_REVEALS && <RevealSections />}

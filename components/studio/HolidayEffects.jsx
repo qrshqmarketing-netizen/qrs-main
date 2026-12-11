@@ -12,6 +12,7 @@ export default function HolidayEffects() {
     const canvas = canvasRef.current;
     const trimLayer = trimRef.current;
     if (!canvas || !trimLayer) return undefined;
+    document.documentElement.classList.add('holiday-on');
 
     let cancelled = false;
     let stage = null;
@@ -164,6 +165,7 @@ export default function HolidayEffects() {
       document.documentElement.style.removeProperty('--hero-snow-height');
       document.documentElement.style.removeProperty('--footer-snow-height');
       trimLayer.replaceChildren();
+      document.documentElement.classList.remove('holiday-on');
     };
   }, []);
 

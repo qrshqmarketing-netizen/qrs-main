@@ -1,6 +1,7 @@
 import { PROOF_POINTS } from '@/data/site';
 import { t, tCount } from '@/lib/lang';
 import ProofMarquee from './ProofMarquee';
+import { HOLIDAY_DECOR } from '@/data/promo';
 import './ProofBar.css';
 
 // The four proof points. `strip`: the slim navy marquee above the shared header (ProofMarquee.jsx); `onDark`: sitting directly on a photo
@@ -13,6 +14,7 @@ export default function ProofBar({ onDark = false, strip = false, lang = 'en' })
     return (
       <section className="proofbar proofbar-strip" aria-label={label}>
         <ProofMarquee points={points} label={label} />
+        {HOLIDAY_DECOR && (
         <div className="proofbar-holiday-trim" aria-hidden="true">
           <svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false">
             <path className="pht-wire" d="M0 4 C170 25 250 26 400 10 S650 2 800 14 1030 27 1200 5" />
@@ -33,6 +35,7 @@ export default function ProofBar({ onDark = false, strip = false, lang = 'en' })
             </g>
           </svg>
         </div>
+        )}
       </section>
     );
   }
