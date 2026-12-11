@@ -436,3 +436,17 @@ body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero
 body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-brand .brand-img-light{display:none!important}
 body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-brand .brand-img-dark{display:block!important}
 body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) :is(.brand-word,.brand-sub){color:#fff!important}
+
+/* Dark mode frosted bar (owner, December 11 2026: "dark header menu background should be frosted like the light mode"): once the page has
+   scrolled, the dark bar is see-through deep navy with the page blurred behind, the same 66% / 18px glass as the light bar (drawn on
+   .hd-bar:before, as there). At the top of a page it stays solid, and over a photo hero it stays clear, as in light mode. */
+:root[data-theme="dark"] body .site-header[data-scrolled] .hd-bar{background:transparent!important}
+:root[data-theme="dark"] body .site-header[data-scrolled] .hd-bar:before{
+  display:block!important;background:color-mix(in srgb,#041830 94%,transparent)!important;
+  box-shadow:0 1px 0 rgba(212,181,114,.16),0 8px 24px -18px rgba(0,0,0,.6)!important
+}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  :root[data-theme="dark"] body .site-header[data-scrolled] .hd-bar:before{
+    background:color-mix(in srgb,#041830 66%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important
+  }
+}

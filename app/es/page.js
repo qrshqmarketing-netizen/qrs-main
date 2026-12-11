@@ -13,7 +13,6 @@ import TrustLogos from '@/components/sections/TrustLogos';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import ProjectReel from '@/components/home/ProjectReel';
-import '@/components/home/HomeCinema.css';
 import StudioServices from '@/components/studio/StudioServices';
 import JsonLd from '@/components/ui/JsonLd';
 import { ES_HOME_FAQS, ES_HOME_META } from '@/data/i18n/esHome';
@@ -48,7 +47,7 @@ export default async function SpanishHomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
-      <main id="top" className="studio cin home-page" lang={LANGS.es.code}>
+      <main id="top" className="studio fm home-page" lang={LANGS.es.code}>
         {/* The new-theme video hero, as on the English home page (owner, November 10 2026), in Spanish (QhHero lang="es") */}
         <div className="qh-scope">
           <QhHero

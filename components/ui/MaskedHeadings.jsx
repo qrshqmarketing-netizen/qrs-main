@@ -17,12 +17,19 @@ function prepareHeading(heading, observe) {
   });
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
+  // a text node that starts right after a word (no space: "West Hollywood" + ", start to finish.") joins that word's span,
+  // so the comma can never wrap onto a line of its own
+  let lastWord = null;
+  let lastEndsInWord = false;
   nodes.forEach((node) => {
     const fragment = document.createDocumentFragment();
     node.nodeValue.split(/(\s+)/).forEach((part, index) => {
       if (!part) return;
       if (/^\s+$/.test(part)) fragment.append(document.createTextNode(part));
-      else {
+      else if (index === 0 && lastWord && lastEndsInWord && lastWord.parentElement === node.parentElement) {
+        lastWord.textContent += part;
+        lastWord.dataset.word = lastWord.textContent;
+      } else {
         const word = document.createElement('span');
         word.className = 'masked-heading-word';
         word.textContent = part;
@@ -30,8 +37,10 @@ function prepareHeading(heading, observe) {
         word.style.setProperty('--masked-ink', ink);
         word.style.setProperty('--masked-delay', `${index * 45}ms`);
         fragment.append(word);
+        lastWord = word;
       }
     });
+    lastEndsInWord = !/\s$/.test(node.nodeValue);
     node.replaceWith(fragment);
   });
   observe(heading);

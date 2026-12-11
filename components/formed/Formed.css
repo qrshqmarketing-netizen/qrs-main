@@ -1,0 +1,424 @@
+/* ======================================================================================================================================
+   Formed look on every page (owner, December 11 2026, after formed.framer.media; the same restyle was first made for the GCR site; home
+   page first, then the sub pages the same day). Every rule is scoped to body.fm-site main:not(.lp): the fm-site class is on <body> while
+   FORMED_THEME (data/promo.js) is on, and the ad landing pages (main.lp) keep their own design; the holiday decorations are untouched.
+   Cinema.css skips body.fm-site. No component's HTML changed: same words, headings, links and forms. What it adapts from the reference:
+   - a monochrome page (white, #f0f0f0 and near-black) with QRS gold as the only accent; the dark theme swaps paper and ink;
+   - square corners everywhere (photos, cards, buttons, fields), hairline rules between sections and gold "+" marks at their corners;
+   - small mono labels (Geist Mono, loaded by app/layout.js) numbered [01], [02] ... down the page by a CSS counter; the label words decode letter
+     by letter as they come into view (FormedMotion.jsx);
+   - buttons as square blocks in mono capitals with a 6px gold bar at the left that fills the button on hover;
+   - photos in grayscale-leaning color that come alive on hover, opening like a curtain from the bottom as they scroll in; link cells, article
+     cards and FAQ rows rising 80px on a soft spring (the reference's appear settings: y 80, about 0.9 s, no bounce);
+   - corner brackets around the hero copy and a thin gold scroll progress bar at the top of the window.
+   Headings stay in the site's heading face (Gilda Display, capitals: owner's choice), now left-aligned under their label.
+   ====================================================================================================================================== */
+
+body.fm-site main:not(.lp){
+  --fm-ink:#0b0b0c;
+  --fm-ink-2:#1d1d1f;
+  --fm-paper:#fff;
+  --fm-wash:#f0f0f0;
+  --fm-line:rgba(11,11,12,.12);
+  --fm-mute:#5d5d61;
+  --fm-gold:var(--gold);
+  --fm-gold-ink:#7d6330;
+  --fm-spring:cubic-bezier(.2,.9,.25,1);
+  --fm-mono:var(--font-fm-mono),ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fm-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M7.5 0v15M0 7.5h15' stroke='%23d4b572' stroke-width='1.2'/%3E%3C/svg%3E");
+  --fm-edge:max(13px,calc(3.333% - 7px));
+  /* the site's own tokens, mapped to the monochrome palette so every shared component follows */
+  --navy:var(--fm-ink);--navy-2:var(--fm-ink-2);--ink:var(--fm-ink);--muted:var(--fm-mute);--paper:var(--fm-paper);--wash:var(--fm-wash);
+  --line:var(--fm-line);--surface-navy:#0b0b0c;--surface-navy-2:#232325;--gold-ink:var(--fm-gold-ink);--radius:0px;--radius-sm:0px;
+  counter-reset:fm;
+  background:var(--fm-paper);
+}
+:root[data-theme="dark"] body.fm-site main:not(.lp){
+  --fm-ink:#f2f2ef;--fm-ink-2:#d9d9d4;--fm-paper:#0b0b0c;--fm-wash:#151516;--fm-line:rgba(255,255,255,.12);--fm-mute:#a2a2a6;
+  --fm-gold-ink:var(--gold);--surface-navy:#000;--surface-navy-2:#1a1a1c;
+}
+/* the black bands (projects reel, proof strip, offer card, closing call to action) read light on dark in both themes */
+body.fm-site main:not(.lp) :is(.pr,.proofbar-strip,.check-card,.final){
+  --fm-ink:#fff;--fm-mute:rgba(255,255,255,.62);--fm-line:rgba(255,255,255,.14);--fm-gold-ink:var(--gold);
+  --ink:#fff;--navy:#fff;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.14);--gold-ink:var(--gold);
+}
+body.fm-site main:not(.lp) ::selection{background:var(--gold);color:#0b0b0c}
+
+/* ---------- Square corners on everything except Leaflet's map parts and the stage's recording dot ---------- */
+body.fm-site main:not(.lp) *:not(.hw-rec):not(.leaflet-container *):not(.leaflet-container){border-radius:0!important}
+
+/* ---------- Scroll progress (browsers with scroll-driven animations; the others simply don't show it) ---------- */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    body.fm-site main:not(.lp):before{content:"";position:fixed;z-index:1200;top:0;left:0;right:0;height:2px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);animation:fmProgress linear both;animation-timeline:scroll(root);pointer-events:none}
+  }
+}
+@keyframes fmProgress{to{transform:scaleX(1)}}
+
+/* ---------- Mono labels, numbered down the page ---------- */
+body.fm-site main:not(.lp) :is(.st-label,.rmq-label,.pr-label,.check .eyebrow,.qh-where,.qh-kicker,.sv-label,.sv-eyebrow,.lc-kicker,.abr-kicker,.pd-label,.ab-label,section:not(.hero):not(.promo) .eyebrow){
+  display:flex;align-items:center;gap:0;margin-bottom:22px;
+  font:400 12.5px/1.35 var(--fm-mono)!important;letter-spacing:.02em!important;text-transform:uppercase;color:var(--fm-mute)!important;
+}
+body.fm-site main:not(.lp) :is(.st-label,.rmq-label,.pr-label,.check .eyebrow,.qh-kicker,.sv-label,.sv-eyebrow,.lc-kicker,.abr-kicker,.pd-label,.ab-label,section:not(.hero):not(.promo) .eyebrow):before{
+  counter-increment:fm;content:"[" counter(fm,decimal-leading-zero) "]";
+  display:inline;width:auto;height:auto;margin:0 .85em 0 0;border:0;background:none;color:var(--fm-gold-ink);
+}
+/* labels inside a section, and the request form's second label, are a slash, not a new number */
+body.fm-site main:not(.lp) :is(.st-systems .st-label,.check .form-card .eyebrow,.final .eyebrow,.check-card .eyebrow):before{counter-increment:none;content:"//"}
+body.fm-site main:not(.lp) .qh-where:before{content:"//";display:inline;width:auto;height:auto;margin:0 .7em 0 0;border:0;background:none;color:var(--gold)}
+body.fm-site main:not(.lp) .qh-where{color:rgba(255,255,255,.72)!important}
+
+/* Sections whose heading has no label get one drawn above it (decorative, the heading's words are unchanged) */
+body.fm-site main:not(.lp) :is(.st-how-label,.area>.container>h2,.partner-logos .section-head h2,.articles>.container>h2,.faq>.container>h2,.final-inner>h2):before{
+  counter-increment:fm;display:block;margin:0 0 22px;
+  font:400 12.5px/1.35 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--fm-mute);
+}
+body.fm-site main:not(.lp) .st-how-label:before{content:"[" counter(fm,decimal-leading-zero) "]   Process"}
+body.fm-site main:not(.lp) .area>.container>h2:before{content:"[" counter(fm,decimal-leading-zero) "]   Service area"}
+body.fm-site main:not(.lp) .partner-logos .section-head h2:before{content:"[" counter(fm,decimal-leading-zero) "]   Financing"}
+body.fm-site main:not(.lp) .articles>.container>h2:before{content:"[" counter(fm,decimal-leading-zero) "]   Journal"}
+body.fm-site main:not(.lp) .faq>.container>h2:before{content:"[" counter(fm,decimal-leading-zero) "]   Questions"}
+body.fm-site main:not(.lp) .final-inner>h2:before{content:"[" counter(fm,decimal-leading-zero) "]   Get started";color:rgba(255,255,255,.6)}
+
+/* ---------- Headings: the site's face, left under their label, tighter and larger ---------- */
+html body.studio-site.fm-site main:not(.lp) h2{
+  text-align:left!important;font-size:clamp(30px,3.7vw,58px)!important;line-height:1.02!important;letter-spacing:-.005em!important;
+  max-width:22ch;margin-left:0!important;margin-right:0!important;color:var(--fm-ink);
+}
+html body.studio-site.fm-site main:not(.lp) :is(.final,.check-card,.pr,.st-how) h2{color:inherit}
+html body.studio-site.fm-site main:not(.lp) .final-inner>h2{max-width:none;text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+html body.studio-site.fm-site main:not(.lp) h2 u .hand-line,body.fm-site main:not(.lp) h2 .hand-line{color:var(--gold)}
+body.fm-site main:not(.lp) :is(.section-head,.section-head.center,.area,.articles,.faq,.rmq-head,.pr-head){text-align:left}
+body.fm-site main:not(.lp) :is(.area-sub,.faq-sub,.rmq-sub,.section-head p,.st-links-text){margin-left:0!important;margin-right:0!important;text-align:left;max-width:62ch;color:var(--fm-mute)}
+
+/* ---------- Section rhythm: hairline rules and gold "+" marks at the top corners ---------- */
+body.fm-site main:not(.lp)>section{border-top:1px solid var(--fm-line)}
+body.fm-site main:not(.lp)>:is(.trust-logos,.st-intro,.st-services,.st-links,.area,.partner-logos,.articles,.faq,.check,.rmq){
+  position:relative;background-color:var(--fm-paper);
+  background-image:var(--fm-plus),var(--fm-plus);background-repeat:no-repeat;
+  background-position:left var(--fm-edge) top 18px,right var(--fm-edge) top 18px;
+}
+body.fm-site main:not(.lp)>:is(.st-links.tinted,.partner-logos,.rmq,.check){background-color:var(--fm-wash)}
+body.fm-site main:not(.lp) .tile-pattern{background-image:var(--fm-plus),var(--fm-plus)!important}
+
+/* ---------- Buttons: square mono blocks with a gold bar that fills on hover ---------- */
+html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta){
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:52px;padding:0 24px 0 32px;border:1px solid transparent;
+  font:500 13px/1 var(--fm-mono)!important;letter-spacing:.02em;text-transform:uppercase;box-shadow:none;transform:none;
+  transition:color .45s var(--fm-spring),border-color .45s var(--fm-spring),background-color .45s var(--fm-spring);
+}
+html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta):before{
+  content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:6px;background:var(--gold);transition:width .6s var(--fm-spring);
+}
+html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta) .arrow{font-family:var(--font-glyph);transition:transform .6s var(--fm-spring)}
+/* gold: the main action */
+html body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun){background:var(--gold);border-color:var(--gold);color:#0b0b0c}
+html body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun):before{background:#0b0b0c}
+/* dark and plum: ink blocks */
+html body.studio-site.fm-site main:not(.lp) :is(.btn-dark,.btn-plum){background:var(--fm-ink);border-color:var(--fm-ink);color:var(--fm-paper)}
+/* quiet ones: an outline in the text color */
+html body.studio-site.fm-site main:not(.lp) :is(.btn-light,.btn-line,.btn-outline,.qh-btn-ghost,.pr-cta){background:transparent;border-color:currentColor;color:inherit}
+html body.studio-site.fm-site main:not(.lp) .final :is(.btn-light,.btn-line,.btn-outline){color:#fff}
+html body.studio-site.fm-site main:not(.lp) .qh-btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+@media (hover:hover){
+  html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta):hover:before{width:100%}
+  html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta):hover .arrow{transform:translateX(4px)}
+  html body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun):hover{background:var(--gold);border-color:#0b0b0c;color:#fff}
+  html body.studio-site.fm-site main:not(.lp) :is(.btn-dark,.btn-plum,.btn-light,.btn-line,.btn-outline,.qh-btn-ghost,.pr-cta):hover{color:#0b0b0c;border-color:var(--gold);background:transparent}
+}
+/* small text links: mono with a gold arrow */
+body.fm-site main:not(.lp) :is(.st-link,.pr-all,.art-all a,.sa-all a){font:500 12.5px/1.3 var(--fm-mono)!important;letter-spacing:.02em;text-transform:uppercase;color:var(--fm-ink)!important;text-decoration:none!important;border-bottom:1px solid var(--gold);padding-bottom:3px}
+
+/* ---------- Hero: black shade over the video, mono label, corner brackets round the copy ---------- */
+body.fm-site main:not(.lp) .qh-hero.qh-hero-media:before{background:linear-gradient(90deg,rgba(5,5,6,.82) 0%,rgba(5,5,6,.55) 38%,rgba(5,5,6,.18) 72%,rgba(5,5,6,.35) 100%),linear-gradient(0deg,rgba(5,5,6,.6),transparent 40%)!important}
+body.fm-site main:not(.lp) .qh-hero-in>div{
+  position:relative;padding:clamp(26px,3vw,44px);
+  --bk:clamp(18px,2vw,28px);
+  background:
+    linear-gradient(var(--gold),var(--gold)) left top/var(--bk) 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) left top/1px var(--bk) no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right top/var(--bk) 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right top/1px var(--bk) no-repeat,
+    linear-gradient(var(--gold),var(--gold)) left bottom/var(--bk) 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) left bottom/1px var(--bk) no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right bottom/var(--bk) 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right bottom/1px var(--bk) no-repeat;
+}
+body.fm-site main:not(.lp) .qh-hero h1{letter-spacing:-.01em}
+body.fm-site main:not(.lp) .qh-checks li{font:400 12px/1.4 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase}
+body.fm-site main:not(.lp) .qh-checks li:before{color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  body.fm-site main:not(.lp) .qh-hero-in>div{animation:fmBracket 1.1s var(--fm-spring) .25s both}
+  body.fm-site main:not(.lp) .qh-hero-in>div>*{animation:fmRise 1s var(--fm-spring) both}
+  body.fm-site main:not(.lp) .qh-hero-in>div>:nth-child(2){animation-delay:.08s}
+  body.fm-site main:not(.lp) .qh-hero-in>div>:nth-child(3){animation-delay:.18s}
+  body.fm-site main:not(.lp) .qh-hero-in>div>:nth-child(4){animation-delay:.28s}
+  body.fm-site main:not(.lp) .qh-hero-in>div>:nth-child(5){animation-delay:.36s}
+}
+/* the H1 is the first paint: it moves but never starts transparent */
+@keyframes fmRise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+body.fm-site main:not(.lp) .qh-hero-in>div>h1{animation-name:fmRiseSolid!important}
+@keyframes fmRiseSolid{from{transform:translateY(24px)}to{transform:none}}
+@keyframes fmBracket{from{background-size:0 1px,1px 0,0 1px,1px 0,0 1px,1px 0,0 1px,1px 0}}
+
+/* ---------- Proof strip: black, mono, gold plus marks between the points ---------- */
+body.fm-site main:not(.lp) .proofbar-strip{background:#0b0b0c!important;border-top:0}
+body.fm-site main:not(.lp) .proofbar-strip .pm-item h4{font:500 13px/1.2 var(--fm-mono)!important;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+body.fm-site main:not(.lp) .proofbar-strip .pm-item span{font:400 13px/1.3 var(--fm-mono);color:rgba(255,255,255,.55)}
+body.fm-site main:not(.lp) .proofbar-strip .pm-item:after{width:11px;height:11px;background:var(--fm-plus) center/11px no-repeat!important;transform:none}
+body.fm-site main:not(.lp) .proofbar-holiday-trim{display:none}
+
+/* ---------- Review logos ---------- */
+body.fm-site main:not(.lp) .trust-logos .tl-item{border:1px solid var(--fm-line);background:var(--fm-paper);box-shadow:none}
+body.fm-site main:not(.lp) .trust-logos .tl-label{font:400 12px/1.35 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--fm-mute)}
+
+/* ---------- Who we are ---------- */
+body.fm-site main:not(.lp) .st-intro .st-lead{color:var(--fm-ink);letter-spacing:-.005em}
+body.fm-site main:not(.lp) .st-intro .st-facts{padding-left:20px;border-left:2px solid var(--gold);color:var(--fm-ink)}
+body.fm-site main:not(.lp) .text-link{text-decoration-color:var(--gold);text-underline-offset:.22em}
+
+/* ---------- Services: square photo cards, mono numbers, brackets on hover ---------- */
+body.fm-site main:not(.lp) .st-cats{counter-reset:fm-cat}
+body.fm-site main:not(.lp) .st-cat{counter-increment:fm-cat;position:relative;overflow:hidden;background:#0b0b0c}
+body.fm-site main:not(.lp) .st-cat img{filter:grayscale(.55) contrast(1.05) brightness(.82);transition:filter .8s var(--fm-spring),scale 1.2s var(--fm-spring)}
+body.fm-site main:not(.lp) .st-cat:after{background:linear-gradient(0deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.45) 45%,rgba(5,5,6,0) 75%)!important}
+body.fm-site main:not(.lp) .st-cat-body:before{content:"[" counter(fm-cat,decimal-leading-zero) "]";display:block;margin-bottom:10px;font:400 12.5px/1 var(--fm-mono);color:var(--gold)}
+body.fm-site main:not(.lp) .st-cat-body b{letter-spacing:-.005em}
+body.fm-site main:not(.lp) .st-cat .st-round{border-color:var(--gold);color:#fff}
+body.fm-site main:not(.lp) .st-cat:before{
+  content:"";position:absolute;z-index:3;inset:14px;pointer-events:none;opacity:0;transform:scale(1.04);transition:opacity .5s var(--fm-spring),transform .7s var(--fm-spring);
+  background:
+    linear-gradient(var(--gold),var(--gold)) left top/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left top/1px 22px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right top/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/1px 22px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) left bottom/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/1px 22px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right bottom/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/1px 22px no-repeat;
+}
+@media (hover:hover){
+  body.fm-site main:not(.lp) .st-cat:hover img{filter:none}
+  body.fm-site main:not(.lp) .st-cat:hover:before,body.fm-site main:not(.lp) .st-cat:focus-visible:before{opacity:1;transform:none}
+}
+/* the roofing systems list: hairline rows, mono numbers, a gold bar on the chosen row */
+body.fm-site main:not(.lp) .st-rows>li{border-top:1px solid var(--fm-line)}
+body.fm-site main:not(.lp) .st-rows>li:last-child{border-bottom:1px solid var(--fm-line)}
+body.fm-site main:not(.lp) .st-row-n{font:400 12.5px/1 var(--fm-mono)!important;color:var(--fm-gold-ink)}
+body.fm-site main:not(.lp) .st-rows>li a{position:relative}
+body.fm-site main:not(.lp) .st-rows>li a:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width .7s var(--fm-spring)}
+body.fm-site main:not(.lp) .st-rows>li.on a:before{width:100%}
+body.fm-site main:not(.lp) .st-preview{border:1px solid var(--fm-line)}
+
+/* ---------- Link sections: one hairline grid of cells, numbered ---------- */
+body.fm-site main:not(.lp) .st-links-grid{counter-reset:fm-link;gap:0!important;border-top:1px solid var(--fm-line);border-left:1px solid var(--fm-line)}
+body.fm-site main:not(.lp) .st-links-grid>li{counter-increment:fm-link;border-right:1px solid var(--fm-line);border-bottom:1px solid var(--fm-line)}
+body.fm-site main:not(.lp) .st-links-grid a{position:relative;display:block;height:100%;padding:28px 26px 30px;border:0!important;background:transparent!important;box-shadow:none!important;transition:background-color .5s var(--fm-spring)}
+body.fm-site main:not(.lp) .st-links-grid a:before{content:"[" counter(fm-link,decimal-leading-zero) "]";display:block;position:static;margin-bottom:18px;font:400 12px/1 var(--fm-mono);color:var(--fm-gold-ink)}
+body.fm-site main:not(.lp) .st-links-grid a:after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);transition:width .6s var(--fm-spring)}
+body.fm-site main:not(.lp) .st-links-grid b{color:var(--fm-ink)}
+body.fm-site main:not(.lp) .st-links-grid span{color:var(--fm-mute)}
+@media (hover:hover){
+  body.fm-site main:not(.lp) .st-links-grid a:hover{background:var(--fm-paper)!important}
+  body.fm-site main:not(.lp) .st-links.tinted .st-links-grid a:hover{background:var(--fm-paper)!important}
+  body.fm-site main:not(.lp) .st-links:not(.tinted) .st-links-grid a:hover{background:var(--fm-wash)!important}
+  body.fm-site main:not(.lp) .st-links-grid a:hover:after{width:4px}
+}
+
+/* ---------- How we work: its own numbers in mono, a hairline track ---------- */
+body.fm-site main:not(.lp) .st-how-n{font-family:var(--fm-mono)!important;color:var(--fm-gold-ink)}
+body.fm-site main:not(.lp) .st-how-bar{background:var(--fm-line)}
+body.fm-site main:not(.lp) .hw-card,body.fm-site main:not(.lp) .hw-tag,body.fm-site main:not(.lp) .hw-chip{font-family:var(--fm-mono)}
+
+/* ---------- Reviews: square cards on the wash ---------- */
+body.fm-site main:not(.lp) .rmq-card{background:var(--fm-paper)!important;border:1px solid var(--fm-line);box-shadow:none!important;color:var(--fm-ink)}
+body.fm-site main:not(.lp) .rmq-card :is(cite,strong,.tst-name,b){font-family:var(--fm-mono);font-style:normal;font-weight:500;letter-spacing:.02em;text-transform:uppercase;font-size:12.5px}
+body.fm-site main:not(.lp) .rmq-head h2{color:var(--fm-ink)}
+
+/* ---------- Projects reel: pure black band, mono details ---------- */
+body.fm-site main:not(.lp) .pr{background:#0b0b0c!important}
+body.fm-site main:not(.lp) .pr :is(.pr-count,.pr-spine,.pr-meta,.pr-place){font-family:var(--fm-mono)!important}
+body.fm-site main:not(.lp) .pr-seg-b{background:rgba(255,255,255,.18)}
+body.fm-site main:not(.lp) .pr-label{color:rgba(255,255,255,.62)!important}
+body.fm-site main:not(.lp) .pr-btn{border:1px solid rgba(255,255,255,.35)}
+
+/* ---------- Service area ---------- */
+body.fm-site main:not(.lp) .sa-wrap{border:1px solid var(--fm-line);box-shadow:none}
+body.fm-site main:not(.lp) .sa-region h3{font:500 12.5px/1.3 var(--fm-mono)!important;letter-spacing:.02em;text-transform:uppercase;color:var(--fm-gold-ink)}
+body.fm-site main:not(.lp) .loc-form{border:1px solid var(--fm-line)}
+
+/* ---------- Financing: logos in hairline cells ---------- */
+body.fm-site main:not(.lp) .partner-logos-grid{gap:0!important;border-top:1px solid var(--fm-line);border-left:1px solid var(--fm-line)}
+body.fm-site main:not(.lp) .partner-logo-card{border:0!important;border-right:1px solid var(--fm-line)!important;border-bottom:1px solid var(--fm-line)!important;background:var(--fm-paper)!important;box-shadow:none!important}
+
+/* ---------- Articles ---------- */
+body.fm-site main:not(.lp) .art-card{background:var(--fm-paper);border:1px solid var(--fm-line);box-shadow:none}
+body.fm-site main:not(.lp) .art-card img{filter:grayscale(.45);transition:filter .8s var(--fm-spring),scale 1.2s var(--fm-spring)}
+body.fm-site main:not(.lp) .art-card time{font:400 12px/1.3 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--fm-mute)}
+body.fm-site main:not(.lp) .art-more{font:500 12px/1.3 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase}
+@media (hover:hover){body.fm-site main:not(.lp) .art-card:hover img{filter:none;scale:1.04}}
+
+/* ---------- FAQ: numbered hairline rows, a plus that turns into a cross ---------- */
+body.fm-site main:not(.lp) .faq-list{counter-reset:fm-q;border-top:1px solid var(--fm-line);gap:0!important}
+body.fm-site main:not(.lp) .faq-item{counter-increment:fm-q;border:0!important;border-bottom:1px solid var(--fm-line)!important;background:transparent!important;box-shadow:none!important;margin:0!important}
+body.fm-site main:not(.lp) .faq-item summary{display:flex;align-items:baseline;gap:22px;padding:24px 4px;font-weight:500;color:var(--fm-ink)}
+body.fm-site main:not(.lp) .faq-item summary:before{content:counter(fm-q,decimal-leading-zero);flex:none;width:2.2em;font:400 12.5px/1 var(--fm-mono);color:var(--fm-gold-ink)}
+body.fm-site main:not(.lp) .faq-item summary:after{content:"+"!important;margin-left:auto;flex:none;font:300 26px/1 var(--fm-mono);color:var(--fm-ink);transition:transform .5s var(--fm-spring);background:none!important;width:auto;height:auto}
+body.fm-site main:not(.lp) .faq-item[open] summary:after{transform:rotate(45deg)}
+body.fm-site main:not(.lp) .faq-item>p{padding:0 4px 26px calc(2.2em + 26px);color:var(--fm-mute)}
+
+/* ---------- Request form: the offer as a black card, square fields ---------- */
+body.fm-site main:not(.lp) .check-card{background:#0b0b0c!important;color:#fff;border:0;box-shadow:none}
+body.fm-site main:not(.lp) .check-card .eyebrow{color:rgba(255,255,255,.6)!important}
+body.fm-site main:not(.lp) .check-card .price{font-family:var(--font-heading),Georgia,serif;color:var(--gold)}
+body.fm-site main:not(.lp) .check-card :is(p,li){color:rgba(255,255,255,.78)}
+body.fm-site main:not(.lp) .form-card{background:var(--fm-paper);border:1px solid var(--fm-line);box-shadow:none}
+body.fm-site main:not(.lp) .form-card :is(input,select,textarea){border:1px solid var(--fm-line);background:var(--fm-paper);box-shadow:none}
+body.fm-site main:not(.lp) .form-card :is(input,select,textarea):focus{border-color:var(--fm-ink);outline:0;box-shadow:inset 4px 0 0 var(--gold)}
+body.fm-site main:not(.lp) .form-card label{font:500 11.5px/1.3 var(--fm-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--fm-mute)}
+
+/* ---------- Closing call to action: black, brackets, the gold pattern off ---------- */
+body.fm-site main:not(.lp) .final{background:#0b0b0c!important}
+body.fm-site main:not(.lp) .final-pattern{display:none}
+body.fm-site main:not(.lp) .final-inner{position:relative}
+body.fm-site main:not(.lp) .final-trust li{font:400 12px/1.4 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase}
+
+/* ---------- Motion (FormedMotion.jsx): photo curtains and 80px rises, only for parts below the fold at load ---------- */
+@media (prefers-reduced-motion:no-preference){
+  body.fm-site main:not(.lp) [data-fm-img]{overflow:clip}
+  body.fm-site main:not(.lp) [data-fm-img] img{clip-path:inset(100% 0 0 0);scale:1.28;transition:clip-path 1.25s var(--fm-spring),scale 1.6s var(--fm-spring),filter .8s var(--fm-spring)}
+  body.fm-site main:not(.lp) [data-fm-img="in"] img{clip-path:inset(0);scale:1}
+  body.fm-site main:not(.lp) [data-fm-rise]{opacity:0;transform:translateY(80px);transition:opacity .9s var(--fm-spring),transform 1s var(--fm-spring);transition-delay:var(--fm-d,0ms)}
+  body.fm-site main:not(.lp) [data-fm-rise="in"]{opacity:1;transform:none}
+}
+@media print{
+  body.fm-site main:not(.lp):before{display:none}
+  body.fm-site main:not(.lp) [data-fm-img] img{clip-path:none;scale:1}
+  body.fm-site main:not(.lp) [data-fm-rise]{opacity:1;transform:none}
+}
+body.fm-site main:not(.lp) .partner-logos .section-head{margin-left:auto;margin-right:auto}
+body.fm-site main:not(.lp) .partner-logos .section-head :is(h2,p){text-align:left!important}
+body.fm-site main:not(.lp) .faq-item summary:after{border:0!important;border-radius:0!important;box-shadow:none!important}
+body.fm-site main:not(.lp) .faq-sub{padding-left:0!important}
+/* the closing call's faint city photo in black and white under a black shade (it was a navy one) */
+body.fm-site main:not(.lp) .final-photo img{filter:grayscale(1) contrast(1.1)!important}
+body.fm-site main:not(.lp) .final-photo:after{background:radial-gradient(75% 70% at 50% 50%,rgba(11,11,12,0) 30%,rgba(11,11,12,.78) 100%),linear-gradient(rgba(11,11,12,.5),rgba(11,11,12,.15) 40%,rgba(11,11,12,.8))!important}
+
+/* ======================================================================================================================================
+   Sub pages (owner, December 11 2026: "apply to the sub pages and keep the decorations"). The templates' own color tokens (service and hub
+   pages --sv-*, the new-theme heroes --qh-*, location pages --lc-*, company pages --abr-*) are mapped to the same monochrome palette
+   (!important, because each template sets them on its own main and again for the dark theme). The holiday decorations (HolidayEffects,
+   the garland and snow) are left exactly as they are.
+   ====================================================================================================================================== */
+body.fm-site main:not(.lp){
+  --sv-navy:#0b0b0c!important;--sv-blue:#1d1d1f!important;--sv-deep:#0b0b0c!important;--sv-cream:var(--fm-wash)!important;--sv-cream-2:var(--fm-wash)!important;--sv-sky:var(--gold)!important;
+  --qh-deep:#0b0b0c!important;--qh-navy:#0b0b0c!important;--qh-soft:#1d1d1f!important;--qh-sun-ink:#0b0b0c!important;
+  --lc-dark:#0b0b0c!important;--lc-dark-ink:#fff!important;--lc-ink:var(--fm-ink)!important;--lc-wash:var(--fm-wash)!important;
+  --lc-g1:#f4f4f2!important;--lc-g2:#ececea!important;--lc-g3:#e2e2df!important;--lc-g4:#d6d6d3!important;--lc-g5:#c9c9c5!important;
+  --abr-ink:var(--fm-ink)!important;--abr-wash:var(--fm-wash)!important;--abr-g1:#f4f4f2!important;--abr-g2:#ececea!important;--abr-g3:#e0e0dd!important;
+}
+:root[data-theme="dark"] body.fm-site main:not(.lp){
+  --lc-dark:#f2f2ef!important;--lc-dark-ink:#0b0b0c!important;
+  --lc-g1:#101011!important;--lc-g2:#141415!important;--lc-g3:#18181a!important;--lc-g4:#1c1c1e!important;--lc-g5:#212123!important;
+  --abr-g1:#101011!important;--abr-g2:#151516!important;--abr-g3:#1b1b1d!important;
+}
+
+/* Heroes: black instead of the navy-to-blue gradient, with a faint diagonal grid; the photo heroes keep their photo under a black shade */
+body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media){background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),#0b0b0c!important}
+body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media):before{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px!important}
+body.fm-site main:not(.lp) :is(.hero-roof-texture,.pd-hero-shade):after{background:linear-gradient(0deg,rgba(5,5,6,.85) 0%,rgba(5,5,6,.35) 55%,rgba(5,5,6,.55) 100%)!important}
+/* breadcrumbs and the counties line in mono */
+body.fm-site main:not(.lp) :is(.qh-crumbs,.crumbs,.breadcrumbs,.hero-trail,.qh-areas){font-family:var(--fm-mono)!important;font-size:12px!important;letter-spacing:.02em;text-transform:uppercase}
+/* the hero copy gets the corner brackets wherever the new-theme hero is used */
+body.fm-site main:not(.lp) .qh-hero .qh-hero-in>div:first-child{padding:clamp(22px,2.6vw,40px)}
+
+/* Service and hub page sections: flat surfaces instead of the cream fades, hairlines between them */
+body.fm-site main:not(.lp) :is(.sv-bg-cream-white,.sv-bg-white-cream,.sv-bg-white,.qrs-way,.sv-diagram){background:var(--fm-paper)!important;border-top:1px solid var(--fm-line)}
+body.fm-site main:not(.lp) .sv-faq-wrap{background:var(--fm-paper)!important}
+body.fm-site main:not(.lp) :is(.sv-stat,.qh-stats>*){background:#0b0b0c!important;color:#fff;border:0}
+body.fm-site main:not(.lp) :is(.sv-stat,.qh-stats>*) b{font-family:var(--font-heading),Georgia,serif;color:var(--gold)}
+body.fm-site main:not(.lp) :is(.sv-stat,.qh-stats>*) span{font:400 12px/1.35 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+body.fm-site main:not(.lp) .sv-price{background:var(--fm-paper)!important;border:1px solid var(--fm-ink)!important;box-shadow:inset 6px 0 0 var(--gold)}
+/* cards across the templates: hairline, no shadow, square (the corners are already square) */
+body.fm-site main:not(.lp) :is(.sv-card,.qh-card,.lc-card,.abr-card,.slider-card,.sc-card,.office-card,.band-card,.value-card,.qh-point,.lc-col,.abr-step,.cr-card,.gl-group,.post-more,.post-pov,.author-box){box-shadow:none!important;border:1px solid var(--fm-line)!important}
+body.fm-site main:not(.lp) .post-pov{box-shadow:inset 0 3px 0 var(--gold)!important}
+/* photos lean gray and come alive on hover, as on the home page */
+@media (hover:hover){
+  body.fm-site main:not(.lp) :is(.sv-card,.slider-card,.lc-card,.pc,.art-card) img{filter:grayscale(.4);transition:filter .8s var(--fm-spring),scale 1.2s var(--fm-spring)}
+  body.fm-site main:not(.lp) :is(.sv-card,.slider-card,.lc-card,.pc,.art-card):hover img{filter:none}
+}
+/* small details in mono: dates, read times, steps, tags */
+body.fm-site main:not(.lp) :is(.post-meta,.pc-date,.pc-cat,.step-label,.qh-tag,.pd-facts dt,.lc-chip,.sa-region h3,.blog-filters button,.bf-chip){font-family:var(--fm-mono)!important;letter-spacing:.02em}
+
+/* Sub-page sections with no label of their own: the first heading gets the running number and a short hairline above it, so the
+   [01], [02] … count runs down every page as it does on the home page (decorative: the heading's words are unchanged). The sections
+   that already draw a named label above their heading (map, financing, articles, FAQ, closing call) are left to those rules. */
+body.fm-site main:not(.lp)>:is(section,div):not(.qh-scope):not(.area):not(.partner-logos):not(.articles):not(.faq):not(.final):not(:has(:is(.st-label,.rmq-label,.pr-label,.eyebrow,.qh-where,.qh-kicker,.sv-label,.sv-eyebrow,.lc-kicker,.abr-kicker,.pd-label,.ab-label,.st-how-label))) h2:first-of-type:not(:is(details,dialog,[hidden]) h2):before{
+  counter-increment:fm;content:"[" counter(fm,decimal-leading-zero) "]";display:block;width:max-content;margin:0 0 22px;padding-right:64px;
+  font:400 12.5px/1.35 var(--fm-mono);letter-spacing:.02em;text-transform:none;color:var(--fm-gold-ink);
+  background:linear-gradient(var(--fm-line),var(--fm-line)) right center/48px 1px no-repeat;
+}
+/* Wrapped sections (the location and company pages keep some shared sections inside a column wrapper) count the same way */
+body.fm-site main:not(.lp)>:is(.lc-keep,.abr-keep)>:is(section,div):not(.area):not(.partner-logos):not(.articles):not(.faq):not(.final):not(:has(:is(.st-label,.rmq-label,.pr-label,.eyebrow,.qh-kicker,.sv-label,.lc-kicker,.abr-kicker,.ab-label,.st-how-label))) h2:first-of-type:before{
+  counter-increment:fm;content:"[" counter(fm,decimal-leading-zero) "]";display:block;width:max-content;margin:0 0 22px;padding-right:64px;
+  font:400 12.5px/1.35 var(--fm-mono);letter-spacing:.02em;text-transform:none;color:var(--fm-gold-ink);
+  background:linear-gradient(var(--fm-line),var(--fm-line)) right center/48px 1px no-repeat;
+}
+body.fm-site main:not(.lp) :is(.pr,.final,.check-card,.proofbar-strip) h2:before{color:var(--gold)!important}
+
+/* Section heads on the sub pages: left under their number like the home page, the heading and its line in one left column */
+html body.studio-site.fm-site main:not(.lp) :is(.sv-head,.sv-row-head,.sv-intro,.st-head,.abr-head,.lc-hub-head,.qh-row-head,.qh-svc-head,.section-head){
+  text-align:left!important;margin-left:0!important;margin-right:auto!important;max-width:none
+}
+html body.studio-site.fm-site main:not(.lp) :is(.sv-head,.sv-row-head,.sv-intro,.st-head,.abr-head,.lc-hub-head,.qh-row-head,.qh-svc-head,.section-head) :is(h2,p){text-align:left!important;margin-left:0!important}
+html body.studio-site.fm-site main:not(.lp) :is(.sv-head,.sv-row-head,.st-head,.abr-head,.lc-hub-head,.qh-row-head,.qh-svc-head,.section-head)>p{max-width:62ch;color:var(--fm-mute)}
+html body.studio-site.fm-site main:not(.lp) .sv-text{text-align:left!important}
+html body.studio-site.fm-site main:not(.lp) .art-all{text-align:left!important}
+/* the prose column under a section head starts on the head's left edge (it was centered under a left-aligned heading) */
+html body.studio-site.fm-site main:not(.lp) :is(.sv-prose,.qh-prose,.lc-prose,.abr-prose){margin-left:0!important;margin-right:auto!important;text-align:left}
+/* "Roofing, the QRS way" steps: left in their hairline cells, the step number as a mono label over the step name */
+body.fm-site main:not(.lp) .qrs-way :is(.step,.steps>li,.steps>div){text-align:left!important}
+body.fm-site main:not(.lp) .qrs-way .step-label{font:400 12.5px/1.35 var(--fm-mono)!important;letter-spacing:.02em!important;text-transform:uppercase;color:var(--fm-gold-ink)!important;margin-bottom:18px!important}
+body.fm-site main:not(.lp) .qrs-way .step-icon{margin-left:0!important}
+body.fm-site main:not(.lp) .qrs-way .step *{text-align:left!important}
+html body.studio-site.fm-site main:not(.lp) :is(.sv-faq-wrap,.faq,.lc-faq,.qh-faq) :is(.faq-sub,.sv-faq-sub,.section-head p,h2+p){text-align:left!important;margin-left:0!important}
+
+/* Location pages: the centered helpers (lc-center, the call-to-action card) follow the left-aligned heads */
+html body.studio-site.fm-site main:not(.lp) :is(.lc-wrap>.lc-center,.lc-lead,.lc-cta,.lc-cta>p){text-align:left!important;margin-left:0!important}
+html body.studio-site.fm-site main:not(.lp) :is(.lc-btns,.lc-actions-center){justify-content:flex-start!important}
+html body.studio-site.fm-site main:not(.lp) .lc-cols>li{text-align:left!important}
+html body.studio-site.fm-site main:not(.lp) .lc-cols>li>:first-child{margin-left:0!important}
+html body.studio-site.fm-site main:not(.lp) .lc-cta{background:var(--fm-wash)!important;border:1px solid var(--fm-line)}
+/* leftover navy fills: the projects reel's panels while their photo loads, the photo-less hero (blog index) */
+body.fm-site main:not(.lp) .pr-panel{background-color:#0b0b0c!important}
+body.fm-site main:not(.lp) .hero-background-fallback{background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),#0b0b0c!important}
+/* the About page's giving-back band reads left like every other section */
+html body.studio-site.fm-site main:not(.lp) .abr-band :is(p,h2){text-align:left!important;margin-left:0!important}
+html body.studio-site.fm-site main:not(.lp) .abr-band{text-align:left!important}
+body.fm-site main:not(.lp) .pd-hero-shade{background:linear-gradient(0deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.45) 40%,rgba(5,5,6,.2) 70%,rgba(5,5,6,.55) 100%)!important}
+body.fm-site main:not(.lp) .qh-wall-cap{background:linear-gradient(0deg,rgba(5,5,6,.9),transparent)!important;font-family:var(--fm-mono)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.02em}
+body.fm-site main:not(.lp) .pd-hero h1{text-wrap:balance}
+body.fm-site main:not(.lp) .pd-reveal-pic figcaption{background:rgba(5,5,6,.78)!important;font:400 11px/1 var(--fm-mono)!important;letter-spacing:.04em}
+body.fm-site main:not(.lp) .pd-reveal-after figcaption{background:var(--gold)!important;color:#0b0b0c}
+
+/* Long reads (articles, legal pages): their headings stay a reading size, numbered like chapters, and nothing is centered */
+html body.studio-site.fm-site main:not(.lp) :is(.post,.legal) h2{font-size:clamp(24px,2.3vw,34px)!important;max-width:30ch;line-height:1.12!important}
+html body.studio-site.fm-site main:not(.lp) :is(.post,.legal) h2:before{margin-bottom:12px!important}
+html body.studio-site.fm-site main:not(.lp) :is(.legal-updated,.legal h1,.legal .legal-inner>p){text-align:left!important;margin-left:0!important}
+html body.studio-site.fm-site main:not(.lp) :is(.area-sub,.faq-sub,.rmq-sub,.section-head p){text-align:left!important}
+/* article chapter numbers: every h2 of the article body counts, so the reader sees [01], [02] … down the article */
+html body.studio-site.fm-site main:not(.lp) .post section>h2:before,html body.studio-site.fm-site main:not(.lp) .legal section>h2:before{
+  counter-increment:fm;content:"[" counter(fm,decimal-leading-zero) "]";display:block;width:max-content;padding-right:64px;
+  font:400 12.5px/1.35 var(--fm-mono);letter-spacing:.02em;color:var(--fm-gold-ink);
+  background:linear-gradient(var(--fm-line),var(--fm-line)) right center/48px 1px no-repeat;
+}
+html body.studio-site.fm-site main:not(.lp) .post :is(.post-meta,.post-category,.post-toc a,.post-faq summary){font-family:var(--fm-mono)}
+html body.studio-site.fm-site main:not(.lp) .post .post-toc{border:1px solid var(--fm-line);background:var(--fm-wash)}
+
+/* Statement headings in the heading face (owner, December 11 2026: "make the 'Who we are' heading the same font family as the rest of
+   the headings ... apply to all sub pages"): the home page's "Who we are" statement (.st-lead), each service page's story statement
+   (.sv-statement) and the project pages' lead line (.pd-lead) were set in the body face; they now use Gilda Display like every
+   h1/h2. Sentence case (they are full sentences); product names inside keep their serif italic. */
+html body.studio-site.fm-site main:not(.lp) :is(p.st-lead,.sv-statement,p.pd-lead){
+  font-family:var(--font-heading),Georgia,serif!important;font-weight:400!important;letter-spacing:-.005em!important;line-height:1.12!important;
+  text-transform:none!important;font-synthesis-weight:none;
+}
+html body.studio-site.fm-site main:not(.lp) :is(p.st-lead,.sv-statement,p.pd-lead) :is(u,b,strong,span:not(.product-brand)){font-family:inherit!important;font-weight:inherit!important}

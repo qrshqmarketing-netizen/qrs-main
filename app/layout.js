@@ -4,9 +4,10 @@ import 'leaflet/dist/leaflet.css';
 import './globals.css';
 import './dark-theme.css'; // dark theme colors, toggled from the header and saved in local storage
 import '@/components/studio/StudioSite.css'; // the studio look for every page (STUDIO_THEME in data/promo.js)
-import '@/components/cinema/Cinema.css'; // the projects reel's cinematic look for the sections every page shares (December 9 2026)
+import '@/components/cinema/Cinema.css'; // the projects reel's cinematic look for the sections every page shares (December 9 2026; off while FORMED_THEME)
+import '@/components/formed/Formed.css'; // the Formed look on every page but the ad landing pages (December 11 2026; body.fm-site)
 
-import { Big_Shoulders, EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
+import { Big_Shoulders, EB_Garamond, Geist_Mono, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import HideOnLanding from '@/components/layout/HideOnLanding';
@@ -33,7 +34,8 @@ import HolidayEffects from '@/components/studio/HolidayEffects';
 import HelpfulTitles from '@/components/ui/HelpfulTitles';
 import MaskedHeadings from '@/components/ui/MaskedHeadings';
 import { INSTANT_QUOTE_ENABLED } from '@/data/instantQuote';
-import { PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
+import { FORMED_THEME, PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
+import FormedMotion from '@/components/formed/FormedMotion';
 import { BUSINESS, CLARITY_ID, GA_ID, GOOGLE_ADS_ACCOUNT_ID, GOOGLE_ADS_ID, HOME_DESCRIPTION, OPENAI_PIXEL_ID, SITE_URL, SITE_VERIFICATION } from '@/data/site';
 import { ALLOW_INDEXING, LOAD_TRACKING, openGraphBase, twitterBase } from '@/lib/seo';
 import ThemeScript from '@/components/ui/ThemeScript';
@@ -61,6 +63,8 @@ const bigShoulders = Big_Shoulders({ subsets: ['latin'], variable: '--font-conde
 // To use the licensed Field Gothic instead, load it from your own Adobe Fonts kit and point --font-heading at it. Xmind stays in app/fonts, unused.
 // h1, h2 and the big numbers: Gilda Display, a classical serif with one weight (owner, November 11 2026, the reference agency site's heading
 // face; it replaced League Gothic). Sizes and the header's type are in the last blocks of StudioSite.css and Header.css.
+// The Formed look's mono labels, buttons and small details (owner, December 11 2026; components/formed/Formed.css)
+const monoFont = Geist_Mono({ subsets: ['latin'], variable: '--font-fm-mono', display: 'swap' });
 const headingFont = Gilda_Display({ subsets: ['latin'], weight: '400', variable: '--font-heading', display: 'swap' });
 // Product names inside headings (TotalShield, LeakRescue, SecondLife…): EB Garamond italic, a traditional serif, in normal case (owner,
 // November 10 2026; Playfair Display in capitals was tried first). Italic only, not preloaded (needed only where a heading names a product).
@@ -141,7 +145,7 @@ export default async function RootLayout({ children }) {
 })();`
     : '';
   return (
-    <html lang="en" className={bodyFont.variable + ' ' + uiFont.variable + ' ' + bigShoulders.variable + ' ' + headingFont.variable + ' ' + brandFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={bodyFont.variable + ' ' + uiFont.variable + ' ' + bigShoulders.variable + ' ' + headingFont.variable + ' ' + brandFont.variable + ' ' + monoFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* WebMCP origin trial (components/widgets/WebMcpTools.jsx): set NEXT_PUBLIC_WEBMCP_OT_TOKEN to Google's token for this domain */}
         {process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN && <meta httpEquiv="origin-trial" content={process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN} />}
@@ -150,7 +154,7 @@ export default async function RootLayout({ children }) {
         {trackingCode && <HeadScript code={trackingCode} />}
       </head>
       {/* Pages show up at once: no heading fade-ups unless PAGE_ENTRANCES is on; the subtle scroll reveals are SCROLL_REVEALS (globals.css) */}
-      <body className={[PAGE_ENTRANCES ? '' : 'no-entrance', STUDIO_THEME ? 'studio-site' : ''].filter(Boolean).join(' ') || undefined}>
+      <body className={[PAGE_ENTRANCES ? '' : 'no-entrance', STUDIO_THEME ? 'studio-site' : '', STUDIO_THEME && FORMED_THEME ? 'fm-site' : ''].filter(Boolean).join(' ') || undefined}>
         {STUDIO_THEME && <LogoParallax />}
         {STUDIO_THEME && <HolidayEffects />}
         <SiteChrome>
@@ -161,6 +165,7 @@ export default async function RootLayout({ children }) {
           <StudioMotion />
           <HelpfulTitles />
           <MaskedHeadings />
+          {FORMED_THEME && <FormedMotion />}
         </SiteChrome>
         {children}
         <SiteChrome>

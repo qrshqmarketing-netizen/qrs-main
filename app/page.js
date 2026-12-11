@@ -15,7 +15,6 @@ import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import ProjectReel from '@/components/home/ProjectReel';
-import '@/components/home/HomeCinema.css';
 import StudioServices from '@/components/studio/StudioServices';
 import StudioLinks from '@/components/studio/StudioLinks';
 import JsonLd from '@/components/ui/JsonLd';
@@ -97,7 +96,9 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION, faqs })} />
-      <main id="top" className="studio cin home-page">
+      {/* Formed look (owner, December 11 2026, after formed.framer.media; on every page since the same day): components/formed/Formed.css
+          and FormedMotion.jsx, switched by FORMED_THEME (data/promo.js). */}
+      <main id="top" className="studio fm home-page">
         {/* The new-theme hero with the background video (owner, November 10 2026: the studio home's content and meta came back, the hero stayed).
             Its styles are scoped to main.qh or a .qh-scope wrapper (QrsHome.css), so only this hero takes the new theme. */}
         <div className="qh-scope">
