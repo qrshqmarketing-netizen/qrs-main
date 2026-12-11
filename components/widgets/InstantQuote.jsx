@@ -324,12 +324,14 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     }
     big.sort((a, b) => b.sqft - a.sqft);
     if (small.count) big.push(small);
+    // Roof in the total that Google couldn't split into sections (summarize: unsplit); shown so the rows add up
+    const rest = roof.unsplit >= total * 0.03 ? [{ label: 'Not split into sections', sqft: roof.unsplit, count: 0, rises: [], pitch: 'pitch not measured' }] : [];
     return big.map((g) => {
       // Leave out near-vertical readings (walls or tree edges Google took for a roof section; over 14/12), as summarize does
       const rises = g.rises.filter((r) => r <= 14);
       const lo = Math.min(...(rises.length ? rises : g.rises)), hi = Math.max(...(rises.length ? rises : g.rises));
       return { ...g, pitch: g.label === 'Flat parts' ? 'Flat' : lo === hi ? `${lo}/12 pitch` : `${lo}–${hi}/12 pitch` };
-    });
+    }).concat(rest);
   }, [roof]);
   const traced = roofImagery?.outline || null;
   const tracedHoles = roofImagery?.holes || null;
@@ -633,7 +635,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                   <dl>
                     <div className="rm-data-big"><dt>{fixed ? 'Roof area · adjusted' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
                     <div><dt>Measured pitch</dt><dd>{roof.rise}/12</dd></div>
-                    {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.label !== 'Small pieces').length}</dd></div>}
+                    {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.count > 0 && g.label !== 'Small pieces').length}</dd></div>}
                     {mix && mix.map((x) => <div key={x.material}><dt>{x.material}</dt><dd>{fmt(x.sqft)} sq ft</dd></div>)}
                     {roofImagery?.report && <>
                       <div><dt>Footprint, from above</dt><dd>{fmt(roofImagery.report.footprintSqft)} sq ft</dd></div>
@@ -694,7 +696,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 {manual
                   ? 'Not sure? A typical LA home roof is 1,500–2,500 sq ft.'
                   : roof?.partial
-                    ? 'Trees or shade may hide part of this roof from the satellite, so it can measure small. Drag to adjust if you know the size.'
+                    ? 'Part of this roof is under trees or in shade. We measured it from the building’s outline, but trees can still hide some roof. Drag to adjust if you know the size.'
                     : 'Drag to adjust if it looks off.'}
               </small>
             </div>
