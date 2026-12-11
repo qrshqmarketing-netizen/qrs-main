@@ -196,7 +196,7 @@ export default function RoofWorkspace({ saved = null, lead = null, startAddress 
   const print = () => printRoofReport({ roof, imagery: shaped, areaSqft: sqft, adjusted: withExtras, mix, sides });
   const rows = roof
     ? [
-        [withExtras ? 'Roof area (measured + other buildings)' : 'Roof area (measured)', `${fmt(sqft)} sq ft`],
+        [withExtras ? 'Roof area (measured + added roof)' : 'Roof area (measured)', `${fmt(sqft)} sq ft`],
         ['Squares', `${((sqft + wallSqft) / 100).toFixed(1)}${wallSqft ? ' with parapets' : ''}`],
         ['Main pitch', `${roof.rise}/12`],
         ...(mix || []).map((x) => [x.material + ' (marked)', `${fmt(x.sqft)} sq ft`]),

@@ -3,13 +3,13 @@
 // Instant Quote, step 2: fix the traced roof outline by hand on Google's top-down picture of the roof. Drag a corner to move it,
 // drag a small gold "+" between two corners to add one, select a corner and press Remove (or Delete) to take it away. Save sends the
 // points back in picture pixels; InstantQuote.jsx turns them into map points. The roof size stays Google's measurement (lib/roofShape.js sizeFor): the outline places
-// the edges, materials and solar areas, and only other buildings add to the size.
+// the edges, materials and solar areas, and only roof added with "Add roof we missed" adds to the size.
 // "Add a cut-out" then a tap inside the outline drops a square hole (a courtyard, a light well, an open patio) that is taken off the
 // area; its corners move, add and go like the outline's, and "Remove cut-out" deletes the selected one.
 // Material sections (owner, December 8 2026): "Main roof" sets what most of the roof is (Shingle, Tile or Flat); "Add a section" then a
 // tap drops a square for a part of another material (a torch-down flat section on a shingle roof) whose material is picked below.
 // Its area is taken from the main roof's, and the estimate prices each material on its own share.
-// Other buildings (owner, December 8 2026): "Add a building" then a tap drops a square for a roof the tracing missed (a detached
+// Roof we missed (owner, December 8 2026; renamed from "Add a building" December 11): a tap drops a square for roof the tracing missed (a wing under trees, a detached
 // garage, an ADU) anywhere on the picture; its material is picked like a section's and its area is added to the roof.
 // Edges and solar panels (owner, December 8 2026, after a Roofr report): each edge of the outline is drawn in the color of its type
 // (eave, rake, flat roof edge, parapet wall, wall flashing), read from Google's height model (lib/roofEdges.js); tap an edge to set its
@@ -348,7 +348,7 @@ export default function OutlineEditor({ picture, start, startHoles = [], startSe
                 className={'oe-pt' + (ri ? (tags[ri] === 'hole' ? ' oe-pt-hole' : tags[ri] === 'solar' ? ' oe-pt-solar' : ' oe-pt-sec') : '') + (sel?.r === ri && sel?.i === i ? ' is-sel' : '')}
                 tabIndex={0}
                 role="button"
-                aria-label={(ri ? (tags[ri] === 'hole' ? 'Cut-out' : tags[ri] === 'solar' ? 'Solar panel area' : isExtra(tags[ri]) ? 'Other building (' + matOf(tags[ri]) + ')' : tags[ri] + ' section') + ', corner ' : 'Corner ') + (i + 1) + '. Arrow keys move it.'}
+                aria-label={(ri ? (tags[ri] === 'hole' ? 'Cut-out' : tags[ri] === 'solar' ? 'Solar panel area' : isExtra(tags[ri]) ? 'Added roof (' + matOf(tags[ri]) + ')' : tags[ri] + ' section') + ', corner ' : 'Corner ') + (i + 1) + '. Arrow keys move it.'}
                 onPointerDown={down(ri, i, false)}
                 onFocus={() => setSel({ r: ri, i })}
                 onKeyDown={nudge(ri, i)}
@@ -450,7 +450,7 @@ export default function OutlineEditor({ picture, start, startHoles = [], startSe
           ))}
           {selTag && selTag !== 'hole' && selTag !== 'solar' && (
             <>
-              <span className="oe-mats-sep">{isExtra(selTag) ? 'Selected building' : 'Selected section'}</span>
+              <span className="oe-mats-sep">{isExtra(selTag) ? 'Selected added roof' : 'Selected section'}</span>
               {MATS.map((m) => (
                 <button key={m} type="button" className={'oe-chip oe-chip-sec' + (matOf(selTag) === m ? ' is-on' : '')} aria-pressed={matOf(selTag) === m} onClick={() => setMaterial(m)}>{m}</button>
               ))}
@@ -489,14 +489,14 @@ export default function OutlineEditor({ picture, start, startHoles = [], startSe
             : placing === 'section'
               ? 'Tap where the part of another material is (a flat roof section on a shingle roof, say), then drag its corners to fit. Esc cancels.'
               : placing === 'extra'
-                ? 'Tap on a roof we missed (a detached garage, an ADU), then drag its corners to fit and pick its material. Esc cancels.'
+                ? 'Tap on roof the gold outline missed (a wing hidden by trees, a detached garage, an ADU), then drag its corners to fit and pick its material. Only the part outside the outline is added. Esc cancels.'
                 : placing === 'solar'
                   ? 'Tap where a solar array is, then drag its corners to fit around the panels. Esc cancels.'
               : <>Drag a corner to move it. Drag a <b>+</b> to add a corner. Tap a corner, then its <b>−</b> (or double-click it) to remove it.{edgeLines ? <> Tap an edge to set its type (and a parapet&rsquo;s height).</> : null}</>}
           <span className="oe-num">
             Outline {Math.round(total * sq).toLocaleString('en-US')} sq ft from above
             {cut ? ` (minus ${Math.round(cut * sq).toLocaleString('en-US')} cut out)` : ''}
-            {extraArea ? ` · ${extras.length === 1 ? 'other building' : extras.length + ' other buildings'} added (measured from Google's data where it has them)` : ''}
+            {extraArea ? ` · ${extras.length === 1 ? 'roof added' : extras.length + ' roofs added'} (only the part outside the gold outline counts)` : ''}
             {' · moving the outline doesn’t change the roof size'}
             {byMat.length > 1 && <> · {byMat.map(([m, a]) => m + ' ' + Math.round(a * sq).toLocaleString('en-US')).join(' + ')}</>}
             {solarInfo ? ` · Solar ${Math.round(solarInfo.sqft).toLocaleString('en-US')} sq ft, about ${solarInfo.panels} panels` : ''}
@@ -509,7 +509,7 @@ export default function OutlineEditor({ picture, start, startHoles = [], startSe
             {placing === 'section' ? 'Cancel section' : 'Add a section'}
           </button>
           <button type="button" className={'oe-btn oe-extra-add' + (placing === 'extra' ? ' is-on' : '')} aria-pressed={placing === 'extra'} onClick={() => setPlacing((v) => (v === 'extra' ? null : 'extra'))}>
-            {placing === 'extra' ? 'Cancel building' : 'Add a building'}
+            {placing === 'extra' ? 'Cancel adding roof' : 'Add roof we missed'}
           </button>
           <button type="button" className={'oe-btn oe-solar-add' + (placing === 'solar' ? ' is-on' : '')} aria-pressed={placing === 'solar'} onClick={() => setPlacing((v) => (v === 'solar' ? null : 'solar'))}>
             {placing === 'solar' ? 'Cancel solar' : 'Add solar panels'}
@@ -517,7 +517,7 @@ export default function OutlineEditor({ picture, start, startHoles = [], startSe
           <button type="button" className={'oe-btn oe-cut' + (placing === 'hole' ? ' is-on' : '')} aria-pressed={placing === 'hole'} onClick={() => setPlacing((v) => (v === 'hole' ? null : 'hole'))}>
             {placing === 'hole' ? 'Cancel cut-out' : 'Add a cut-out'}
           </button>
-          {sel?.r > 0 && <button type="button" className="oe-btn" onClick={removeRing}>{selTag === 'hole' ? 'Remove cut-out' : selTag === 'solar' ? 'Remove solar area' : isExtra(selTag) ? 'Remove building' : 'Remove section'}</button>}
+          {sel?.r > 0 && <button type="button" className="oe-btn" onClick={removeRing}>{selTag === 'hole' ? 'Remove cut-out' : selTag === 'solar' ? 'Remove solar area' : isExtra(selTag) ? 'Remove added roof' : 'Remove section'}</button>}
           <button type="button" className="oe-btn" onClick={removeCorner} disabled={!sel || rings[sel.r]?.length <= 3}>Remove corner</button>
           <button type="button" className="oe-btn" onClick={() => { const sol = picture.panelRings || []; setRings([corners(picture, original), ...sol.map((pts) => pts.map((p) => [...p]))]); setTags([null, ...sol.map(() => 'solar')]); setEdgeEdits([]); setSel(null); setSelEdge(null); setPlacing(null); }}>Reset</button>
           </>}

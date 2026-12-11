@@ -358,6 +358,25 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     return m.map((x) => ({ ...x, sqft: Math.round((x.sqft * sqft.value) / total) }));
   }, [edit, roof, baseImagery, extraSizes, sqft.value]);
   useEffect(() => setEditing(false), [roof]);
+  // Roofs right next to the house that Google found (lib/roofImagery.js picture.nearby: a detached garage, an ADU, a shed, or a neighbor's
+  // roof): listed in step 2 for the visitor to add, as roof added by hand (edit.extras), so they show on the maps and in the outline editor
+  const nearby = baseImagery?.picture?.nearby || NO_HOLES;
+  const centroid = (pts) => pts.reduce((a, [x, y]) => [a[0] + x / pts.length, a[1] + y / pts.length], [0, 0]);
+  const sameRoof = (a, b) => {
+    const [ax, ay] = centroid(a), [bx, by] = centroid(b);
+    return Math.hypot(ax - bx, ay - by) * (baseImagery?.picture?.pixelM || 0.1) < 1.5;
+  };
+  const nearbyAdded = (n) => fixedExtras.some((x) => sameRoof(x.pts, n.pts));
+  const toggleNearby = (n) => {
+    const pic = baseImagery.picture;
+    const main = roofTypes.find((m) => m === 'Shingle' || m === 'Tile' || m === 'Flat') || 'Shingle';
+    const cur = edit?.roof === roof ? edit : { roof, pts: pic.outline, holes: [], sections: [], main, extras: [], solar: null, edges: [], measures: [] };
+    const extras = nearbyAdded(n) ? cur.extras.filter((x) => !sameRoof(x.pts, n.pts)) : [...cur.extras, { pts: n.pts.map((p) => [...p]), material: cur.main || main }];
+    setEdit({ ...cur, extras });
+    const value = sizeFor(roof, pic, { extras }, extraSizes);
+    setSqft((s) => ({ value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
+  };
+
   const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = [], more = {}) => {
     const next = { roof, pts, holes, sections, main, extras, solar: more.solar || [], edges: more.edges || [], measures: more.measures || [] };
     const value = sizeFor(roof, baseImagery.picture, next, extraSizes);
@@ -652,7 +671,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                   </summary>
                   <dl>
-                    <div className="rm-data-big"><dt>{extrasSqft > 0 ? 'Roof area · with other buildings' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
+                    <div className="rm-data-big"><dt>{extrasSqft > 0 ? 'Roof area · with added roof' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
                     <div><dt>Measured pitch</dt><dd>{roof.rise}/12</dd></div>
                     {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.count > 0 && g.label !== 'Small pieces').length}</dd></div>}
                     {mix && mix.map((x) => <div key={x.material}><dt>{x.material}</dt><dd>{fmt(x.sqft)} sq ft</dd></div>)}
@@ -687,7 +706,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             </div>
             {baseImagery?.picture && !editing && (
               <button type="button" className="rm-adjust rm-measured" onClick={() => setEditing(true)}>
-                {fixed ? 'Adjust the outline, edges, sections or solar panels again' : 'Adjust the outline and edges, mark sections and solar panels, or add a garage or ADU'}
+                {fixed ? 'Adjust the outline, edges, sections or solar panels again' : 'Adjust the outline and edges, mark sections and solar panels, or add roof we missed'}
               </button>
             )}
             <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
@@ -701,12 +720,36 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             <p className="rm-manual-only" hidden={!manual}>An approximation is fine. We confirm every detail on site.</p>
             <div className="rm-stats">
               <div className="rm-stat big">
-                <span id="rmAreaLabel">{manual ? 'Your estimate' : extrasSqft > 0 ? 'Total roof area · measured + other buildings' : 'Total roof area · measured'}</span>
+                <span id="rmAreaLabel">{manual ? 'Your estimate' : extrasSqft > 0 ? 'Total roof area · measured + added roof' : 'Total roof area · measured'}</span>
                 <b id="rmArea">{fmt(sqft.value)} sq ft</b>
                 <small id="rmSquares">{squaresLine(sqft.value)}</small>
-                {!manual && extrasSqft > 0 && <small className="rm-extras-note">Includes {fmt(extrasSqft)} sq ft for the other buildings you added</small>}
+                {!manual && extrasSqft > 0 && <small className="rm-extras-note">Includes {fmt(extrasSqft)} sq ft of roof you added</small>}
               </div>
             </div>
+            {!manual && nearby.length > 0 && (
+              <div className="rm-nearby rm-measured">
+                <p>
+                  <b>Other roofs on your lot?</b> We found {nearby.length === 1 ? 'a roof' : nearby.length + ' roofs'} right next to the house. Add any that are yours (a detached garage, an ADU, a shed) and they&rsquo;re measured too.
+                </p>
+                <ul>
+                  {nearby.map((n, i) => {
+                    const added = nearbyAdded(n);
+                    return (
+                      <li key={i}>
+                        <span>
+                          Detached roof {i + 1}
+                          <small>about {fmt(Math.round((n.sqft * (roof?.factor || 1)) / 10) * 10)} sq ft · {Math.max(1, Math.round(n.gapM * 3.28084))} ft from the house</small>
+                        </span>
+                        <button type="button" className={added ? 'on' : ''} aria-pressed={added} onClick={() => toggleNearby(n)}>
+                          {added ? <><i className="rm-check" aria-hidden="true">✓</i> Added</> : 'Add'}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <small>Added roofs show on the map in their roof color. Not yours? Leave it off.</small>
+              </div>
+            )}
             {mix && (
               <p className="rm-mix rm-measured">
                 Marked: {mix.map((x, i) => <Fragment key={x.material}>{i ? ' + ' : ''}<b>{x.material}</b> {fmt(x.sqft)} sq ft</Fragment>)}
@@ -721,7 +764,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 {manual
                   ? 'Not sure? A typical LA home roof is 1,500–2,500 sq ft.'
                   : roof?.partial
-                    ? 'Part of this roof is under trees or in shade. We measured it from the building’s outline, but trees can still hide some roof. Drag to adjust if you know the size.'
+                    ? 'Trees or shade cover part of this roof, so the satellite may miss some of it. If part of your roof is outside the gold outline, open the outline under the map and use “Add roof we missed”.'
                     : 'Drag to adjust if it looks off.'}
               </small>
             </div>
