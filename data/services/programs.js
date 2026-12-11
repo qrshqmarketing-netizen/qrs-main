@@ -62,6 +62,18 @@ export const EMERGENCY_ROOF_REPAIR = {
       a: 'Yes, as our schedule allows. Our team is small, so we can’t always be there when the adjuster visits, but we’ll help you where we can. Our photos and written scope can be shared with your insurance company, and they show what we found on your roof and exactly what the permanent repair includes, in plain English. Our guide on [how to file a roof insurance claim in California](/blog/roof-insurance-claims-california/) walks through each step.',
     },
     {
+      q: 'Will insurance cover my roof if it’s 20 years old?',
+      a: 'That’s up to your insurer and your policy, not the roofer. In general, homeowners policies are written for sudden damage, such as a storm or a falling branch, rather than wear from age, and some pay less on an older roof. What we can do is document it: photos of the damage and of the rest of the roof, and a written scope your adjuster can read. [Filing a roof insurance claim in California](/blog/roof-insurance-claims-california/) covers the steps, including when a public adjuster helps.',
+    },
+    {
+      q: 'What’s the best temporary fix for a roof leak until a roofer arrives?',
+      a: 'Stay off the roof, especially when it’s wet. Inside, catch the water with buckets and towels, move furniture and electronics away and take photos. Tapes and sealants rarely hold on a wet roof; a tarp put on by a roofer is the safe stopgap, and we cover the damaged area when the permanent repair has to wait. [The first hour of a roof leak](/blog/first-hour-active-roof-leak/) walks through it step by step.',
+    },
+    {
+      q: 'Do you take emergency roof repair calls in Orange County?',
+      a: 'Yes. Emergency calls from Orange County go to the same team, after hours and on weekends too. Call [(310) 340-1643](tel:+13103401643) and we’ll tell you the next available time. See [Orange County roofing](/service-areas/orange-county/).',
+    },
+    {
       q: 'What if a leak starts without a storm?',
       a: 'We handle those too. Sudden leaks often come from a split pipe boot, a flashing that has let go or a valley packed with leaves, and they tend to show up in the first real rain of the season. We trace the leak to its source and fix it the way we handle storm damage, with photos and a written scope.',
     },
@@ -206,6 +218,8 @@ export const ROOF_INSPECTION = {
     { q: 'I’m selling my home. Should I have the roof inspected first?', a: 'It can help. Knowing the roof’s condition before you list gives you time to handle small repairs on your own schedule, plus photos you can share with buyers. That makes the roof less likely to become a surprise late in the sale.' },
     { q: 'How is a free roof evaluation different from a maintenance plan?', a: 'A roof evaluation is one visit that shows where your roof stands today. A [roof maintenance plan](/roof-maintenance-plans/) is set up after a free roof evaluation, around your roof’s type, age and condition, with visits on the schedule in your plan and a photo report after each one. Anything beyond the plan gets a written price before work.' },
     { q: 'Do you inspect roofs on commercial buildings?', a: 'Yes. Offices, retail centers, warehouses, churches and other commercial buildings get a roofer-led, photo-documented roof survey of the membrane, drains, flashings and equipment curbs. Ongoing care is covered on our [commercial inspection & maintenance](/commercial-roofing/maintenance/) page.' },
+    { q: 'What is the process for getting a roof inspection on a house in Los Angeles?', a: 'Book a free roof evaluation online or by phone. A roofer comes out, looks at the roof with *RoofScan 360* drone footage and photos, and checks the flashings, vents, valleys and edges. You get the photos, a plain-English explanation and one next step: repair, monitor, maintain or replace. If work is needed, the written scope and price come before anything starts.' },
+    { q: 'Can you sign off on my roof for insurance or a home sale?', a: 'We don’t issue roof certifications. After a roof evaluation you get photos of the whole roof, a plain-English explanation of its condition and, if work is needed, a written scope and price. Insurers, buyers and agents can read that, but whether a roof is accepted is their call.' },
   ],
 };
 
@@ -295,6 +309,7 @@ export const ROOF_FINANCING = {
   },
   faqs: [
     { q: 'How can I pay for a new roof if I don’t have the money right now?', a: 'Start with what the roof actually needs: a [free roof evaluation](/roof-inspection/) shows whether a repair can buy time or a replacement is due. For a home roof replacement, financing through Momnt Financing or Service Financing spreads the cost into monthly payments, subject to credit approval. If a covered event such as a storm caused the damage, your homeowners insurance may pay part of it ([how roof insurance claims work](/blog/roof-insurance-claims-california/)). Some cities and counties also run home repair programs for seniors and lower-income homeowners, so ask your local housing department.' },
+    { q: 'Do you offer payment plans for a roof replacement?', a: 'Yes, through financing. For home roof replacements, Momnt Financing and Service Financing offer monthly payment plans, subject to credit approval. A roofer gives you the written scope and price first, and we point you to the lender’s application.' },
     {
       q: 'What kind of roof work can be financed?',
       a: 'Financing through Momnt Financing or Service Financing is available for home roof replacements. It doesn’t cover repairs or commercial projects. Once you have your written scope and price, ask us whether financing fits your project.',

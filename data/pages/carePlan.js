@@ -205,6 +205,10 @@ export const CARE_PLAN = {
       q: 'Who actually does the maintenance visit?',
       a: 'An experienced roofer on our own team, every time — never a call-center technician or an outside crew.',
     },
+    {
+      q: 'How do I find a roof maintenance company I can trust in Los Angeles?',
+      a: 'Check the license on the CSLB website, read the company’s Google reviews, and ask who actually comes out. With us it’s a roofer on our own team every visit, with a photo report afterward. A plan should be month to month, with any extra work priced before it’s done.',
+    },
   ],
   final: {
     heading: 'Get on the Calendar Before the First Rain',
