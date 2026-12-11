@@ -15,8 +15,8 @@ import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { loadLeaflet, qrsPin } from '@/lib/leaflet';
 import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
-import { fetchRoofImagery, latLngToPixel } from '@/lib/roofImagery';
-import { fetchParcel, inRings } from '@/lib/parcel';
+import { fetchRoofImagery, latLngToPixel, simplify, traceRing } from '@/lib/roofImagery';
+import { fetchParcel, splitByLot } from '@/lib/parcel';
 import { EDGE_TYPES } from '@/lib/roofEdges';
 import { likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
 import { useExtraSizes } from '@/lib/useExtraSizes';
@@ -59,6 +59,9 @@ function toggle(list, value, order, alone) {
 // "Instant Quote" tab on the right edge: address → roof measurement → contact → price range + financing.
 // Prices and settings live in data/instantQuote.js; the measuring logic in lib/roofQuote.js.
 const MAX_FIXES = 5; // map taps per address (see pickBuilding)
+// The outline editor (adjust the outline and edges, mark sections and solar panels, add roof we missed): hidden for now (owner, December 11
+// 2026); the code stays, and the team's Roof measure page keeps it. true brings the buttons back.
+const SHOW_ADJUST = false;
 
 // openFrom: a button tapped before this was loaded (InstantQuoteLoader), which opens the drawer; onReady: told once the
 // drawer is mounted and listening for its own buttons.
@@ -377,9 +380,11 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     const value = sizeFor(roof, baseImagery.picture, { extras }, extraSizes);
     setSqft((s) => ({ value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
   };
+  // detected: traced from Google's roof mask, so its drawn size is trusted over a Google building lookup that doesn't match it (extraSize)
+  const toExtra = (cur) => (n) => ({ pts: n.pts.map((p) => [...p]), material: cur.main, detected: true });
   const toggleNearby = (n) => {
     const cur = startEdit(baseImagery.picture);
-    applyExtras(cur, nearbyAdded(n) ? cur.extras.filter((x) => !sameRoof(x.pts, n.pts)) : [...cur.extras, { pts: n.pts.map((p) => [...p]), material: cur.main }]);
+    applyExtras(cur, nearbyAdded(n) ? cur.extras.filter((x) => !sameRoof(x.pts, n.pts)) : [...cur.extras, toExtra(cur)(n)]);
   };
   // The lot, from the county's parcel map (lib/parcel.js: Los Angeles and Orange Counties): every detected roof inside it is added to the
   // total by itself, once per address (taking one out again sticks); roofs outside it stay in the list as "next door"
@@ -397,16 +402,21 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     if (!pic?.geo || parcel?.roof !== roof || !parcel.rings) return null;
     return parcel.rings.map((ring) => ring.map((p) => latLngToPixel(pic.geo, p.lat, p.lng)));
   }, [baseImagery, parcel, roof]);
-  const onLot = (n) => Boolean(lotPx && inRings(lotPx, centroid(n.pts)));
+  // The detected roofs cut along the lot line (a garage built against the neighbor's, as at 1930 S Longwood Ave, is two pieces)
+  const pieces = useMemo(
+    () => (lotPx && nearby.length ? splitByLot(baseImagery.picture, nearby, lotPx, traceRing, simplify) : nearby),
+    [lotPx, nearby, baseImagery]
+  );
+  const onLot = (n) => Boolean(lotPx && n.lot);
   const lotDone = useRef(null);
   useEffect(() => {
-    if (!lotPx || !nearby.length || lotDone.current === roof) return;
+    if (!lotPx || !pieces.length || lotDone.current === roof) return;
     lotDone.current = roof;
     const cur = startEdit(baseImagery.picture);
-    const add = nearby.filter((n) => onLot(n) && !cur.extras.some((x) => sameRoof(x.pts, n.pts)));
-    if (add.length) applyExtras(cur, [...cur.extras, ...add.map((n) => ({ pts: n.pts.map((p) => [...p]), material: cur.main }))]);
+    const add = pieces.filter((n) => onLot(n) && !cur.extras.some((x) => sameRoof(x.pts, n.pts)));
+    if (add.length) applyExtras(cur, [...cur.extras, ...add.map(toExtra(cur))]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lotPx, nearby, roof]);
+  }, [lotPx, pieces, roof]);
 
   const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = [], more = {}) => {
     const next = { roof, pts, holes, sections, main, extras, solar: more.solar || [], edges: more.edges || [], measures: more.measures || [] };
@@ -690,7 +700,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                   {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
                 </svg>
               </button>
-              {baseImagery?.picture && !editing && (
+              {SHOW_ADJUST && baseImagery?.picture && !editing && (
                 <button type="button" className="rm-adjust rm-adjust-full" onClick={() => setEditing(true)}>
                   {fixed ? 'Adjust the outline, edges or solar again' : 'Adjust outline, edges, sections or solar'}
                 </button>
@@ -735,7 +745,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startSolar={fixedSolar} startEdges={fixedEdges} startMeasures={fixedMeasures} facets={roofImagery?.picture?.facets} report={baseImagery.report} edgeCtx={baseImagery.edgeCtx} rise={roof?.rise || 0} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
               )}
             </div>
-            {baseImagery?.picture && !editing && (
+            {SHOW_ADJUST && baseImagery?.picture && !editing && (
               <button type="button" className="rm-adjust rm-measured" onClick={() => setEditing(true)}>
                 {fixed ? 'Adjust the outline, edges, sections or solar panels again' : 'Adjust the outline and edges, mark sections and solar panels, or add roof we missed'}
               </button>
@@ -757,19 +767,19 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 {!manual && extrasSqft > 0 && <small className="rm-extras-note">Includes {fmt(extrasSqft)} sq ft of roof you added</small>}
               </div>
             </div>
-            {!manual && nearby.length > 0 && (
+            {!manual && pieces.length > 0 && (
               <div className="rm-nearby rm-measured">
-                {lotPx && nearby.some(onLot) ? (
+                {lotPx && pieces.some(onLot) ? (
                   <p>
-                    <b>Every roof on your lot is in the total</b> We found {nearby.filter(onLot).length === 1 ? 'one more roof' : nearby.filter(onLot).length + ' more roofs'} on this property (a detached garage, an ADU, a shed), inside the county&rsquo;s lot lines, and added {nearby.filter(onLot).length === 1 ? 'it' : 'them'}. Tap to take one out.
+                    <b>Every roof on your lot is in the total</b> We found {pieces.filter(onLot).length === 1 ? 'one more roof' : pieces.filter(onLot).length + ' more roofs'} on this property (a detached garage, an ADU, a shed), inside the county&rsquo;s lot lines, and added {pieces.filter(onLot).length === 1 ? 'it' : 'them'}. Tap to take one out.
                   </p>
                 ) : (
                   <p>
-                    <b>Other roofs on your lot?</b> We found {nearby.length === 1 ? 'a roof' : nearby.length + ' roofs'} right next to the house. Add any that are yours (a detached garage, an ADU, a shed) and they&rsquo;re measured too.
+                    <b>Other roofs on your lot?</b> We found {pieces.length === 1 ? 'a roof' : pieces.length + ' roofs'} right next to the house. Add any that are yours (a detached garage, an ADU, a shed) and they&rsquo;re measured too.
                   </p>
                 )}
                 <ul>
-                  {nearby.map((n, i) => {
+                  {pieces.map((n, i) => {
                     const added = nearbyAdded(n);
                     return (
                       <li key={i}>
@@ -784,7 +794,14 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     );
                   })}
                 </ul>
-                <small>Added roofs show on the map in their roof color. Not yours? Leave it off.</small>
+                <div className="rm-nearby-all">
+                  {fixedExtras.length > 0 ? (
+                    <button type="button" onClick={() => applyExtras(startEdit(baseImagery.picture), [])}>Main building only</button>
+                  ) : pieces.some(onLot) ? (
+                    <button type="button" onClick={() => { const cur = startEdit(baseImagery.picture); applyExtras(cur, pieces.filter(onLot).map(toExtra(cur))); }}>Every roof on the lot</button>
+                  ) : null}
+                  <small>Added roofs show on the map in their roof color.{lotPx ? '' : ' Not yours? Leave it off.'}</small>
+                </div>
               </div>
             )}
             {mix && (
@@ -801,7 +818,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 {manual
                   ? 'Not sure? A typical LA home roof is 1,500–2,500 sq ft.'
                   : roof?.partial
-                    ? 'Trees or shade cover part of this roof, so the satellite may miss some of it. If part of your roof is outside the gold outline, open the outline under the map and use “Add roof we missed”.'
+                    ? 'Trees or shade cover part of this roof, so the satellite may miss some of it. Drag to adjust if you know the size; we confirm every measurement on site.'
                     : 'Drag to adjust if it looks off.'}
               </small>
             </div>

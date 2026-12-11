@@ -80,7 +80,9 @@ body.rm-lock{overflow:hidden}
 .rm-nearby button{min-width:84px;min-height:40px;padding:0 14px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:600 13px/1 var(--font-btn,inherit);cursor:pointer}
 .rm-nearby button.on{background:var(--navy);color:#fff}
 .rm-nearby .rm-check{font-style:normal;font-family:var(--font-glyph)}
-.rm-nearby > small{font-size:12px;color:var(--muted)}
+.rm-nearby-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rm-nearby-all small{font-size:12px;color:var(--muted)}
+.rm-nearby-all button{min-width:0;background:var(--navy);color:#fff}
 .rm-addr{margin:10px 0 14px!important;color:var(--navy)!important;font-weight:700}
 .rm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .rm-stat{padding:12px 14px;border-radius:var(--radius-sm);background:var(--wash)}
