@@ -71,7 +71,7 @@ export default async function SpanishHomePage() {
           text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })}
         />
         <ProjectReel lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
-        <ServiceArea allAreasLink />
+        <ServiceArea allAreasLink premium />
         <PartnerLogos {...partners} heading={t(lang, partners.heading)} intro={t(lang, partners.intro)} />
         <LatestArticles lang={lang} posts={await homeArticles()} heading="Featured Roofing __Articles__" />
         <Faq cta={false} faqs={ES_HOME_FAQS} heading={t(lang, 'Frequently Asked __Questions__')} sub={t(lang, 'Straight answers to the questions homeowners ask us most.')} />

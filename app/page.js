@@ -142,7 +142,7 @@ export default async function HomePage() {
         <ReviewMarquee heading="Roofing reviews from the people we work for" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
         <ProjectReel heading="Roofing projects we have finished in __Los Angeles__ & Orange County" projects={LATEST_PROJECTS.slice(0, 8)} />
         {!promo.active && <PromoSection />}
-        <ServiceArea allAreasLink />
+        <ServiceArea allAreasLink premium />
         <PartnerLogos {...ROOF_FINANCING.partners} />
         {/* the articles given a spot 1 to 3 in the dashboard (/admin/articles/), then the newest for any spot left empty */}
         <LatestArticles posts={await homeArticles()} heading="Featured Roofing __Articles__" />
