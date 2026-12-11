@@ -15,7 +15,8 @@ import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { loadLeaflet, qrsPin } from '@/lib/leaflet';
 import { can3d, drawRoof3d, show3d } from '@/lib/roof3d';
-import { fetchRoofImagery } from '@/lib/roofImagery';
+import { fetchRoofImagery, latLngToPixel } from '@/lib/roofImagery';
+import { fetchParcel, inRings } from '@/lib/parcel';
 import { EDGE_TYPES } from '@/lib/roofEdges';
 import { likelyMaterial, mixFor, shapeRoof, sizeFor } from '@/lib/roofShape';
 import { useExtraSizes } from '@/lib/useExtraSizes';
@@ -367,15 +368,45 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     return Math.hypot(ax - bx, ay - by) * (baseImagery?.picture?.pixelM || 0.1) < 1.5;
   };
   const nearbyAdded = (n) => fixedExtras.some((x) => sameRoof(x.pts, n.pts));
-  const toggleNearby = (n) => {
-    const pic = baseImagery.picture;
+  const startEdit = (pic) => {
     const main = roofTypes.find((m) => m === 'Shingle' || m === 'Tile' || m === 'Flat') || 'Shingle';
-    const cur = edit?.roof === roof ? edit : { roof, pts: pic.outline, holes: [], sections: [], main, extras: [], solar: null, edges: [], measures: [] };
-    const extras = nearbyAdded(n) ? cur.extras.filter((x) => !sameRoof(x.pts, n.pts)) : [...cur.extras, { pts: n.pts.map((p) => [...p]), material: cur.main || main }];
+    return edit?.roof === roof ? edit : { roof, pts: pic.outline, holes: [], sections: [], main, extras: [], solar: null, edges: [], measures: [] };
+  };
+  const applyExtras = (cur, extras) => {
     setEdit({ ...cur, extras });
-    const value = sizeFor(roof, pic, { extras }, extraSizes);
+    const value = sizeFor(roof, baseImagery.picture, { extras }, extraSizes);
     setSqft((s) => ({ value, max: Math.max(s.max, Math.ceil((value * 1.5) / 50) * 50), step: 1 }));
   };
+  const toggleNearby = (n) => {
+    const cur = startEdit(baseImagery.picture);
+    applyExtras(cur, nearbyAdded(n) ? cur.extras.filter((x) => !sameRoof(x.pts, n.pts)) : [...cur.extras, { pts: n.pts.map((p) => [...p]), material: cur.main }]);
+  };
+  // The lot, from the county's parcel map (lib/parcel.js: Los Angeles and Orange Counties): every detected roof inside it is added to the
+  // total by itself, once per address (taking one out again sticks); roofs outside it stay in the list as "next door"
+  const [parcel, setParcel] = useState(null); // { roof, rings: [[{ lat, lng }]] | null, source }
+  useEffect(() => {
+    if (!roof || DEMO || !roof.center) return undefined;
+    let live = true;
+    fetchParcel(roof.center.latitude, roof.center.longitude)
+      .then((p) => live && setParcel({ roof, rings: p?.rings || null, source: p?.source || '' }))
+      .catch(() => live && setParcel({ roof, rings: null, source: '' }));
+    return () => { live = false; };
+  }, [roof]);
+  const lotPx = useMemo(() => {
+    const pic = baseImagery?.picture;
+    if (!pic?.geo || parcel?.roof !== roof || !parcel.rings) return null;
+    return parcel.rings.map((ring) => ring.map((p) => latLngToPixel(pic.geo, p.lat, p.lng)));
+  }, [baseImagery, parcel, roof]);
+  const onLot = (n) => Boolean(lotPx && inRings(lotPx, centroid(n.pts)));
+  const lotDone = useRef(null);
+  useEffect(() => {
+    if (!lotPx || !nearby.length || lotDone.current === roof) return;
+    lotDone.current = roof;
+    const cur = startEdit(baseImagery.picture);
+    const add = nearby.filter((n) => onLot(n) && !cur.extras.some((x) => sameRoof(x.pts, n.pts)));
+    if (add.length) applyExtras(cur, [...cur.extras, ...add.map((n) => ({ pts: n.pts.map((p) => [...p]), material: cur.main }))]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lotPx, nearby, roof]);
 
   const saveOutline = (pts, holes = [], sections = [], main = 'Shingle', extras = [], more = {}) => {
     const next = { roof, pts, holes, sections, main, extras, solar: more.solar || [], edges: more.edges || [], measures: more.measures || [] };
@@ -728,16 +759,22 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             </div>
             {!manual && nearby.length > 0 && (
               <div className="rm-nearby rm-measured">
-                <p>
-                  <b>Other roofs on your lot?</b> We found {nearby.length === 1 ? 'a roof' : nearby.length + ' roofs'} right next to the house. Add any that are yours (a detached garage, an ADU, a shed) and they&rsquo;re measured too.
-                </p>
+                {lotPx && nearby.some(onLot) ? (
+                  <p>
+                    <b>Every roof on your lot is in the total</b> We found {nearby.filter(onLot).length === 1 ? 'one more roof' : nearby.filter(onLot).length + ' more roofs'} on this property (a detached garage, an ADU, a shed), inside the county&rsquo;s lot lines, and added {nearby.filter(onLot).length === 1 ? 'it' : 'them'}. Tap to take one out.
+                  </p>
+                ) : (
+                  <p>
+                    <b>Other roofs on your lot?</b> We found {nearby.length === 1 ? 'a roof' : nearby.length + ' roofs'} right next to the house. Add any that are yours (a detached garage, an ADU, a shed) and they&rsquo;re measured too.
+                  </p>
+                )}
                 <ul>
                   {nearby.map((n, i) => {
                     const added = nearbyAdded(n);
                     return (
                       <li key={i}>
                         <span>
-                          Detached roof {i + 1}
+                          {lotPx ? (onLot(n) ? 'On your lot' : 'Next door (outside your lot)') : 'Detached roof ' + (i + 1)}
                           <small>about {fmt(Math.round((n.sqft * (roof?.factor || 1)) / 10) * 10)} sq ft · {Math.max(1, Math.round(n.gapM * 3.28084))} ft from the house</small>
                         </span>
                         <button type="button" className={added ? 'on' : ''} aria-pressed={added} onClick={() => toggleNearby(n)}>

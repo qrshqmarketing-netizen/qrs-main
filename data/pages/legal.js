@@ -44,7 +44,7 @@ export const PRIVACY_POLICY = {
       heading: 'Services that help run this website',
       items: [
         'The service area map loads map tiles from OpenStreetMap, and ZIP code lookups are sent to OpenStreetMap’s Nominatim service.',
-        'When you enter an address in the Instant Quote, it’s sent to a mapping service (Google Maps Platform, or OpenStreetMap in demo mode) to find the roof and estimate its size, and satellite imagery is loaded from Esri.',
+        'When you enter an address in the Instant Quote, it’s sent to a mapping service (Google Maps Platform, or OpenStreetMap in demo mode) to find the roof and estimate its size, and satellite imagery is loaded from Esri. In Los Angeles and Orange Counties, the location of the building is also sent to the county’s public parcel map to find the lot lines, so the other roofs on the property (a garage, an ADU) are counted too.',
         'Our website assistant sends your chat messages to an AI language model provider (via OpenRouter) to generate a reply. If you share your name and a phone number or email while chatting, that information may be passed to our customer management system so our team can follow up.',
         'Requests you submit may be delivered to our customer management system so our team can follow up.',
       ],
