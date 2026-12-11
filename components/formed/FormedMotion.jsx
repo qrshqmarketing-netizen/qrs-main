@@ -11,7 +11,7 @@ import { usePathname } from '@/lib/sitePath';
 //     systems preview);
 // (3) link cells, article cards and FAQ rows rise 80px on a soft spring, one after another.
 // Only parts still below the fold at load are touched (nothing on the first screen hides), the marks are removed when the effect ends, and
-// nothing runs for reduced motion, in print, or for search crawlers and speed tests. Headings keep their own masked reveal (MaskedHeadings).
+// nothing runs for reduced motion, in print, or for search crawlers and speed tests. Headings don't move (owner, December 11 2026).
 const LABELS = '.st-label, .rmq-label, .pr-label, .check .eyebrow, .qh-where, .qh-kicker, .sv-label, .sv-eyebrow, .lc-kicker, .abr-kicker, .pd-label, .ab-label';
 const CURTAINS = '.st-cat, .art-media, .st-preview, .sv-card-img, .lc-feat-img, .post-figure';
 const RISES = [

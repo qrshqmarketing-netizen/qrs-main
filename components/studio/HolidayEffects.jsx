@@ -27,15 +27,55 @@ export default function HolidayEffects() {
     let snowDepth = 4;
     let mutationObserver;
 
-    const placeGarlands = () => {
-      const heroSelector = '.hero,.qh-hero,.st-hero,.hg-hero,.pd-hero,.promo-home,.sv-hero,.lp-hero,.ty-hero';
-      heroTargets = [...document.querySelectorAll(`main :is(${heroSelector})`)];
-      const sections = [...document.querySelectorAll('main section')].filter((section) => !section.parentElement.closest('section') && !section.matches(heroSelector));
-      const stride = Math.max(2, Math.ceil(sections.length / 5));
-      sectionTargets = sections.filter((_, index) => index > 0 && index % stride === 0);
+    let lastTargets = [];
+    let checkTimer = 0;
+
+    // Place every garland and snowbank where it belongs (now, or on the next frame while scrolling); a new one stays hidden until it is
+    // placed, so nothing ever shows at the top of the screen by the header (owner, December 11 2026: "a flicker ... by the header menu").
+    const positionAll = () => {
       const footer = document.querySelector('footer');
       const targets = [...sectionTargets, ...(footer ? [footer] : [])];
-      garlandItems = targets.map(() => {
+      garlandItems.forEach((item, index) => {
+        const target = targets[index];
+        if (!target) return;
+        const top = target.tagName === 'FOOTER' ? target.getBoundingClientRect().top - 10 : target.getBoundingClientRect().bottom - 13;
+        item.style.transform = `translate3d(0,${Math.round(top)}px,0)`;
+        item.classList.add('is-placed');
+      });
+      snowbankItems.forEach((item, index) => {
+        const target = heroTargets[index];
+        if (!target) return;
+        item.style.transform = `translate3d(0,${Math.round(target.getBoundingClientRect().bottom - snowDepth)}px,0)`;
+        item.classList.add('is-placed');
+      });
+    };
+
+    const updateGarlandPositions = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        positionAll();
+      });
+    };
+
+    // Rebuild only when the sections that carry a garland change; otherwise the same garlands just move. (It used to rebuild on every
+    // change to the page, and each new garland sat at the top until the next frame: that was the flicker by the header while loading.)
+    const placeGarlands = () => {
+      const heroSelector = '.hero,.qh-hero,.st-hero,.hg-hero,.pd-hero,.promo-home,.sv-hero,.lp-hero,.ty-hero';
+      const heroes = [...document.querySelectorAll(`main :is(${heroSelector})`)];
+      const sections = [...document.querySelectorAll('main section')].filter((section) => !section.parentElement.closest('section') && !section.matches(heroSelector));
+      const stride = Math.max(2, Math.ceil(sections.length / 5));
+      const picked = sections.filter((_, index) => index > 0 && index % stride === 0);
+      const footer = document.querySelector('footer');
+      const all = [...picked, ...(footer ? [footer] : []), ...heroes];
+      if (all.length === lastTargets.length && all.every((el, i) => el === lastTargets[i])) {
+        positionAll();
+        return;
+      }
+      lastTargets = all;
+      heroTargets = heroes;
+      sectionTargets = picked;
+      garlandItems = [...picked, ...(footer ? [footer] : [])].map(() => {
         const item = document.createElement('div');
         item.className = 'holiday-garland';
         item.setAttribute('aria-hidden', 'true');
@@ -50,27 +90,16 @@ export default function HolidayEffects() {
         return item;
       });
       trimLayer.replaceChildren(...garlandItems, ...snowbankItems);
-      updateGarlandPositions();
+      positionAll();
     };
 
-    const updateGarlandPositions = () => {
-      if (scrollFrame) return;
-      scrollFrame = requestAnimationFrame(() => {
-        scrollFrame = 0;
-        const footer = document.querySelector('footer');
-        const targets = [...sectionTargets, ...(footer ? [footer] : [])];
-        garlandItems.forEach((item, index) => {
-          const target = targets[index];
-          if (!target) return;
-          const top = target.tagName === 'FOOTER' ? target.getBoundingClientRect().top - 10 : target.getBoundingClientRect().bottom - 13;
-          item.style.transform = `translate3d(0,${Math.round(top)}px,0)`;
-        });
-        snowbankItems.forEach((item, index) => {
-          const target = heroTargets[index];
-          if (!target) return;
-          item.style.transform = `translate3d(0,${Math.round(target.getBoundingClientRect().bottom - snowDepth)}px,0)`;
-        });
-      });
+    // page changes are checked at most every 200 ms, and only for added or removed elements (a label changing its letters doesn't count)
+    const scheduleCheck = () => {
+      if (checkTimer) return;
+      checkTimer = window.setTimeout(() => {
+        checkTimer = 0;
+        placeGarlands();
+      }, 200);
     };
 
     const start = async () => {
@@ -101,16 +130,17 @@ export default function HolidayEffects() {
     };
     placeGarlands();
     window.addEventListener('scroll', updateGarlandPositions, { passive: true });
-    window.addEventListener('resize', placeGarlands, { passive: true });
-    resizeObserver = new ResizeObserver(placeGarlands);
+    window.addEventListener('resize', updateGarlandPositions, { passive: true });
+    resizeObserver = new ResizeObserver(updateGarlandPositions);
     const main = document.querySelector('main');
     if (main) resizeObserver.observe(main);
     const footer = document.querySelector('footer');
     if (footer) resizeObserver.observe(footer);
     mutationObserver = new MutationObserver((mutations) => {
-      // The garland layer is our own fixed overlay. Ignore its DOM updates so
-      // rebuilding the dividers cannot trigger another rebuild indefinitely.
-      if (mutations.some(({ target }) => target !== trimLayer && !trimLayer.contains(target))) placeGarlands();
+      // The garland layer is our own fixed overlay: its updates are ignored. Text-only changes (a label decoding) are ignored too.
+      const real = mutations.some(({ target, addedNodes, removedNodes }) => target !== trimLayer && !trimLayer.contains(target)
+        && [...addedNodes, ...removedNodes].some((node) => node.nodeType === 1));
+      if (real) scheduleCheck();
     });
     mutationObserver.observe(document.body, { childList: true, subtree: true });
     if (document.readyState === 'complete') later();
@@ -126,7 +156,8 @@ export default function HolidayEffects() {
       if (timeoutId) window.clearTimeout(timeoutId);
       if (scrollFrame) cancelAnimationFrame(scrollFrame);
       window.removeEventListener('scroll', updateGarlandPositions);
-      window.removeEventListener('resize', placeGarlands);
+      window.removeEventListener('resize', updateGarlandPositions);
+      if (checkTimer) window.clearTimeout(checkTimer);
       resizeObserver?.disconnect();
       mutationObserver?.disconnect();
       stage?.destroy();

@@ -29,10 +29,8 @@ import RoofAssistant from '@/components/widgets/RoofAssistant';
 import RevealSections from '@/components/ui/RevealSections';
 import SiteEffects from '@/components/ui/SiteEffects';
 import StudioMotion from '@/components/studio/StudioMotion';
-import LogoParallax from '@/components/studio/LogoParallax';
 import HolidayEffects from '@/components/studio/HolidayEffects';
 import HelpfulTitles from '@/components/ui/HelpfulTitles';
-import MaskedHeadings from '@/components/ui/MaskedHeadings';
 import { INSTANT_QUOTE_ENABLED } from '@/data/instantQuote';
 import { FORMED_THEME, PAGE_ENTRANCES, SCROLL_REVEALS, STUDIO_THEME } from '@/data/promo';
 import FormedMotion from '@/components/formed/FormedMotion';
@@ -155,7 +153,6 @@ export default async function RootLayout({ children }) {
       </head>
       {/* Pages show up at once: no heading fade-ups unless PAGE_ENTRANCES is on; the subtle scroll reveals are SCROLL_REVEALS (globals.css) */}
       <body className={[PAGE_ENTRANCES ? '' : 'no-entrance', STUDIO_THEME ? 'studio-site' : '', STUDIO_THEME && FORMED_THEME ? 'fm-site' : ''].filter(Boolean).join(' ') || undefined}>
-        {STUDIO_THEME && <LogoParallax />}
         {STUDIO_THEME && <HolidayEffects />}
         <SiteChrome>
           <Header />
@@ -164,7 +161,6 @@ export default async function RootLayout({ children }) {
           <SiteEffects />
           <StudioMotion />
           <HelpfulTitles />
-          <MaskedHeadings />
           {FORMED_THEME && <FormedMotion />}
         </SiteChrome>
         {children}

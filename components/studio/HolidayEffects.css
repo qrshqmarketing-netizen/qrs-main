@@ -1,9 +1,11 @@
 .holiday-snow,.holiday-garland-layer{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none}
 .holiday-snow{z-index:50;display:block;opacity:.86}
 .holiday-garland-layer{z-index:49;overflow:hidden}
-.holiday-garland{position:absolute;top:0;left:0;width:100%;height:54px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.16));opacity:.74;will-change:transform}
+.holiday-garland{position:absolute;top:0;left:0;width:100%;height:54px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.16));opacity:.74;will-change:transform;visibility:hidden}
+/* a garland or snowbank shows only once it is in place (HolidayEffects.jsx adds is-placed), never at the top by the header first */
+.holiday-garland.is-placed,.holiday-snowbank.is-placed{visibility:visible}
 .holiday-garland svg{display:block;width:100%;height:100%;overflow:visible}
-.holiday-snowbank{position:absolute;top:0;left:0;width:100%;min-height:3px;pointer-events:none;will-change:transform;background:linear-gradient(180deg,#fff 0%,#f6faff 48%,rgba(236,245,252,.94) 100%);clip-path:polygon(0 20%,3% 11%,6% 19%,10% 8%,14% 18%,18% 12%,23% 21%,28% 9%,33% 17%,38% 11%,43% 20%,48% 8%,53% 17%,58% 11%,63% 20%,68% 8%,73% 17%,78% 10%,83% 20%,88% 9%,93% 18%,97% 10%,100% 18%,100% 100%,0 100%);filter:drop-shadow(0 -2px 4px rgba(255,255,255,.3))}
+.holiday-snowbank{position:absolute;top:0;left:0;width:100%;min-height:3px;pointer-events:none;will-change:transform;visibility:hidden;background:linear-gradient(180deg,#fff 0%,#f6faff 48%,rgba(236,245,252,.94) 100%);clip-path:polygon(0 20%,3% 11%,6% 19%,10% 8%,14% 18%,18% 12%,23% 21%,28% 9%,33% 17%,38% 11%,43% 20%,48% 8%,53% 17%,58% 11%,63% 20%,68% 8%,73% 17%,78% 10%,83% 20%,88% 9%,93% 18%,97% 10%,100% 18%,100% 100%,0 100%);filter:drop-shadow(0 -2px 4px rgba(255,255,255,.3))}
 .garland-wire{fill:none;stroke:#80652e;stroke-width:1.4;opacity:.78}
 .garland-tinsel{fill:none;stroke:#b49a5b;stroke-width:2.8;stroke-dasharray:1 4;stroke-linecap:round;opacity:.8}
 .garland-ornaments{fill:#8f2634;stroke:#e3c989;stroke-width:1.2}

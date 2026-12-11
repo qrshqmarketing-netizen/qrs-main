@@ -10,7 +10,7 @@
    - buttons as square blocks in mono capitals with a 6px gold bar at the left that fills the button on hover;
    - photos in grayscale-leaning color that come alive on hover, opening like a curtain from the bottom as they scroll in; link cells, article
      cards and FAQ rows rising 80px on a soft spring (the reference's appear settings: y 80, about 0.9 s, no bounce);
-   - corner brackets around the hero copy and a thin gold scroll progress bar at the top of the window.
+   - a thin gold scroll progress bar at the top of the window (the corner brackets were taken out at the owner's request, December 11 2026).
    Headings stay in the site's heading face (Gilda Display, capitals: owner's choice), now left-aligned under their label.
    ====================================================================================================================================== */
 
@@ -29,9 +29,10 @@ body.fm-site main:not(.lp){
   --fm-edge:max(13px,calc(3.333% - 7px));
   /* the site's own tokens, mapped to the monochrome palette so every shared component follows */
   --navy:var(--fm-ink);--navy-2:var(--fm-ink-2);--ink:var(--fm-ink);--muted:var(--fm-mute);--paper:var(--fm-paper);--wash:var(--fm-wash);
-  --line:var(--fm-line);--surface-navy:#0b0b0c;--surface-navy-2:#232325;--gold-ink:var(--fm-gold-ink);--radius:0px;--radius-sm:0px;
+  --line:var(--fm-line);--surface-navy:#062d57;--surface-navy-2:#0a3969;--gold-ink:var(--fm-gold-ink);--radius:0px;--radius-sm:0px;
   counter-reset:fm;
   background:var(--fm-paper);
+  --fm-blue:#062d57;--fm-blue-deep:#041c38; /* the primary blue for every dark section (owner, December 11 2026) */
 }
 :root[data-theme="dark"] body.fm-site main:not(.lp){
   --fm-ink:#f2f2ef;--fm-ink-2:#d9d9d4;--fm-paper:#0b0b0c;--fm-wash:#151516;--fm-line:rgba(255,255,255,.12);--fm-mute:#a2a2a6;
@@ -131,26 +132,13 @@ html body.studio-site.fm-site main:not(.lp) .qh-btn-ghost{color:#fff;border-colo
 /* small text links: mono with a gold arrow */
 body.fm-site main:not(.lp) :is(.st-link,.pr-all,.art-all a,.sa-all a){font:500 12.5px/1.3 var(--fm-mono)!important;letter-spacing:.02em;text-transform:uppercase;color:var(--fm-ink)!important;text-decoration:none!important;border-bottom:1px solid var(--gold);padding-bottom:3px}
 
-/* ---------- Hero: black shade over the video, mono label, corner brackets round the copy ---------- */
-body.fm-site main:not(.lp) .qh-hero.qh-hero-media:before{background:linear-gradient(90deg,rgba(5,5,6,.82) 0%,rgba(5,5,6,.55) 38%,rgba(5,5,6,.18) 72%,rgba(5,5,6,.35) 100%),linear-gradient(0deg,rgba(5,5,6,.6),transparent 40%)!important}
-body.fm-site main:not(.lp) .qh-hero-in>div{
-  position:relative;padding:clamp(26px,3vw,44px);
-  --bk:clamp(18px,2vw,28px);
-  background:
-    linear-gradient(var(--gold),var(--gold)) left top/var(--bk) 1px no-repeat,
-    linear-gradient(var(--gold),var(--gold)) left top/1px var(--bk) no-repeat,
-    linear-gradient(var(--gold),var(--gold)) right top/var(--bk) 1px no-repeat,
-    linear-gradient(var(--gold),var(--gold)) right top/1px var(--bk) no-repeat,
-    linear-gradient(var(--gold),var(--gold)) left bottom/var(--bk) 1px no-repeat,
-    linear-gradient(var(--gold),var(--gold)) left bottom/1px var(--bk) no-repeat,
-    linear-gradient(var(--gold),var(--gold)) right bottom/var(--bk) 1px no-repeat,
-    linear-gradient(var(--gold),var(--gold)) right bottom/1px var(--bk) no-repeat;
-}
+/* ---------- Hero: black shade over the video, mono label ---------- */
+body.fm-site main:not(.lp) .qh-hero.qh-hero-media:before{background:linear-gradient(90deg,rgba(3,22,40,.82) 0%,rgba(3,22,40,.55) 38%,rgba(3,22,40,.18) 72%,rgba(3,22,40,.35) 100%),linear-gradient(0deg,rgba(3,22,40,.6),transparent 40%)!important}
+body.fm-site main:not(.lp) .qh-hero-in>div{position:relative}
 body.fm-site main:not(.lp) .qh-hero h1{letter-spacing:-.01em}
 body.fm-site main:not(.lp) .qh-checks li{font:400 12px/1.4 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase}
 body.fm-site main:not(.lp) .qh-checks li:before{color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){
-  body.fm-site main:not(.lp) .qh-hero-in>div{animation:fmBracket 1.1s var(--fm-spring) .25s both}
   body.fm-site main:not(.lp) .qh-hero-in>div>*{animation:fmRise 1s var(--fm-spring) both}
   body.fm-site main:not(.lp) .qh-hero-in>div>:nth-child(2){animation-delay:.08s}
   body.fm-site main:not(.lp) .qh-hero-in>div>:nth-child(3){animation-delay:.18s}
@@ -159,12 +147,11 @@ body.fm-site main:not(.lp) .qh-checks li:before{color:var(--gold)}
 }
 /* the H1 is the first paint: it moves but never starts transparent */
 @keyframes fmRise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-body.fm-site main:not(.lp) .qh-hero-in>div>h1{animation-name:fmRiseSolid!important}
+body.fm-site main:not(.lp) .qh-hero-in>div>:is(h1,h2){animation:none!important} /* headings stand still (owner, December 11 2026) */
 @keyframes fmRiseSolid{from{transform:translateY(24px)}to{transform:none}}
-@keyframes fmBracket{from{background-size:0 1px,1px 0,0 1px,1px 0,0 1px,1px 0,0 1px,1px 0}}
 
 /* ---------- Proof strip: black, mono, gold plus marks between the points ---------- */
-body.fm-site main:not(.lp) .proofbar-strip{background:#0b0b0c!important;border-top:0}
+body.fm-site main:not(.lp) .proofbar-strip{background:var(--fm-blue)!important;border-top:0}
 body.fm-site main:not(.lp) .proofbar-strip .pm-item h4{font:500 13px/1.2 var(--fm-mono)!important;letter-spacing:.02em;text-transform:uppercase;color:#fff}
 body.fm-site main:not(.lp) .proofbar-strip .pm-item span{font:400 13px/1.3 var(--fm-mono);color:rgba(255,255,255,.55)}
 body.fm-site main:not(.lp) .proofbar-strip .pm-item:after{width:11px;height:11px;background:var(--fm-plus) center/11px no-repeat!important;transform:none}
@@ -179,25 +166,16 @@ body.fm-site main:not(.lp) .st-intro .st-lead{color:var(--fm-ink);letter-spacing
 body.fm-site main:not(.lp) .st-intro .st-facts{padding-left:20px;border-left:2px solid var(--gold);color:var(--fm-ink)}
 body.fm-site main:not(.lp) .text-link{text-decoration-color:var(--gold);text-underline-offset:.22em}
 
-/* ---------- Services: square photo cards, mono numbers, brackets on hover ---------- */
+/* ---------- Services: square photo cards, mono numbers ---------- */
 body.fm-site main:not(.lp) .st-cats{counter-reset:fm-cat}
-body.fm-site main:not(.lp) .st-cat{counter-increment:fm-cat;position:relative;overflow:hidden;background:#0b0b0c}
+body.fm-site main:not(.lp) .st-cat{counter-increment:fm-cat;position:relative;overflow:hidden;background:var(--fm-blue)}
 body.fm-site main:not(.lp) .st-cat img{filter:grayscale(.55) contrast(1.05) brightness(.82);transition:filter .8s var(--fm-spring),scale 1.2s var(--fm-spring)}
-body.fm-site main:not(.lp) .st-cat:after{background:linear-gradient(0deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.45) 45%,rgba(5,5,6,0) 75%)!important}
+body.fm-site main:not(.lp) .st-cat:after{background:linear-gradient(0deg,rgba(3,22,40,.92) 0%,rgba(3,22,40,.45) 45%,rgba(3,22,40,0) 75%)!important}
 body.fm-site main:not(.lp) .st-cat-body:before{content:"[" counter(fm-cat,decimal-leading-zero) "]";display:block;margin-bottom:10px;font:400 12.5px/1 var(--fm-mono);color:var(--gold)}
 body.fm-site main:not(.lp) .st-cat-body b{letter-spacing:-.005em}
 body.fm-site main:not(.lp) .st-cat .st-round{border-color:var(--gold);color:#fff}
-body.fm-site main:not(.lp) .st-cat:before{
-  content:"";position:absolute;z-index:3;inset:14px;pointer-events:none;opacity:0;transform:scale(1.04);transition:opacity .5s var(--fm-spring),transform .7s var(--fm-spring);
-  background:
-    linear-gradient(var(--gold),var(--gold)) left top/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left top/1px 22px no-repeat,
-    linear-gradient(var(--gold),var(--gold)) right top/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/1px 22px no-repeat,
-    linear-gradient(var(--gold),var(--gold)) left bottom/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/1px 22px no-repeat,
-    linear-gradient(var(--gold),var(--gold)) right bottom/22px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/1px 22px no-repeat;
-}
 @media (hover:hover){
   body.fm-site main:not(.lp) .st-cat:hover img{filter:none}
-  body.fm-site main:not(.lp) .st-cat:hover:before,body.fm-site main:not(.lp) .st-cat:focus-visible:before{opacity:1;transform:none}
 }
 /* the roofing systems list: hairline rows, mono numbers, a gold bar on the chosen row */
 body.fm-site main:not(.lp) .st-rows>li{border-top:1px solid var(--fm-line)}
@@ -234,7 +212,7 @@ body.fm-site main:not(.lp) .rmq-card :is(cite,strong,.tst-name,b){font-family:va
 body.fm-site main:not(.lp) .rmq-head h2{color:var(--fm-ink)}
 
 /* ---------- Projects reel: pure black band, mono details ---------- */
-body.fm-site main:not(.lp) .pr{background:#0b0b0c!important}
+body.fm-site main:not(.lp) .pr{background:var(--fm-blue)!important}
 body.fm-site main:not(.lp) .pr :is(.pr-count,.pr-spine,.pr-meta,.pr-place){font-family:var(--fm-mono)!important}
 body.fm-site main:not(.lp) .pr-seg-b{background:rgba(255,255,255,.18)}
 body.fm-site main:not(.lp) .pr-label{color:rgba(255,255,255,.62)!important}
@@ -266,7 +244,7 @@ body.fm-site main:not(.lp) .faq-item[open] summary:after{transform:rotate(45deg)
 body.fm-site main:not(.lp) .faq-item>p{padding:0 4px 26px calc(2.2em + 26px);color:var(--fm-mute)}
 
 /* ---------- Request form: the offer as a black card, square fields ---------- */
-body.fm-site main:not(.lp) .check-card{background:#0b0b0c!important;color:#fff;border:0;box-shadow:none}
+body.fm-site main:not(.lp) .check-card{background:var(--fm-blue)!important;color:#fff;border:0;box-shadow:none}
 body.fm-site main:not(.lp) .check-card .eyebrow{color:rgba(255,255,255,.6)!important}
 body.fm-site main:not(.lp) .check-card .price{font-family:var(--font-heading),Georgia,serif;color:var(--gold)}
 body.fm-site main:not(.lp) .check-card :is(p,li){color:rgba(255,255,255,.78)}
@@ -275,8 +253,8 @@ body.fm-site main:not(.lp) .form-card :is(input,select,textarea){border:1px soli
 body.fm-site main:not(.lp) .form-card :is(input,select,textarea):focus{border-color:var(--fm-ink);outline:0;box-shadow:inset 4px 0 0 var(--gold)}
 body.fm-site main:not(.lp) .form-card label{font:500 11.5px/1.3 var(--fm-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--fm-mute)}
 
-/* ---------- Closing call to action: black, brackets, the gold pattern off ---------- */
-body.fm-site main:not(.lp) .final{background:#0b0b0c!important}
+/* ---------- Closing call to action: black, the gold pattern off ---------- */
+body.fm-site main:not(.lp) .final{background:var(--fm-blue)!important}
 body.fm-site main:not(.lp) .final-pattern{display:none}
 body.fm-site main:not(.lp) .final-inner{position:relative}
 body.fm-site main:not(.lp) .final-trust li{font:400 12px/1.4 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase}
@@ -309,9 +287,9 @@ body.fm-site main:not(.lp) .final-photo:after{background:radial-gradient(75% 70%
    the garland and snow) are left exactly as they are.
    ====================================================================================================================================== */
 body.fm-site main:not(.lp){
-  --sv-navy:#0b0b0c!important;--sv-blue:#1d1d1f!important;--sv-deep:#0b0b0c!important;--sv-cream:var(--fm-wash)!important;--sv-cream-2:var(--fm-wash)!important;--sv-sky:var(--gold)!important;
-  --qh-deep:#0b0b0c!important;--qh-navy:#0b0b0c!important;--qh-soft:#1d1d1f!important;--qh-sun-ink:#0b0b0c!important;
-  --lc-dark:#0b0b0c!important;--lc-dark-ink:#fff!important;--lc-ink:var(--fm-ink)!important;--lc-wash:var(--fm-wash)!important;
+  --sv-navy:var(--fm-blue)!important;--sv-blue:#0a3969!important;--sv-deep:#041c38!important;--sv-cream:var(--fm-wash)!important;--sv-cream-2:var(--fm-wash)!important;--sv-sky:var(--gold)!important;
+  --qh-deep:var(--fm-blue)!important;--qh-navy:var(--fm-blue)!important;--qh-soft:#0a3969!important;--qh-sun-ink:#0b0b0c!important;
+  --lc-dark:var(--fm-blue)!important;--lc-dark-ink:#fff!important;--lc-ink:var(--fm-ink)!important;--lc-wash:var(--fm-wash)!important;
   --lc-g1:#f4f4f2!important;--lc-g2:#ececea!important;--lc-g3:#e2e2df!important;--lc-g4:#d6d6d3!important;--lc-g5:#c9c9c5!important;
   --abr-ink:var(--fm-ink)!important;--abr-wash:var(--fm-wash)!important;--abr-g1:#f4f4f2!important;--abr-g2:#ececea!important;--abr-g3:#e0e0dd!important;
 }
@@ -322,18 +300,16 @@ body.fm-site main:not(.lp){
 }
 
 /* Heroes: black instead of the navy-to-blue gradient, with a faint diagonal grid; the photo heroes keep their photo under a black shade */
-body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media){background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),#0b0b0c!important}
+body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media){background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),var(--fm-blue)!important}
 body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media):before{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px!important}
-body.fm-site main:not(.lp) :is(.hero-roof-texture,.pd-hero-shade):after{background:linear-gradient(0deg,rgba(5,5,6,.85) 0%,rgba(5,5,6,.35) 55%,rgba(5,5,6,.55) 100%)!important}
+body.fm-site main:not(.lp) :is(.hero-roof-texture,.pd-hero-shade):after{background:linear-gradient(0deg,rgba(3,22,40,.85) 0%,rgba(3,22,40,.35) 55%,rgba(3,22,40,.55) 100%)!important}
 /* breadcrumbs and the counties line in mono */
 body.fm-site main:not(.lp) :is(.qh-crumbs,.crumbs,.breadcrumbs,.hero-trail,.qh-areas){font-family:var(--fm-mono)!important;font-size:12px!important;letter-spacing:.02em;text-transform:uppercase}
-/* the hero copy gets the corner brackets wherever the new-theme hero is used */
-body.fm-site main:not(.lp) .qh-hero .qh-hero-in>div:first-child{padding:clamp(22px,2.6vw,40px)}
 
 /* Service and hub page sections: flat surfaces instead of the cream fades, hairlines between them */
 body.fm-site main:not(.lp) :is(.sv-bg-cream-white,.sv-bg-white-cream,.sv-bg-white,.qrs-way,.sv-diagram){background:var(--fm-paper)!important;border-top:1px solid var(--fm-line)}
 body.fm-site main:not(.lp) .sv-faq-wrap{background:var(--fm-paper)!important}
-body.fm-site main:not(.lp) :is(.sv-stat,.qh-stats>*){background:#0b0b0c!important;color:#fff;border:0}
+body.fm-site main:not(.lp) :is(.sv-stat,.qh-stats>*){background:var(--fm-blue)!important;color:#fff;border:0}
 body.fm-site main:not(.lp) :is(.sv-stat,.qh-stats>*) b{font-family:var(--font-heading),Georgia,serif;color:var(--gold)}
 body.fm-site main:not(.lp) :is(.sv-stat,.qh-stats>*) span{font:400 12px/1.35 var(--fm-mono);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 body.fm-site main:not(.lp) .sv-price{background:var(--fm-paper)!important;border:1px solid var(--fm-ink)!important;box-shadow:inset 6px 0 0 var(--gold)}
@@ -388,15 +364,15 @@ html body.studio-site.fm-site main:not(.lp) .lc-cols>li{text-align:left!importan
 html body.studio-site.fm-site main:not(.lp) .lc-cols>li>:first-child{margin-left:0!important}
 html body.studio-site.fm-site main:not(.lp) .lc-cta{background:var(--fm-wash)!important;border:1px solid var(--fm-line)}
 /* leftover navy fills: the projects reel's panels while their photo loads, the photo-less hero (blog index) */
-body.fm-site main:not(.lp) .pr-panel{background-color:#0b0b0c!important}
-body.fm-site main:not(.lp) .hero-background-fallback{background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),#0b0b0c!important}
+body.fm-site main:not(.lp) .pr-panel{background-color:var(--fm-blue)!important}
+body.fm-site main:not(.lp) .hero-background-fallback{background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),var(--fm-blue)!important}
 /* the About page's giving-back band reads left like every other section */
 html body.studio-site.fm-site main:not(.lp) .abr-band :is(p,h2){text-align:left!important;margin-left:0!important}
 html body.studio-site.fm-site main:not(.lp) .abr-band{text-align:left!important}
-body.fm-site main:not(.lp) .pd-hero-shade{background:linear-gradient(0deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.45) 40%,rgba(5,5,6,.2) 70%,rgba(5,5,6,.55) 100%)!important}
-body.fm-site main:not(.lp) .qh-wall-cap{background:linear-gradient(0deg,rgba(5,5,6,.9),transparent)!important;font-family:var(--fm-mono)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.02em}
+body.fm-site main:not(.lp) .pd-hero-shade{background:linear-gradient(0deg,rgba(3,22,40,.9) 0%,rgba(3,22,40,.45) 40%,rgba(3,22,40,.2) 70%,rgba(3,22,40,.55) 100%)!important}
+body.fm-site main:not(.lp) .qh-wall-cap{background:linear-gradient(0deg,rgba(3,22,40,.9),transparent)!important;font-family:var(--fm-mono)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.02em}
 body.fm-site main:not(.lp) .pd-hero h1{text-wrap:balance}
-body.fm-site main:not(.lp) .pd-reveal-pic figcaption{background:rgba(5,5,6,.78)!important;font:400 11px/1 var(--fm-mono)!important;letter-spacing:.04em}
+body.fm-site main:not(.lp) .pd-reveal-pic figcaption{background:rgba(3,22,40,.78)!important;font:400 11px/1 var(--fm-mono)!important;letter-spacing:.04em}
 body.fm-site main:not(.lp) .pd-reveal-after figcaption{background:var(--gold)!important;color:#0b0b0c}
 
 /* Long reads (articles, legal pages): their headings stay a reading size, numbered like chapters, and nothing is centered */
@@ -422,3 +398,82 @@ html body.studio-site.fm-site main:not(.lp) :is(p.st-lead,.sv-statement,p.pd-lea
   text-transform:none!important;font-synthesis-weight:none;
 }
 html body.studio-site.fm-site main:not(.lp) :is(p.st-lead,.sv-statement,p.pd-lead) :is(u,b,strong,span:not(.product-brand)){font-family:inherit!important;font-weight:inherit!important}
+
+/* Fixes (owner, December 11 2026: "correct this background section as well as the contact page and others ... also fix the text").
+   1. The site's tile pattern (overview sections, the offices on Contact and Service Areas, the Contractors "Difference" band) took the
+      gold "+" mark as a repeating tile, which drew a gold grid over the whole section: those sections are plain now, with the "+" only
+      at their two top corners like every other section. */
+body.fm-site main:not(.lp) .tile-pattern{
+  background-color:var(--fm-paper)!important;background-image:var(--fm-plus),var(--fm-plus)!important;background-repeat:no-repeat!important;
+  background-position:left var(--fm-edge) top 18px,right var(--fm-edge) top 18px!important;background-size:15px 15px!important
+}
+body.fm-site main:not(.lp) .tile-pattern:before{display:none!important}
+body.fm-site main:not(.lp) :is(.band-navy,.value-grid-wash,.review-destinations){background-image:none!important}
+/* 2. The overview's heading sat in a 260px column, too narrow for the large capitals (words ran into the text beside it): the heading now
+      spans the column and the text sits under it, at a reading size in the body face */
+body.fm-site main:not(.lp) .overview-grid{grid-template-columns:minmax(0,1fr)!important;gap:clamp(22px,2.4vw,34px)!important;max-width:none!important;text-align:left!important}
+body.fm-site main:not(.lp) .overview-body{max-width:72ch}
+html body.studio-site.fm-site main:not(.lp) .overview-body p{
+  font:400 clamp(16.5px,1.25vw,18.5px)/1.7 var(--font-text),sans-serif!important;letter-spacing:0!important;color:var(--fm-ink)!important;margin:0 0 18px;text-align:left!important
+}
+/* any heading still wider than its box can break inside a long word rather than spill over the text next to it */
+html body.studio-site.fm-site main:not(.lp) :is(h1,h2){overflow-wrap:break-word;hyphens:manual}
+/* 3. No corner lines: the gold corner marks on the commercial hero's photo frame are hidden too */
+body.fm-site main:not(.lp) .qh-survey-corners{display:none!important}
+/* 4. Home hero taller, with more room above the copy (owner, December 11 2026; home pages only, / and /es/) */
+html body.fm-site main.home-page .qh-hero-media .qh-hero-in{min-height:min(104svh,980px);padding-top:calc(var(--hd-h,60px) + 136px)}
+@media (min-width:901px){
+  html body.fm-site main.home-page .qh-hero-media .qh-hero-in{min-height:min(112svh,1100px);padding-top:calc(var(--hd-h,60px) + 230px)}
+}
+
+/* 5. Open sections show the page behind them (owner, December 11 2026; made for the large roof-mark watermark, LogoParallax, which
+      was then removed at the owner's request the same day, so open sections now show the plain page color). The page color moves from <main> to <body>, and the light sections are
+      see-through (white ones clear, gray ones 72% gray), so the mark shows behind them as before; the black bands, heroes, cards and
+      form fields keep their solid fills. */
+body.studio-site.fm-site{background:#fff}
+:root[data-theme="dark"] body.studio-site.fm-site{background:#0b0b0c}
+body.fm-site main:not(.lp){background:transparent!important}
+body.fm-site main:not(.lp)>:is(section,div,article):not(.qh-scope):not(.pr):not(.proofbar-strip):not(.final):not(.band-navy):not(.hero):not(.pd-hero):not(.qh-hero):not(.promo):not(.promo-home),
+body.fm-site main:not(.lp) :is(.sv-bg-cream-white,.sv-bg-white-cream,.sv-bg-white,.qrs-way,.sv-diagram,.sv-faq-wrap,.tile-pattern,.lc-section,.lc-keep>section,.abr-keep>section,.overview,.offices,.st-section,.legal,.post){
+  background-color:transparent!important
+}
+body.fm-site main:not(.lp)>:is(.st-links.tinted,.partner-logos,.rmq,.check,.lc-bg-wash),
+body.fm-site main:not(.lp) :is(.lc-bg-wash,.value-grid-wash){background-color:color-mix(in srgb,var(--fm-wash) 72%,transparent)!important}
+
+/* 6. Section rhythm (owner, December 11 2026: "the sections to have the yellow gradient and light/dark backgrounds with some open to see
+      the global background"; soft gold wash chosen). The plain sections of every page cycle, in order, through:
+        1 open  (see-through: the page color shows)
+        2 gold  (a soft gold wash, pale gold at the top fading to cream)
+        3 white (solid paper)
+        4 dark  (near-black, light text; a section with a form, map, diagram or embedded frame stays white instead)
+      The black bands (proof strip, projects reel, closing call to action) and the heroes keep their own look and are not counted.
+      Counting uses :nth-child(… of S), so the rhythm runs over the plain sections only. Dark mode: open and white are the dark page,
+      gold is a dim warm gold, dark is a step darker. */
+html body.fm-site main:not(.lp){
+  --fm-gold-wash:linear-gradient(180deg,#f3e2b0 0%,#f8ecc9 38%,#fdf8ea 100%);
+}
+:root[data-theme="dark"] body.fm-site main:not(.lp){
+  --fm-gold-wash:linear-gradient(180deg,#3a2d12 0%,#231c0e 45%,#121110 100%);
+}
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+2 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)){
+  background:var(--fm-gold-wash)!important;
+}
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+3 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)),
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)){
+  background:var(--fm-paper)!important;
+}
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)){
+  background:var(--fm-blue)!important;color:#fff;
+  --fm-ink:#fff;--fm-ink-2:#e8e8e4;--fm-mute:rgba(255,255,255,.64);--fm-line:rgba(255,255,255,.14);--fm-gold-ink:var(--gold);
+  --fm-paper:#0a3969;--fm-wash:#0b3463;
+  --ink:#fff;--navy:#fff;--muted:rgba(255,255,255,.64);--line:rgba(255,255,255,.14);--gold-ink:var(--gold);--paper:#0a3969;--wash:#0b3463;
+  --sv-cream:#0b3463;--sv-cream-2:#0b3463;--lc-ink:#fff;--abr-ink:#fff;
+}
+ :root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)){
+  background:var(--fm-blue-deep)!important;
+}
+/* headings, paragraphs and links inside a dark section follow its light text */
+html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(h2,h3,h4,p,li,b,strong,.st-lead,.sv-statement,summary,a:not(.btn)){
+  color:inherit!important;
+}
+html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(p,li,.faq-sub){color:rgba(255,255,255,.78)!important}

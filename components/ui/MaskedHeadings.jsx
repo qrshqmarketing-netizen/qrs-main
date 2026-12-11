@@ -7,6 +7,8 @@ const SELECTOR = 'main h2,main h3,main h4,main h5,main h6';
 
 function prepareHeading(heading, observe) {
   if (heading.hasAttribute('data-masked-heading')) return;
+  // a heading laid out as a row or grid (a step number beside its text) would make every word its own item that can't wrap: leave it whole
+  if (/flex|grid/.test(getComputedStyle(heading).display)) return;
   heading.setAttribute('data-masked-heading', '');
   const ink = getComputedStyle(heading).color;
   const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
