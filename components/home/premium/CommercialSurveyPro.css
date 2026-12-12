@@ -1,0 +1,41 @@
+/* Commercial hub hero scene (CommercialSurveyPro.jsx). One 15 s loop: the drone flies in (0-7%), sweeps the roof with the scan (8-50%) as
+   the three findings are pinned (22%, 34%, 48%), flies off (52-62%), the survey card comes in (54%) and ticks its rows (60-70%), the parapet
+   outline draws itself (72-80%), then everything fades (94-100%). The resting styles are the finished frame (reduced motion, print). */
+.pzc-drone{transform:translate(380px,40px)}
+.pzc-beam{opacity:0}
+.pzc-scan{opacity:0}
+.pzc-edge{stroke-dasharray:1;stroke-dashoffset:0;opacity:.95}
+@media (prefers-reduced-motion:no-preference){
+  .pzc-avi{animation:pzBlink 1.6s steps(1) infinite}
+  .pzc-avi2{animation-delay:.8s}
+  .pzc-sign{animation:pzcSign 5s ease-in-out infinite}
+  .pzc-drone{animation:pzcFly 15s cubic-bezier(.5,0,.4,1) infinite}
+  .pzc-tilt{animation:pzcTilt 15s ease-in-out infinite}
+  .pzc-beam{animation:pzcBeam 15s ease infinite}
+  .pzc-scan{animation:pzcScan 15s ease infinite}
+  .pzc-sweep{animation:pzcSweep 15s linear infinite}
+  .pzc-pin1{animation:pzcPin1 15s cubic-bezier(.2,.9,.25,1.3) infinite}
+  .pzc-pin2{animation:pzcPin2 15s cubic-bezier(.2,.9,.25,1.3) infinite}
+  .pzc-pin3{animation:pzcPin3 15s cubic-bezier(.2,.9,.25,1.3) infinite}
+  .pzc-ring{animation:pzcRing 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  .pzc-card{animation:pzcCard 15s cubic-bezier(.2,.9,.25,1.1) infinite}
+  .pzc-row1{animation:pzcRow1 15s ease infinite}
+  .pzc-row2{animation:pzcRow2 15s ease infinite}
+  .pzc-row3{animation:pzcRow3 15s ease infinite}
+  .pzc-edge{animation:pzcEdge 15s cubic-bezier(.6,0,.3,1) infinite}
+}
+@keyframes pzcSign{0%,100%{opacity:.45}50%{opacity:.7}}
+@keyframes pzcFly{0%{transform:translate(-70px,44px)}7%,8%{transform:translate(115px,50px)}50%{transform:translate(445px,50px)}62%,100%{transform:translate(660px,6px)}}
+@keyframes pzcTilt{0%,5%{transform:rotate(8deg)}8%,50%{transform:rotate(3deg)}53%,100%{transform:rotate(10deg)}}
+@keyframes pzcBeam{0%,7%{opacity:0}10%,48%{opacity:1}52%,100%{opacity:0}}
+@keyframes pzcScan{0%,6%{opacity:0}9%,50%{opacity:1}55%,100%{opacity:0}}
+@keyframes pzcSweep{0%,8%{transform:translateX(0)}50%,100%{transform:translateX(360px)}}
+@keyframes pzcPin1{0%,21%{opacity:0;transform:translateY(-12px) scale(.6)}24%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes pzcPin2{0%,33%{opacity:0;transform:translateY(-12px) scale(.6)}36%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes pzcPin3{0%,47%{opacity:0;transform:translateY(-12px) scale(.6)}50%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes pzcRing{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes pzcCard{0%,53%{opacity:0;transform:translateY(12px) scale(.94)}58%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes pzcRow1{0%,59%{opacity:.25}62%,100%{opacity:1}}
+@keyframes pzcRow2{0%,64%{opacity:.25}67%,100%{opacity:1}}
+@keyframes pzcRow3{0%,69%{opacity:.25}72%,100%{opacity:1}}
+@keyframes pzcEdge{0%,71%{stroke-dashoffset:1;opacity:.95}80%,88%{stroke-dashoffset:0;opacity:.95;stroke-width:3px}90%{stroke-width:5px;opacity:1}93%{stroke-width:3px}97%,100%{stroke-dashoffset:0;opacity:0}}

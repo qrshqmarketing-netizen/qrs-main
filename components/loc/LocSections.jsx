@@ -59,7 +59,7 @@ export function LocHero({ crumbs, path, title, outcome, sub, place, commercial, 
               <PhoneIcon /> {phone}
             </a>
           </div>
-          {badges.length > 0 && (
+          {false && badges.length > 0 && (
             <ul className="lc-badges" aria-label="Certified with the manufacturers we install">
               {badges.map((m) => (
                 <li key={m.id}>

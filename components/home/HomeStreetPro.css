@@ -1,0 +1,118 @@
+/* Residential hub hero scene (HomeStreetPro.jsx). One 15 s loop:
+     drone in (0-7%), home 1 scanned (8-24%), to home 2 (25-32%), scanned (33-49%), to home 3 (50-57%), scanned (58-74%), drone off (75-84%),
+     all three outlines glow together (84-92%), everything fades and the loop starts again (94-100%).
+   The resting styles are the finished frame, which is what reduced motion and print show. */
+.hsp{position:relative;max-width:580px;width:100%;margin:0 auto;--mx:0;--my:0}
+.hsp-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(255,255,255,.2))}
+
+/* Depth: each layer leans toward the pointer by its own amount (variables set by HomeStreetMotion) */
+.hsp-l{transition:none}
+.hsp-l0{transform:translate(calc(var(--mx) * -4px),calc(var(--my) * -3px))}
+.hsp-l1{transform:translate(calc(var(--mx) * -7px),calc(var(--my) * -4px))}
+.hsp-l2{transform:translate(calc(var(--mx) * -10px),calc(var(--my) * -5px))}
+.hsp-l3{transform:translate(calc(var(--mx) * -3px),calc(var(--my) * -2px))}
+.hsp-l4{transform:translate(calc(var(--mx) * -4px),calc(var(--my) * -3px))}
+.hsp-l5{transform:translate(calc(var(--mx) * 9px),calc(var(--my) * 6px))}
+
+/* Finished frame */
+.hsp-drone{transform:translate(285px,26px)}
+.hsp-beam{opacity:0}
+.hsp-scan{opacity:0}
+.hsp-edge{stroke-dasharray:1;stroke-dashoffset:0;opacity:.95}
+.hsp-card{opacity:1;transform-box:fill-box;transform-origin:50% 100%}
+.hsp-hi{opacity:0;transition:opacity .35s ease}
+.hsp-star{opacity:.7}
+.hsp-home{transition:filter .4s ease}
+:is(.hsp-tilt,.hsp-prop,.hsp-nav){transform-box:fill-box}
+.hsp-tilt{transform-origin:50% 40%}
+.hsp-prop{transform-origin:center}
+
+/* A roof-type link under the scene lights up its home */
+.hsp:has([data-k="shingle"] a:is(:hover,:focus-visible)) .hsp-mark-shingle .hsp-hi,
+.hsp:has([data-k="tile"] a:is(:hover,:focus-visible)) .hsp-mark-tile .hsp-hi,
+.hsp:has([data-k="flat"] a:is(:hover,:focus-visible)) .hsp-mark-flat .hsp-hi{opacity:.55}
+.hsp:has([data-k="shingle"] a:is(:hover,:focus-visible)) .hsp-home-shingle,
+.hsp:has([data-k="tile"] a:is(:hover,:focus-visible)) .hsp-home-tile,
+.hsp:has([data-k="flat"] a:is(:hover,:focus-visible)) .hsp-home-flat{filter:brightness(1.15)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hsp-star{animation:hspTwinkle 4s ease-in-out infinite}
+  .hsp-city{animation:hspTwinkle 3s ease-in-out infinite}
+  .hsp-halo{animation:hspHalo 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .hsp-cloud{animation:hspCloud 34s ease-in-out infinite alternate}
+  .hsp-lamp{animation:hspLamp 5s ease-in-out infinite}
+  .hsp-win{animation:hspWin 9s ease-in-out infinite}
+  .hsp-drone{animation:hspFly 15s cubic-bezier(.55,0,.35,1) infinite}
+  .hsp-bob{animation:hspBob 2.6s ease-in-out infinite alternate}
+  .hsp-tilt{animation:hspTilt 15s ease-in-out infinite}
+  .hsp-prop{animation:hspProp .16s linear infinite alternate}
+  .hsp-nav{animation:hspBlink 1.4s steps(1) infinite}
+  .hsp-nav2{animation-delay:.7s}
+  .hsp-beam{animation:hspBeam 15s ease infinite}
+  .hsp-bar{animation:hspBar 1.5s cubic-bezier(.45,0,.55,1) infinite}
+  .hsp-mark1 .hsp-scan{animation:hspScan1 15s ease infinite}
+  .hsp-mark2 .hsp-scan{animation:hspScan2 15s ease infinite}
+  .hsp-mark3 .hsp-scan{animation:hspScan3 15s ease infinite}
+  .hsp-mark1 .hsp-edge{animation:hspEdge1 15s cubic-bezier(.6,0,.3,1) infinite}
+  .hsp-mark2 .hsp-edge{animation:hspEdge2 15s cubic-bezier(.6,0,.3,1) infinite}
+  .hsp-mark3 .hsp-edge{animation:hspEdge3 15s cubic-bezier(.6,0,.3,1) infinite}
+  .hsp-mark1 .hsp-card{animation:hspCard1 15s cubic-bezier(.2,.9,.25,1.15) infinite}
+  .hsp-mark2 .hsp-card{animation:hspCard2 15s cubic-bezier(.2,.9,.25,1.15) infinite}
+  .hsp-mark3 .hsp-card{animation:hspCard3 15s cubic-bezier(.2,.9,.25,1.15) infinite}
+  .hsp.is-paused *{animation-play-state:paused!important}
+}
+@media print{.hsp-l{transform:none}}
+
+@keyframes hspTwinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes hspHalo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
+@keyframes hspCloud{from{transform:translateX(-40px)}to{transform:translateX(50px)}}
+@keyframes hspLamp{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes hspWin{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@keyframes hspFly{
+  0%{transform:translate(-70px,40px)}
+  7%,24%{transform:translate(106px,34px)}
+  32%,49%{transform:translate(285px,26px)}
+  57%,74%{transform:translate(465px,34px)}
+  84%,100%{transform:translate(650px,6px)}
+}
+@keyframes hspBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes hspTilt{
+  0%,5%{transform:rotate(8deg)}
+  9%,24%{transform:rotate(0)}
+  26%,30%{transform:rotate(7deg)}
+  34%,49%{transform:rotate(0)}
+  51%,55%{transform:rotate(7deg)}
+  59%,74%{transform:rotate(0)}
+  77%,100%{transform:rotate(10deg)}
+}
+@keyframes hspProp{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+@keyframes hspBlink{0%{opacity:1}50%{opacity:.2}}
+@keyframes hspBeam{0%,7%{opacity:0}10%,22%{opacity:1}25%,32%{opacity:0}35%,47%{opacity:1}50%,57%{opacity:0}60%,72%{opacity:1}75%,100%{opacity:0}}
+@keyframes hspBar{from{transform:translateY(0)}to{transform:translateY(calc(var(--h) + 10px))}}
+@keyframes hspScan1{0%,8%{opacity:0}11%,21%{opacity:1}25%,100%{opacity:0}}
+@keyframes hspScan2{0%,33%{opacity:0}36%,46%{opacity:1}50%,100%{opacity:0}}
+@keyframes hspScan3{0%,58%{opacity:0}61%,71%{opacity:1}75%,100%{opacity:0}}
+@keyframes hspEdge1{
+  0%,12%{stroke-dashoffset:1;opacity:.95;stroke-width:3.5px}
+  21%,84%{stroke-dashoffset:0;opacity:.95;stroke-width:3.5px}
+  88%{stroke-dashoffset:0;opacity:1;stroke-width:5.5px}
+  92%{stroke-dashoffset:0;opacity:1;stroke-width:3.5px}
+  97%,100%{stroke-dashoffset:0;opacity:0}
+}
+@keyframes hspEdge2{
+  0%,37%{stroke-dashoffset:1;opacity:.95;stroke-width:3.5px}
+  46%,84%{stroke-dashoffset:0;opacity:.95;stroke-width:3.5px}
+  88%{stroke-dashoffset:0;opacity:1;stroke-width:5.5px}
+  92%{stroke-dashoffset:0;opacity:1;stroke-width:3.5px}
+  97%,100%{stroke-dashoffset:0;opacity:0}
+}
+@keyframes hspEdge3{
+  0%,62%{stroke-dashoffset:1;opacity:.95;stroke-width:3.5px}
+  71%,84%{stroke-dashoffset:0;opacity:.95;stroke-width:3.5px}
+  88%{stroke-dashoffset:0;opacity:1;stroke-width:5.5px}
+  92%{stroke-dashoffset:0;opacity:1;stroke-width:3.5px}
+  97%,100%{stroke-dashoffset:0;opacity:0}
+}
+@keyframes hspCard1{0%,22%{opacity:0;transform:translateY(10px) scale(.9)}26%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes hspCard2{0%,47%{opacity:0;transform:translateY(10px) scale(.9)}51%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes hspCard3{0%,72%{opacity:0;transform:translateY(10px) scale(.9)}76%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-4px)}}

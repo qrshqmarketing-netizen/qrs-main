@@ -1,7 +1,8 @@
 import FinalCta from '@/components/sections/FinalCta';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
-import { QhAccount, QhBanner, QhHero, QhOffer, QhPoints, QhPosts, QhProjects, QhReviews, QhRoofSurvey, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
+import { QhAccount, QhBanner, QhHero, QhOffer, QhPoints, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
+import CommercialSurveyPro from '@/components/home/premium/CommercialSurveyPro';
 import JsonLd from '@/components/ui/JsonLd';
 import { COMMERCIAL, serviceCards, serviceTypeCards } from '@/data/content';
 import { CONTRACTORS_LINK } from '@/data/catalog';
@@ -60,7 +61,7 @@ export default async function SpanishCommercialRoofingPage() {
         text={page.hero.intro}
         checks={page.hero.highlights}
         cta="Pida una revisión del techo"
-        visual={<QhRoofSurvey chips={CHIPS} card={{ title: 'Revisión del techo hecha por un techador', text: 'Fotos, un alcance y precio por escrito antes de cualquier trabajo.' }} rows={['Fotos de cada hallazgo', 'Un alcance por escrito', 'El precio, antes de cualquier trabajo']} />}
+        visual={<CommercialSurveyPro chips={CHIPS} findings={['Desagüe del techo', 'Tapajuntas del equipo', 'Muro de parapeto']} card={{ title: 'Revisión del techo hecha por un techador', text: 'Fotos, un alcance y precio por escrito antes de cualquier trabajo.' }} rows={['Fotos de cada hallazgo', 'Un alcance por escrito', 'El precio, antes de cualquier trabajo']} />}
         badges
       />
       <ProofBar strip lang="es" />

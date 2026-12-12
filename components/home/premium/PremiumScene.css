@@ -1,0 +1,29 @@
+/* Shared by the premium hero scenes (CommercialSurveyPro, LeakTracePro, ReroofPro): the frame, the depth layers that lean toward the
+   mouse (variables set by HomeStreetMotion) and the pause while off screen. */
+.pz{position:relative;max-width:580px;width:100%;margin:0 auto;--mx:0;--my:0}
+.pz-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(255,255,255,.2))}
+.pz-l0{transform:translate(calc(var(--mx) * -4px),calc(var(--my) * -3px))}
+.pz-l1{transform:translate(calc(var(--mx) * -7px),calc(var(--my) * -4px))}
+.pz-l2{transform:translate(calc(var(--mx) * -10px),calc(var(--my) * -5px))}
+.pz-l3{transform:translate(calc(var(--mx) * -3px),calc(var(--my) * -2px))}
+.pz-l4{transform:translate(calc(var(--mx) * -4px),calc(var(--my) * -3px))}
+.pz-l5{transform:translate(calc(var(--mx) * 9px),calc(var(--my) * 6px))}
+.pz :is(.pz-card,.pz-pin,.pz-tilt,.pz-prop,.pz-tag){transform-box:fill-box}
+.pz-card,.pz-tag{transform-origin:50% 100%}
+.pz-pin{transform-origin:50% 100%}
+.pz-tilt{transform-origin:50% 40%}
+.pz-prop{transform-origin:center}
+.pz-twinkle{opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+  .pz-twinkle{animation:pzTwinkle 4s ease-in-out infinite}
+  .pz-bob{animation:pzBob 2.6s ease-in-out infinite alternate}
+  .pz-prop{animation:pzProp .16s linear infinite alternate}
+  .pz-nav{animation:pzBlink 1.4s steps(1) infinite}
+  .pz-nav2{animation-delay:.7s}
+  .pz.is-paused *{animation-play-state:paused!important}
+}
+@media print{.pz [class*="pz-l"]{transform:none}}
+@keyframes pzTwinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes pzBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes pzProp{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+@keyframes pzBlink{0%{opacity:1}50%{opacity:.2}}

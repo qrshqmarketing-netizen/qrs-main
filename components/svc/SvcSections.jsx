@@ -69,7 +69,7 @@ export function SvcHero({ crumbs, title, outcome, intro, actions: allActions = D
           {!actions.some((a) => a.drawer) && <QuoteTrigger />}
         </div>
       </div>
-      {badges.length > 0 && (
+      {false && badges.length > 0 && (
         <div className="sv-wrap sv-badges">
           <p>Certified with the manufacturers we install</p>
           <ul>

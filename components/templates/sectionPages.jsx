@@ -19,7 +19,10 @@ import {
 import { pageMetadata } from '@/lib/pages';
 import { ES_PAGES, languagesFor } from '@/lib/lang';
 import HubPage from './HubPage';
-import { QhDrainPlan, QhLeakTrace, QhRoofSurvey, QhTileLift, QhReroof, QhShingleColors } from '@/components/home/QrsSections';
+import { QhDrainPlan, QhTileLift, QhShingleColors } from '@/components/home/QrsSections';
+import ReroofPro from '@/components/home/premium/ReroofPro';
+import LeakTracePro from '@/components/home/premium/LeakTracePro';
+import CommercialSurveyPro from '@/components/home/premium/CommercialSurveyPro';
 import { ROOF_COLORS, SHOW_ROOF_COLORS } from '@/data/roofColors';
 import ServicePage from './ServicePage';
 import { COMMERCIAL_REPAIR_ACTIONS, isRepair, REPAIR_ACTIONS } from './shared';
@@ -73,7 +76,7 @@ export function SectionHub({ section, extra }) {
       offer={isCommercial(section) ? 'commercial' : 'home'}
       extra={extra}
       {...(isCommercial(section) && {
-        visual: <QhRoofSurvey chips={cards.slice(0, 6).map((c) => ({ label: c.title.replace(/ Roofing$/, ''), href: c.href }))} />,
+        visual: <CommercialSurveyPro chips={cards.slice(0, 6).map((c) => ({ label: c.title.replace(/ Roofing$/, ''), href: c.href }))} />,
       })}
       {...(tile && {
         visual: (
@@ -157,8 +160,8 @@ export function ServiceHub({ page, actions }) {
   const short = (c) => ({ label: c.title.replace(/\s*·.*$/, '').replace(/ Roof (Repair|Replacement)$/, '').replace(/^Emergency.*/, 'Emergency'), href: c.href });
   return (
     <Template
-      {...(repair && { visual: <QhLeakTrace links={cards.filter((c) => !/lift-and-relay/.test(c.href)).map(short)} /> })}
-      {...(replacement && { visual: <QhReroof links={cards.map(short)} />, extra: <ReplacementNearYou /> })}
+      {...(repair && { visual: <LeakTracePro links={cards.filter((c) => !/lift-and-relay/.test(c.href)).map(short)} /> })}
+      {...(replacement && { visual: <ReroofPro links={cards.map(short)} />, extra: <ReplacementNearYou /> })}
       hub={page.hub}
       crumbs={[HOME, { label: page.label, href: page.href }]}
       eyebrow="Roof Services"

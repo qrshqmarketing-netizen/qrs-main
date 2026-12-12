@@ -40,3 +40,13 @@
 @media (prefers-reduced-motion:no-preference){.final-photo img{animation:finalDrift 40s ease-in-out infinite alternate}}
 @keyframes finalDrift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
 @media print{.final-photo{display:none}}
+
+/* The manufacturer logos at the top of the band (owner, December 11 2026: moved here from the page heroes): a quiet label and the logos on
+   white tiles, each a link to the certifications on /credentials/, over a hairline that separates them from the heading. */
+.final .final-certs{margin:0 auto clamp(30px,4vw,48px);padding-bottom:clamp(26px,3.4vw,40px);border-bottom:1px solid rgba(255,255,255,.14);text-align:center}
+.final .final-certs p{margin:0 auto 14px;max-width:none;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.final .final-certs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px}
+.final .final-certs a{display:flex;align-items:center;justify-content:center;height:46px;padding:6px 12px;border-radius:8px;background:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.final .final-certs img{width:auto;height:100%;max-width:92px;object-fit:contain}
+@media (hover:hover){.final .final-certs a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}}
+@media (min-width:621px){.final .final-certs a{height:54px;padding:8px 16px}.final .final-certs img{max-width:112px}}

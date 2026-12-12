@@ -128,7 +128,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
         </div>
         )}
       </div>
-      {badges && <QhBrandRow lang={lang} />}
+      {/* the manufacturer row moved to the closing call to action (owner, December 11 2026); `badges` is kept so callers don't break */}
     </section>
   );
 }

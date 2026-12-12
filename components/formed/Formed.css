@@ -490,11 +490,29 @@ body.fm-site main:not(.lp) .pd-hero-shade{background:var(--fm-hero-fade)!importa
    below the bar and goes away once the page scrolls or the menu opens, when the frosted bar takes over). */
 body.fm-site:has(main :is(.qh-hero,.hero,.pd-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open){background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 70%,rgba(0,0,0,0) 100%)}
 
-/* 8. The project pages' pinned chapter band (ProjectChapters.jsx, `.pd-chapters.is-pinned`, from 901px with motion) is a dark band with white
-      text by design; the see-through and rhythm rules above took its background away, leaving white text on the white page (owner, December 11
-      2026). It keeps a solid primary navy in light mode and a deeper navy in dark mode. */
-html:root body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:var(--fm-blue)!important;color:#fff}
-html:root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:var(--fm-blue-deep,#041c38)!important}
-/* its small label and number (the Formed look's gray label and dark-gold [NN]) in light colors on the navy band */
-html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label{color:rgba(255,255,255,.78)!important}
-html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label:before{color:var(--gold-2,#f0d58f)!important}
+/* 8. The project pages' pinned chapter band (ProjectChapters.jsx, `.pd-chapters.is-pinned`, from 901px with motion). The see-through and rhythm
+      rules above took its background away, leaving its white text on the white page (owner, December 11 2026); the owner then chose the
+      section rhythm's gold gradient for it: the pinned stage (one screen high, so the gradient stays put while the chapters slide) carries
+      --fm-gold-wash (pale gold to cream in light mode, a dim warm gold in dark mode), with dark text in light mode and light text in dark mode.
+      The selectors carry html:root and a doubled class because the rhythm rules out-score a plain one. */
+html:root body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:#fdf8ea!important;color:#0b0b0c}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-stage{background:var(--fm-gold-wash)}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label{color:#4a4436!important}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label:before{color:#7d6330!important}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-bar{background:rgba(60,45,10,.18)}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-bar i{background:#9a7a2e}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-num{color:#7d6330}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-num small{color:#6e6656}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text h2{color:#0b0b0c!important}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text p{color:#3a372f}
+html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text a{color:#7d6330}
+html:root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:#121110!important;color:#fff}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label{color:rgba(255,255,255,.78)!important}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label:before{color:var(--gold-2,#f0d58f)!important}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-bar{background:rgba(255,255,255,.18)}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-bar i{background:var(--gold)}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-num{color:var(--gold-2,#f0d58f)}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-num small{color:rgba(255,255,255,.55)}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text h2{color:#fff!important}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text p{color:rgba(255,255,255,.84)}
+html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text a{color:var(--gold-2,#f0d58f)}

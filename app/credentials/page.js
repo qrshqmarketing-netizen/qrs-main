@@ -51,7 +51,7 @@ export default function CredentialsPage() {
       </div>
       <QhReviews path={CREDENTIALS_LINK.href} />
       <QhStart faqs={page.faqs} heading="Credentials FAQs" />
-      <FinalCta heading="Work With a Licensed Roofer" text="Start with a free roof evaluation. A roofer looks at your roof and gives you a written scope and price before any work begins." />
+      <FinalCta certs={false} heading="Work With a Licensed Roofer" text="Start with a free roof evaluation. A roofer looks at your roof and gives you a written scope and price before any work begins." />
     </main>
   );
 }

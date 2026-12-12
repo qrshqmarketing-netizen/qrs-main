@@ -1,0 +1,47 @@
+/* Roof Repair hub hero scene (LeakTracePro.jsx). One 15 s loop: the leak (water in at the flashing, under the deck, through the ceiling;
+   the stain spreads, drops fall into the bucket: 2-28%), the gold trace from the stain back to the source (28-48%, each stop labelled at
+   15%, 37%, 49%), the flashing repaired (54-62%), the "fixed" card (60%), the drips stop and the stain dries (62-76%), then everything
+   resets (95-100%). Rain and lightning run on their own loops. The resting styles are the finished frame (reduced motion, print). */
+.pzr-leak{opacity:0}
+.pzr-path{stroke-dasharray:1;stroke-dashoffset:0}
+.pzr-drip{opacity:0}
+.pzr-stain,.pzr-wet{opacity:.25;transform-box:fill-box;transform-origin:center}
+.pzr-trace{stroke-dashoffset:0;opacity:.9}
+.pzr-sheen{opacity:0}
+.pzr-flash{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .pzr-rain{animation:pzrRain .9s linear infinite}
+  .pzr-flash{animation:pzrFlash 8s linear infinite}
+  .pzr-winflash{animation:pzrWin 8s linear infinite}
+  .pzr-clouds{animation:pzrClouds 26s ease-in-out infinite alternate}
+  .pzr-leak{animation:pzrLeak 15s ease infinite}
+  .pzr-path{animation:pzrPath 15s cubic-bezier(.5,0,.5,1) infinite}
+  .pzr-drip{animation:pzrDrip 1.1s cubic-bezier(.55,0,1,.6) infinite}
+  .pzr-drip2{animation-delay:.55s}
+  .pzr-stain,.pzr-wet{animation:pzrStain 15s ease infinite}
+  .pzr-water{animation:pzrWater 15s ease infinite;transform-box:fill-box;transform-origin:center}
+  .pzr-trace{animation:pzrTrace 15s cubic-bezier(.55,0,.35,1) infinite}
+  .pzr-tag3{animation:pzrTag3 15s cubic-bezier(.2,.9,.25,1.2) infinite}
+  .pzr-tag2{animation:pzrTag2 15s cubic-bezier(.2,.9,.25,1.2) infinite}
+  .pzr-tag1{animation:pzrTag1 15s cubic-bezier(.2,.9,.25,1.2) infinite}
+  :is(.pzr-src,.pzr-srcdot){animation:pzrSrc 15s ease infinite}
+  .pzr-src{transform-box:fill-box;transform-origin:center}
+  .pzr-sheen{animation:pzrSheen 15s linear infinite}
+  .pzr-card{animation:pzrCard 15s cubic-bezier(.2,.9,.25,1.15) infinite}
+}
+@keyframes pzrRain{from{transform:translate(0,0)}to{transform:translate(-40px,120px)}}
+@keyframes pzrFlash{0%,88%{opacity:0}89%{opacity:.9}90.5%{opacity:0}92%{opacity:1}95%,100%{opacity:0}}
+@keyframes pzrWin{0%,88%{opacity:0}89%{opacity:.5}90.5%{opacity:0}92%{opacity:.6}95%,100%{opacity:0}}
+@keyframes pzrClouds{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes pzrLeak{0%,2%{opacity:0}4%,58%{opacity:1}66%,100%{opacity:0}}
+@keyframes pzrPath{0%,3%{stroke-dashoffset:1}13%,100%{stroke-dashoffset:0}}
+@keyframes pzrDrip{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(56px);opacity:.9}}
+@keyframes pzrStain{0%,10%{opacity:0;transform:scale(.3)}28%,60%{opacity:1;transform:scale(1)}76%,94%{opacity:.25;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes pzrWater{0%,12%{transform:scale(.4)}58%,100%{transform:scale(1)}}
+@keyframes pzrTrace{0%,28%{stroke-dashoffset:1;opacity:.9}48%,94%{stroke-dashoffset:0;opacity:.9}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pzrTag3{0%,14%{opacity:0;transform:translateY(8px) scale(.92)}17%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes pzrTag2{0%,36%{opacity:0;transform:translateY(8px) scale(.92)}39%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes pzrTag1{0%,48%{opacity:0;transform:translateY(8px) scale(.92)}51%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes pzrSrc{0%,47%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.25)}53%,94%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+@keyframes pzrSheen{0%,53%{opacity:0;stroke-dashoffset:1}54%{opacity:1;stroke-dashoffset:1}62%{opacity:1;stroke-dashoffset:-.2}63%,100%{opacity:0;stroke-dashoffset:-.2}}
+@keyframes pzrCard{0%,59%{opacity:0;transform:translateY(10px) scale(.92)}64%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-4px)}}
