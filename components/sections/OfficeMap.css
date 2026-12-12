@@ -17,3 +17,27 @@
 .office-map-hours div{display:flex;justify-content:space-between;gap:16px;max-width:320px;border-bottom:1px solid var(--line);padding:4px 0}
 .office-map-hours dt{font-weight:600;color:var(--ink)}
 .office-map-hours dd{margin:0;color:var(--muted)}
+
+/* The premium map's look (owner, December 11 2026; ServiceArea.css .sa-premium): Google's listing embed can't be styled inside, so it sits in a
+   navy card with a gold top edge, tinted with the premium tiles' filter (blue-gray in light mode, dark navy in dark mode), with a gold "QRS office"
+   tag; the address column gets the premium map's spaced mono label and the office's name in the heading font. */
+.office-map-frame{
+  aspect-ratio:4/3;padding:10px;border:0;border-top:2px solid var(--gold);border-radius:var(--radius);
+  background:linear-gradient(160deg,#0a3a6b,#04213f);box-shadow:0 40px 80px -40px rgba(6,45,87,.55),inset 0 0 0 1px rgba(255,255,255,.06)
+}
+.office-map-frame iframe{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:var(--radius-sm);background:#dfe6ee;
+  filter:grayscale(1) sepia(.28) hue-rotate(180deg) saturate(.8) brightness(1.04) contrast(.92)}
+:root[data-theme="dark"] .office-map-frame iframe{background:#0a1a2e;filter:invert(1) grayscale(1) sepia(.45) hue-rotate(180deg) saturate(1.6) brightness(.78) contrast(1.05)}
+.office-map-tag{
+  position:absolute;z-index:2;right:22px;top:22px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;
+  background:#04213f;color:#f0d58f;font:500 10.5px/1 var(--fm-mono,var(--font-text)),monospace;letter-spacing:.16em;text-transform:uppercase;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.6);pointer-events:none
+}
+.office-map-tag i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#062d57;box-shadow:0 0 0 2px #fff}
+.office-map-tag svg{width:14px;height:14px}
+.office-map-address b{display:block;margin-bottom:4px;font:400 clamp(20px,1.8vw,24px)/1.2 var(--font-heading,var(--font-display)),serif;color:var(--ink)}
+.office-map-copy h2 + .office-map-address:before{
+  content:"Address & directions";display:block;margin-bottom:10px;color:var(--gold-ink);
+  font:500 10.5px/1 var(--fm-mono,var(--font-text)),monospace;letter-spacing:.18em;text-transform:uppercase
+}
+@media (min-width:901px){.office-map-frame{aspect-ratio:16/10;padding:12px}.office-map-frame iframe{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}}

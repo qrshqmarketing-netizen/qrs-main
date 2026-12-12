@@ -1,0 +1,31 @@
+/* The faded street map behind a location page's hero (HeroMapBg.jsx). It sits under the hero's copy, between the hero's own blue and its
+   content: the tiles are tinted blue-gray and faded, then a blue overlay (darkest behind the copy at the left, lighter where the place is)
+   keeps the text and form readable. Same in both themes (the hero is always dark). */
+.hmb{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hmb-tiles{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hmb.is-on .hmb-tiles{opacity:.6}
+.hmb-tiles img{position:absolute;width:512px;height:512px;max-width:none;
+  filter:grayscale(1) invert(1) sepia(.5) hue-rotate(180deg) saturate(1.8) brightness(.78) contrast(1.15)}
+/* the blue overlay over the map */
+.hmb:after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(3,22,44,.82) 0%,rgba(3,22,44,.55) 40%,rgba(4,33,63,.22) 68%,rgba(4,33,63,.4) 100%),
+    linear-gradient(0deg,rgba(3,22,44,.7) 0%,rgba(3,22,44,0) 40%)}
+@media (max-width:1080px){
+  .hmb:after{background:linear-gradient(180deg,rgba(3,22,44,.35) 0%,rgba(3,22,44,.72) 45%,rgba(3,22,44,.9) 100%)}
+}
+/* the place: a gold pin with a slow ring, or the county's gold outline; above the overlay so it stays bright */
+.hmb-mark{position:absolute;left:0;top:0;z-index:1;opacity:0;transition:opacity 1s ease .5s;overflow:visible}
+.hmb.is-on .hmb-mark{opacity:1}
+.hmb-ring{fill:rgba(212,181,114,.08);stroke:#d4b572;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(212,181,114,.55));opacity:.8}
+.hmb-dot{fill:#d4b572;stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 10px rgba(212,181,114,.8))}
+.hmb-core{fill:#062d57}
+.hmb-pulse{fill:none;stroke:#d4b572;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .hmb.is-on .hmb-pulse{animation:hmbPulse 3.2s ease-out 1.4s infinite}
+}
+@keyframes hmbPulse{0%{opacity:.7;transform:scale(.35)}100%{opacity:0;transform:scale(1.25)}}
+.hmb-credit{position:absolute;z-index:1;right:10px;bottom:8px;font-size:10px;line-height:1;color:rgba(255,255,255,.45);letter-spacing:.02em}
+/* the hero's content stays above the map */
+.qh-hero:has(> .hmb) > :not(.hmb){position:relative;z-index:1}
+@media print{.hmb{display:none}}

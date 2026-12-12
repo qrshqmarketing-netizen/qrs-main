@@ -1,5 +1,6 @@
 import { QhAreaMap, QhHero } from '@/components/home/QrsSections';
 import QuickLeadForm from '@/components/widgets/QuickLeadForm';
+import HeroMapBg from './HeroMapBg';
 import { ALL_PLACES, LOCATIONS, regionPath } from '@/data/locations';
 import { SANTA_CLARA_OUTLINE, SERVICE_AREA_OUTLINE } from '@/data/serviceAreaOutline';
 import { HERO_ANNOTATIONS, OFFICES, PHONE, TEL } from '@/data/site';
@@ -56,9 +57,21 @@ export function LocCityHero({ crumbs, title, outcome, text, location, region, of
       ]}
       badges
       visual={visual}
+      backdrop={<HeroMapBg lat={location.lat} lng={location.lng} zoom={13} pin={false} center />}
     />
   );
 }
+
+// The county's outline for the faded map behind its hero (its largest piece; Los Angeles County's islands left out)
+const countyRing = (name) => {
+  const f = [...SERVICE_AREA_OUTLINE.features, ...SANTA_CLARA_OUTLINE.features].find((x) => x.properties?.name === name);
+  if (!f) return null;
+  const rings = f.geometry.type === 'Polygon' ? [f.geometry.coordinates[0]] : f.geometry.coordinates.map((p) => p[0]);
+  const big = rings.reduce((a, r) => (r.length > a.length ? r : a), []);
+  // keep it light: about 400 points at most
+  const step = Math.max(1, Math.ceil(big.length / 400));
+  return big.filter((_, i) => i % step === 0);
+};
 
 export function LocRegionHero({ crumbs, title, outcome, text, region, cities, offices }) {
   const places = ALL_PLACES.filter((p) => p.region === region.slug);
@@ -77,6 +90,14 @@ export function LocRegionHero({ crumbs, title, outcome, text, region, cities, of
       links={cities.slice(0, 6).map((c) => ({ label: c.city, href: `${regionPath(region.slug)}${c.slug}/` }))}
     />
   );
+  // The faded street map behind the hero, framed on the county's outline
+  const ring = countyRing(COUNTY_SHAPE[region.slug]);
+  const rl = (ring || pts.map((p) => [p.lng, p.lat]));
+  const bw = Math.min(...rl.map((p) => p[0])), be = Math.max(...rl.map((p) => p[0]));
+  const bs = Math.min(...rl.map((p) => p[1])), bn = Math.max(...rl.map((p) => p[1]));
+  // one step closer than the whole county, centered on it, so its own towns show (the map card on the right already draws its outline)
+  const zoom = Math.max(8, Math.min(12, Math.floor(Math.log2(562.5 / Math.max(0.05, be - bw))) + 1));
+  const mapBg = <HeroMapBg lat={(bs + bn) / 2} lng={(bw + be) / 2} zoom={zoom} pin={false} center />;
   return (
     <QhHero
       areas={false}
@@ -91,6 +112,7 @@ export function LocRegionHero({ crumbs, title, outcome, text, region, cities, of
       ]}
       badges
       visual={visual}
+      backdrop={mapBg}
     />
   );
 }

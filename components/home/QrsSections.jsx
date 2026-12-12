@@ -59,11 +59,13 @@ const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 // Hero: dark blue gradient, an optional breadcrumb trail (sub pages), the H1, one line, two buttons, check points and the exploded roof layers
 // background: { poster, alt, sources } puts a photo with a muted looping video over it (HeroVideo: on every screen size, after load; the photo is the
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
-export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, badges = false, areas = true, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, backdrop = null, badges = false, areas = true, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
   return (
     <section className={`qh-hero${background ? ' qh-hero-media' : ''}`} aria-labelledby="qh-h1">
+      {/* backdrop: a layer behind the content (the location pages' faded street map, components/loc/HeroMapBg.jsx) */}
+      {backdrop}
       {background && (
         <div className="qh-hero-bg">
           <Image src={background.poster} alt={background.alt || ''} fill priority sizes="100vw" quality={70} />
@@ -2948,9 +2950,16 @@ export function QhAreaMap({ outline, offices = [], cities = [], links = [], note
           <clipPath id="qhAreaClip">
             <rect width={W} height={H} rx="10" />
           </clipPath>
+          {/* the premium map's soft gold glow under the outline (owner, December 11 2026) */}
+          <filter id="qhAreaGlow" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
         </defs>
         <g clipPath="url(#qhAreaClip)">
           {zoomed && <rect width={W} height={H} className="qh-area-sea" />}
+          <g className="qh-area-glow" filter="url(#qhAreaGlow)">
+            {shapes.map((sh) => <path key={sh.name} d={sh.d} />)}
+          </g>
           {shapes.map((sh, i) => (
             <path key={sh.name} d={sh.d} className={`qh-area-county qh-area-c${i}${focus === sh.name ? ' focus' : ''}`} />
           ))}
@@ -2959,7 +2968,7 @@ export function QhAreaMap({ outline, offices = [], cities = [], links = [], note
           ))}
           {cities.filter((c) => !bounds || inside(c.lat, c.lng)).filter((c) => !highlight || c.slug !== highlight.slug).map((c, i) => (
             <g key={c.slug}>
-              <circle cx={x(c.lng)} cy={y(c.lat)} r="4" className="qh-area-city" style={{ animationDelay: `${0.5 + i * 0.06}s` }} />
+              <circle cx={x(c.lng)} cy={y(c.lat)} r="5" className="qh-area-city" style={{ animationDelay: `${0.5 + i * 0.06}s` }} />
               {cityLabels && (+x(c.lng) > W - 110
                 ? <text x={+x(c.lng) - 8} y={+y(c.lat) + 4} textAnchor="end" className="qh-area-cname">{c.city}</text>
                 : <text x={+x(c.lng) + 8} y={+y(c.lat) + 4} className="qh-area-cname">{c.city}</text>)}
@@ -2967,8 +2976,9 @@ export function QhAreaMap({ outline, offices = [], cities = [], links = [], note
           ))}
           {offices.filter((o) => !bounds || inside(o.geo.latitude, o.geo.longitude)).map((o) => (
             <g key={o.name} transform={`translate(${x(o.geo.longitude)} ${y(o.geo.latitude)})`}>
-              <circle r="9" className="qh-area-ring" />
-              <circle r="6.5" className="qh-area-office" />
+              <circle r="11" className="qh-area-ring" />
+              <circle r="9" className="qh-area-office" />
+              <path d="M-4.6 0.8 0-3.4 4.6 0.8M-3 -0.4V3.6H3V-0.4" className="qh-area-roof" />
             </g>
           ))}
           {inset && !bounds && <AreaInset {...inset} W={W} />}
@@ -3026,9 +3036,10 @@ function AreaInset({ outline, name, offices = [], cities = [], W }) {
       ))}
       {offices.map((o) => (
         <g key={o.name} transform={`translate(${x(o.geo.longitude)} ${y(o.geo.latitude)})`}>
-          <circle r="9" className="qh-area-ring" />
-          <circle r="6.5" className="qh-area-office" />
-          <text x="13" y="4" className="qh-area-cname">{o.name.replace(/ Office$/, '')}</text>
+          <circle r="11" className="qh-area-ring" />
+          <circle r="9" className="qh-area-office" />
+          <path d="M-4.6 0.8 0-3.4 4.6 0.8M-3 -0.4V3.6H3V-0.4" className="qh-area-roof" />
+          <text x="14" y="4" className="qh-area-cname">{o.name.replace(/ Office$/, '')}</text>
         </g>
       ))}
     </g>

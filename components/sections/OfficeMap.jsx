@@ -53,6 +53,12 @@ export default function OfficeMap({ office, city }) {
           )}
         </div>
         <div className="office-map-frame">
+          <span className="office-map-tag" aria-hidden="true">
+            <i>
+              <svg viewBox="0 0 24 24"><path d="M3.5 12.5 12 5l8.5 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><path d="M6.5 11v7.5h11V11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" /></svg>
+            </i>
+            QRS office
+          </span>
           <iframe
             src={office.mapEmbed}
             title={`Map of the Quality Roofing Specialists ${office.name} in ${a.city}`}

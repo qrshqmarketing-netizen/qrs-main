@@ -1,22 +1,32 @@
-/* ---------- Project map on /projects/ (shell and panel styles come from ServiceArea.css) ---------- */
+/* ---------- Project map on /projects/ (owner, December 11 2026: the premium map's look). The shell, band, tiles, outline, pins, popups,
+   key and list come from ServiceArea.css (:is(#service-area,#project-map).sa-premium); this file adds what only projects have: the roof pin,
+   the photo in the popup and the photo in each list row. ---------- */
 .proj-area{padding-top:24px}
 .proj-map{position:absolute;inset:0;background:#e8ebee}
-.loc-item.proj-item{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:start;padding:16px 16px 16px 12px}
-.proj-thumb{border-radius:var(--radius-sm);width:84px;height:64px;object-fit:cover;display:block}
-.proj-place{display:block;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
-.loc-item.proj-item h3{font-size:15px;line-height:1.35;margin:0 0 6px}
-.proj-link{color:#fff;font-size:13px;font-weight:700}
-.proj-link:hover{color:var(--gold)}
 @media (max-width:900px){
   /* Allow page swipes over the map without letting Leaflet drag or pan it */
   .proj-map{touch-action:pan-y pinch-zoom}
 }
 @media (min-width:901px){
   .proj-area{padding-top:32px}
-  .proj-area .loc-wrap{grid-template-columns:330px 1fr}
-  .loc-item.proj-item{grid-template-columns:72px minmax(0,1fr);padding:18px 16px 18px 12px}
-  .proj-thumb{width:72px;height:56px}
 }
-/* Project names in the map list stay small (owner, November 18 2026): the site-wide `main h3` size (20-26px, !important, StudioSite.css) made
-   each title run to four or five lines; this is more specific, so it wins */
-html body.studio-site main .loc-item.proj-item h3{font-size:16px!important;line-height:1.35!important;font-weight:400!important;letter-spacing:.01em!important}
+
+/* The project pin: a navy disc, gold ring, a small gold roof; gold with a navy roof when chosen */
+#project-map.sa-premium .sa-pin--proj i{
+  display:grid;place-items:center;width:24px;height:24px;border:2.5px solid var(--gold);
+  background:var(--sa-blue);color:var(--gold);box-shadow:0 5px 12px -3px rgba(6,45,87,.6)
+}
+#project-map.sa-premium .sa-pin--proj svg{width:14px;height:14px;display:block}
+#project-map.sa-premium .sa-pin--proj.is-active i{background:var(--gold);color:var(--sa-blue);border-color:#fff;transform:scale(1.25)}
+@media (hover:hover){#project-map.sa-premium .sa-pin--proj:hover i{transform:scale(1.15)}}
+#project-map.sa-premium .sa-legend .k-proj{width:14px;height:14px;border-radius:50%}
+
+/* The popup's photo, edge to edge across the top of the navy card */
+#project-map.sa-premium .pm-pop .leaflet-popup-content{margin-top:0}
+#project-map.sa-premium .pm-pop-img{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 -18px 14px;border-radius:0}
+
+/* A list row: the project's photo, its name and place */
+#project-map.sa-premium .pm-item .sa-pick{align-items:center;text-align:left}
+#project-map.sa-premium .pm-thumb{flex:0 0 auto;width:44px;height:34px;border-radius:6px;object-fit:cover;display:block;background:var(--wash)}
+#project-map.sa-premium .pm-item .sa-pick small{display:block;margin-top:2px;color:var(--muted);font:500 11.5px/1.3 var(--font-text),sans-serif;letter-spacing:.01em}
+#project-map.sa-premium .pm-item.active .pm-thumb{outline:2px solid var(--gold);outline-offset:1px}
