@@ -13,7 +13,7 @@ const PLACEMENTS = [
   ['articles', 'End of every blog article'],
   ['site', 'Small card on any page (slides in halfway down)'],
 ];
-const toForm = (p = {}) => ({
+const toForm = (p) => ((p = p || {}), {
   question: p.question || '',
   description: p.description || '',
   options: (p.options?.length ? p.options : [{}, {}]).map((o) => (typeof o === 'string' ? { label: o } : { id: o.id, label: o.label || '' })),
