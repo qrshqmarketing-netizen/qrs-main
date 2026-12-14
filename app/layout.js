@@ -27,6 +27,7 @@ import MobileActionBar from '@/components/widgets/MobileActionBar';
 import SeasonPromo from '@/components/widgets/SeasonPromo';
 import WelcomeModal from '@/components/widgets/WelcomeModal';
 import SitePoll from '@/components/widgets/SitePoll';
+import { SITE_POLLS, WELCOME_POPUP } from '@/data/welcome';
 import RoofAssistant from '@/components/widgets/RoofAssistant';
 import RevealSections from '@/components/ui/RevealSections';
 import SiteEffects from '@/components/ui/SiteEffects';
@@ -177,8 +178,8 @@ export default async function RootLayout({ children }) {
           <CookieNotice />
           <SeasonPromo />
           {/* "Why I'm here" for first-time visitors and the polls' slide-in card (owner, December 14 2026; counted at /admin/polls/) */}
-          <WelcomeModal />
-          <SitePoll placement="site" />
+          {WELCOME_POPUP && <WelcomeModal />}
+          {SITE_POLLS && <SitePoll placement="site" />}
           <CampaignWelcome />
           {callrailSwap && <CallRailSwap />}
           <PhoneClicks />
