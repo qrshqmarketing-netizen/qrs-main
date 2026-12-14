@@ -17,7 +17,7 @@ export const LOCATION_PAGES = {
     hero: {
       // The keyword line; the result line under it is in data/heroOutcomes.js
       heading: 'Los Angeles roofing',
-      sub: 'For Los Angeles roofing, Quality Roofing Specialists repairs and replaces tile, shingle and flat roofs on homes, condos and apartment buildings from Los Feliz and the Hollywood Hills to the Valley, with offices in West Hollywood and Woodland Hills. Every job starts with a free roof evaluation.',
+      sub: 'For Los Angeles roofing, Quality Roofing Specialists repairs and replaces tile, shingle and flat roofs on homes, condos and apartment buildings from Los Feliz and the Hollywood Hills to the Valley, with offices in West Hollywood, Woodland Hills and Vernon. Every job starts with a free roof evaluation by one of our roofers.',
     },
     intro: {
       heading: 'Roofing for Every Kind of Los Angeles Home',
@@ -36,6 +36,8 @@ export const LOCATION_PAGES = {
     ],
     faqs: [
       { q: 'How do I choose the best roofing contractor in Los Angeles?', a: 'Check the CSLB license, ask for a roofer-led inspection with photos, get a written scope and price before any work starts, read the workmanship warranty and look at reviews from homeowners near you. Our [license and credentials](/credentials/) and our [Google reviews](/reviews/) are a click away.' },
+      { q: 'Are you local roofers in LA, or a referral service?', a: 'We are a local, licensed roofing company with offices in [West Hollywood](/service-areas/la-county/west-hollywood/), [Woodland Hills](/service-areas/la-county/woodland-hills/) and [Vernon](/service-areas/la-county/vernon/), not a lead service that sends your request to several roofing companies in Los Angeles. A roofer from our team looks at your roof, and you get the photos and the written scope and price from us. Our CSLB license is on our [credentials](/credentials/) page.' },
+      { q: 'How do I compare Los Angeles roofing contractors?', a: 'Ask each roofing company for the same things: a license you can check on the CSLB website, a roofer-led inspection with photos, a written scope that names the tear-off, underlayment, flashings and permit, and the workmanship warranty in writing. Then compare the quotes line by line, not just by the total. Our [guide to finding the best roofer in LA](/blog/best-roofer-los-angeles/) has the questions to ask.' },
       { q: 'Do you serve my Los Angeles neighborhood?', a: 'We work across the city, from the Hollywood Hills and Silver Lake to Sherman Oaks and Encino, with offices in West Hollywood and Woodland Hills. Check your ZIP code on the map on this page, or give us a call.' },
       { q: 'Do you work in West Hollywood?', a: 'Yes. West Hollywood has its own [West Hollywood roofing](/service-areas/la-county/west-hollywood/) page, with the work we do there on homes, condos and [multi-family buildings](/residential-roofing/hoa-multi-family/). Our West Hollywood office and its address are on that page too.' },
       { q: 'Do you work in Mid-Wilshire and Westlake?', a: 'Yes. [Mid-Wilshire roofing](/service-areas/la-county/mid-wilshire/), with Hancock Park and Miracle Mile, and [Westlake roofing](/service-areas/la-county/westlake/), with Koreatown, each have their own page with a project we finished there.' },

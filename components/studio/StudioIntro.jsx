@@ -28,10 +28,11 @@ export default function StudioIntro({ lang = 'en' }) {
               one paragraph that can be quoted as is. English home page only; every fact comes from data/site.js. */}
           {lang === 'en' && (
             <p className="st-facts">
-              {BUSINESS.legalName} is a family-owned roofing contractor serving Los Angeles, Orange, Riverside, San Bernardino and Santa Clara
-              Counties from {OFFICES.length} offices. Licensed since {BUSINESS.licenseSince.slice(0, 4)} (CSLB #{BUSINESS.license}), with {GOOGLE_REVIEWS.count} Google
+              {BUSINESS.legalName} is a family-owned roofing company based in Los Angeles, serving Los Angeles, Orange, Riverside, San
+              Bernardino and Santa Clara Counties from {OFFICES.length} offices. Licensed since {BUSINESS.licenseSince.slice(0, 4)} (CSLB #{BUSINESS.license}), with {GOOGLE_REVIEWS.count} Google
               reviews and an {BBB.rating} BBB rating, we do roof repair, roof replacement and inspections for homes and commercial buildings. Homes start
-              with a free roof evaluation.
+              with a free roof evaluation, and you deal with our own team from the first call, not a lead service that passes your request to
+              several roofing companies.
             </p>
           )}
           <div className="st-cols st-intro-reveal">
