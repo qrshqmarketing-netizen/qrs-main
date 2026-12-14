@@ -14,7 +14,8 @@ export const SERVICES_MENU = {
     { label: 'Roof Repair', href: '/roof-repair/' },
     { label: 'Roof Replacement', href: '/roof-replacement/' },
     { label: 'Roof Inspection', href: '/roof-inspection/' },
-    { label: 'Emergency & Storm Damage', href: '/roof-repair/emergency/', urgent: true },
+    { label: 'Emergency Roof Repair', href: '/roof-repair/emergency/', urgent: true },
+    { label: 'Storm Damage Roof Repair', href: '/roof-repair/storm-damage/' },
     { label: 'Roof Maintenance Plans', href: '/roof-maintenance-plans/' },
     { label: 'Roof Financing', href: '/roof-financing/' },
   ],
@@ -99,8 +100,9 @@ export const COMMERCIAL_MENU = {
       { label: 'Roof Repair', href: '/commercial-roofing/repair/' },
       { label: 'Roof Replacement', href: '/commercial-roofing/replacement/' },
       { label: 'TPO Roofing', href: '/commercial-roofing/tpo-roofing/' },
+      { label: 'Roof Inspection', href: '/commercial-roofing/inspection/' },
       { label: 'Inspection & Maintenance', href: '/commercial-roofing/maintenance/' },
-      { label: 'Emergency & Storm Damage', href: '/roof-repair/emergency/', urgent: true },
+      { label: 'Emergency Roof Repair', href: '/roof-repair/emergency/', urgent: true },
     ],
   },
   buildings: {
@@ -188,6 +190,7 @@ export const HEADER_DROPDOWNS = [
         { label: 'Tile Roof Repair', href: `${R}tile-roofing/repair/` },
         { label: 'Flat Roof Repair', href: `${R}flat-roofing/repair/` },
         { label: 'Emergency Roof Repair', href: '/roof-repair/emergency/', urgent: true },
+        { label: 'Storm Damage Roof Repair', href: '/roof-repair/storm-damage/' },
       ] },
       { title: 'Roof Replacement', links: [
         { label: 'All Roof Replacement', href: '/roof-replacement/' },
@@ -316,6 +319,7 @@ export const HEADER_MENU = [
 ];
 export const HEADER_MORE = [
   { label: 'Emergency Repair', href: '/roof-repair/emergency/', urgent: true },
+  { label: 'Storm Damage Repair', href: '/roof-repair/storm-damage/' },
   { label: 'About QRS', href: '/about-us/' },
   { label: 'Reviews', href: '/reviews/' },
   { label: 'Credentials', href: '/credentials/' },
@@ -353,6 +357,7 @@ export const FOOTER = {
         { label: 'Commercial Roofing', href: '/commercial-roofing/' },
         { label: 'Roof Repair', href: '/roof-repair/' },
         { label: 'Roof Replacement', href: '/roof-replacement/' },
+        { label: 'Storm Damage Repair', href: '/roof-repair/storm-damage/' },
         { label: 'Maintenance Plans', href: '/roof-maintenance-plans/' },
         { label: 'Roof Financing', href: '/roof-financing/' },
         { label: 'Free Online Roof Estimate', href: '/free-roof-estimate/' },

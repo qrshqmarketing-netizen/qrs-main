@@ -118,6 +118,7 @@ const ROOF_REPAIR = '/roof-repair/';
 const ROOF_REPLACEMENT = '/roof-replacement/';
 const INSPECTION = '/roof-inspection/';
 const EMERGENCY = '/roof-repair/emergency/';
+const STORM = '/roof-repair/storm-damage/'; // split from the emergency page, December 14 2026
 const SHINGLE_REPLACE = '/residential-roofing/shingle-roofing/replacement/';
 const FLAT_REPAIR = '/residential-roofing/flat-roofing/repair/';
 const COMMERCIAL = '/commercial-roofing/';
@@ -135,8 +136,15 @@ const SERVICE_LINKS = {
   'best-roofer-los-angeles': [INSPECTION, ROOF_REPAIR, ROOF_REPLACEMENT, COMMERCIAL],
   'failing-chimney-flashing': [ROOF_REPAIR, INSPECTION],
   'how-to-trace-a-roof-leak-in-the-attic': [ROOF_REPAIR, TILE_REPAIR],
-  'roof-insurance-claims-california': [INSPECTION, EMERGENCY, ROOF_REPAIR],
+  'roof-insurance-claims-california': [STORM, INSPECTION, EMERGENCY, ROOF_REPAIR],
+  'hail-damage-vs-normal-wear': [STORM, INSPECTION],
+  'tree-branches-over-your-roof': [STORM, ROOF_REPAIR],
+  'how-to-check-your-roof-from-the-ground': [STORM, INSPECTION],
   'commercial-roof-leak-repair': [C_REPAIR, INDUSTRIAL],
+  'find-a-leak-on-a-commercial-flat-roof': ['/commercial-roofing/industrial-roof-repair/', C_REPAIR, '/commercial-roofing/inspection/'],
+  'commercial-roof-drains-and-scuppers': ['/commercial-roofing/inspection/', C_REPAIR],
+  'ponding-water-commercial-flat-roof': ['/commercial-roofing/inspection/', C_REPAIR],
+  'commercial-roof-lifespan': ['/commercial-roofing/inspection/'],
   'spanish-tile-roof-los-angeles': [TILE_REPAIR],
 };
 for (const [slug, links] of Object.entries(SERVICE_LINKS)) {

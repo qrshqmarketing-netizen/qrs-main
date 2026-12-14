@@ -1,24 +1,99 @@
 // Single service pages: /roof-repair/emergency/, /roof-inspection/, /roof-maintenance-plans/ (with one-time tune-ups) and /roof-financing/.
 
+// Storm damage roof repair (owner, December 14 2026, from Search Console, September 13 to December 12: the emergency page drew about 2,560
+// impressions for storm, wind and hail searches at position 15 against about 265 for "emergency roof repair", so storm damage got its own page;
+// the old WordPress /residential-roofing-services/roof-storm-damage/ now redirects here). Facts only as the emergency and hail pages state them.
+export const STORM_DAMAGE_ROOF_REPAIR = {
+  slug: 'storm-damage-roof-repair',
+  keyword: 'storm damage roof repair',
+  title: 'Storm Damage Roof Repair',
+  h1: 'Storm Damage Roof Repair in Los Angeles & Orange County',
+  navLabel: 'Storm Damage',
+  card: 'Wind, hail or a fallen branch: a roofer inspects and photographs the damage, covers it if the repair has to wait and fixes it with a written scope for your insurer.',
+  metaTitle: 'Storm Damage Roof Repair in Los Angeles & Orange County',
+  metaDescription:
+    'Storm damage roof repair in LA & Orange County: wind, hail and branch damage inspected, photographed and repaired, with a written scope for your insurer.',
+  image: '/images/el-nino-storm-hero-homeowner-los-angeles.webp',
+  imageAlt: 'Storm damage roof repair: a homeowner looking up at storm clouds over Los Angeles',
+  hero: {
+    intro:
+      'Storm damage roof repair across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. After wind, hail or a fallen branch, a roofer inspects the whole roof, photographs every damaged spot and covers it when the repair has to wait. Then the permanent repair, priced in writing first, with photos you can share with your insurance company. Water coming in right now? See [emergency roof repair](/roof-repair/emergency/).',
+    highlights: ['Whole roof inspected after the storm', 'Every damaged spot photographed', 'Written scope you can share with your insurer'],
+  },
+  story: {
+    label: 'Storm damage roof repair',
+    lead: 'Storm damage doesn’t always __leak__ right away.',
+    text: 'Strong winds lift shingles and break their seal, shift and crack tiles and peel back flashing at the roof edges. A branch can puncture the roof deck, and hail, less common here, can bruise shingles and dent metal vents. Much of it can’t be seen from the ground, and the first sign is often a stain after the next rain. A storm damage roof inspection finds those spots while they are still a repair.',
+    heading: 'How we repair storm damage',
+    image: '/images/emergency-roof-repair-hero.webp',
+    imageAlt: 'A roofer reviewing storm damage with homeowners beside a blue roof tarp',
+    principles: [
+      { title: 'The whole roof, not just the obvious spot.', text: 'A roofer walks the roof and photographs every damaged area and the roof around it, so nothing the storm opened is missed.', bullets: ['Lifted, creased or missing shingles', 'Cracked, slipped or broken tiles', 'Torn flashing and damaged roof edges', 'Punctures from branches and debris', 'Hail bruising and dented vents'] },
+      { title: 'Covered now, if it can’t wait.', text: 'If water can get in before the repair is done, we cover the damaged area, for example with a tarp, to limit further damage. A tarp isn’t a repair: sun and wind wear it down, so the permanent fix follows.' },
+      { title: 'Photos and a written scope for your insurer.', text: 'Before the permanent repair starts, you get the photos and a written scope and price, ready to share with your insurance company. Your insurer and your policy decide what is covered; we document what the storm did. Our guide to [filing a roof insurance claim in California](/blog/roof-insurance-claims-california/) walks through the steps.' },
+      { title: 'Repaired to match, or replaced when it makes sense.', text: 'Storm damage is often limited to one part of the roof, and when a repair will fix it, that’s what we recommend: [shingle](/residential-roofing/shingle-roofing/repair/), [tile](/residential-roofing/tile-roofing/repair/) or [flat roof repair](/residential-roofing/flat-roofing/repair/) with the closest match. If the roof was already failing, the photos show why and we explain your [roof replacement](/roof-replacement/) options. We finish with a nail sweep and photos of the completed work.' },
+    ],
+  },
+  faqs: [
+    {
+      q: 'Do you do storm damage roof repair in Los Angeles and Orange County?',
+      a: 'Yes. Roof storm damage repair is a large part of our repair work: wind that lifts shingles and cracks tiles, branches that puncture the roof, and the occasional hail. We handle it across Los Angeles, including Glendale, [Pasadena](/service-areas/la-county/pasadena/) and Whittier, in [Orange County](/service-areas/orange-county/), including Anaheim and Orange, in Riverside and San Bernardino Counties, and around our San Jose office. Our [service area](/service-areas/) page lets you check your ZIP code.',
+    },
+    {
+      q: 'How do I know if my roof has storm damage?',
+      a: 'From the ground, look for shingle or tile pieces in the yard, shingle edges that lift or look creased, dented vents or gutters, branches on the roof and a heavy wash of granules at the downspouts. Inside, check ceilings and the attic for new stains after the next rain. Don’t climb up to look. Our guides on [checking your roof from the ground](/blog/how-to-check-your-roof-from-the-ground/) and [hail damage vs. normal wear](/blog/hail-damage-vs-normal-wear/) show what each sign looks like.',
+    },
+    {
+      q: 'Should I get a storm damage roof inspection if nothing is leaking?',
+      a: 'After a strong wind or a hailstorm, yes. Wind often lifts shingles and shifts tiles without an immediate leak, and those spots let water in during the next rain. A roofer-led inspection finds them while they are still a small repair, and the photos are dated, which helps if you file a claim. For homes, the [roof inspection](/roof-inspection/) is a free roof evaluation.',
+    },
+    {
+      q: 'Is wind damage to a roof an emergency?',
+      a: 'If water is getting in, or shingles, tiles or flashing are loose enough to blow off, yes: call [(310) 340-1643](tel:+13103401643) and see [emergency roof repair](/roof-repair/emergency/). Our field techs take emergency calls on weekdays and weekends outside regular office hours. If nothing is moving and no water is coming in, book a storm damage inspection before the next rain.',
+    },
+    {
+      q: 'Do you repair hail damage?',
+      a: 'Yes. Hail is less common here than wind, but it does bruise shingles, crack granules loose and dent metal vents and flashing. A roofer photographs each hit and the rest of the roof, so you can see whether it is hail damage or normal wear; our guide to [hail damage vs. normal wear](/blog/hail-damage-vs-normal-wear/) explains the difference.',
+    },
+    {
+      q: 'What about a tree branch that hit the roof?',
+      a: 'If a tree has come through the roof or a power line is down, keep everyone clear and call 911 first. For a branch on the roof, stay off it and call us: a roofer checks for punctures and damage to the deck, covers the area if needed and gives you a written scope for the repair. Trimming the tree is a job for a tree service; our guide to [tree branches over your roof](/blog/tree-branches-over-your-roof/) covers what to watch.',
+    },
+    {
+      q: 'Will insurance pay for storm damage to my roof?',
+      a: 'That’s up to your insurer and your policy, not the roofer. In general, homeowners policies are written for sudden damage, such as a windstorm or a falling branch, rather than wear from age. What we can do is document it: photos of the damage and of the rest of the roof, and a written scope your adjuster can read.',
+    },
+    {
+      q: 'Do you work with my insurance adjuster?',
+      a: 'Yes, as our schedule allows. Our team is small, so we can’t always be there when the adjuster visits, but our photos and written scope can be shared with your insurance company and show exactly what the repair includes, in plain English.',
+    },
+    {
+      q: 'What if the storm damaged the whole roof?',
+      a: 'Sometimes a storm spreads damage across the whole roof, or exposes a roof that was already near the end of its life. We’ll show you that in photos and walk you through your options. For a full replacement, [roof financing](/roof-financing/) through Momnt Financing or Service Financing is available, subject to credit approval.',
+    },
+  ],
+  related: ['/roof-repair/emergency/', '/roof-repair/', '/roof-inspection/'],
+};
+
 export const EMERGENCY_ROOF_REPAIR = {
   slug: 'emergency-roof-repair',
   keyword: 'emergency roof repair',
-  title: 'Emergency Roof Repair & Storm Damage',
-  h1: 'Emergency Roof Repair & Storm Damage Repair in Los Angeles & OC',
-  navLabel: 'Emergency & Storm Damage',
-  card: 'Storm damage or a sudden leak? A roofer assesses and photographs the damage, adds temporary protection when it’s needed and follows with a permanent repair.',
+  title: 'Emergency Roof Repair',
+  h1: 'Emergency Roof Repair & Roof Tarping in Los Angeles & OC', // storm damage has its own page since December 14 2026
+  navLabel: 'Emergency Repair',
+  card: 'Water coming in now? A roofer assesses and photographs the damage, puts a tarp in place when it’s needed and follows with a permanent repair.',
   // Search Console wording (owner, October 23 2026; the old /residential-roofing-services/roof-storm-damage/ redirects here): "storm damage roof
   // repair", "roof storm damage repair", "wind damage roof contractor", "storm damage roof inspection", "hail damage roof repair"
   // Meta for the searches the owner picked (October 30 2026: roof repair specialist (Los Angeles), emergency roof repair (Los Angeles), LA wind
   // damage roof contractor, roofing services after LA storm), keeping "storm damage" (this page's strongest search). 55 / 159 characters.
-  metaTitle: 'Storm Damage & Emergency Roof Repair in Los Angeles', // rolled back to the October 28 wording (owner, November 2 2026)
+  metaTitle: 'Emergency Roof Repair & Roof Tarping in Los Angeles', // storm damage moved to /roof-repair/storm-damage/ (December 14 2026)
   metaDescription:
-    'Emergency roof repair and storm damage roof repair in Los Angeles & Orange County: wind and hail damage, tarps when needed and photos for your insurance.',
+    'Emergency roof repair in Los Angeles & Orange County: calls after hours and on weekends, tarps when needed and photos for your insurance. Call now.',
   image: '/images/emergency-roof-repair-hero.webp',
-  imageAlt: 'Storm damage roof repair in Los Angeles: a roofer reviewing storm damage with homeowners beside a blue roof tarp',
+  imageAlt: 'Emergency roof repair in Los Angeles: a roofer with homeowners beside a blue roof tarp',
   hero: {
     intro:
-      'Emergency roof repair and storm damage roof repair in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Stay off the roof, move belongings away from the leak and call QRS, even after hours or on a weekend. A roofer assesses and photographs the damage and puts a tarp in place when it’s needed. Then the permanent repair, priced in writing first.',
+      'Emergency roof repair in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Stay off the roof, move belongings away from the leak and call QRS, even after hours or on a weekend. A roofer assesses and photographs the damage and puts a tarp in place when it’s needed. Then the permanent repair, priced in writing first.',
     highlights: ['Damage assessed and photo-documented', 'Temporary protection, like a tarp, if needed', 'Permanent repair with a written scope'],
   },
   // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -46,12 +121,12 @@ export const EMERGENCY_ROOF_REPAIR = {
       a: 'Please don’t. Wet roofing is slippery, storm-damaged areas can give way underfoot and tiles crack easily when walked on. Take photos from the ground or a window instead, and leave the roof to a roofer.',
     },
     {
-      q: 'Do you do storm damage roof repair in Los Angeles?',
-      a: 'Yes. Roof storm damage repair is a large part of this work: wind that lifts shingles and cracks tiles, branches that puncture the roof, and the occasional hail. We handle storm damage roof repair across Los Angeles, including Glendale, [Pasadena](/service-areas/la-county/pasadena/) and Whittier, in Orange County, including Anaheim and Orange, in Riverside and San Bernardino Counties, and around our San Jose office. Our [service area](/service-areas/) page lets you check your ZIP code.',
+      q: 'Do you repair storm damage too?',
+      a: 'Yes. When a storm has opened the roof and water is coming in, this page is the place to start. When the storm is over and nothing is leaking yet, [storm damage roof repair](/roof-repair/storm-damage/) explains how we inspect, document and repair wind, hail and fallen-branch damage.',
     },
     {
       q: 'Is wind damage to a roof an emergency?',
-      a: 'If water is getting in, or shingles, tiles or flashing are loose enough to blow off, yes: call us and a roofer will assess it and add temporary protection if it’s needed. Santa Ana winds often lift shingles and shift tiles without an immediate leak, so after a strong wind a storm damage roof inspection finds those spots before the next rain.',
+      a: 'If water is getting in, or shingles, tiles or flashing are loose enough to blow off, yes: call us and a roofer will assess it and add temporary protection if it’s needed. Santa Ana winds often lift shingles and shift tiles without an immediate leak, so after a strong wind a [storm damage roof inspection](/roof-repair/storm-damage/) finds those spots before the next rain.',
     },
     {
       q: 'Do you tarp roofs after storm damage?',
@@ -82,7 +157,7 @@ export const EMERGENCY_ROOF_REPAIR = {
       a: 'Sometimes a storm spreads damage across the whole roof, or exposes a roof that was already near the end of its life. We’ll show you that in photos and walk you through your options. For a full replacement, [roof financing](/roof-financing/) through Momnt Financing or Service Financing is available, subject to credit approval.',
     },
   ],
-  related: ['/roof-repair/', '/roof-inspection/', '/roof-replacement/'],
+  related: ['/roof-repair/storm-damage/', '/roof-repair/', '/roof-inspection/'],
 };
 
 // Full content for this page now lives in data/pages/carePlan.js (CARE_PLAN) — app/roof-maintenance-plans/page.js

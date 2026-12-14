@@ -118,7 +118,8 @@ export const SINGLES = {
 // Stand-alone service pages for homes and commercial buildings alike (copy: data/services/programs.js).
 // Emergency repair sits under the /roof-repair/ hub, so the two read as one repair cluster rather than rival pages.
 export const PROGRAMS = {
-  emergency: { key: 'emergency', label: 'Emergency & Storm Damage', href: '/roof-repair/emergency/', parent: ROOF_REPAIR_LINK, scenes: ['scene-repair'] },
+  emergency: { key: 'emergency', label: 'Emergency Roof Repair', href: '/roof-repair/emergency/', parent: ROOF_REPAIR_LINK, scenes: ['scene-repair'] },
+  storm: { key: 'storm', label: 'Storm Damage Roof Repair', href: '/roof-repair/storm-damage/', parent: ROOF_REPAIR_LINK, scenes: ['scene-repair'] },
   inspection: { key: 'inspection', label: 'Roof Inspection', href: '/roof-inspection/', parent: null, scenes: ['scene-inspect'] },
   plans: { key: 'plans', label: 'Roof Maintenance Plans', href: '/roof-maintenance-plans/', parent: null, scenes: ['scene-inspect'] },
   financing: { key: 'financing', label: 'Roof Financing', href: '/roof-financing/', parent: null, scenes: ['scene-replace'] },
@@ -132,7 +133,7 @@ export const SERVICE_HUBS = {
     scenes: ['scene-repair'],
     image: '/images/shingle-roof-repair-ridge-finish.webp',
     imageAlt: 'A roofer finishing work on a shingle roof ridge',
-    cards: ['/residential-roofing/shingle-roofing/repair/', '/residential-roofing/tile-roofing/repair/', '/residential-roofing/flat-roofing/repair/', '/residential-roofing/tile-roofing/lift-and-relay/', '/roof-repair/emergency/', '/commercial-roofing/repair/'],
+    cards: ['/residential-roofing/shingle-roofing/repair/', '/residential-roofing/tile-roofing/repair/', '/residential-roofing/flat-roofing/repair/', '/residential-roofing/tile-roofing/lift-and-relay/', '/roof-repair/emergency/', '/roof-repair/storm-damage/', '/commercial-roofing/repair/'],
   },
   replacement: {
     key: 'replacement',

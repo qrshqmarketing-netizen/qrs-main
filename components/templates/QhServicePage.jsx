@@ -58,6 +58,12 @@ export const VISUALS = {
       caption={unmark(page.story.lead)}
     />
   ),
+  '/roof-repair/storm-damage/': (page) => (
+    <QhStormTarp labels={['Wind, hail and branch damage', 'Every damaged spot photographed', 'Written scope for your insurer']} caption={unmark(page.story.lead)} />
+  ),
+  '/commercial-roofing/industrial-roof-repair/': (page, links) => (
+    <QhIndustrialRoof labels={['Stacks, vents and ductwork', 'Equipment supports and curbs', 'Walk paths and drains']} caption={unmark(page.story.lead)} links={links} />
+  ),
   '/roof-financing/': (page, links) => (
     <QhFinancePath
       items={['Tear-off and deck check', 'Underlayment and flashings', 'Your new roof', 'Cleanup and walkthrough']}

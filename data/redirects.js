@@ -63,9 +63,9 @@ export const RETIRED_POSTS = {
   'commercial-roof-leak-repair': '/commercial-roofing/repair/', // cannibalization: outranked the Commercial Roof Repair page for "commercial roof leak repair"
   'commercial-roof-replacement-planning': '/commercial-roofing/',
   'tpo-roofing-pros-and-cons': '/blog/tpo-vs-epdm-vs-modified-bitumen/',
-  'commercial-roof-inspection-checklist': '/commercial-roofing/maintenance/',
+  'commercial-roof-inspection-checklist': '/commercial-roofing/inspection/',
   'roof-maintenance-checklist': '/roof-maintenance-plans/',
-  'roof-storm-damage-signs': '/roof-repair/emergency/',
+  'roof-storm-damage-signs': '/roof-repair/storm-damage/',
   'tile-roof-underlayment': '/blog/tile-lift-and-relay-vs-new-tile-roof/',
   'roof-leak-source': '/blog/how-to-find-a-roof-leak/', // cannibalization: split "how to find a roof leak" / "is my roof leaking" with the stronger guide
   'shingle-granule-loss': '/blog/shingle-granules-in-gutter/', // cannibalization: competed with the granules article that gets the clicks
@@ -100,14 +100,14 @@ export const REDIRECTS = [
   ['/residential-roofing-services/roof-replacement/', '/roof-replacement/'],
   ['/residential-roofing-services/roof-inspection/', '/roof-inspection/'],
   ['/residential-roofing-services/new-roof-installation/', '/roof-replacement/'],
-  ['/residential-roofing-services/roof-storm-damage/', '/roof-repair/emergency/'],
+  ['/residential-roofing-services/roof-storm-damage/', '/roof-repair/storm-damage/'],
   ['/residential-roofing-services/gutter-replacement/', R],
   ['/residential-roofing-services/attic-ventilation/', '/residential-roofing/attic-ventilation/'],
   ['/commercial-roofing-services/', '/commercial-roofing/'],
   ['/commercial-roofing-services/commercial-roof-repair/', '/commercial-roofing/repair/'],
   ['/commercial-roofing-services/commercial-roof-installation/', '/commercial-roofing/replacement/'],
   ['/commercial-roofing-services/commercial-roof-replacement/', '/commercial-roofing/replacement/'],
-  ['/commercial-roofing-services/commercial-roof-inspection/', '/commercial-roofing/maintenance/'],
+  ['/commercial-roofing-services/commercial-roof-inspection/', '/commercial-roofing/inspection/'],
   ['/commercial-roofing-contractor-los-angeles/', '/commercial-roofing/'],
   ['/los-angeles-commercial-roof-replacement/', '/commercial-roofing/replacement/'],
   ['/roof-insurance-claims/', '/blog/roof-insurance-claims-california/'], // rewritten as a new blog post
