@@ -477,3 +477,22 @@ body .adm-dialog-head h2{margin:0;font-family:var(--font-text),system-ui,sans-se
 .rw-actions{display:flex;flex-wrap:wrap;gap:8px}
 .rw .rr{color:var(--a-text)}
 .rm-table-list td small{display:block;color:var(--a-soft)}
+
+/* Polls (/admin/polls/, PollEditor.jsx; December 14 2026) */
+.adm-poll-opts{border:0;padding:0}
+.adm-poll-opt{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.adm-poll-opt input{flex:1;min-height:44px;padding:10px 12px;border:1px solid var(--a-line);border-radius:8px;background:var(--a-card);color:var(--a-text);font:inherit}
+.adm-poll-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.adm-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.adm-bars li{display:grid;gap:5px}
+.adm-bars .top{display:flex;justify-content:space-between;gap:12px;font-size:14.5px}
+.adm-bars .top b{font-weight:600;white-space:nowrap}
+.adm-bars .bar{height:10px;border-radius:99px;background:var(--a-panel,#eef1f4);overflow:hidden}
+.adm-bars .bar i{display:block;height:100%;border-radius:inherit;background:var(--a-primary)}
+.adm-bars .emergency .bar i{background:#c22f21}
+.adm-two{display:grid;gap:18px}
+@media (min-width:1000px){.adm-two{grid-template-columns:1.2fr 1fr;align-items:start}}
+.adm-quotes{list-style:none;margin:0;padding:0}
+.adm-quotes li{padding:10px 0;border-bottom:1px solid var(--a-line);font-size:14.5px}
+.adm-quotes li:last-child{border-bottom:0}
+.adm-quotes small{display:block;margin-top:2px;color:var(--a-soft);font-size:12.5px}

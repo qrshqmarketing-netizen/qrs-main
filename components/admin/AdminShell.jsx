@@ -19,6 +19,7 @@ const NAV = [
   { href: '/admin/analytics/', label: 'Analytics', icon: 'chart' },
   { href: '/admin/campaigns/', label: 'Campaigns', icon: 'mail' },
   { href: '/admin/subscribers/', label: 'Subscribers', icon: 'user' },
+  { href: '/admin/polls/', label: 'Polls', icon: 'target' },
   { href: '/admin/articles/', label: 'Articles', icon: 'articles', also: ['/admin/posts/', '/admin/new/', '/admin/preview/'] },
   { href: '/admin/content/', label: 'Site text', icon: 'content' },
   { href: '/admin/users/', label: 'Users', icon: 'team', badge: 'pending', also: ['/admin/team/'] },

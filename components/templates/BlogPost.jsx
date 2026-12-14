@@ -3,6 +3,7 @@ import Breadcrumbs from '@/components/sections/Breadcrumbs';
 import FinalCta from '@/components/sections/FinalCta';
 import RelatedLinks from '@/components/sections/RelatedLinks';
 import LatestArticles from '@/components/sections/LatestArticles';
+import SitePoll from '@/components/widgets/SitePoll';
 import { postDate } from '@/components/sections/PostCards';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
@@ -256,6 +257,8 @@ export default function BlogPost({ post, posts }) {
             </section>
           )}
           {post.closing && <PostSection section={post.closing} id={headingId(post.closing.heading)} />}
+          {/* The active article poll, if the team has one running (/admin/polls/) */}
+          <SitePoll placement="articles" />
           {more.length > 0 && (
             <nav className="post-more" aria-labelledby="keep-reading">
               <h2 id="keep-reading">Keep reading</h2>

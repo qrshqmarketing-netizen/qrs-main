@@ -1,0 +1,33 @@
+/* Site poll card (SitePoll.jsx): inline at the end of an article, or a small card sliding in at the bottom left. Theme tokens, both themes. */
+.sp{position:relative;margin:36px 0 8px;padding:22px 20px;border:1px solid var(--line,#e3e7ec);border-top:3px solid var(--gold,#c9a227);border-radius:var(--radius,16px);background:var(--paper);color:var(--ink);text-align:left}
+.sp.sp p.sp-kicker{margin:0 0 6px;font:600 12px/1.2 var(--font-text);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink,#8a6a12)}
+.sp.sp p.sp-q{margin:0;font:700 19px/1.35 var(--font-text)}
+.sp.sp p.sp-d{margin:6px 0 0;font:400 14.5px/1.5 var(--font-text);color:var(--muted,#5b6472)}
+.sp form{margin:14px 0 0}
+.sp-opts{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sp-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 14px;border:1px solid var(--line,#e3e7ec);border-radius:var(--radius-sm,12px);cursor:pointer;font:500 15px/1.35 var(--font-text);transition:border-color .15s,background .15s}
+.sp-opt input{width:18px;height:18px;margin:0;accent-color:var(--gold-ink,#8a6a12);flex:none}
+.sp-opt.on{border-color:var(--gold,#c9a227);background:color-mix(in srgb,var(--gold,#c9a227) 10%,transparent)}
+@media (hover:hover){.sp-opt:hover{border-color:var(--gold,#c9a227)}}
+.sp-other{display:flex;flex-direction:column;gap:6px;margin:10px 0 0;font:500 14px/1.3 var(--font-text)}
+.sp-other input{min-height:44px;padding:0 12px;border:1px solid var(--line,#e3e7ec);border-radius:var(--radius-sm,12px);background:var(--paper);color:var(--ink);font:400 15px/1 var(--font-text)}
+.sp-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sp.sp p.sp-hint{margin:8px 0 0;font:400 13px/1.4 var(--font-text);color:var(--muted,#5b6472)}
+.sp.sp p.sp-err{margin:8px 0 0;font:500 14px/1.4 var(--font-text);color:#c22f21}
+.sp-send{margin-top:14px}
+.sp-send[disabled]{opacity:.5;cursor:not-allowed}
+.sp-results{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sp-r-top{display:flex;justify-content:space-between;gap:10px;font:500 14.5px/1.3 var(--font-text)}
+.sp-bar{display:block;height:8px;margin-top:5px;border-radius:99px;background:var(--wash,#eef1f4);overflow:hidden}
+.sp-bar i{display:block;height:100%;border-radius:inherit;background:var(--gold,#c9a227);transition:width .6s cubic-bezier(.17,.84,.44,1)}
+.sp.sp p.sp-thanks{margin:12px 0 0;font:500 14.5px/1.45 var(--font-text)}
+.sp-link{margin-top:8px;min-height:40px;padding:0;border:0;background:none;color:var(--ink);font:600 14px/1 var(--font-text);text-decoration:underline;cursor:pointer}
+.sp-x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--muted,#5b6472);display:grid;place-items:center;cursor:pointer}
+.sp-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* The slide-in card: bottom left, above the phone action bar; the chat bubble is at the right */
+.sp-float{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--bar-h,0px));z-index:900;margin:0;max-height:70svh;overflow:auto;box-shadow:0 14px 40px rgba(4,16,32,.22);animation:spIn .4s cubic-bezier(.17,.84,.44,1)}
+.sp.sp-float p.sp-q{padding-right:30px;font-size:17px}
+@media (min-width:621px){.sp-float{left:24px;right:auto;bottom:24px;width:340px}}
+@keyframes spIn{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.sp-float{animation:none}.sp-bar i{transition:none}}
+@media print{.sp{display:none}}
