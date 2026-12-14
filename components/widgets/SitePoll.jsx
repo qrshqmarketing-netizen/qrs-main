@@ -99,9 +99,11 @@ export default function SitePoll({ placement = 'articles' }) {
     }
   }
 
+  // Closed (✕ or Close after answering): gone for good in this browser, on every page; dropping the poll also stops the scroll watcher
   function hide() {
     local.set(hiddenKey(poll.id), '1');
     setVisible(false);
+    setPoll(null);
   }
 
   const pct = (id) => results?.find((r) => r.id === id)?.pct ?? 0;
@@ -138,7 +140,7 @@ export default function SitePoll({ placement = 'articles' }) {
           ) : null}
           <p className="sp-thanks">Thanks! Your answer helps us write about what matters to you.</p>
           {floating && (
-            <button type="button" className="sp-link" onClick={() => setVisible(false)}>
+            <button type="button" className="sp-link" onClick={hide}>
               Close
             </button>
           )}
