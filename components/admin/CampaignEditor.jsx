@@ -3,6 +3,12 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { LEAD_STATUSES } from '@/lib/leadStatuses';
+
+const SEGMENTS = [
+  ['all', 'Everyone in that status'],
+  ['home', 'Homeowners only'],
+  ['commercial', 'Commercial, HOA and property managers only'],
+];
 import { adminApi } from './api';
 import AdminIcon from './AdminIcons';
 
@@ -18,6 +24,8 @@ export default function CampaignEditor({ campaign, me = '' }) {
   const [form, setForm] = useState(() => ({
     name: campaign.name || '',
     audience_status: campaign.audience_status || 'remarketing',
+    segment: campaign.segment || 'all',
+    max_age_days: campaign.max_age_days ? String(campaign.max_age_days) : '',
     active: Boolean(campaign.active),
     steps: (campaign.steps || []).map((s) => ({ delay_days: s.delay_days ?? 0, subject: s.subject || '', body: s.body || '', image: s.image || '', image_alt: s.image_alt || '', image_at: s.image_at || 'top' })),
   }));
@@ -110,6 +118,22 @@ export default function CampaignEditor({ campaign, me = '' }) {
             </select>
             <p className="adm-hint">Leads in this status with an email are added on each daily run. A lead moved to another status stops getting the series.</p>
           </div>
+          <div className="adm-field">
+            <label htmlFor="cp-seg">Who</label>
+            <select id="cp-seg" value={form.segment} onChange={(e) => set('segment', e.target.value)}>
+              {SEGMENTS.map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <p className="adm-hint">Commercial, HOA and property management leads are found from the service they chose and the page they came from. Home emails offer the free roof evaluation; commercial ones the roof survey, never called free.</p>
+          </div>
+          <div className="adm-field">
+            <label htmlFor="cp-age">Only leads from the last … days</label>
+            <input id="cp-age" type="number" min="1" max="3650" inputMode="numeric" value={form.max_age_days} placeholder="Any age" onChange={(e) => set('max_age_days', e.target.value)} />
+            <p className="adm-hint">Leaves out older leads in that status, so switching the campaign on doesn’t email people who asked long ago. Blank = any age.</p>
+          </div>
         </div>
         <div className="adm-form-actions">
           <span className={'adm-chip ' + (form.active ? 'on' : '')}>{form.active ? 'Sending' : 'Paused'}</span>
@@ -152,7 +176,7 @@ export default function CampaignEditor({ campaign, me = '' }) {
             <div className="adm-field">
               <label htmlFor={`cp-b${i}`}>Message</label>
               <textarea id={`cp-b${i}`} rows={10} value={s.body} maxLength={8000} onChange={(e) => setStep(i, 'body', e.target.value)} />
-              <p className="adm-hint">A blank line starts a new paragraph. [Link words](/page/) makes a link, **words** is bold, {'{first_name}'} and {'{phone}'} are filled in, and {'{unsubscribe}'} puts an unsubscribe link right there. Every email also ends with the company’s name and address and an unsubscribe link.</p>
+              <p className="adm-hint">A blank line starts a new paragraph. [Link words](/page/) makes a link, **words** is bold, {'{first_name}'}, {'{phone}'}, {'{reviews}'} (the Google review count) and {'{license}'} are filled in, and {'{unsubscribe}'} puts an unsubscribe link right there. A paragraph that is only a link becomes a gold button. Every email also ends with the company’s name and address and an unsubscribe link.</p>
             </div>
             <div className="adm-email-image">
               <div className="adm-field">

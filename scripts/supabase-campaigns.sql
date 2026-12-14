@@ -60,3 +60,9 @@ alter table public.campaign_sends enable row level security;
 alter table public.email_suppressions enable row level security;
 revoke all on public.campaigns, public.campaign_enrollments, public.campaign_sends, public.email_suppressions from anon, authenticated;
 grant select, insert, update, delete on public.campaigns, public.campaign_enrollments, public.campaign_sends, public.email_suppressions to service_role;
+
+-- December 14 2026: who in the status a campaign is for (all, home or commercial) and how far back it reaches (only leads from the last N days;
+-- empty = any). Safe to run again; existing campaigns keep sending to everyone in their status.
+alter table public.campaigns add column if not exists segment text not null default 'all';
+alter table public.campaigns add column if not exists max_age_days integer;
+create index if not exists campaign_sends_email_idx on public.campaign_sends (email, sent_at desc);

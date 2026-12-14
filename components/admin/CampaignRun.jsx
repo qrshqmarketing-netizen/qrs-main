@@ -15,7 +15,7 @@ export default function CampaignRun() {
     const r = await adminApi('/api/admin/campaigns', { action: 'run' });
     setBusy(false);
     if (!r.ok) return setMsg({ bad: true, text: r.error || r.skipped || 'The run did not finish.' });
-    setMsg({ text: `Done: ${r.enrolled} added, ${r.sent} sent, ${r.completed} finished, ${r.stopped} stopped${r.unsubscribed ? `, ${r.unsubscribed} unsubscribed` : ''}${r.failed ? `, ${r.failed} failed` : ''}.${r.errors?.length ? ` Resend said: ${r.errors.join('; ')}` : ''}` });
+    setMsg({ text: `Done: ${r.enrolled} added, ${r.sent} sent, ${r.completed} finished, ${r.stopped} stopped${r.unsubscribed ? `, ${r.unsubscribed} unsubscribed` : ''}${r.failed ? `, ${r.failed} failed` : ''}${r.waiting ? `, ${r.waiting} waiting a day (an email to the same address went out in the last 3 days)` : ''}.${r.errors?.length ? ` Resend said: ${r.errors.join('; ')}` : ''}` });
     router.refresh();
   };
   return (

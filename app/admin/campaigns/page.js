@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import AdminIcon from '@/components/admin/AdminIcons';
+import CampaignPack from '@/components/admin/CampaignPack';
 import CampaignRun from '@/components/admin/CampaignRun';
 import PageHead from '@/components/admin/PageHead';
 import { isAdmin } from '@/lib/adminAuth';
-import { listCampaigns, resendReady } from '@/lib/drips';
+import { listCampaigns, RECOMMENDED, resendReady, SEGMENTS } from '@/lib/drips';
 import { statusLabel } from '@/lib/leadStatuses';
 import { dbConfigured } from '@/lib/supabase';
 
@@ -13,6 +14,8 @@ import { dbConfigured } from '@/lib/supabase';
 export const dynamic = 'force-dynamic';
 
 // "12 (40%)" of the emails sent; a dash when tracking isn't set up yet (scripts/supabase-email-tracking.sql)
+const WHO = Object.fromEntries(SEGMENTS.map((x) => [x.id, x.id === 'all' ? '' : x.id === 'home' ? ' · homeowners' : ' · commercial & HOA']));
+const existingByName = (list) => Object.fromEntries(list.map((c) => [c.name, { id: c.id, active: c.active }]));
 const pct = (n, of) => (n == null ? '–' : `${n}${of ? ` (${Math.round((n / of) * 100)}%)` : ''}`);
 
 export default async function CampaignsPage() {
@@ -46,11 +49,12 @@ export default async function CampaignsPage() {
       />
       <p className="adm-hint">Opened and Clicked count each email once (a click also counts as an open) and leave out mail scanners. Opens are a picture load, so they run low where a mail app blocks pictures and high where it loads them for everyone (Apple Mail’s privacy setting): clicks are the number to trust. Tracking needs <code>scripts/supabase-email-tracking.sql</code> run once; until then these columns show a dash.</p>
       {!resendReady() && <div className="adm-msg warn">Resend is not set up for sending: the site needs RESEND_API_KEY and LEADS_FROM_EMAIL in Vercel (the same ones the lead emails use). Campaigns can be written, but nothing is sent.</div>}
+      {!problem && <CampaignPack templates={RECOMMENDED} existing={existingByName(campaigns)} />}
       {problem ? (
         <div className="adm-msg bad">{problem}</div>
       ) : !campaigns.length ? (
         <div className="adm-card adm-empty">
-          <p>No campaigns yet. Start with the El Niño series for your Remarketing leads, then change it as you like.</p>
+          <p>No campaigns yet. Add the recommended ones above, or write your own.</p>
           <Link className="adm-btn adm-btn-primary" href="/admin/campaigns/new/">
             <AdminIcon name="plus" /> New campaign
           </Link>
@@ -82,7 +86,10 @@ export default async function CampaignsPage() {
                       {c.name}
                     </Link>
                   </td>
-                  <td>{statusLabel(c.audience_status)} leads</td>
+                  <td>
+                    {statusLabel(c.audience_status)} leads{WHO[c.segment || 'all']}
+                    {c.max_age_days ? <span className="adm-hint" style={{ display: 'block' }}>from the last {c.max_age_days} days</span> : null}
+                  </td>
                   <td>
                     <span className={'adm-chip ' + (c.active ? 'on' : '')}>{c.active ? 'Sending' : 'Paused'}</span>
                   </td>

@@ -5,11 +5,14 @@ export const maxDuration = 300; // "Run now" can send up to 150 emails at about 
 //   { action: 'test', campaign, step, to }  send one of its emails to an address, marked TEST
 //   { action: 'preview', campaign, step }   the finished email as HTML, for the editor's Preview
 //   { action: 'run' }                       run the drips now (the daily 8 AM run does the same)
+//   { action: 'install', keys? }            add the recommended campaigns (lib/campaignTemplates.js) that aren't there yet, paused → { ok, added }
 import { isAdmin, sameOrigin } from '@/lib/adminAuth';
-import { deleteCampaign, previewEmail, runDrips, saveCampaign, sendTest } from '@/lib/drips';
+import { deleteCampaign, installRecommended, previewEmail, runDrips, saveCampaign, sendTest } from '@/lib/drips';
 
 const fail = (status, error) => Response.json({ ok: false, error }, { status });
 const missingTables = (err) => /PGRST205|relation .* does not exist|Could not find the table/i.test(err.message || '');
+// the December 14 2026 columns (segment, max_age_days) before the SQL file was run again
+const missingColumns = (err) => /PGRST204|segment|max_age_days|column/i.test(err.message || '');
 
 export async function POST(request) {
   if (!(await sameOrigin())) return fail(403, 'Not allowed.');
@@ -41,10 +44,12 @@ export async function POST(request) {
       return email ? Response.json({ ok: true, subject: email.subject, html: email.html }) : fail(400, 'Nothing to preview.');
     }
     if (body?.action === 'run') return Response.json(await runDrips());
+    if (body?.action === 'install') return Response.json({ ok: true, added: await installRecommended(Array.isArray(body.keys) ? body.keys : null) });
     return fail(400, 'Unknown action.');
   } catch (err) {
     console.error('[admin campaigns]', err.message);
     if (missingTables(err)) return fail(503, 'The campaign tables are not set up yet: run scripts/supabase-campaigns.sql once in the Supabase SQL Editor.');
+    if (missingColumns(err)) return fail(503, 'The campaign tables need two new columns: run scripts/supabase-campaigns.sql again in the Supabase SQL Editor (it is safe to run again).');
     return fail(502, 'Supabase did not accept the change. Try again in a moment.');
   }
 }
