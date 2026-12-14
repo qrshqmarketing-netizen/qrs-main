@@ -26,3 +26,4 @@ npm-debug.log*
 *.JPG
 *.JPEG
 !public/og-image.jpg
+!public/og-image-qrs.jpg

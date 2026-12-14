@@ -121,6 +121,8 @@ export default async function RootLayout({ children }) {
   // incomplete"). Now the setup commands are always first in window.dataLayer; only the gtag.js file itself still loads later.
   const trackingCode = LOAD_TRACKING
     ? `(function(){
+  /* Never on the team dashboard (owner, December 14 2026): no Google Analytics, Google Ads, Clarity or CallRail on /admin/ */
+  if(/^\\/admin(\\/|$)/.test(location.pathname))return;
   var c=null;
   var gpc=navigator.globalPrivacyControl===true;
   try{c=JSON.parse(localStorage.getItem('qrs-consent'));if(!c&&!gpc&&localStorage.getItem('cookieNoticeOk'))c={analytics:true,clarity:true};}catch(e){}
