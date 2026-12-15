@@ -1,4 +1,3 @@
-import { headlineFor } from '@/data/headlines';
 import Image from 'next/image';
 import HeroVideo from '@/components/widgets/HeroVideo';
 import Link from 'next/link';
@@ -45,7 +44,7 @@ export function AreaLine({ lang = 'en', className = 'qh-areas' }) {
         {names.map((n, i) => (
           <span key={n.href}>
             {i > 0 && (i === names.length - 1 ? (es ? ' y ' : ' & ') : ', ')}
-            {n.label}{/* plain text: location pages removed, December 15 2026 */}
+            <Link href={n.href} prefetch={false}>{n.label}</Link>
           </span>
         ))}
         {es ? '' : ' Counties'}
@@ -60,23 +59,7 @@ const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 // Hero: dark blue gradient, an optional breadcrumb trail (sub pages), the H1, one line, two buttons, check points and the exploded roof layers
 // background: { poster, alt, sources } puts a photo with a muted looping video over it (HeroVideo: on every screen size, after load; the photo is the
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
-// Short hero excerpts on the sub pages (owner, December 15 2026: "shorten the excerpts in sub heros"): the first sentences of the page's
-// intro, up to about 16 words and never more than two sentences. The full intro stays in the page data (AI files, chat). The home pages
-// pass `full`.
-export function shortExcerpt(text) {
-  if (typeof text !== 'string') return text;
-  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9*\[“"])/);
-  let out = '';
-  const words = (x) => x.split(/\s+/).length;
-  for (const [i, part] of parts.entries()) {
-    if (out && words(`${out} ${part}`) > 28) break; // a long second sentence is left out
-    out = out ? `${out} ${part}` : part;
-    if (i >= 1 || words(out) >= 16) break;
-  }
-  return out;
-}
-
-export function QhHero({ path, full = false, crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, backdrop = null, badges = false, areas = false /* no county line (owner, December 15 2026: place names only in addresses) */, stats = null, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, backdrop = null, badges = false, areas = true, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
   return (
@@ -102,18 +85,11 @@ export function QhHero({ path, full = false, crumbs, where, title, outcome, text
           ) : (
             where && <p className="qh-where">{where}</p>
           )}
-          {/* land-book-style headline when the page has one (data/headlines.js): it becomes the H1 and replaces the outcome line */}
-          {headlineFor(path) ? (
-            <h1 id="qh-h1" className="qh-headline">{headlineFor(path)}</h1>
-          ) : (
-            <>
-              <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
-              {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
-            </>
-          )}
+          <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
+          {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
           {areas && <AreaLine lang={lang} />}
           <p className="qh-hero-text">
-            <Rich text={full ? text : shortExcerpt(text)} />
+            <Rich text={text} />
           </p>
           <div className="qh-actions">
             {actions ? (
@@ -131,25 +107,14 @@ export function QhHero({ path, full = false, crumbs, where, title, outcome, text
               </>
             )}
           </div>
-          {/* stats (owner, December 15 2026: the home page's hero numbers, after a reference roofer's home page) */}
-          {stats && (
-            <dl className="qh-hstats">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.label}</dt>
-                  <dd>{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {checks.length > 0 && <ul className="qh-checks">
+          <ul className="qh-checks">
             {checks.map((p) => (
               <li key={p}>
                 <Check />
                 {p}
               </li>
             ))}
-          </ul>}
+          </ul>
         </div>
         {visual === false ? null : visual || (
         <div className="qh-stack" aria-hidden="true">

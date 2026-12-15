@@ -13,7 +13,7 @@ export const CONTACT_PAGE = {
     heading: 'Contact Quality Roofing Specialists',
     image: '/images/contact-hero-homeowners-phone.webp',
     imageAlt: 'Homeowners smiling at a phone outside their home',
-    intro: `To contact Quality Roofing Specialists, call [${PHONE}](${TEL}) (${hoursText(BUSINESS.hours)}), email [${BUSINESS.email}](mailto:${BUSINESS.email}) or send your project details through the [estimate form](#roof-check). You reach real roofers, not a call center, and we get back to you with a straight answer and a clear next step. We’re here when you need us.`,
+    intro: `To contact Quality Roofing Specialists, call [${PHONE}](${TEL}) (${hoursText(BUSINESS.hours)}), email [${BUSINESS.email}](mailto:${BUSINESS.email}) or send your project details through the [estimate form](#roof-check). You reach roofers, not a call center, and our team gets back to you with a clear next step.`,
   },
   ways: {
     heading: 'How to Reach Us',
@@ -27,6 +27,6 @@ export const CONTACT_PAGE = {
   faqs: [
     { q: 'Which office should I contact?', a: 'Any of them. Our main line, (310) 340-1643, reaches our team wherever your property is, and each office also has its own number.' },
     { q: 'Can I send photos of my roof before a visit?', a: 'Yes. Email them with the property address and a short note about what you’re seeing. A roofer still confirms everything in person during the roof evaluation.' },
-    { q: 'Do you work in my area?', a: 'Enter your ZIP code on the map on this page to check your address, or see every city we serve on our service areas page.' },
+    { q: 'Do you work in my area?', a: 'Enter your ZIP code on the map on this page to check your address, or see every city we serve on our [service areas](/service-areas/) page.' },
   ],
 };

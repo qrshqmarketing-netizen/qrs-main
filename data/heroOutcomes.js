@@ -77,7 +77,7 @@ export const HERO_OUTCOMES = {
   '/roofing-faq/': 'Straight answers before you call anyone.',
 
   // Service areas
-  '/service-areas/': 'Roofing help close to home.',
+  '/service-areas/': 'Roofing help close to home, across LA and OC.',
   '/service-areas/la-county/': 'A dry, protected home from the coast to the Valley.',
   '/service-areas/orange-county/': 'Protected homes from Anaheim to Newport Beach.',
   '/service-areas/riverside-county/': 'A roof built for the Inland Empire sun.',

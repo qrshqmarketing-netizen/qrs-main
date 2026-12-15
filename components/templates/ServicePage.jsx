@@ -11,12 +11,13 @@ import ProcessSteps from '@/components/sections/ProcessSteps';
 import ServiceStory from '@/components/sections/ServiceStory';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import { diagramFor } from '@/data/roofDiagrams';
+import RoofCheck from '@/components/sections/RoofCheck';
 import WhyChoose from '@/components/sections/WhyChoose';
 import JsonLd from '@/components/ui/JsonLd';
 import { projectsShownOn } from '@/data/projectPages';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { pageJsonLd } from '@/lib/structuredData';
-import { closingCta, faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING, voiceLine } from './shared';
+import { closingCta, faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from './shared';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { searchHeading } from '@/lib/headings';
@@ -25,10 +26,6 @@ import ProofBar from '@/components/sections/ProofBar';
 import { ServiceQhHero } from './qhHeroes';
 import PmPacket from '@/components/sections/PmPacket';
 import FinancingForm from '@/components/sections/FinancingForm';
-import { relatedLinks } from '@/data/content';
-import { companyFirst } from '@/data/companyFirst';
-import { LeanAbout, LeanExplainer, LeanIncludes, LeanRelated, serviceName } from './Lean';
-import { SimpleReviews, SimpleTrust } from '@/components/home/SimpleHome';
 
 const PROCESS_PHOTOS = {
   tile: [
@@ -63,7 +60,8 @@ const PROCESS_PHOTOS = {
     ['/images/shingle-roof-completed-drone-view.webp', 'Aerial view of a completed shingle roof'],
   ],
   gutter: [
-    ['/images/shingle-roof-completed-drone-view.webp', 'Aerial view of a completed shingle roof'],
+    ['/images/roof-drone-palms.webp', 'Aerial view of a home roof and its surrounding property'],
+    ['/images/home-hero-drone-view.webp', 'Aerial view of a residential roofing project'],
   ],
   hoa: [
     ['/images/shingle-roof-care-multi-family.webp', 'Aerial view of a multifamily community roof'],
@@ -129,63 +127,8 @@ const SVC_DESIGN_EVERYWHERE = false;
 // The new-theme layout (QhServicePage.jsx, November 6-9 2026) is no longer used: since November 10 2026 every service page is this studio
 // layout with the earlier content and meta, under the new-theme hero (ServiceQhHero).
 
-// Lean service pages (owner, December 15 2026: "all sub pages … shortened but optimized … remove fluff and micro target these pages", after a
-// small roofer's service page). Hero, review logos, "About <service>", "What's included in our <service>", credentials, three FAQs, related
-// services, the request form and the closing call. The page data is unchanged (the AI files and chat still read all of it); set LEAN to false
-// for the longer studio layout below.
-const LEAN = true;
-
-function LeanServicePage({ page, crumbs, offer, actions, hub, finalCta, processImage, processImageAlt }) {
-  const path = crumbs.at(-1).href;
-  const name = serviceName(page.title);
-  // Company first (owner, December 15 2026; data/companyFirst.js), else the page's own story or overview
-  const about = companyFirst(path)?.about ? [companyFirst(path).about] : page.story?.text ? [page.story.text] : (page.overview?.paragraphs || []).slice(0, 2);
-  const includes = [
-    ...(page.hero?.highlights || []),
-    ...(page.story?.principles || []).flatMap((p) => p.bullets || []),
-    ...(page.process?.steps || []).map((s) => s.title),
-    ...(page.why?.points || []).map((p) => p.title),
-  ];
-  // One topic explained (redlillyplumbing.com's service pages): the story's first principle, else the first "why" point
-  const explainer = page.story?.principles?.[0] || page.why?.points?.[0];
-  const faqs = (page.faqs || []).slice(0, 3);
-  const related = relatedLinks([...new Set([...(page.related || []).map((h) => h.split('#')[0]), ...(hub ? [hub.href] : [])])].filter((h) => h !== path));
-  const schema = pageJsonLd({
-    path,
-    title: page.metaTitle,
-    description: page.metaDescription,
-    crumbs,
-    service: { name: page.title, type: page.keyword, category: crumbs.at(-2)?.label },
-    faqs,
-    image: page.image,
-  });
-  const image = page.story?.image === false ? null : page.story?.image || processImage;
-  return (
-    <main id="top" className="lean">
-      <JsonLd data={schema} />
-      <ServiceQhHero page={page} crumbs={crumbs} offer={offer} actions={actions} />
-      <TrustLogos />
-      <LeanAbout heading={`Expert ${name} You Can Count On`} paragraphs={[...about, voiceLine(offer)]} image={image} imageAlt={page.story?.image ? page.story.imageAlt : processImageAlt} />
-      {page.financingForm && <FinancingForm />}
-      <LeanIncludes heading={`${name} Services`} intro="Give us a call for help with:" items={includes} topic={name.toLowerCase().replace(/\bhoa\b/g, 'HOA').replace(/\btpo\b/g, 'TPO')} offer={offer} />
-      <LeanExplainer heading={explainer?.title} paragraphs={explainer ? [explainer.text] : []} topic={name.toLowerCase().replace(/\bhoa\b/g, 'HOA').replace(/\btpo\b/g, 'TPO')} offer={offer} />
-      {page.leadMagnet === 'pm-packet' && <PmPacket />}
-      {page.partners && <PartnerLogos {...page.partners} />}
-      <SimpleReviews />
-      <SimpleTrust />
-      {faqs.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={null} faqs={faqs} cta={false} />}
-      <LeanRelated links={related} />
-      <FinalCta {...finalCta} />
-    </main>
-  );
-}
-
 export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], offer, actions, hub, finalCta = page.final || closingCta(page.keyword, offer) }) {
   if (SVC_DESIGN_EVERYWHERE || SVC_DESIGN_PAGES.has(crumbs.at(-1).href)) return ServicePageSvc({ page, crumbs, eyebrow, offer, actions, hub, finalCta });
-  if (LEAN) {
-    const [img, alt] = page.process?.image ? [page.process.image, page.process.imageAlt] : processPhoto(page, offer === 'commercial');
-    return LeanServicePage({ page, crumbs, offer, actions, hub, finalCta, processImage: img, processImageAlt: alt });
-  }
   // The jump-to-form buttons' words: a roof survey on commercial pages (never called free), else the site's usual Get Pro Advice
   const jumpLabel = offer === 'commercial' ? 'Request a Roof Survey' : 'Free Estimate';
   const [heroScene = 'scene-shingle', processScene = heroScene] = scenes;
@@ -252,6 +195,7 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       {/* Where we do this work, with links to the county and office pages (owner, November 10 2026) */}
       <Overview {...nearYou(page.keyword, offer)} />
       {page.faqs?.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />}
+      <RoofCheck tone="white" offer={offer} />
       <FinalCta {...finalCta} />
     </main>
   );

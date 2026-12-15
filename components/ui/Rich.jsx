@@ -49,10 +49,7 @@ export function renderRich(text, keyPrefix = 'r', registeredMark = true) {
     if (m.index > last) out.push(...renderText(text.slice(last, m.index), `${keyPrefix}plain${n}-`, registeredMark));
     const key = `${keyPrefix}${n++}`;
     out.push(
-      // Location pages were removed (owner, December 15 2026): a link to one, in an article or anywhere else, shows as plain words
-      m[1] !== undefined && /^\/service-areas\//.test(m[2]) ? (
-        <span key={key}>{renderRich(m[1], `${key}-`, registeredMark)}</span>
-      ) : m[1] !== undefined ? (
+      m[1] !== undefined ? (
         <SiteLink className="text-link" href={m[2]} key={key} {...(/^https?:/.test(m[2]) && { target: '_blank', rel: 'noopener' })}>
           {renderRich(m[1], `${key}-`, registeredMark)}
         </SiteLink>

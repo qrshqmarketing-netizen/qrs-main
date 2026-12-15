@@ -71,7 +71,7 @@ export const RETIRED_POSTS = {
   'shingle-granule-loss': '/blog/shingle-granules-in-gutter/', // cannibalization: competed with the granules article that gets the clicks
 };
 
-const REDIRECTS_ALL = [
+export const REDIRECTS = [
   ['/financing/', '/roof-financing/'],
   ...Object.entries(RETIRED_POSTS).map(([slug, to]) => [`/blog/${slug}/`, to]),
   // Pages renamed, merged or moved on the new site (October 2026): one inspection page and one maintenance page
@@ -193,20 +193,6 @@ const REDIRECTS_ALL = [
   ...['anaheim', 'santa-ana', 'irvine'].map((slug) => [city(OC, slug), OC]),
   ...['roofing-services-in-la-canada-flintridge', 'lomita-gutter-replacement-services', 'redondo-beach-gutter-replacement-services', 'manhattan-beach-roof-inspections', 'palos-verdes-estates-roofing', 'rancho-palos-verdes-residential-roofing-services', 'roof-repairs-in-rolling-hills', 'roof-installations-in-rolling-hills-estates', 'gardena'].map((old) => [`${LA}${old}/`, LA]),
   ...['fullerton', 'placentia', 'orange-roofing', 'lake-forest'].map((old) => [`${OC}${old}/`, OC]),
-];
-
-// Location pages removed (owner, December 15 2026: "remove all locations pages and the 'Areas Served' links in menus and content. Redirect to
-// relevant services pages"). Every city page, county page and /service-areas/ itself now redirect to a service page: the Vernon office page and
-// anything under it to Commercial Roofing (its page was about commercial and industrial roofing), everything else to Residential Roofing.
-// Old WordPress redirects that pointed at a location page go straight to the new target, so there are no chains.
-export const locationTarget = (path) => (/^\/service-areas\/la-county\/vernon\//.test(path) ? '/commercial-roofing/' : '/residential-roofing/');
-const isLocation = (path) => path.startsWith('/service-areas/');
-export const REDIRECTS = [
-  ...REDIRECTS_ALL.map(([source, to]) => [source, isLocation(to) ? locationTarget(source.startsWith('/service-areas/') ? source : to) : to]),
-  ['/service-areas/la-county/vernon/', '/commercial-roofing/'],
-  ['/commercial-roofing/orange-county/', '/commercial-roofing/'], // place names only in addresses (owner, December 15 2026)
-  ['/service-areas/', '/residential-roofing/'],
-  ['/service-areas/:path*', '/residential-roofing/'],
 ];
 
 // Temporary redirects (307) for pages hidden for now, so search engines keep the address for when the page returns (next.config.mjs).

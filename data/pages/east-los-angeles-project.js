@@ -25,6 +25,7 @@ export const EAST_LOS_ANGELES_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
+    '/service-areas/la-county/vernon/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -68,6 +69,6 @@ export const EAST_LOS_ANGELES_PROJECT = {
     'A roof with this many hips and valleys has a lot of lines for water to follow. Every slope is laid in even courses from the eave up, the hips are capped in matching shingles, and the shingles are cut cleanly along each valley where two slopes meet.',
     'In the middle of the roof, several hips come together around a shallow pocket that is too flat for shingles to shed water. That spot is covered in a granulated roofing sheet instead, lapped under the shingles around it. Where the shingles end at the back, they meet the flat roof over the rear of the house, with its skylight and two vent pipes.',
     'The dome vent, box vents and plumbing pipes each sit on their own flashing, set into the shingle courses. Over the front door, the small entry roof is flashed where it meets the wall of the house, so water runs off its edges instead of behind it. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
-    'Own a home in East Los Angeles or nearby? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) from our Vernon office and across Los Angeles County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in East Los Angeles or nearby? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) from our [Vernon office](/service-areas/la-county/vernon/) and across [Los Angeles County](/service-areas/la-county/). Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

@@ -13,7 +13,7 @@ export const SAN_PEDRO_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the home's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Multi-family shingle roof, San Pedro 90731',
-  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/hoa-multi-family/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/hoa-multi-family/', '/service-areas/la-county/los-angeles/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: { 1: 'Torn off to the deck', 2: 'Shingle roofing for homes and multi-family buildings in San Pedro' },
   // The photo after each chapter (index in `photos`)
@@ -42,6 +42,6 @@ export const SAN_PEDRO_PROJECT = {
     'For this shingle roof replacement in San Pedro 90731, QRS put a new charcoal shingle roof on a two-story multi-family building and the smaller building in front of it, covering every hip, ridge and gable of the roofline.',
     'Both roofs were torn off down to the wood deck, so nothing old was left under the new shingles. With the deck bare, our roofers could see every sheet of it, and the sections that needed it were replaced with new plywood before the new roof went on. The old vents came out with the shingles, leaving clean openings for the new ones.',
     'Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) for homes and [multi-family buildings](/residential-roofing/hoa-multi-family/) throughout the South Bay and the Palos Verdes Peninsula.',
-    'For a roof like this, property owners can request a [free roof evaluation](/contact-us/) or explore our Los Angeles County service area.',
+    'For a roof like this, property owners can request a [free roof evaluation](/contact-us/) or explore our [Los Angeles County service area](/service-areas/la-county/).',
   ],
 };

@@ -40,13 +40,6 @@
   /* Headings (h1–h6): Big Shoulders, uppercase, weight 800 (--font-display). Body, UI and buttons: Libre Franklin, paragraphs at
      medium (500). Both are self-hosted Google Fonts set by next/font in app/layout.js. Product names (HardShell, TotalShield...) keep
      their own serif italic (.product-brand). */
-  /* Headings use the paragraph font, Open Sans (owner, December 15 2026; app/layout.js no longer loads a separate heading face) */
-  --font-heading:var(--font-text);
-  /* December 15 2026: one family sitewide (owner). The UI, condensed, mono and product-name faces are Open Sans too. */
-  --font-ui:var(--font-text);
-  --font-condensed:var(--font-text);
-  --font-fm-mono:var(--font-text);
-  --font-brand:var(--font-text);
   --font-display:var(--font-condensed),"Arial Narrow",Impact,ui-sans-serif,system-ui,sans-serif;
   --font-head:var(--font-text),ui-sans-serif,system-ui,sans-serif;
   --font-btn:var(--font-ui,var(--font-text)),ui-sans-serif,system-ui,sans-serif;

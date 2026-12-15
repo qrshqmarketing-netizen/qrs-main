@@ -8,19 +8,19 @@ export const RAIN_GUTTERS = {
   title: 'Rain Gutter Installation & Repair',
   navLabel: 'Rain Gutters',
   card: 'New gutters and downspouts sized for your roof and sloped to drain, plus repairs for leaking corners, sagging runs and overflow that stains your walls.',
-  metaTitle: 'Rain Gutter Installation',
+  metaTitle: 'Rain Gutter Installation in Los Angeles & Orange County',
   metaDescription:
-    'Rain gutter installation and repair: sized for your roof, sloped to drain and tied into the drip edge. Request an estimate.',
+    'Rain gutter installation and repair in Los Angeles & Orange County: sized for your roof, sloped to drain and tied into the drip edge. Request an estimate.',
   image: '/images/home-hero-shingle-neighborhood-drone-view.webp',
-  imageAlt: 'Aerial view of homes with shingle roofs in a neighborhood',
+  imageAlt: 'Aerial view of homes with shingle roofs in a Southern California neighborhood',
   hero: {
     intro:
-      'Rain gutter installation from QRS means new gutters and downspouts sized for your roof, sloped to drain and tied in with the drip edge. We also repair leaking corners and sagging runs, so your gutters carry water away from your walls, fascia and foundation when a Southern California storm arrives.',
+      'Rain gutter installation from QRS means new gutters and downspouts sized for your roof, sloped to drain and tied in with the drip edge, across Los Angeles and Orange County. We also repair leaking corners and sagging runs, so your gutters carry water away from your walls, fascia and foundation when a Southern California storm arrives.',
     highlights: ['Sized for the roof area they drain', 'A steady slope toward every downspout', 'Tied in with your roof’s drip edge'],
   },
   overview: {
     paragraphs: [
-      'can go months without rain, then get much of a season’s total in a few storms. That’s when weak gutters give themselves away. Water pours over the front and streaks the stucco, soaks the fascia until it rots and splashes against the base of your walls. Leaks tend to start at seams and corners, sagging runs hold standing water, and downspouts packed with leaves after a round of strong winds can’t keep up. Many of these problems only show up in a downpour, which is why the stains they leave behind are worth a closer look.',
+      'Los Angeles and Orange County can go months without rain, then get much of a season’s total in a few storms. That’s when weak gutters give themselves away. Water pours over the front and streaks the stucco, soaks the fascia until it rots and splashes against the base of your walls. Leaks tend to start at seams and corners, sagging runs hold standing water, and downspouts packed with leaves after a round of Santa Ana winds can’t keep up. Many of these problems only show up in a downpour, which is why the stains they leave behind are worth a closer look.',
       'We treat gutters as **part of the roofing system**. Before recommending anything, a roofer looks at how water actually leaves your roof, including valleys that aim a concentrated stream at one corner and the drip edge that should lap into the gutter. We also check the fascia behind the gutters, since hangers need solid wood to hold and rot there is easy to miss from the ground. When you’re ready, [request an estimate](#roof-check) and we’ll photograph the trouble spots so you can see them too.',
     ],
   },
@@ -89,7 +89,7 @@ export const RAIN_GUTTERS = {
     },
     {
       q: 'Are gutter guards worth adding?',
-      a: 'They can be, especially under trees or where strong winds pile leaves and palm debris into the gutters. Guards cut down on clogs, but they still need an occasional check and cleaning. We’ll tell you honestly whether they make sense for your roofline.',
+      a: 'They can be, especially under trees or where Santa Ana winds pile leaves and palm debris into the gutters. Guards cut down on clogs, but they still need an occasional check and cleaning. We’ll tell you honestly whether they make sense for your roofline.',
     },
     {
       q: 'Where should my downspouts send the water?',
@@ -105,9 +105,9 @@ export const HOA_MULTI_FAMILY = {
   title: 'HOA & Multi-Family Roofing · *ReserveReady*',
   navLabel: 'HOA & Multi-Family',
   card: 'Roofing for HOA communities and multi-family properties, with photo-documented reports, work phased building by building and one point of contact.',
-  metaTitle: 'HOA & Multi-Family Roofing',
+  metaTitle: 'HOA & Multi-Family Roofing in Los Angeles & Orange County',
   metaDescription:
-    'HOA & multi-family roofing: photo-documented reports, phased work and one point of contact. Request an estimate.',
+    'HOA & multi-family roofing in Los Angeles & Orange County: photo-documented reports, phased work and one point of contact. Request an estimate.',
   image: '/images/shingle-roof-care-multi-family.webp',
   imageAlt: 'Aerial view of a multi-family property with a shingle roof',
   hero: {
@@ -161,16 +161,16 @@ export const ATTIC_VENTILATION = {
   slug: 'attic-ventilation',
   keyword: 'attic ventilation',
   title: 'Attic Ventilation Repair & Installation',
-  h1: 'Attic Ventilation',
+  h1: 'Attic Ventilation in Los Angeles & Orange County',
   navLabel: 'Attic Ventilation',
   card: 'Blocked, missing or mismatched vents found and fixed, so hot, humid air can leave your attic and cooler air can come in.',
-  metaTitle: 'Attic Ventilation Repair',
-  metaDescription: 'Attic ventilation repair and installation: vents inspected, airflow balanced, every finding photographed. Free roof evaluation.',
+  metaTitle: 'Attic Ventilation Repair in Los Angeles & Orange County',
+  metaDescription: 'Attic ventilation repair and installation in Los Angeles & Orange County: vents inspected, airflow balanced, every finding photographed. Free roof evaluation.',
   image: '/images/projects/shingle-roof-replacement-panorama-city-91402/shingle-panorama-city-91402-09.webp',
   imageAlt: 'New box vents and pipe jacks flashed into a light gray shingle roof',
   hero: {
     intro:
-      'Attic ventilation that lets your roof breathe. We check how air moves through your attic, fix vents that are blocked, missing or mismatched, and add the right ones when your roof is replaced. A roofer photographs the vents, eaves and ridge, with a written scope and price before any work. Start with a free roof evaluation.',
+      'Attic ventilation that lets your roof breathe. We check how air moves through your attic, fix vents that are blocked, missing or mismatched, and add the right ones when your roof is replaced. A roofer photographs the vents, eaves and ridge, with a written scope and price before any work, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Start with a free roof evaluation.',
     highlights: ['Intake and exhaust vents checked together', 'Photos of every vent and finding', 'Fixed on its own or built into a new roof'],
   },
   // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -227,16 +227,16 @@ export const COOL_ROOFING = {
   slug: 'cool-roofing',
   keyword: 'cool roofing',
   title: 'Cool Roofing: Cool Roof Shingles & Cap Sheets',
-  h1: 'Cool Roofing',
+  h1: 'Cool Roofing in Los Angeles & Orange County',
   navLabel: 'Cool Roofing',
   card: 'Cool-rated shingles in eleven colors and white reflective cap sheets on flat roofs, installed when your roof is replaced.',
   metaTitle: 'Cool Roofing Los Angeles | Cool Roof Shingles & Cap Sheets',
-  metaDescription: 'Cool roofing: cool-rated shingles in 11 colors and white reflective cap sheets for flat roofs, installed with a new roof.',
+  metaDescription: 'Cool roofing in Los Angeles & Orange County: cool-rated shingles in 11 colors and white reflective cap sheets for flat roofs, installed with a new roof.',
   image: '/images/projects/white-flat-roof-los-angeles-90049/flat-white-los-angeles-90049-11.webp',
-  imageAlt: 'Aerial view of a white reflective flat roof on a mid-century home',
+  imageAlt: 'Aerial view of a white reflective flat roof on a mid-century home in Brentwood, Los Angeles',
   hero: {
     intro:
-      'Cool roofing that keeps the sun’s heat off your home. A cool roof reflects more sunlight and gives off the heat it does absorb more easily, so the roof and the rooms under it stay cooler. We install cool roof shingles on pitched roofs and white reflective cap sheets on flat roofs when your roof is replaced. It starts with a free roof evaluation.',
+      'Cool roofing that keeps the sun’s heat off your home. A cool roof reflects more sunlight and gives off the heat it does absorb more easily, so the roof and the rooms under it stay cooler. We install cool roof shingles on pitched roofs and white reflective cap sheets on flat roofs when your roof is replaced, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. It starts with a free roof evaluation.',
     highlights: ['Cool roof shingles in 11 colors, SRI 20+', 'White reflective cap sheets on flat roofs', 'Written scope names the cool roof product'],
   },
   story: {
@@ -256,7 +256,7 @@ export const COOL_ROOFING = {
   faqs: [
     { q: 'What is a cool roof?', a: 'A roof surface that reflects more sunlight and gives off the heat it does absorb more easily than a standard roof. On a hot day it stays cooler, and so does the attic or the room under it. Our [cool roof shingle colors](/residential-roofing/shingle-roofing/#shingle-colors) are all rated SRI 20 or higher.' },
     { q: 'Does a cool roof have to be white?', a: 'No. White is the most reflective, but cool-rated shingles come in many colors using reflective granules. The eleven shingle colors we offer are all cool roof colors rated SRI 20 or higher, from light to dark.' },
-    { q: 'Is a cool roof required?', a: 'Sometimes. In some cities, a cool roof product rated by the Cool Roof Rating Council is required when more than half of a home’s roof is replaced, and California’s Title 24 energy code has cool roof rules for some other roofs, depending on the building, the roof slope and the climate zone. The permit for your job sets what applies, and we pull it for you.' },
+    { q: 'Is a cool roof required in Los Angeles?', a: 'Sometimes. In the City of Los Angeles, a cool roof product rated by the Cool Roof Rating Council is required when more than half of a home’s roof is replaced, and California’s Title 24 energy code has cool roof rules for some other roofs, depending on the building, the roof slope and the climate zone. The permit for your job sets what applies, and we pull it for you.' },
     { q: 'Do I need a cool roof for a tile lift & relay?', a: 'In Los Angeles, the building department lists lifting the tiles, putting down new underlayment and resetting the same tiles as a job with no cool roof requirement. See [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/).' },
     { q: 'Can you turn my existing roof into a cool roof?', a: 'QRS does not apply roof coatings. We install cool-rated materials when a roof is replaced, or when a flat roof is redone with a white reflective cap sheet.' },
     { q: 'Will a cool roof lower my energy bill?', a: 'It keeps the roof and the space under it cooler on sunny days, which can reduce how hard the air conditioning works. How much depends on the home, its insulation and ventilation and how it is cooled, so we don’t promise a number.' },

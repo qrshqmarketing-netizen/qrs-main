@@ -69,7 +69,7 @@ export default function ContactPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero path="/contact-us/"
+      <QhHero
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome('/contact-us/')}
@@ -96,7 +96,7 @@ export default function ContactPage() {
       <section className="qh-section qh-contact-ways" aria-labelledby="ways-h">
         <div className="qh-wrap">
           <p className="qh-kicker">Contact</p>
-          <h2 id="ways-h">How Can We Help You Today?</h2>
+          <h2 id="ways-h">How can we help?</h2>
           <div className="qh-finder-grid">
             {WAYS.map((w) => (
               <div className="qh-finder-card" key={w.title}>
@@ -120,7 +120,7 @@ export default function ContactPage() {
       <section className="qh-section qh-contact-form" id="roof-check" aria-labelledby="form-h">
         <div className="qh-wrap">
           <div className="qh-form-card" id="estimate">
-            <h2 id="form-h">Request Service Today</h2>
+            <h2 id="form-h">Request service</h2>
             <ul className="qh-perks">
               <li><Check />Takes about two minutes</li>
               <li><Check />A real person on our team follows up</li>

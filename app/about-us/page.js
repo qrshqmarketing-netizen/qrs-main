@@ -13,11 +13,9 @@ import { BUSINESS } from '@/data/site';
 export const metadata = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: ABOUT_LINK.href });
 
 const CRUMBS = [HOME, { label: 'About Us', href: ABOUT_LINK.href }];
-import { PLACENTIA_PROJECT } from '@/data/pages/placentia-project';
-// A real QRS job from a project page (owner, December 15 2026: no stand-in or AI house photos)
-const HERO_IMAGE = PLACENTIA_PROJECT.image;
+const HERO_IMAGE = '/images/home-hero-drone-view.webp';
 
-const schema = pageJsonLd({ path: ABOUT_LINK.href, title: page.metaTitle, description: page.metaDescription, type: 'AboutPage', crumbs: CRUMBS, faqs: page.faqs.slice(0, 3), image: HERO_IMAGE });
+const schema = pageJsonLd({ path: ABOUT_LINK.href, title: page.metaTitle, description: page.metaDescription, type: 'AboutPage', crumbs: CRUMBS, faqs: page.faqs, image: HERO_IMAGE });
 
 // About page (content in data/pages/about.js and data/site.js), after remote.com/about (owner, October 29 2026): components/about/AboutRemote.jsx.
 // In the new home page's theme (owner, November 6 2026): `QhHero` with the Ventura Blvd office photo (its "Who we are" facts card was removed November 19 2026), the About
@@ -45,11 +43,15 @@ export default function AboutPage() {
       <AbrWho intro={page.intro} />
       <AbrNumbers />
       <AbrStory story={{ ...page.story, paragraphs: page.story.paragraphs.slice(0, 1) }} />
-      {/* Lean (owner, December 15 2026): values, process, reviews, giving back and the careers/partners cards are no longer on this page */}
+      <AbrValues mission={page.mission} />
+      <AbrProcess process={page.process} />
+      <QhReviews path={ABOUT_LINK.href} />
       <AbrOffices />
-      <QhStart faqs={page.faqs.slice(0, 3)} heading="Your Questions About QRS, Answered" />
+      <AbrGiving text={page.story.paragraphs[1]} />
+      <AbrJoin careers={page.careers} partners={page.partners} />
+      <QhStart faqs={page.faqs} heading="About QRS: FAQs" />
       <FinalCta
-        heading="Roofers You Can Count On"
+        heading="Work With a Roofer-Led Team"
         text="QRS is family-owned and local. Tell us about your roof and a roofer, not a salesperson, gives you a clear next step with a written scope and price."
       />
     </main>

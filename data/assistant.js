@@ -98,7 +98,7 @@ export const ANSWERS = [
   },
   {
     match: /area|serve|zip|city|location|near|orange county|los angeles|\bla\b|\boc\b|\b9\d{4}\b|santa monica|pasadena|glendale|burbank|torrance|long beach|anaheim|santa ana|huntington|irvine|newport/,
-    answer: 'We serve Los Angeles County, Orange County and the Inland Empire. Not sure we reach your address? Call us, or share your name and phone number and we\'ll call you to schedule.',
+    answer: 'We serve Los Angeles County, Orange County and the Inland Empire. Check your ZIP on our <a href="/service-areas/" data-qa-close>service area map</a>, or share your name and phone number and we\'ll call you to schedule.',
     chips: ['Book a free evaluation', 'What services do you offer?'],
   },
   {

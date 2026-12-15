@@ -10,7 +10,7 @@ export const SAN_PEDRO_FULL_ROOF_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the home's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Full roof replacement, San Pedro 90732',
-  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/flat-roofing/replacement/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/flat-roofing/replacement/', '/service-areas/la-county/los-angeles/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: { 1: 'From a roof repair request to a full replacement', 2: 'Architectural shingles and a reflective flat roof', 3: 'Vents, pipes and chimneys flashed', 4: 'A RoofCare Plan at handoff', 5: 'Roofing for homes with sloped and flat sections' },
   place: 'San Pedro, CA 90732',
@@ -31,6 +31,6 @@ export const SAN_PEDRO_FULL_ROOF_PROJECT = {
     'New attic vents went in, every pipe was flashed and painted to match the shingles, and both brick chimneys were flashed to keep water out.',
     'At handoff, we also provided a *RoofCare Plan* with scheduled visits for routine follow-up and maintenance after installation.',
     'Homes with both sloped and flat sections need a roofer who knows both systems and how to tie them together without leaks. QRS crews handle [architectural shingle replacements](/residential-roofing/shingle-roofing/replacement/) and [flat roof systems](/residential-roofing/flat-roofing/replacement/) every day across the South Bay and the Palos Verdes Peninsula.',
-    'Thinking about a new roof? Request a [free roof evaluation](/contact-us/) or explore our Los Angeles County service area.',
+    'Thinking about a new roof? Request a [free roof evaluation](/contact-us/) or explore our [Los Angeles County service area](/service-areas/la-county/).',
   ],
 };

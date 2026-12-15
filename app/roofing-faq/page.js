@@ -72,7 +72,7 @@ export default async function RoofingFaqPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero path="/roofing-faq/"
+      <QhHero
         crumbs={CRUMBS}
         title={FAQ_PAGE.heading}
         outcome={heroOutcome(PATH)}

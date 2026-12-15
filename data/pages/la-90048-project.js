@@ -25,6 +25,7 @@ export const LA_90048_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
+    '/service-areas/la-county/los-angeles/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -56,6 +57,6 @@ export const LA_90048_PROJECT = {
     'Every slope is laid in even courses from the eave up, and every hip and ridge is capped in matching shingles. Where several hips come together around a shallow low spot that is too flat for shingles to shed water, that spot is covered in a white roofing sheet instead, lapped under the shingles around it.',
     'A roof with this many valleys has a lot of lines for water to follow. Each valley is lined in metal, and the shingles are cut cleanly along both sides of it, so water runs straight down the valley instead of working under the shingle edges.',
     'The white chimney is flashed where it meets the roof, with a small shingled cricket on its uphill side so water turns around it instead of pooling against it. The roof vents and the plumbing vents each sit on their own flashing, set into the shingle courses. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
-    'Own a home in Beverly Grove, West Hollywood or elsewhere in Los Angeles? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/), from our office in West Hollywood. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Beverly Grove, West Hollywood or elsewhere in [Los Angeles](/service-areas/la-county/los-angeles/)? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/), from our office in [West Hollywood](/service-areas/la-county/west-hollywood/). Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

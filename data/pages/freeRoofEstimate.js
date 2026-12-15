@@ -17,7 +17,7 @@ export const QUOTE_PAGE = {
   heading: 'Free Online Roof __Estimate__',
   outcome: 'Your roof measured from satellite imagery, with a price range in about 30 seconds.',
   intro:
-    'Get a free online roof estimate for your home or Orange County. Our online roofing estimator measures your roof from Google satellite imagery, then shows a replacement price range for shingle, tile or flat roofing and an example monthly payment. No ladder and no visit needed to start.',
+    'Get a free online roof estimate for your home in Los Angeles or Orange County. Our online roofing estimator measures your roof from Google satellite imagery, then shows a replacement price range for shingle, tile or flat roofing and an example monthly payment. No ladder and no visit needed to start.',
   points: [
     'Measured from satellite imagery',
     'Shingle, tile, lift & relay and flat roofs',
@@ -70,10 +70,10 @@ export const QUOTE_PAGE = {
   // Free roof estimates near you (Search Console export, November 30 2026: "free roof estimate" 446 impressions at 29.9, "free roof estimates",
   // "free roofing estimate(s)", "free roof estimate online"). The two kinds of free estimate, where we give them and what moves the price.
   local: {
-    heading: 'Free Roof Estimates',
+    heading: 'Free Roof Estimates in Los Angeles & Orange County',
     paragraphs: [
       'There are two kinds of free roof estimates, and you can have both. The free online roof estimate on this page is a ballpark for a roof replacement, ready in about 30 seconds. The free roofing estimate that counts is the written one: for homes, a roofer looks at the roof on site at no charge and gives you a written scope and price before any work. Book it as a [free roof evaluation](/roof-inspection/).',
-      'We give free roof estimates, from our offices in West Hollywood, Woodland Hills, Vernon and San Jose; see our service area. The estimate covers [roof repair](/roof-repair/) as well as [roof replacement](/roof-replacement/): a repair isn’t something satellite imagery can price, so repairs are priced in writing after the evaluation.',
+      'We give free roof estimates for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, from our offices in West Hollywood, Woodland Hills, Vernon and San Jose; see our [service area](/service-areas/). The estimate covers [roof repair](/roof-repair/) as well as [roof replacement](/roof-replacement/): a repair isn’t something satellite imagery can price, so repairs are priced in writing after the evaluation.',
       'Comparing roofing estimates? Read them line by line, not just the total. Our guides explain [why the cheapest roofing quote can cost more](/blog/cheapest-roofing-quote/), [what sets the price of a roof replacement](/blog/roof-replacement-cost-los-angeles/) and [what’s under your shingles](/blog/whats-under-your-shingles/), so you know what each line item means.',
     ],
   },
@@ -118,7 +118,7 @@ export const QUOTE_PAGE = {
     },
     {
       q: 'Where do you work?',
-      a: 'Homes across Los Angeles, Orange, Riverside and San Bernardino Counties, and around our San Jose office, from our local offices. See every city on our service areas page.',
+      a: 'Homes across Los Angeles, Orange, Riverside and San Bernardino Counties, and around our San Jose office, from our local offices. See every city on our [service areas](/service-areas/) page.',
     },
   ],
 };

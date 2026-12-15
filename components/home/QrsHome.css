@@ -1578,9 +1578,3 @@ main.home-page .qh-hero-media .qh-checks{gap:8px 18px;font-size:13px}
 @media (prefers-reduced-motion:no-preference){
   :is(main.qh,main .qh-scope) .qh-area-glow path{stroke-dasharray:2400;animation:qhDraw 2.6s ease both}
 }
-
-/* Still hero photo on service, hub and plan pages (owner, December 15 2026: no animations in the service heroes; qhHeroes.jsx HeroPhoto) */
-.qh-hero-photo{position:relative;width:100%;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.06)}
-.qh-hero-photo img{object-fit:cover}
-/* Nothing moves in the service heroes (owner, December 15 2026): no rise-in for the hero copy either */
-body main .qh-scope .qh-hero-in>div>*,body main.lean .qh-hero-in>div>*{animation:none!important}

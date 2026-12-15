@@ -147,7 +147,7 @@ export const LOCATIONS_MENU = {
     title: 'All Service Areas',
     text: 'See every city we serve and check your ZIP code on the map.',
     cta: 'View the map',
-    href: '/contact-us/',
+    href: '/service-areas/',
   },
 };
 
@@ -239,6 +239,26 @@ export const HEADER_DROPDOWNS = [
       ] },
     ],
   },
+  {
+    label: 'Service Areas',
+    href: '/service-areas/',
+    groups: [
+      { title: 'Counties', links: [
+        { label: 'Los Angeles County', href: '/service-areas/la-county/' },
+        { label: 'Orange County', href: '/service-areas/orange-county/' },
+        { label: 'Riverside County', href: '/service-areas/riverside-county/' },
+        { label: 'San Bernardino County', href: '/service-areas/san-bernardino-county/' },
+        { label: 'Santa Clara County', href: '/service-areas/santa-clara-county/' },
+      ] },
+      { title: 'Our offices', links: [
+        { label: 'West Hollywood', href: '/service-areas/la-county/west-hollywood/' },
+        { label: 'Woodland Hills', href: '/service-areas/la-county/woodland-hills/' },
+        { label: 'Vernon', href: '/service-areas/la-county/vernon/' },
+        { label: 'San Jose', href: '/service-areas/santa-clara-county/san-jose/' },
+        { label: 'All Service Areas', href: '/service-areas/' },
+      ] },
+    ],
+  },
   { label: 'Projects', href: '/projects/' },
   {
     label: 'Credentials',
@@ -289,17 +309,15 @@ export const HEADER_DROPDOWNS = [
 // The bar (owner, November 4 2026: back to the flat links of before November 2): six hub links, no dropdowns; everything else is in the
 // menu panel (HEADER_MORE), which the ☰ button opens at every width
 export const HEADER_MENU = [
-  // Owner, December 15 2026: "Services > Projects > About > Contact", larger type, no Residential / Commercial switch
-  { label: 'Services', href: '/services/' },
+  { label: 'Residential', href: '/residential-roofing/', toggle: true }, // toggle: the pill switch beside the logo (owner, December 1 2026)
+  { label: 'Commercial', href: '/commercial-roofing/', toggle: true },
+  { label: 'Roof Repair', href: '/roof-repair/' },
+  { label: 'Replacement', href: '/roof-replacement/' },
+  { label: 'Service Areas', href: '/service-areas/' },
   { label: 'Projects', href: '/projects/' },
-  { label: 'About', href: '/about-us/' },
-  { label: 'Contact', href: '/contact-us/' },
+  { label: 'Contact', href: '/contact-us/' }, // owner, November 6 2026
 ];
 export const HEADER_MORE = [
-  { label: 'Residential Roofing', href: '/residential-roofing/' },
-  { label: 'Commercial Roofing', href: '/commercial-roofing/' },
-  { label: 'Roof Repair', href: '/roof-repair/' },
-  { label: 'Roof Replacement', href: '/roof-replacement/' },
   { label: 'Emergency Repair', href: '/roof-repair/emergency/', urgent: true },
   { label: 'Storm Damage Repair', href: '/roof-repair/storm-damage/' },
   { label: 'About QRS', href: '/about-us/' },
@@ -343,6 +361,13 @@ export const FOOTER = {
         { label: 'Maintenance Plans', href: '/roof-maintenance-plans/' },
         { label: 'Roof Financing', href: '/roof-financing/' },
         { label: 'Free Online Roof Estimate', href: '/free-roof-estimate/' },
+      ],
+    },
+    {
+      title: 'Service Areas',
+      links: [
+        { label: 'All Service Areas', href: '/service-areas/' },
+        ...REGIONS.map((r) => ({ label: r.name, href: regionPath(r.slug) })),
       ],
     },
     {

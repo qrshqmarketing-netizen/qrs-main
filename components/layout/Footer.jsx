@@ -1,6 +1,4 @@
 import Image from 'next/image';
-import FooterSwitches from './FooterSwitches';
-import { CREDENTIALS_PAGE, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
 import BbbBadge from '@/components/ui/BbbBadge';
 import PreferredSource from '@/components/ui/PreferredSource';
 import NewsletterSignup from '@/components/ui/NewsletterSignup';
@@ -23,46 +21,23 @@ const links = (list) =>
     </SiteLink>
   ));
 
-// Footer laid out after gemini.google (owner, December 15 2026): a centered note line over a hairline, then a brand column (logo, phone, email,
-// hours, social icons, BBB seal, preferred source) beside four link columns with quiet headings (Company, Services, Service Areas, Offices),
-// the article sign-up, a slim bottom row (the company name, the legal links, the copyright and license), and the large QUALITY word last.
-// Solid navy with the faint neighborhood photo, the same in both themes. /start/ keeps only the bottom row (HideOnStart).
+// The studio-style footer with the large QUALITY word (restored November 10 2026, owner; the email, BBB seal and preferred source button kept from the later card footer).
+// The studio-style footer: solid primary navy (owner, October 28 2026: the neighborhood photo is gone), the phone number large with the three offices beside it, the logo and link
+// columns under a hairline, and the small print last. The request page (/start/) keeps only the small print (HideOnStart).
 export default function Footer() {
   return (
-    <>
-    {/* The manufacturer badges, a strip right above the footer on every page (owner, December 15 2026; they were in the closing call) */}
-    <HideOnStart>
-      {CREDENTIALS_PUBLIC && (
-        <section className="ft-certs" aria-label="Manufacturer certifications">
-          <div className="container">
-            <p><T>Certified with the manufacturers we install</T></p>
-            <ul>
-              {CREDENTIALS_PAGE.manufacturers.items
-                .filter((m) => m.logo)
-                .map((m) => (
-                  <li key={m.id}>
-                    <SiteLink href="/credentials/#certifications" prefetch={false} title={m.program ? `${m.name} ${m.program}` : m.name}>
-                      <Image src={m.logo} alt={m.program ? `${m.name} ${m.program}` : m.name} width={m.width} height={m.height} sizes="140px" loading="lazy" />
-                    </SiteLink>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        </section>
-      )}
-    </HideOnStart>
-    {/* Light footer, no background photo (owner, December 15 2026) */}
     <footer>
+      {/* A neighborhood from above, barely there under the navy (owner, December 9 2026); lazy, decorative */}
+      <div className="ft-photo" aria-hidden="true">
+        <Image src="/images/home-hero-shingle-neighborhood-drone-view.webp" alt="" fill sizes="100vw" quality={55} loading="lazy" />
+      </div>
       <div className="container">
         <HideOnStart>
-          <p className="ft-note">
-            <T>Family-owned</T> · <T>Licensed, bonded & insured</T> · CSLB Lic # {BUSINESS.license} · <T>10-year workmanship warranty (call for details)</T>
-          </p>
-
-          <div className="ft-grid">
-            <div className="ft-col ft-brand">
-              <BrandLogo variant="adaptive" />
+          <div className="ft-top">
+            <div className="ft-call">
+              <p className="ft-label"><T>Talk to a roofer</T></p>
               <a className="ft-phone" href={TEL}>{PHONE}</a>
+              <br />
               <a className="ft-email" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
               <dl className="ft-hours">
                 {FOOTER_HOURS.map(([day, time]) => (
@@ -72,30 +47,8 @@ export default function Footer() {
                   </div>
                 ))}
               </dl>
-              <div className="ft-social">
-                {SOCIAL.facebook && <a href={SOCIAL.facebook} aria-label="Facebook"><FacebookIcon /></a>}
-                {SOCIAL.instagram && <a href={SOCIAL.instagram} aria-label="Instagram"><InstagramIcon /></a>}
-                {SOCIAL.linkedin && <a href={SOCIAL.linkedin} aria-label="LinkedIn"><LinkedInIcon /></a>}
-                {SOCIAL.youtube && <a href={SOCIAL.youtube} aria-label="YouTube"><YouTubeIcon /></a>}
-              </div>
-              <BbbBadge width={200} className="ft-bbb" />
-              <PreferredSource className="ft-pref" />
             </div>
-            {FOOTER.columns
-              .filter((col) => col.title !== 'Contact') /* the phone, Contact Us and Free Estimate live in the brand column and the header */
-              .map((col) => (
-                <nav className="ft-col" aria-label={col.title} key={col.title}>
-                  <h3><T>{col.title}</T></h3>
-                  {links(col.links)}
-                  {col.title === 'Company' && (
-                    <SiteLink href="/contact-us/" prefetch={false}>
-                      <T>Contact Us</T>
-                    </SiteLink>
-                  )}
-                </nav>
-              ))}
-            <div className="ft-col ft-offices">
-              <h3><T>Offices</T></h3>
+            <div className="ft-offices">
               {OFFICES.map((office) => (
                 <address key={office.name}>
                   <b><T>{office.name}</T></b>
@@ -114,22 +67,43 @@ export default function Footer() {
           </div>
 
           <NewsletterSignup />
+
+          <div className="ft-grid">
+            <div className="ft-col ft-brand">
+              <BrandLogo variant="dark" />
+              <div className="ft-social">
+                {SOCIAL.facebook && <a href={SOCIAL.facebook} aria-label="Facebook"><FacebookIcon /></a>}
+                {SOCIAL.instagram && <a href={SOCIAL.instagram} aria-label="Instagram"><InstagramIcon /></a>}
+                {SOCIAL.linkedin && <a href={SOCIAL.linkedin} aria-label="LinkedIn"><LinkedInIcon /></a>}
+                {SOCIAL.youtube && <a href={SOCIAL.youtube} aria-label="YouTube"><YouTubeIcon /></a>}
+              </div>
+              <BbbBadge width={200} className="ft-bbb" />
+              <PreferredSource className="ft-pref" />
+            </div>
+            {FOOTER.columns.map((col) => (
+              <nav className="ft-col" aria-label={col.title} key={col.title}>
+                <h3><T>{col.title}</T></h3>
+                {links(col.links)}
+              </nav>
+            ))}
+          </div>
+
         </HideOnStart>
         <div className="ft-copy">
-          <div className="ft-legal">
-            <b className="ft-co">{BUSINESS.legalName}</b>
-            {FOOTER.legal.map((link) => (
-              <SiteLink href={link.href} prefetch={false} key={link.href} {...(link.newTab && { target: '_blank', rel: 'noopener' })}>
+          <span>
+            <T>Copyright</T> &copy; <CopyrightYear builtYear={new Date().getFullYear()} /> {BUSINESS.legalName}, <T>All Rights Reserved</T>
+          </span>
+          <span className="ft-license">CSLB Lic # {BUSINESS.license}</span>
+          {FOOTER.legal.map((link) => (
+            <span key={link.href}>
+              <SiteLink href={link.href} prefetch={false} {...(link.newTab && { target: '_blank', rel: 'noopener' })}>
                 <T>{link.label}</T>
               </SiteLink>
-            ))}
+            </span>
+          ))}
+          <span>
             <CookieSettingsLink className="ft-cookie" />
-          </div>
-          <FooterSwitches />
-          <p className="ft-rights">
-            <T>Copyright</T> &copy; <CopyrightYear builtYear={new Date().getFullYear()} />, <T>All Rights Reserved</T>
-            <span className="ft-license">CSLB Lic # {BUSINESS.license}</span>
-          </p>
+          </span>
         </div>
         <HideOnStart>
           {/* The brand word, large, across the bottom: each letter slides up when it scrolls into view */}
@@ -137,6 +111,5 @@ export default function Footer() {
         </HideOnStart>
       </div>
     </footer>
-    </>
   );
 }

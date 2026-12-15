@@ -30,6 +30,7 @@ export const LA_90065_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
+    '/service-areas/la-county/los-angeles/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -74,6 +75,6 @@ export const LA_90065_PROJECT = {
     'Attic ventilation is now low-profile O’Hagin vents, which move air out of the attic while keeping the roofline sleek. The chimney got a black adjustable flue guard, a spark arrestor that helps keep embers in and debris and animals out, worth having on any home in fire-conscious Los Angeles. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
     'There was limited access to the roof, so every bundle and roll was carried up by hand. On the first day our roofers tore off the old roof, repaired the deck, laid the underlayment and started the shingles. When a fastener delivery came up short, it was sorted out the same day. By the morning of the second day the shingles were finished, the vents and chimney cap were on and the site was cleaned up.',
     'At the homeowner’s request, our roofers photographed the parts of the roof that weren’t being replaced, including the ridgeline beside the solar panels, so there is a clear record of the rest of the roof. Progress photos came in through each workday, and a final set of completion photos went to the homeowner for their records.',
-    'Need a roof replacement that works around your solar panels? Homeowners in Mount Washington, Glassell Park, Cypress Park and elsewhere in Los Angeles can count on our roofers for [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/). Request a [free roof evaluation](/contact-us/) to start.',
+    'Need a roof replacement that works around your solar panels? Homeowners in Mount Washington, Glassell Park, Cypress Park and elsewhere in [Los Angeles](/service-areas/la-county/los-angeles/) can count on our roofers for [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/). Request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

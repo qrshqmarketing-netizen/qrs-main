@@ -6,17 +6,17 @@ export const TILE_CONTENT = {
     keyword: 'tile roofing',
     // Meta for the searches the owner picked (October 30 2026: tile roof specialist(s), tile roofing los angeles, tile roofers, tile roof contractor,
     // tile roof installers). 60 / 160 characters.
-    metaTitle: 'Tile Roofing', // rolled back to the October 28 wording (owner, November 2 2026)
-    metaDescription: 'Tile roofing: clay, concrete and slate tile repair, lift & relay, replacement and roof care. Start with a free roof evaluation.',
+    metaTitle: 'Tile Roofing in Los Angeles & Orange County', // rolled back to the October 28 wording (owner, November 2 2026)
+    metaDescription: 'Tile roofing in Los Angeles & Orange County: clay, concrete and slate tile repair, lift & relay, replacement and roof care. Start with a free roof evaluation.',
     hero: {
       heading: 'Tile Roofing Services',
-      intro: 'Tile roofing that looks after what’s under the tile. Repairs, tune-ups, inspections, roof care, lift & relay and replacement for clay, concrete and slate tile roofs. The tiles often outlast the layers beneath them, so we focus on the underlayment, flashings and valleys you can’t see. Every job starts with a free roof evaluation.',
+      intro: 'Tile roofing that looks after what’s under the tile. Repairs, tune-ups, inspections, roof care, lift & relay and replacement for clay, concrete and slate tile roofs across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. The tiles often outlast the layers beneath them, so we focus on the underlayment, flashings and valleys you can’t see. Every job starts with a free roof evaluation.',
       highlights: ['Clay, concrete and slate options', 'Focused on what’s under the tile', 'Free drone roof evaluation to start'],
     },
     overview: {
       heading: 'A Tile Roof Is More Than Its Tiles',
       paragraphs: [
-        'Tile roofing from QRS covers repairs, tune-ups, inspections, roof care, lift & relay and replacement for clay, concrete and slate tile roofs. Tile is part of the look of Southern California, from the clay barrel tile on Spanish Revival homes in Pasadena and Glendale to the concrete tile on newer Mediterranean-style homes in Irvine. The tiles themselves are tough. What actually keeps water out is the underlayment beneath them, helped by the flashings and valleys that steer water off the roof. Heat, strong winds and the occasional earthquake work on those layers for years, and they usually wear out well before the tile does. That’s why every tile job we do starts with what’s happening under the tile.',
+        'Tile roofing from QRS covers repairs, tune-ups, inspections, roof care, lift & relay and replacement for clay, concrete and slate tile roofs. Tile is part of the look of Southern California, from the clay barrel tile on Spanish Revival homes in Pasadena and Glendale to the concrete tile on newer Mediterranean-style homes in Irvine. The tiles themselves are tough. What actually keeps water out is the underlayment beneath them, helped by the flashings and valleys that steer water off the roof. Heat, Santa Ana winds and the occasional earthquake work on those layers for years, and they usually wear out well before the tile does. That’s why every tile job we do starts with what’s happening under the tile.',
         'If you live in a tiled roof house, the right service depends on where your roof is in its life. A few cracked or slipped tiles call for a targeted [tile roof repair](/residential-roofing/tile-roofing/repair/). Worn underlayment beneath tiles that are still sound is the job for a [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/), which keeps your home’s original look. If you are comparing materials, explore [concrete tile roofing](/residential-roofing/tile-roofing/concrete/) and [slate tile roofing](/residential-roofing/tile-roofing/slate/). When the tiles themselves are failing, a [tile roof replacement](/residential-roofing/tile-roofing/replacement/) starts fresh. A free roof evaluation helps identify what your roof needs.',
       ],
     },
@@ -25,7 +25,7 @@ export const TILE_CONTENT = {
       intro: 'From a single cracked tile to a complete new roof, every service starts with a roofer looking at the whole roof, not just the spot you called about.',
     },
     highlights: {
-      heading: 'Why Tile Suits a Sunny Climate',
+      heading: 'Why Tile Suits Southern California',
       points: [
         { title: 'Built for sun and heat', text: 'Clay and concrete tile stand up to intense sun, and intact tiles shade the underlayment from direct UV. That protection holds as long as the tiles stay whole and in place.' },
         { title: 'Noncombustible by nature', text: 'Tile itself doesn’t burn, which matters in wildfire country. Bird stops and eave closures help keep wind-blown embers and debris from getting under the tiles.' },
@@ -33,13 +33,13 @@ export const TILE_CONTENT = {
       ],
     },
     faqs: [
-      { q: 'How do I choose a tile roofing specialist?', a: 'Look for a licensed contractor who works on tile roofs every week, not just shingles: ask how they walk the roof without cracking tile, how they match discontinued profiles and how they judge the underlayment. Check the CSLB license, ask for photos of past tile jobs and expect a written scope and price that names the underlayment, flashings and tile before any work. Our [credentials](/credentials/) page shows our license and manufacturer certifications.' },
+      { q: 'How do I choose a tile roofing specialist in Los Angeles?', a: 'Look for a licensed contractor who works on tile roofs every week, not just shingles: ask how they walk the roof without cracking tile, how they match discontinued profiles and how they judge the underlayment. Check the CSLB license, ask for photos of past tile jobs and expect a written scope and price that names the underlayment, flashings and tile before any work. Our [credentials](/credentials/) page shows our license and manufacturer certifications.' },
       { q: 'What’s the difference between clay and concrete tile?', a: 'Clay tile is fired in a kiln, tends to hold its color and is the traditional choice for barrel and S profiles. Concrete tile is made from cement and sand, comes in flat and S profiles and can fade or turn porous as its surface weathers. Both crack under careless footsteps, and each needs its own approach when replacement tiles have to be matched.' },
-      { q: 'How long does a tile roof last?', a: 'The tiles and the layers under them age on different clocks. Well-kept clay and concrete tile can go for decades, while the underlayment beneath is usually what gives out first, especially after years of heat. When an older tile roof starts leaking, that hidden layer is the usual suspect. Our guide to [tile lift and relay vs. a new tile roof](/blog/tile-lift-and-relay-vs-new-tile-roof/) covers what to do when it wears out.' },
+      { q: 'How long does a tile roof last?', a: 'The tiles and the layers under them age on different clocks. Well-kept clay and concrete tile can go for decades, while the underlayment beneath is usually what gives out first, especially after years of Southern California heat. When an older tile roof starts leaking, that hidden layer is the usual suspect. Our guide to [tile lift and relay vs. a new tile roof](/blog/tile-lift-and-relay-vs-new-tile-roof/) covers what to do when it wears out.' },
       { q: 'Is it safe to walk on a tile roof?', a: 'We’d advise against it. Tiles crack when weight lands on an unsupported spot, and the damage often can’t be seen from the ground. If someone needs roof access for other work, ask how they plan to protect the tile before they climb up.' },
       { q: 'My Spanish-style home has flat roof sections too. Can you handle both?', a: 'Yes. Many Spanish Revival homes pair tile with flat areas behind parapet walls, and the transitions between them need as much attention as either roof. We look at both during the roof evaluation, and our [flat roofing](/residential-roofing/flat-roofing/) work covers the low-slope side.' },
-      { q: 'Do you work on tile roofs in my area?', a: 'Most likely. We repair, relay and replace clay and concrete tile roofs from our local offices. Call (310) 340-1643 to check your address, or book a free roof evaluation.' },
-      { q: 'Who installs tile roofs with a long warranty?', a: 'We do. A new tile roof we install carries our 10-year workmanship warranty (call for details), and the tile and underlayment carry their manufacturer’s warranty. Both are named in the written scope, so you know what each one covers before any work starts.' },
+      { q: 'Do you work on tile roofs in my area?', a: 'We serve homeowners throughout Los Angeles County and Orange County, from Santa Monica and Burbank to Long Beach and Newport Beach. See our [service locations](/service-areas/), or book a [free roof evaluation](#roof-check) and we’ll confirm your address is covered.' },
+      { q: 'Who installs tile roofs with a long warranty in Los Angeles and Orange County?', a: 'We do. A new tile roof we install carries our 10-year workmanship warranty (call for details), and the tile and underlayment carry their manufacturer’s warranty. Both are named in the written scope, so you know what each one covers before any work starts.' },
     ],
   },
 
@@ -50,12 +50,12 @@ export const TILE_CONTENT = {
       title: 'Tile Roof Replacement',
       navLabel: 'Roof Replacement',
       card: 'When the old tiles are past saving, we tear off to the deck and build a complete new tile system, from underlayment and flashings to ridge.',
-      metaTitle: 'Tile Roof Replacement',
-      metaDescription: 'Tile roof replacement: full tear-off, new underlayment, flashings and clay or concrete tile. Book your free roof evaluation.',
+      metaTitle: 'Tile Roof Replacement in Los Angeles',
+      metaDescription: 'Tile roof replacement in Los Angeles & Orange County: full tear-off, new underlayment, flashings and clay or concrete tile. Book your free roof evaluation.',
       image: '/images/tile-roof-replacement.webp',
       imageAlt: 'Finished clay barrel tile roof on a home, viewed from above',
       hero: {
-        intro: 'Tile roof replacement, for tiles past saving. We take the roof down to the deck and build a complete new system: underlayment, flashings, clay or concrete tile and ridge details. Backed by our 10-year workmanship warranty (call for details). It starts with a free roof evaluation.',
+        intro: 'Tile roof replacement, for tiles past saving. We take the roof down to the deck and build a complete new system: underlayment, flashings, clay or concrete tile and ridge details. Backed by our 10-year workmanship warranty (call for details), across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. It starts with a free roof evaluation.',
         highlights: ['Full tear-off down to the deck', 'Clay or concrete tile to suit your home', '10-Year workmanship warranty (call for details)'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -69,7 +69,7 @@ export const TILE_CONTENT = {
         principles: [
           { title: 'Relay or replace? A straight answer.', text: 'A roofer-led evaluation photographs the tile, flashing and underlayment, so the case is clear to you, not just to us. If your tiles can be saved, a [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/) usually costs less and keeps the original look, and we’ll tell you so.' },
           { title: 'The tile that suits your home.', text: 'Replacement is your chance to choose the profile and color. We talk through the clay and concrete options and help you pick one that suits your home and budget.', bullets: ['Clay barrel or S tile', 'Flat or S concrete tile', 'Colors that suit your home’s style'] },
-          { title: 'Built for sun, strong winds and winter rain.', text: 'The old tile, underlayment and battens come off and the deck is checked and photographed while it’s exposed. Then the new system goes on layer by layer, exactly as the written scope describes.', bullets: ['New underlayment across the deck', 'Battens where the tile system calls for them', 'Flashings, valley metal and eave closures', 'Ridge and hip details finished'] },
+          { title: 'Built for sun, Santa Anas and winter rain.', text: 'The old tile, underlayment and battens come off and the deck is checked and photographed while it’s exposed. Then the new system goes on layer by layer, exactly as the written scope describes.', bullets: ['New underlayment across the deck', 'Battens where the tile system calls for them', 'Flashings, valley metal and eave closures', 'Ridge and hip details finished'] },
           { title: 'A clean site and a walkthrough.', text: 'Tile tear-offs are heavy, dusty work, so the site is kept clean throughout. At the end we walk the finished roof with you, share photos from each stage and go over our 10-year workmanship warranty (call for details).' },
         ],
       },
@@ -94,20 +94,20 @@ export const TILE_CONTENT = {
       card: 'Cracked or slipped tiles, loose ridges, failed flashings and clogged valleys, traced to their source and fixed with photos of the work.',
       // Search Console wording (owner, October 23 2026): "tile roof repair(s)", "roof tile repair", "tile roof specialist(s)", "broken roof tile repair
       // orange county", "highland park tile roof repair", "cracked tile roof repair", "tile roof leak repair". "Same day" is not promised.
-      metaTitle: 'Tile Roof Repair',
-      metaDescription: 'Tile roof repair: leaks traced, cracked tiles matched and flashings fixed, with photos. Book a free roof evaluation.',
+      metaTitle: 'Tile Roof Repair in Los Angeles & Orange County',
+      metaDescription: 'Tile roof repair in Los Angeles & Orange County: leaks traced, cracked tiles matched and flashings fixed, with photos. Book a free roof evaluation.',
       image: '/images/tile-lift-off-and-reset-drone-view-2.webp',
       imageAlt: 'Tile roof repair and relay in progress, with tiles staged on the roof',
       // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
       about: {
-        heading: 'Tile Roof Repair Specialists',
+        heading: 'Tile Roof Repair Specialists in Los Angeles',
         paragraphs: [
-          'As tile roof repair specialists, we repair clay, concrete and Spanish tile roofs: broken and slipped tiles, ridge and hip tiles, flashings and valleys, and the leaks underneath. Our guide to [Spanish tile roofs](/blog/spanish-tile-roof-los-angeles/) explains what usually goes wrong, and [how to choose a tile roofing specialist](/blog/tile-roofing-specialist-los-angeles/) covers what to ask before you hire one.',
+          'As tile roof repair specialists in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, we repair clay, concrete and Spanish tile roofs: broken and slipped tiles, ridge and hip tiles, flashings and valleys, and the leaks underneath. Our guide to [Spanish tile roofs](/blog/spanish-tile-roof-los-angeles/) explains what usually goes wrong, and [how to choose a tile roofing specialist](/blog/tile-roofing-specialist-los-angeles/) covers what to ask before you hire one.',
           'A new tile rarely matches a weathered roof perfectly, so we look for the closest match, use salvaged tiles where we can and tell you up front how close it will be; see [will a roof patch match the rest of your roof](/blog/will-a-roof-patch-match/). When the tiles are sound but the underlayment is worn, what many homeowners call tile roof restoration is usually a [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/): the same tiles, back on over new underlayment.',
         ],
       },
       hero: {
-        intro: 'Tile roof repair that finds where water really gets in. It’s often well away from the stain on your ceiling. We fix the tiles, flashings or underlayment responsible, with the closest available tile match. Roof tile repair, with photos of the problem and the fix.',
+        intro: 'Tile roof repair that finds where water really gets in. It’s often well away from the stain on your ceiling. We fix the tiles, flashings or underlayment responsible, with the closest available tile match. Roof tile repair across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, with photos of the problem and the fix.',
         highlights: ['Leaks traced to where water gets in', 'Closest available tile match', 'Photos of the problem and the fix'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -126,7 +126,7 @@ export const TILE_CONTENT = {
       faqs: [
         { q: 'Is one cracked tile worth fixing right away?', a: 'Usually, yes. A cracked tile roof repair is a small job, and a cracked tile lets sun and water reach the underlayment beneath it, which ages that spot faster and can eventually cause a leak. Replacing it early protects the layer that actually keeps your home dry.' },
         // Search Console (owner, December 2 2026): "tile roof repair cost", "tile roof restoration"; no prices, as everywhere on the site
-        { q: 'How much does tile roof repair cost?', a: 'It depends on how many tiles are broken, whether the closest match is easy to find, how much of the underlayment or flashing beneath them needs work, and how easy the spot is to reach. A few cracked tiles over sound underlayment is a small job; a leak that has soaked the layers beneath is a bigger one. You get the price in writing after a free roof evaluation, before any work starts.' },
+        { q: 'How much does tile roof repair cost in Los Angeles?', a: 'It depends on how many tiles are broken, whether the closest match is easy to find, how much of the underlayment or flashing beneath them needs work, and how easy the spot is to reach. A few cracked tiles over sound underlayment is a small job; a leak that has soaked the layers beneath is a bigger one. You get the price in writing after a free roof evaluation, before any work starts.' },
         { q: 'Do you restore Spanish tile roofs?', a: 'Yes. What most people call tile roof restoration is usually a [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/): the sound tiles come off, new underlayment and flashings go on, and the same tiles go back, with broken ones replaced by the closest match. It keeps the look of a [Spanish tile roof](/blog/spanish-tile-roof-los-angeles/) and fixes the layer that usually wears out first. We don’t apply coatings.' },
         { q: 'Can you match tiles that aren’t made anymore?', a: 'Often, though not always perfectly. Many older clay and concrete profiles and colors have been discontinued, and weathered tiles rarely look identical to new ones. We look for the closest available match and tell you up front how close it will be.' },
         { q: 'Do you repair broken roof tiles in Orange County and Los Angeles?', a: 'Yes. We handle broken roof tile repair in both counties, on clay and concrete tile. We replace the broken pieces with the closest available match, check the underlayment beneath them and photograph the finished repair. See our [tile roofing](/residential-roofing/tile-roofing/) page for the full range of tile work.' },
@@ -145,20 +145,20 @@ export const TILE_CONTENT = {
       title: 'Tile Lift & Relay · *SecondLife*',
       navLabel: 'Lift & Relay',
       card: 'Keep the tile roof you love. We lift the tiles, replace the worn underlayment underneath and reset your roof in its original pattern.',
-      metaTitle: 'Tile Lift & Relay (Tile Roof Re-Paper)', // "re-paper" is the LA name for the same job (owner, November 4 2026)
+      metaTitle: 'Tile Lift & Relay (Tile Roof Re-Paper) in Los Angeles', // "re-paper" is the LA name for the same job (owner, November 4 2026)
       metaDescription: 'Tile lift & relay, or tile roof re-paper, in LA & Orange County: new underlayment under your existing tiles, reset to keep your look. Free roof evaluation.',
       image: '/images/tile-lift-off-and-reset-drone-view.webp',
       cardImage: '/images/tile-lift-and-relay-crew-stacking-tiles-drone-view.webp', // owner, November 10 2026: the card's photo on /roof-replacement/ (and the tile hub); the page keeps its own hero
       imageAlt: 'Aerial view of tiles lifted off a roof during a tile lift and relay, exposing the underlayment',
       hero: {
-        intro: 'Tile lift & relay keeps your roof’s look. Many roofers call it a tile roof re-paper. We lift your tiles, replace the worn underlayment beneath them and reset the same tiles in their original pattern. Worn battens and flashings are renewed; only cracked or broken tiles are replaced. That’s our *SecondLife* Tile Reset.',
+        intro: 'Tile lift & relay keeps your roof’s look. Many roofers in Los Angeles call it a tile roof re-paper. We lift your tiles, replace the worn underlayment beneath them and reset the same tiles in their original pattern. Worn battens and flashings are renewed; only cracked or broken tiles are replaced. That’s our *SecondLife* Tile Reset, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['Your tiles reused, broken ones matched', 'New underlayment and flashings', 'Written scope and price first'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
       story: {
         label: 'Tile lift & relay',
         lead: 'Your tiles can last for decades. The layer __beneath__ them can’t.',
-        text: 'Underlayment dries out and cracks after years of heat, and water that slips past the tiles then has nowhere to go but into the deck. A lift & relay, or re-paper, fixes it at the source and keeps your roof’s look.',
+        text: 'Underlayment dries out and cracks after years of Southern California heat, and water that slips past the tiles then has nowhere to go but into the deck. A lift & relay, or re-paper, fixes it at the source and keeps your roof’s look.',
         heading: 'How we do a tile lift & relay',
         image: '/images/tile-lift-off-and-reset-drone-view-2.webp',
         imageAlt: 'Aerial view of a tile roof mid lift and relay, with tiles staged and a crew member on a ladder',
@@ -187,12 +187,12 @@ export const TILE_CONTENT = {
       title: 'Slate Tile Roofing',
       navLabel: 'Slate Tile Roofing',
       card: 'A distinctive natural-stone roof option, planned around your home’s structure, roof details and the slate profile you want.',
-      metaTitle: 'Slate Tile Roofing',
-      metaDescription: 'Slate tile roofing: a natural-stone roof planned around structure, underlayment and flashing. Request a roof evaluation.',
+      metaTitle: 'Slate Tile Roofing in Los Angeles & Orange County',
+      metaDescription: 'Slate tile roofing in Los Angeles & Orange County: a natural-stone roof planned around structure, underlayment and flashing. Request a roof evaluation.',
       image: '/images/tile-roof-replacement.webp',
-      imageAlt: 'Tile roof on a home',
+      imageAlt: 'Tile roof on a Southern California home',
       hero: {
-        intro: 'Slate tile roofing: the color and texture of natural stone. Slate is heavy, so we review the framing and roof details first. The full scope goes in writing before work begins. We plan slate roofs from the structure up, starting with a roof evaluation.',
+        intro: 'Slate tile roofing: the color and texture of natural stone. Slate is heavy, so we review the framing and roof details first. The full scope goes in writing before work begins. We plan slate roofs from the structure up across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, starting with a roof evaluation.',
         highlights: ['Natural slate appearance', 'Roof structure and details reviewed', 'Written scope before work begins'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -224,12 +224,12 @@ export const TILE_CONTENT = {
       title: 'Concrete Tile Roofing',
       navLabel: 'Concrete Tile Roofing',
       card: 'Explore concrete tile profiles and colors, with a roof system planned around the deck, underlayment and flashing.',
-      metaTitle: 'Concrete Tile Roofing',
-      metaDescription: 'Concrete tile roofing: compare profiles, colors and roof-system details with a local roofing crew. Request a roof evaluation.',
+      metaTitle: 'Concrete Tile Roofing in Los Angeles & Orange County',
+      metaDescription: 'Concrete tile roofing in Los Angeles & Orange County: compare profiles, colors and roof-system details with a local roofing crew. Request a roof evaluation.',
       image: '/images/tile-roof-replacement.webp',
-      imageAlt: 'Concrete tile roof on a home',
+      imageAlt: 'Concrete tile roof on a Southern California home',
       hero: {
-        intro: 'Concrete tile roofing, in a range of profiles and colors. We help you choose, then plan the deck, underlayment, flashing and drainage alongside the tile. One complete roof system, with a written scope before work begins, on homes.',
+        intro: 'Concrete tile roofing, in a range of profiles and colors. We help you choose, then plan the deck, underlayment, flashing and drainage alongside the tile. One complete roof system, with a written scope before work begins, on homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
         highlights: ['Multiple profiles and color choices', 'Underlayment and flashing included in planning', 'Written scope before work begins'],
       },
       // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once

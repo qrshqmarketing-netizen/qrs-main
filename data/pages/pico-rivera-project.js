@@ -19,7 +19,7 @@ export const PICO_RIVERA_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the home's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Roof replacement under solar, Pico Rivera 90660',
-  related: ['/residential-roofing/shingle-roofing/replacement/'], // service and county pages: shown as "Related services" here, and this project is linked back from them
+  related: ['/residential-roofing/shingle-roofing/replacement/', '/service-areas/la-county/'], // service and county pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
     1: 'Measured and documented before anything came off',
@@ -81,6 +81,6 @@ export const PICO_RIVERA_PROJECT = {
     'The panels came off the rails row by row, and the rails and microinverters came off after them. The panels were stacked flat on boards in the yard, under a tarp and away from the work, until the roof was ready for them. Then the old shingles where the array had stood came off, along with the original mounting points.',
     'With the deck solid, the whole roof went into Owens Corning DeckDefense synthetic underlayment. New mounting points went in at the measured spots, each one flashed into the roof before a single shingle was laid, because every bolt that holds a solar rail is a hole in the roof that has to stay dry.',
     'New brown shingles went on as part of our *TotalShield* Shingle System, around the vents and up to the ridge. The rails and microinverters went back on the new mounts, the wiring was connected again in the junction box, and the panels went back in their rows. A second reading at the solar circuit was taken once the array was back on the roof.',
-    'Have solar panels and a roof that needs replacing in Pico Rivera, Whittier, Downey, Montebello or elsewhere in the Gateway Cities? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) across Los Angeles County, and solar companies can [work with us](/contractors/) on the roof around their installs. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our service area.',
+    'Have solar panels and a roof that needs replacing in Pico Rivera, Whittier, Downey, Montebello or elsewhere in the Gateway Cities? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) across [Los Angeles County](/service-areas/la-county/), and solar companies can [work with us](/contractors/) on the roof around their installs. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our service area.',
   ],
 };

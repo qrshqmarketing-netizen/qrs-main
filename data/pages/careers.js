@@ -15,7 +15,7 @@ export const CAREERS_PAGE = {
   hero: {
     heading: 'Roofing Jobs & Careers at QRS',
     intro:
-      'Roofing jobs for people who take pride in doing it right. We hire roofers and installers, crew leads, estimators, project managers and office team members, and here roofers lead the work. If you’re someone your crew can count on, email us your info and the role you’re interested in.',
+      'Roofing jobs for people who would rather do it right than do it twice. We hire roofers and installers, crew leads, estimators, project managers and office team members, and here roofers lead the work. To apply, email us your info and the role you’re interested in.',
   },
   values: {
     heading: 'What It’s Like to Work at QRS',
@@ -55,7 +55,7 @@ export const CAREERS_PAGE = {
     ],
   },
   faqs: [
-    { q: 'Where are the jobs located?', a: 'Our projects are close to our offices, on homes and businesses in the neighborhoods we serve.' },
+    { q: 'Where are the jobs located?', a: 'Our projects are close to our offices, across the [cities we serve](/service-areas/).' },
     { q: 'What do you look for?', a: `People who share our core values (${VALUE_NAMES.slice(0, -1).join(', ')} and ${VALUE_NAMES.at(-1)}), take pride in careful work and treat homeowners’ property with respect.` },
     { q: 'What if I don’t see an opening for my role?', a: 'Send us your info anyway. Openings change through the year, and we’re always glad to hear from people who share our standards.' },
     { q: 'How do I apply?', a: `Email [${EMAIL}](mailto:${EMAIL}) with the role you’re interested in and a little about your experience, or call us during business hours.` },

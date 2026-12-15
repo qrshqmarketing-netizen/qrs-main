@@ -14,7 +14,7 @@ export const metadata = pageMetadata({ title: page.metaTitle, description: page.
 const CRUMBS = [HOME, CAREERS_LINK];
 const HERO_IMAGE = '/images/careers-hero-roofer-tablet-hills.webp';
 
-const schema = pageJsonLd({ path: CAREERS_LINK.href, title: page.metaTitle, description: page.metaDescription, crumbs: CRUMBS, faqs: page.faqs.slice(0, 3), image: HERO_IMAGE });
+const schema = pageJsonLd({ path: CAREERS_LINK.href, title: page.metaTitle, description: page.metaDescription, crumbs: CRUMBS, faqs: page.faqs, image: HERO_IMAGE });
 
 const EMAIL_LINK = `mailto:${page.email}?subject=${encodeURIComponent('Careers at QRS')}`;
 
@@ -25,7 +25,7 @@ export default function CareersPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero path="/careers/"
+      <QhHero
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome('/careers/')}
@@ -47,8 +47,7 @@ export default function CareersPage() {
         }
       />
       <QhPoints id="work-here" kicker="Working at QRS" heading={page.values.heading} paragraphs={[page.values.intro]} items={page.values.items} />
-      {/* Lean (owner, December 15 2026): the core values grid is no longer on this page */}
-      {false && <QhPoints
+      <QhPoints
         id="core-values"
         kicker={page.coreValues.eyebrow}
         heading={page.coreValues.heading}
@@ -59,7 +58,7 @@ export default function CareersPage() {
             <a className="qh-btn qh-btn-sun" href={page.coreValues.cta.href}>{page.coreValues.cta.label}</a>
           </div>
         }
-      />}
+      />
       <QhFinder
         id="roles"
         kicker="Openings"
@@ -68,7 +67,7 @@ export default function CareersPage() {
         rows={page.roles.items.map((r, i) => ({ id: `role-${i + 1}`, title: r.title, text: r.text, links: [r.link] }))}
       />
       <div className="lc-keep">
-        <Faq heading="Your Questions About Working at QRS, __Answered__" sub="Straight answers from the people you’d work with." faqs={page.faqs.slice(0, 3)} cta={false} />
+        <Faq heading="Careers FAQs" sub="Straight answers about working at QRS." faqs={page.faqs} cta={false} />
       </div>
       <QhSteps
         heading={page.apply.heading}

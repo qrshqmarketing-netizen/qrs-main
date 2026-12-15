@@ -6,15 +6,15 @@ import { PHONE } from '../site';
 
 export const CARE_PLAN = {
   keyword: 'roof maintenance plans',
-  metaTitle: 'Roof Maintenance Plans & Pricing',
+  metaTitle: 'Roof Maintenance Plans & Pricing in Los Angeles',
   metaDescription:
-    'Roof maintenance plans and one-time tune-ups for homes: three priced tiers, seasonal visits and a photo report every time.',
+    'Roof maintenance plans and one-time tune-ups for Los Angeles & Orange County homes: three priced tiers, seasonal visits and a photo report every time.',
   image: '/images/shingle-roof-inspection-overhead.webp',
   imageAlt: 'Aerial overhead view of a finished shingle roof inspected for ongoing care',
   hero: {
     heading: 'Roof Maintenance Plans · *RoofCare Plan*',
     intro:
-      'Roof maintenance plans, timed to the rains. One or two roofer visits a year catch small wear on homes before it turns into a surprise leak. Each visit includes a full inspection, a written photo report, debris clearing and sealant top-offs. Three *RoofCare Plan* tiers, priced by roof size.',
+      'Roof maintenance plans, timed to the rains. One or two roofer visits a year catch small wear on homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties before it turns into a surprise leak. Each visit includes a full inspection, a written photo report, debris clearing and sealant top-offs. Three *RoofCare Plan* tiers, priced by roof size.',
     highlights: ['Scheduled visits, before and after the rains', 'A written photo report every time', 'Pay after each visit — nothing up front'],
   },
   whatGoesWrong: {
@@ -136,7 +136,7 @@ export const CARE_PLAN = {
       },
       {
         title: 'May & June — after the rains',
-        text: 'Find out what the winter actually did — and what strong winds moved. Same scope, plus anything that shifted. This is the visit that catches the small failure before it spends a summer baking in the sun.',
+        text: 'Find out what the winter actually did — and what the Santa Anas moved. Same scope, plus anything that shifted. This is the visit that catches the small failure before it spends a summer baking in the sun.',
       },
     ],
   },
@@ -153,8 +153,8 @@ export const CARE_PLAN = {
   },
   faqs: [
     {
-      q: 'Do you offer roof maintenance?',
-      a: 'Yes. Roof maintenance is what the *RoofCare Plan* is for: seasonal visits with a photo report each time, on shingle, tile and flat roofs. For a commercial building, see [commercial roof maintenance](/commercial-roofing/maintenance/).',
+      q: 'Do you offer roof maintenance in Los Angeles?',
+      a: 'Yes. Roof maintenance in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties is what the *RoofCare Plan* is for: seasonal visits with a photo report each time, on shingle, tile and flat roofs. For a commercial building, see [commercial roof maintenance](/commercial-roofing/maintenance/).',
     },
     {
       q: 'My roof is almost new. Why start a plan now?',
@@ -206,7 +206,7 @@ export const CARE_PLAN = {
       a: 'An experienced roofer on our own team, every time — never a call-center technician or an outside crew.',
     },
     {
-      q: 'How do I find a roof maintenance company I can trust?',
+      q: 'How do I find a roof maintenance company I can trust in Los Angeles?',
       a: 'Check the license on the CSLB website, read the company’s Google reviews, and ask who actually comes out. With us it’s a roofer on our own team every visit, with a photo report afterward. A plan should be month to month, with any extra work priced before it’s done.',
     },
   ],

@@ -7,17 +7,17 @@ export const STORM_DAMAGE_ROOF_REPAIR = {
   slug: 'storm-damage-roof-repair',
   keyword: 'storm damage roof repair',
   title: 'Storm Damage Roof Repair',
-  h1: 'Storm Damage Roof Repair',
+  h1: 'Storm Damage Roof Repair in Los Angeles & Orange County',
   navLabel: 'Storm Damage',
   card: 'Wind, hail or a fallen branch: a roofer inspects and photographs the damage, covers it if the repair has to wait and fixes it with a written scope for your insurer.',
-  metaTitle: 'Storm Damage Roof Repair',
+  metaTitle: 'Storm Damage Roof Repair in Los Angeles & Orange County',
   metaDescription:
     'Storm damage roof repair in LA & Orange County: wind, hail and branch damage inspected, photographed and repaired, with a written scope for your insurer.',
   image: '/images/el-nino-storm-hero-homeowner-los-angeles.webp',
-  imageAlt: 'Storm damage roof repair: a homeowner looking up at storm clouds',
+  imageAlt: 'Storm damage roof repair: a homeowner looking up at storm clouds over Los Angeles',
   hero: {
     intro:
-      'Storm damage roof repair. After wind, hail or a fallen branch, a roofer inspects the whole roof, photographs every damaged spot and covers it when the repair has to wait. Then the permanent repair, priced in writing first, with photos you can share with your insurance company. Water coming in right now? See [emergency roof repair](/roof-repair/emergency/).',
+      'Storm damage roof repair across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. After wind, hail or a fallen branch, a roofer inspects the whole roof, photographs every damaged spot and covers it when the repair has to wait. Then the permanent repair, priced in writing first, with photos you can share with your insurance company. Water coming in right now? See [emergency roof repair](/roof-repair/emergency/).',
     highlights: ['Whole roof inspected after the storm', 'Every damaged spot photographed', 'Written scope you can share with your insurer'],
   },
   story: {
@@ -36,8 +36,8 @@ export const STORM_DAMAGE_ROOF_REPAIR = {
   },
   faqs: [
     {
-      q: 'Do you do storm damage roof repair?',
-      a: 'Yes. Roof storm damage repair is a large part of our repair work: wind that lifts shingles and cracks tiles, branches that puncture the roof, and the occasional hail. We handle it from our local offices. Call (310) 340-1643 to check your address.',
+      q: 'Do you do storm damage roof repair in Los Angeles and Orange County?',
+      a: 'Yes. Roof storm damage repair is a large part of our repair work: wind that lifts shingles and cracks tiles, branches that puncture the roof, and the occasional hail. We handle it across Los Angeles, including Glendale, [Pasadena](/service-areas/la-county/pasadena/) and Whittier, in [Orange County](/service-areas/orange-county/), including Anaheim and Orange, in Riverside and San Bernardino Counties, and around our San Jose office. Our [service area](/service-areas/) page lets you check your ZIP code.',
     },
     {
       q: 'How do I know if my roof has storm damage?',
@@ -79,21 +79,21 @@ export const EMERGENCY_ROOF_REPAIR = {
   slug: 'emergency-roof-repair',
   keyword: 'emergency roof repair',
   title: 'Emergency Roof Repair',
-  h1: 'Emergency Roof Repair & Roof Tarping', // storm damage has its own page since December 14 2026
+  h1: 'Emergency Roof Repair & Roof Tarping in Los Angeles & OC', // storm damage has its own page since December 14 2026
   navLabel: 'Emergency Repair',
   card: 'Water coming in now? A roofer assesses and photographs the damage, puts a tarp in place when it’s needed and follows with a permanent repair.',
   // Search Console wording (owner, October 23 2026; the old /residential-roofing-services/roof-storm-damage/ redirects here): "storm damage roof
   // repair", "roof storm damage repair", "wind damage roof contractor", "storm damage roof inspection", "hail damage roof repair"
   // Meta for the searches the owner picked (October 30 2026: roof repair specialist (Los Angeles), emergency roof repair (Los Angeles), LA wind
   // damage roof contractor, roofing services after LA storm), keeping "storm damage" (this page's strongest search). 55 / 159 characters.
-  metaTitle: 'Emergency Roof Repair & Roof Tarping', // storm damage moved to /roof-repair/storm-damage/ (December 14 2026)
+  metaTitle: 'Emergency Roof Repair & Roof Tarping in Los Angeles', // storm damage moved to /roof-repair/storm-damage/ (December 14 2026)
   metaDescription:
-    'Emergency roof repair: calls after hours and on weekends, tarps when needed and photos for your insurance. Call now.',
+    'Emergency roof repair in Los Angeles & Orange County: calls after hours and on weekends, tarps when needed and photos for your insurance. Call now.',
   image: '/images/emergency-roof-repair-hero.webp',
-  imageAlt: 'Emergency roof repair: a roofer with homeowners beside a blue roof tarp',
+  imageAlt: 'Emergency roof repair in Los Angeles: a roofer with homeowners beside a blue roof tarp',
   hero: {
     intro:
-      'Emergency roof repair. Stay off the roof, move belongings away from the leak and call QRS, even after hours or on a weekend. A roofer assesses and photographs the damage and puts a tarp in place when it’s needed. Then the permanent repair, priced in writing first.',
+      'Emergency roof repair in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Stay off the roof, move belongings away from the leak and call QRS, even after hours or on a weekend. A roofer assesses and photographs the damage and puts a tarp in place when it’s needed. Then the permanent repair, priced in writing first.',
     highlights: ['Damage assessed and photo-documented', 'Temporary protection, like a tarp, if needed', 'Permanent repair with a written scope'],
   },
   // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
@@ -126,7 +126,7 @@ export const EMERGENCY_ROOF_REPAIR = {
     },
     {
       q: 'Is wind damage to a roof an emergency?',
-      a: 'If water is getting in, or shingles, tiles or flashing are loose enough to blow off, yes: call us and a roofer will assess it and add temporary protection if it’s needed. strong winds often lift shingles and shift tiles without an immediate leak, so after a strong wind a [storm damage roof inspection](/roof-repair/storm-damage/) finds those spots before the next rain.',
+      a: 'If water is getting in, or shingles, tiles or flashing are loose enough to blow off, yes: call us and a roofer will assess it and add temporary protection if it’s needed. Santa Ana winds often lift shingles and shift tiles without an immediate leak, so after a strong wind a [storm damage roof inspection](/roof-repair/storm-damage/) finds those spots before the next rain.',
     },
     {
       q: 'Do you tarp roofs after storm damage?',
@@ -146,7 +146,7 @@ export const EMERGENCY_ROOF_REPAIR = {
     },
     {
       q: 'Do you take emergency roof repair calls in Orange County?',
-      a: 'Yes. Emergency calls from Orange County go to the same team, after hours and on weekends too. Call [(310) 340-1643](tel:+13103401643) and we’ll tell you the next available time. See Orange County roofing.',
+      a: 'Yes. Emergency calls from Orange County go to the same team, after hours and on weekends too. Call [(310) 340-1643](tel:+13103401643) and we’ll tell you the next available time. See [Orange County roofing](/service-areas/orange-county/).',
     },
     {
       q: 'What if a leak starts without a storm?',
@@ -169,9 +169,9 @@ export const ROOF_MAINTENANCE_PLANS = {
   title: 'The Roof Care Plan',
   navLabel: 'Maintenance Plans',
   card: 'Three priced plans, scheduled before and after the rains, with a written photo report every visit — see pricing for your roof size.',
-  metaTitle: 'Roof Maintenance Plans & Pricing',
+  metaTitle: 'Roof Maintenance Plans & Pricing in Los Angeles',
   metaDescription:
-    'Roof maintenance plans for homes: three priced tiers, seasonal visits and a photo report every time. See Roof Care Plan pricing.',
+    'Roof maintenance plans for Los Angeles & Orange County homes: three priced tiers, seasonal visits and a photo report every time. See Roof Care Plan pricing.',
 };
 
 // One inspection page for every roof type (it replaced the separate shingle, tile and flat inspection pages).
@@ -180,7 +180,7 @@ export const ROOF_INSPECTION = {
   slug: 'roof-inspection',
   keyword: 'roof inspection',
   title: 'Roof Inspection Services · *RoofScan 360*',
-  h1: 'Roof Inspection\u00a0· *RoofScan 360*',
+  h1: 'Roof Inspection in Los Angeles & Orange County\u00a0· *RoofScan 360*',
   navLabel: 'Roof Inspection',
   card: 'Our free, roofer-led roof evaluation for shingle, tile and flat roofs: every finding photographed and explained, with one clear next step.',
   // Search Console wording (owner, October 23 2026): "roof inspection los angeles", "roof inspection service/company", "professional roof inspection",
@@ -188,26 +188,26 @@ export const ROOF_INSPECTION = {
   // Meta for the searches the owner picked (October 30 2026: roof inspection los angeles, roof inspection service, roof repair specialist, tile roof
   // inspection, roof inspection company near me). 58 / 157 characters.
   metaTitle: 'Roof Inspection Los Angeles | Professional Roof Inspections', // rolled back to the October 28 wording (owner, November 2 2026)
-  metaDescription: 'Roof inspection company: a free, professional roof inspection service with photos, plain-English advice and one next step.',
+  metaDescription: 'Roof inspection company in Los Angeles & Orange County: a free, professional roof inspection service with photos, plain-English advice and one next step.',
   image: '/images/shingle-roof-inspection-overhead.webp',
   imageAlt: 'Aerial overhead view of a finished dark grey shingle roof',
   // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
   about: {
     heading: 'Roof Inspection Services Near You',
     paragraphs: [
-      'Looking for a roof inspection company near you? Our roofers inspect roofs from our local offices, and from our San Jose office in Santa Clara County. Find your city on our service area map, or start with Los Angeles County or Orange County.',
+      'Looking for a roof inspection company near you? Our roofers inspect roofs from local offices in West Hollywood, Woodland Hills, Vernon and San Jose, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, and from our San Jose office in [Santa Clara County](/service-areas/santa-clara-county/). Find your city on our [service area map](/service-areas/), or start with [Los Angeles County](/service-areas/la-county/) or [Orange County](/service-areas/orange-county/).',
       'A professional roof inspection from QRS is done by a roofer, not a salesperson or a general home inspector, and for homes it is free. Our [12-point roof inspection checklist](/blog/what-does-a-roof-inspection-include/) shows what a thorough inspection covers, from the roofing and flashings to the edges and drains.',
       'Roof inspection and repair come from one team. The roofer who inspects your roof explains how a problem would be fixed, and you get a written scope and price before any work: a [roof repair](/roof-repair/) for a contained problem, or a [roof replacement](/roof-replacement/) when the roof is worn out. Want a ballpark for a new roof before the visit? Try our [free online roof estimate](/free-roof-estimate/). Before you call, a quick [check from the ground](/blog/how-to-check-your-roof-from-the-ground/) helps you tell us what you have noticed.',
     ],
   },
   hero: {
-    intro: 'A roof inspection from a roofer, not a salesperson. Our free, professional roof inspection service checks the roofing, flashings, edges and gutters on shingle, tile and flat roofs. Our *RoofScan 360* evaluation uses drone footage, explains every finding in plain English and ends with one clear next step.',
+    intro: 'A roof inspection from a roofer, not a salesperson. Our free, professional roof inspection service checks the roofing, flashings, edges and gutters on shingle, tile and flat roofs across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Our *RoofScan 360* evaluation uses drone footage, explains every finding in plain English and ends with one clear next step.',
     highlights: ['A roofer on the roof, not a salesperson', 'Every finding photographed and explained', 'Free, with no obligation'],
   },
   overview: {
     paragraphs: [
-      'A roof inspection from QRS is a free, professional roof inspection service. As a local roof inspection company, we send a roofer, not a salesperson, so the visit is a roofing consultation backed by real roofing expertise. Every roof type has its own weak points, so the roofer adapts the inspection to what’s on your house; the sections below show what we check on shingle, tile and flat roofs. Every roof also gets a close look at the flashings where it meets walls, chimneys, skylights and vents, and at the edges and any gutters that carry water away. We photograph each finding, which lets you judge the roof’s condition with your own eyes.',
-      'It’s worth booking one when you’re **buying or selling a home**, after a storm, strong strong winds or a noticeable earthquake, when an older roof leaves you unsure of its condition, or before choosing between a [roof repair](/roof-repair/) and a [roof replacement](/roof-replacement/). The visit ends with one recommendation: repair, monitor, maintain or replace, and because we handle roof inspection and repair, the roofer who found the problem can explain the fix. Sometimes the honest answer is that your roof is fine for now, and we’ll say so. There’s no deposit, you pay after the visit, and you’re under no obligation to hire us for any work.',
+      'A roof inspection from QRS is a free, professional roof inspection service for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. As a local roof inspection company, we send a roofer, not a salesperson, so the visit is a roofing consultation backed by real roofing expertise. Every roof type has its own weak points, so the roofer adapts the inspection to what’s on your house; the sections below show what we check on shingle, tile and flat roofs. Every roof also gets a close look at the flashings where it meets walls, chimneys, skylights and vents, and at the edges and any gutters that carry water away. We photograph each finding, which lets you judge the roof’s condition with your own eyes.',
+      'It’s worth booking one when you’re **buying or selling a home**, after a storm, strong Santa Ana winds or a noticeable earthquake, when an older roof leaves you unsure of its condition, or before choosing between a [roof repair](/roof-repair/) and a [roof replacement](/roof-replacement/). The visit ends with one recommendation: repair, monitor, maintain or replace, and because we handle roof inspection and repair, the roofer who found the problem can explain the fix. Sometimes the honest answer is that your roof is fine for now, and we’ll say so. There’s no deposit, you pay after the visit, and you’re under no obligation to hire us for any work.',
     ],
   },
   sectionsHeading: 'What we check on each __roof__ type', // the heading over the three roof-type cards (BandCards)
@@ -284,7 +284,7 @@ export const ROOF_INSPECTION = {
     { q: 'Is the roof inspection really free?', a: 'Yes. For homes, our roofer-led roof evaluation is free, with no obligation and nothing to pay up front. We use drone footage to see the roof’s condition, explain what we find in plain English and give you a clear next step. The optional $199 Roof Check is a separate tune-up visit, and the $199 is credited toward a repair or replacement if you move forward.' },
     { q: 'What do I get after the roof evaluation?', a: 'Photos of what we found, a plain-English explanation of what they show and one clear recommendation: repair, monitor, maintain or replace. If work is needed, you get a written scope and price before anything starts, with no pressure to decide on the spot.' },
     { q: 'Do you do roof inspection and repair?', a: 'Yes. The roofer who inspects your roof can explain how a problem would be fixed, and if you want us to do the work, you get a written scope and price first. Small issues often go to [roof repair](/roof-repair/); you’re never obliged to hire us after the evaluation.' },
-    { q: 'Is QRS a roof inspection company near me?', a: 'Most likely. We inspect roofs from our local offices. Call (310) 340-1643 to check your address.' },
+    { q: 'Is QRS a roof inspection company near me?', a: 'We inspect roofs across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, from offices in West Hollywood, Woodland Hills, Vernon and San Jose. Our [service area](/service-areas/) page lets you check your ZIP code.' },
     { q: 'I’m buying a home. Is a general home inspection enough for the roof?', a: 'A general home inspection looks at the whole house, and the roof is one item on a long list. A roofer’s evaluation focuses on the roof alone, with photos of the roofing, flashings and vents. That matters most on tile, which can look sound from the street even when its underlayment is near the end, and on homes with flat sections that are easy to miss from the ground.' },
     { q: 'Can you tell how much life my roof has left?', a: 'We can tell you what condition it’s in and what kind of wear to expect next, but nobody can promise an exact number of years. On tile, most of the underlayment is hidden, so we judge it from the areas we can see, the roof’s history and signs like leaks or stains. The photos help you plan ahead instead of reacting to a leak.' },
     { q: 'Is a free roof evaluation worth it after a storm if nothing is leaking?', a: 'Often, yes. High winds and heavy rain can loosen flashings, shift tiles and break shingle seals without an immediate leak, and a noticeable earthquake can crack ridge mortar and nudge tiles out of place. Those weak spots tend to give way in the next storm. If water is already coming in, our [emergency roof repair](/roof-repair/emergency/) page explains how we handle it.' },
@@ -293,7 +293,7 @@ export const ROOF_INSPECTION = {
     { q: 'I’m selling my home. Should I have the roof inspected first?', a: 'It can help. Knowing the roof’s condition before you list gives you time to handle small repairs on your own schedule, plus photos you can share with buyers. That makes the roof less likely to become a surprise late in the sale.' },
     { q: 'How is a free roof evaluation different from a maintenance plan?', a: 'A roof evaluation is one visit that shows where your roof stands today. A [roof maintenance plan](/roof-maintenance-plans/) is set up after a free roof evaluation, around your roof’s type, age and condition, with visits on the schedule in your plan and a photo report after each one. Anything beyond the plan gets a written price before work.' },
     { q: 'Do you inspect roofs on commercial buildings?', a: 'Yes. Offices, retail centers, warehouses, churches and other commercial buildings get a roofer-led, photo-documented roof survey of the membrane, drains, flashings and equipment curbs. Ongoing care is covered on our [commercial inspection & maintenance](/commercial-roofing/maintenance/) page.' },
-    { q: 'What is the process for getting a roof inspection on a house?', a: 'Book a free roof evaluation online or by phone. A roofer comes out, looks at the roof with *RoofScan 360* drone footage and photos, and checks the flashings, vents, valleys and edges. You get the photos, a plain-English explanation and one next step: repair, monitor, maintain or replace. If work is needed, the written scope and price come before anything starts.' },
+    { q: 'What is the process for getting a roof inspection on a house in Los Angeles?', a: 'Book a free roof evaluation online or by phone. A roofer comes out, looks at the roof with *RoofScan 360* drone footage and photos, and checks the flashings, vents, valleys and edges. You get the photos, a plain-English explanation and one next step: repair, monitor, maintain or replace. If work is needed, the written scope and price come before anything starts.' },
     { q: 'Can you sign off on my roof for insurance or a home sale?', a: 'We don’t issue roof certifications. After a roof evaluation you get photos of the whole roof, a plain-English explanation of its condition and, if work is needed, a written scope and price. Insurers, buyers and agents can read that, but whether a roof is accepted is their call.' },
   ],
 };
@@ -309,7 +309,7 @@ export const ROOF_FINANCING = {
     heading: 'Get Your Price, Then Your Payment Options',
     text: 'A roofer gives you a written scope and price for your roof replacement, then we walk you through monthly payments with Momnt Financing or Service Financing.',
   },
-  metaTitle: 'Roof Financing',
+  metaTitle: 'Roof Financing in Los Angeles & Orange County',
   metaDescription:
     'Roof financing in LA & Orange County: spread a home roof replacement into monthly payments through Momnt or Service Financing. Book a free roof evaluation.',
   image: '/images/financing-hero-background.webp',
@@ -326,7 +326,7 @@ export const ROOF_FINANCING = {
   },
   hero: {
     intro:
-      'Roof financing for a home roof replacement. Spread the cost into monthly payments through Momnt Financing or Service Financing, subject to credit approval. You get a written scope and price before you apply, so you know exactly what you’re financing. Start with a free roof evaluation.',
+      'Roof financing for a home roof replacement in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Spread the cost into monthly payments through Momnt Financing or Service Financing, subject to credit approval. You get a written scope and price before you apply, so you know exactly what you’re financing. Start with a free roof evaluation.',
     highlights: ['For home roof replacements', 'Through Momnt Financing or Service Financing', 'Written scope and price come first', 'A short financing form, no obligation'],
   },
   overview: {

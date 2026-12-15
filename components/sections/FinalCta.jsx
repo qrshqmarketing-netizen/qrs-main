@@ -19,7 +19,7 @@ export default function FinalCta({
   text = 'At QRS, there’s no pressure, no mystery scope and no surprises — ever. Start with a roofer-led roof check today!',
   cta = { label: 'Free Estimate', href: '#roof-check' },
   trust = true,
-  certs = false, // off since December 15 2026 (the badges are a strip above the footer, Footer.jsx); the manufacturer logos at the top of the band (owner, December 11 2026: moved here from the heroes); false on /credentials/, which shows them itself
+  certs = true, // the manufacturer logos at the top of the band (owner, December 11 2026: moved here from the heroes); false on /credentials/, which shows them itself
   lang = 'en', // 'es' on the Spanish home page: the default words in Spanish, and no Instant Quote button (the quote tool is English)
 }) {
   const T = (x) => t(lang, x);

@@ -60,7 +60,7 @@ export default function QrsHome({ heroText, faqs = [], posts = [], projects = []
   const tr = (list, keys) => list.map((it) => ({ ...it, ...Object.fromEntries(keys.map((k) => [k, T(it[k])])) }));
   return (
     <main id="top" className="qh" {...(lang === 'es' && { lang: 'es-MX' })}>
-      <QhHero full lang={lang} where={T('Family-owned · Licensed since {year}', { year: new Date(BUSINESS.licenseSince).getUTCFullYear() })} title={h1 || T(HOME_HERO_H1)} text={heroText} checks={HERO_ANNOTATIONS.home.slice(0, 3).map((c) => T(c))} visual={false} background={HERO_BACKGROUND} />
+      <QhHero lang={lang} where={T('Family-owned · Licensed since {year}', { year: new Date(BUSINESS.licenseSince).getUTCFullYear() })} title={h1 || T(HOME_HERO_H1)} text={heroText} checks={HERO_ANNOTATIONS.home.slice(0, 3).map((c) => T(c))} visual={false} background={HERO_BACKGROUND} />
       <QhTrust lang={lang} />
       {/* Google, BBB and Yelp logos linking to our profiles (owner, November 6 2026) */}
       <TrustLogos lang={lang} />

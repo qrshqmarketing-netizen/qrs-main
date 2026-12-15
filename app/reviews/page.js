@@ -24,7 +24,7 @@ export default function ReviewsPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero path="/reviews/"
+      <QhHero
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome('/reviews/')}

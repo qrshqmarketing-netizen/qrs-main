@@ -1,17 +1,15 @@
-import { GOOGLE_REVIEWS } from '@/data/site';
 // Spanish (Mexico) for the body of the Spanish home page at /es/ (owner, November 3 2026). Keys are the English text exactly as written in
 // app/page.js and components/home/HomeSections.jsx; a text missing here shows in English. Every claim is the English page's own: nothing
 // added. Product names stay in English. Usted throughout. This file is imported by server components only.
 export const ES_HOME_META = {
-  // Matched to the English home page (owner, December 15 2026: "update the es version"): the legal name as the title, a gemini.google-style
-  // description (it opens with a verb and names the brand), the hero H1 and line as on the English page
-  title: 'Quality Roofing Specialists, Inc.',
+  // Meta back to the November 4 wording with the places (owner, November 10 2026), as on the English home page; the hero keeps h1 and text below
+  title: 'Contratista de Techos en Los Ángeles y el Condado de Orange',
   description:
-    'Obtenga una evaluación gratuita de su techo con Quality Roofing Specialists, contratista de techos familiar para reparación, reemplazo e inspecciones.',
-  h1: 'Quality Roofing Specialists',
+    'QRS es un contratista de techos familiar en Los Ángeles y el Condado de Orange: reparación y reemplazo de techos, con una evaluación gratuita del techo.',
+  h1: 'Contratista de techos residenciales y comerciales de confianza en Los Ángeles', // owner, November 10 2026: as the English "Trusted Los Angeles …"
   heading: 'Techos bien hechos, desde la __base__.',
   // carries the keyword ("contratista de techos") in the first 100 words, as the English line does
-  text: `Servicios de reemplazo y reparación de techos mejor valorados, con techadores expertos. Como contratista de techos certificado por los fabricantes, con ${GOOGLE_REVIEWS.count} reseñas en Google, instalamos materiales de calidad con técnicas probadas y construimos cada techo desde la base para mantener seca su casa o su negocio.`,
+  text: 'Techos bien hechos, desde la base. Como contratista de techos familiar, un techador revisa su techo primero, usted recibe fotos y un precio por escrito antes de cualquier trabajo, y las instalaciones tienen nuestra garantía de mano de obra de 10 años (llame para más detalles).',
   cta: 'Agende una evaluación gratuita',
 };
 
@@ -108,7 +106,7 @@ export const ES_HOME = {
   'Closeout photos': 'Fotos al terminar',
   'Google reviews from the people we roof for': 'Reseñas en Google de las personas para quienes trabajamos',
   'Licensed California contractor since, CSLB #{license}': 'Contratista con licencia en California desde, CSLB #{license}',
-  'Crews': 'Cuadrillas en todo el sur de California',
+  'Crews across Southern California': 'Cuadrillas en todo el sur de California',
   'Counties: Los Angeles, Orange, Riverside and San Bernardino': 'Condados: Los Ángeles, Orange, Riverside y San Bernardino',
   'Commercial roofing': 'Techos comerciales',
   'For property managers': 'Para administradores de propiedades',
@@ -189,7 +187,7 @@ export const ES_HOME = {
   'for a typical home roof replacement': 'para un reemplazo de techo típico en una casa',
   '10-year': '10 años',
   'workmanship warranty on installs (call for details)': 'de garantía de mano de obra en instalaciones (llame para más detalles)',
-  'crews': 'cuadrillas en Los Ángeles, el Condado de Orange y el Inland Empire',
+  'crews across Los Angeles, Orange County and the Inland Empire': 'cuadrillas en Los Ángeles, el Condado de Orange y el Inland Empire',
   'Google review · translated from English': 'Reseña en Google · traducida del inglés',
 
   // ---------- Offers ----------
@@ -276,7 +274,7 @@ export const ES_HOME = {
   // Studio home page "Who we are" (StudioIntro, November 4 2026)
   'Who we are': 'Quiénes somos',
   'At QRS, a roofer should look at your roof before anyone tries to __sell__ you one.': 'En QRS, un techador debe revisar su techo antes de que alguien intente __venderle__ uno.',
-  'That’s how every job starts: a free roof evaluation, photos of what we find and a written scope and price before any work begins. Every [roof replacement](/roof-replacement/), [roof repair](/roof-repair/), [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/) and [flat](/residential-roofing/flat-roofing/) or [shingle roof](/residential-roofing/shingle-roofing/) gets the same care.': 'Así empieza cada trabajo: una evaluación gratuita del techo, fotos de lo que encontramos y el alcance y el precio por escrito antes de empezar. Cada [reemplazo de techo](/roof-replacement/), [reparación de techo](/roof-repair/), [recolocación de teja](/residential-roofing/tile-roofing/lift-and-relay/) y cada techo [plano](/residential-roofing/flat-roofing/) o [de tejas asfálticas](/residential-roofing/shingle-roofing/) en el sur de California recibe el mismo cuidado.',
+  'That’s how every job starts: a free roof evaluation, photos of what we find and a written scope and price before any work begins. Every [roof replacement](/roof-replacement/), [roof repair](/roof-repair/), [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/) and [flat](/residential-roofing/flat-roofing/) or [shingle roof](/residential-roofing/shingle-roofing/) across [Southern California](/service-areas/) gets the same care.': 'Así empieza cada trabajo: una evaluación gratuita del techo, fotos de lo que encontramos y el alcance y el precio por escrito antes de empezar. Cada [reemplazo de techo](/roof-replacement/), [reparación de techo](/roof-repair/), [recolocación de teja](/residential-roofing/tile-roofing/lift-and-relay/) y cada techo [plano](/residential-roofing/flat-roofing/) o [de tejas asfálticas](/residential-roofing/shingle-roofing/) en el [sur de California](/service-areas/) recibe el mismo cuidado.',
   'More about QRS': 'Más sobre QRS',
   'Repair or replace. We’ll tell you which.': 'Reparar o reemplazar. Le decimos cuál.',
   'A roofer looks first and tells you plainly whether a repair will do or the roof is worn out. Every service, in one place:': 'Primero lo revisa un techador y le dice claramente si basta con una reparación o si el techo ya está gastado. Todos los servicios, en un solo lugar:',
@@ -448,7 +446,7 @@ export const ES_HOME_FAQS = [
   { q: '¿Trabajan con reclamos al seguro?', a: 'Sí, según lo permita nuestra agenda. Nuestro equipo es pequeño, así que no siempre podemos estar cuando visita el ajustador, pero le ayudamos en lo que podamos, y nuestras fotos y el alcance por escrito le dan documentación clara para compartir con su aseguradora.' },
   { q: '¿Qué tan pronto pueden revisar mi techo?', a: 'Llame al [(310) 340-1643](tel:+13103401643) o envíe el formulario de esta página, y acordaremos un horario para su evaluación gratuita del techo que le funcione. Si está entrando agua ahora mismo, llámenos y vea [reparación de techos de emergencia](/roof-repair/emergency/) (en inglés).' },
   { q: '¿En qué tipos de techo trabajan?', a: 'Trabajamos techos de [teja](/residential-roofing/tile-roofing/), de [tejas asfálticas](/residential-roofing/shingle-roofing/) y [planos](/residential-roofing/flat-roofing/), incluyendo reemplazos, reparaciones, levantamiento y reinstalación de teja, inspecciones y mantenimiento continuo.' },
-  { q: '¿Qué áreas atienden?', a: 'Atendemos a propietarios en todo el sur de California. Llame al [(310) 340-1643](tel:+13103401643) para confirmar su ciudad, o vea nuestras áreas de servicio.' },
+  { q: '¿Qué áreas atienden?', a: 'Atendemos a propietarios en todo el [sur de California](/service-areas/). Llame al [(310) 340-1643](tel:+13103401643) para confirmar su ciudad, o vea nuestras [áreas de servicio](/service-areas/).' },
 ];
 
 // The four reviews on the home page, translated from the reviewers' English (shown with "traducida del inglés"); keyed by reviewer.

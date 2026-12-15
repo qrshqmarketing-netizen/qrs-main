@@ -26,6 +26,7 @@ export const GARDEN_GROVE_PROJECT = {
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
     '/residential-roofing/flat-roofing/replacement/',
+    '/service-areas/orange-county/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -75,6 +76,6 @@ export const GARDEN_GROVE_PROJECT = {
     'This roof carries a brick chimney, several vents and plumbing pipes, and the mounts for a TV antenna and a satellite dish, and every one of them is a spot where a shingle roof can let water in. Stripping the roof to the deck is what lets each one be dealt with properly, as part of our *TotalShield* Shingle System, instead of being roofed over: the chimney is flashed at its base, and the box vents and pipe boots each sit on their own flashing, set into the new shingle courses. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
     'Where the small gable over the front of the house meets the main roof, a run of metal flashing carries water past the joint. At the back, the low flat roof over the back room beside the patio, tan and worn before the job, was redone in a white cap sheet, turned up where it meets the shingles so the two kinds of roofing work together to shed water. A white surface reflects much of the sun instead of soaking it up. Read more about [flat roof replacement](/residential-roofing/flat-roofing/replacement/).',
     'The detached garage got the same brown shingles, with a straight ridge cap and crisp edges, so the house and the garage match from the backyard, where both roofs are always in view.',
-    'Own a home in Garden Grove or elsewhere in north Orange County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across Orange County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Garden Grove or elsewhere in north Orange County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across [Orange County](/service-areas/orange-county/). Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

@@ -20,7 +20,7 @@ const schema = pageJsonLd({
   title: page.metaTitle,
   description: page.metaDescription,
   crumbs: CRUMBS,
-  faqs: page.faqs.slice(0, 3),
+  faqs: page.faqs,
   service: { name: 'Roofing Crews for Contractors', type: page.keyword },
 });
 
@@ -41,7 +41,7 @@ export default function ContractorsPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero path="/contractors/"
+      <QhHero
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome('/contractors/')}
@@ -83,8 +83,12 @@ export default function ContractorsPage() {
         imageAlt="Roofer on a rooftop smiling while reviewing a scope on a tablet"
         actions={talk()}
       />
-      {/* Lean (owner, December 15 2026): the Difference band, "why contractors partner" and related links are no longer on this page */}
-      <QhStart faqs={page.faqs.slice(0, 3)} heading="Your Partnership Questions, Answered" offer="commercial" />
+      <DifferenceBand />
+      <QhPoints id="why-qrs" kicker="Why QRS" heading={page.why.heading} paragraphs={[page.why.intro]} items={page.why.points} actions={talk()} />
+      <div className="lc-keep">
+        <RelatedLinks heading="Related pages" links={RELATED} />
+      </div>
+      <QhStart faqs={page.faqs} heading="Contractor FAQs" offer="commercial" />
       <FinalCta heading="Let’s Build Something Together" text="Tell us about your project and we’ll start with a roofer-led look at the roof." cta={{ label: 'Start a Conversation', href: '#roof-check' }} />
     </main>
   );

@@ -10,14 +10,13 @@ import { t } from '@/lib/lang';
 // (SiteLink scrolls to #roof-check); a small link still opens the step-by-step form at /start/.
 // tone="white" drops the pale blue background when the section above is also pale blue.
 // `lang`: 'es' on the Spanish home page (the offer and form words from data/i18n/es.js; the step-by-step form link is left out there, it is English)
-// `card={false}` leaves out the offer card ("Free roof evaluation") and centers the form: service and hub pages (owner, December 15 2026)
-export default function RoofCheck({ tone, offer = 'home', lang = 'en', card = true }) {
+export default function RoofCheck({ tone, offer = 'home', lang = 'en' }) {
   const T = (x) => t(lang, x);
   const o = OFFERS[offer];
   return (
-    <section className={'section check' + (tone === 'white' ? ' check-white' : '') + (card ? '' : ' check-solo')} id="roof-check">
+    <section className={'section check' + (tone === 'white' ? ' check-white' : '')} id="roof-check">
       <div className="container check-grid">
-        {card && (<aside className="check-card">
+        <aside className="check-card">
           <div className="eyebrow">{T(o.eyebrow)}</div>
           {o.price && <div className="price">{T(o.price)}</div>}
           <h2>{T(o.heading)}</h2>
@@ -32,7 +31,7 @@ export default function RoofCheck({ tone, offer = 'home', lang = 'en', card = tr
               </div>
             ))}
           </div>
-        </aside>)}
+        </aside>
 
         <div className="form-card" id="estimate">
           <div className="eyebrow">{T('Start here')}</div>

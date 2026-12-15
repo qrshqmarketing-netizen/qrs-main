@@ -37,14 +37,14 @@ export const REVIEWS_PAGE = {
     image: '/images/reviews-hero-bg.webp',
     imageAlt: 'Homeowners sharing feedback outside their home',
     intro:
-      'Customer reviews from the homeowners and clients we’ve roofed, and a quick way to leave yours. Pick the office you worked with below, then Google or Yelp. A few honest sentences about your roof and how the job went help your neighbors find a roofer they can trust.',
+      'Customer reviews from the people we roof for, and a quick way to leave yours. Pick the office you worked with below, then Google or Yelp. A few sentences about your roof and how the job went help the next homeowner deciding on a roofer.',
   },
   // Text block under the location cards (components/sections/IndexNote.jsx)
   note: {
     heading: 'How Your Review Helps',
     paragraphs: [
       'Reviews on Google and Yelp help homeowners and clients choose a roofer. If you worked with QRS, a few sentences about your roof, the work we did and how it went will help the next person who is deciding. Choose the office that handled your project above.',
-      'Thinking about a roof of your own? See our [recent roofing projects](/projects/), then [contact us](/contact-us/) to start with a free roof evaluation. We’re here when you need us.',
+      'Thinking about a roof of your own? See our [recent roofing projects](/projects/) or the [cities we serve](/service-areas/), then [contact us](/contact-us/) to start with a free roof evaluation.',
     ],
   },
 };

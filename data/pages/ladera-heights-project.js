@@ -24,6 +24,7 @@ export const LADERA_HEIGHTS_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
+    '/service-areas/la-county/vernon/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -62,6 +63,6 @@ export const LADERA_HEIGHTS_PROJECT = {
     'The main roof is a hip roof with valleys where the wings meet it. Every slope is laid in even courses from the eave up, and the hips and ridges are capped in matching shingles. The garage got the same shingles and the same capped hips.',
     'The chimney sits on the slope with roof above it, so water running down the roof hits its back side. Behind it there is now a cricket: a small peaked section, covered in a white membrane, that splits the water and sends it around both sides of the chimney instead of letting it pool there.',
     'Several of the lower roofs end against the walls of the second story, and each one has flashing where the shingles meet the wall. The box vents, vent caps and plumbing vents each sit on their own flashing, set into the shingle courses. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
-    'Own a home in Ladera Heights or nearby in Los Angeles? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) from our Vernon office and across Los Angeles County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Ladera Heights or nearby in Los Angeles? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) from our [Vernon office](/service-areas/la-county/vernon/) and across Los Angeles County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

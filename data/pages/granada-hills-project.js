@@ -13,7 +13,7 @@ export const GRANADA_HILLS_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the property's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Shingle roof replacement, Granada Hills 91344',
-  related: ["/residential-roofing/shingle-roofing/replacement/"], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ["/residential-roofing/shingle-roofing/replacement/", "/service-areas/la-county/los-angeles/"], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: { 1: "A roof with a lot of shape, finished clean", 2: "Skylights, a chimney and vents that stay watertight", 3: "One even gray roof over the whole house", 4: "Roofing for homes across the Valley" },
   place: 'Granada Hills, Los Angeles, CA 91344',
@@ -29,6 +29,6 @@ export const GRANADA_HILLS_PROJECT = {
     "The roof has a lot of shape: hips, ridges and valleys running around the courtyard and over the garage. Each hip and ridge was finished on its own, so the lines run straight and the shingles lie even from the eave up to the ridge cap.",
     "Several things come up through this roof: a brick chimney, a group of skylights and a scattering of pipe vents and box vents. Each was flashed as part of our *TotalShield* Shingle System, since the points where something passes through a roof are where leaks most often start.",
     "From above, the finished roof is one even gray surface with no patchwork, and the same neat edge runs along every eave. It suits the house and sits well among the trees of the hillside around it.",
-    "Own a home in Granada Hills, Northridge, Porter Ranch or elsewhere in the San Fernando Valley? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) across Los Angeles, including homes with skylights, chimneys and complicated rooflines. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our Los Angeles County service area.",
+    "Own a home in Granada Hills, Northridge, Porter Ranch or elsewhere in the San Fernando Valley? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) across [Los Angeles](/service-areas/la-county/los-angeles/), including homes with skylights, chimneys and complicated rooflines. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our [Los Angeles County service area](/service-areas/la-county/).",
   ],
 };

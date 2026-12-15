@@ -11,7 +11,7 @@ export const PANORAMA_CITY_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the building's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Apartment shingle roof, Panorama City',
-  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/attic-ventilation/', '/residential-roofing/hoa-multi-family/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/attic-ventilation/', '/residential-roofing/hoa-multi-family/', '/service-areas/la-county/los-angeles/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: { 1: 'Every AC platform and vent flashed', 2: 'Ventilation and a clean, uniform finish', 3: 'Re-roofed while tenants stayed home', 4: 'Roofing for Valley apartment buildings and HOAs' },
   place: 'Panorama City, Los Angeles, CA 91402',
@@ -42,6 +42,6 @@ export const PANORAMA_CITY_PROJECT = {
     'Attic ventilation got the same attention, with new box vents across the roof and new pipe jacks at the plumbing vents. The finished light gray roof gives the building a clean, uniform look and is ready for the Valley’s long, sunny summers.',
     'The building stayed occupied the whole time. Tenants remained in their units, and the crew kept the parking area and walkways clear from the first day to the last.',
     'Own or manage an apartment building, a small complex or an HOA in the Valley? We work throughout the Valley, from Panorama City and Arleta to North Hills and Van Nuys, and for boards and managers with several buildings, our *ReserveReady* program adds photo reports, phased proposals and long-range budget planning. See [HOA & multi-family roofing](/residential-roofing/hoa-multi-family/) and [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/).',
-    'Every multi-family project starts with a roofer-led roof survey and a written scope and price before any work begins. [Contact us](/contact-us/) to schedule yours, or explore our Los Angeles County service area.',
+    'Every multi-family project starts with a roofer-led roof survey and a written scope and price before any work begins. [Contact us](/contact-us/) to schedule yours, or explore our [Los Angeles County service area](/service-areas/la-county/).',
   ],
 };

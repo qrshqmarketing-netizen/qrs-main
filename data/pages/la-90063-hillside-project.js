@@ -28,6 +28,7 @@ export const LA_90063_HILLSIDE_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/flat-roofing/torch-down/',
+    '/service-areas/la-county/vernon/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -72,6 +73,6 @@ export const LA_90063_HILLSIDE_PROJECT = {
     'The new roof is architectural shingles in Mystic Gray, one of the cool roof colors we offer, with a charcoal drip edge along the eaves. The valleys are closed-cut: the shingles of one slope run through the valley and the other slope is cut in a clean line over them. The low flat section at the back got a torch-applied roof finished to match the shingles, so the whole house reads as one roof. Read more about [torch down roofing](/residential-roofing/flat-roofing/torch-down/).',
     'A house this high on a hill is not easy to supply: the delivery truck could not set materials at the house, so our crew picked up the materials themselves and brought them up the hill. When rain came through, the work paused and picked up again once the weather cleared, and the roof was finished on November 18.',
     'Progress photos came in at every stage, from the bare deck to the finished roof, and the permit was posted on site with a ladder set and secured for the city inspector, booked as soon as the roof was done.',
-    'Have a hillside home in Los Angeles 90063 or nearby? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) from our Vernon office, and homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Have a hillside home in Los Angeles 90063 or nearby? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) from our [Vernon office](/service-areas/la-county/vernon/), and homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

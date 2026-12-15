@@ -7,12 +7,9 @@ export const ES_RESIDENTIAL_PATH = '/es/residential-roofing/';
 
 export const ES_RESIDENTIAL = {
   keyword: 'techos residenciales',
-  // gemini.google's voice and company first, as the English page (owner, December 15 2026)
-  metaTitle: 'Techos Residenciales — un techador revisa primero',
-  lead: 'Quality Roofing Specialists ofrece techos residenciales para techos de tejas asfálticas, teja y planos: reparaciones, reemplazos, inspecciones y mantenimiento.',
-  about: 'En Quality Roofing Specialists, los techos residenciales empiezan con un techador que revisa su techo antes de que alguien intente venderle uno. Trabajamos en techos de tejas asfálticas, teja y planos, le explicamos lo que encontramos con fotos y le damos un alcance y precio por escrito antes de cualquier trabajo. Cada trabajo en casas empieza con una evaluación gratuita del techo.',
+  metaTitle: 'Techos Residenciales | Quality Roofing Specialists',
   metaDescription:
-    'Proteja su casa con techos residenciales de Quality Roofing Specialists: tejas asfálticas, teja y techos planos, con una evaluación gratuita.',
+    'Techos residenciales de tejas asfálticas, teja y techos planos, más techos para HOA y edificios multifamiliares. Un techador revisa primero. Evaluación gratuita.',
   crumbs: [
     { label: 'Inicio', href: '/es/' },
     { label: 'Techos residenciales', href: ES_RESIDENTIAL_PATH },
@@ -147,7 +144,7 @@ export const ES_RESIDENTIAL = {
     },
     {
       q: '¿En qué zonas trabajan?',
-      a: 'Vea todas las ciudades y condados donde trabajamos en nuestra página de zonas de servicio, o revise su código postal en el mapa.',
+      a: 'Vea todas las ciudades y condados donde trabajamos en nuestra página de [zonas de servicio](/service-areas/), o revise su código postal en el mapa.',
     },
   ],
   final: {

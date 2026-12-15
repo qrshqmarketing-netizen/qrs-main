@@ -19,7 +19,7 @@ export const WESTMINSTER_COMMERCIAL_PROJECT = {
   imageAlt: 'Rows of new white cap sheet with sealed laps along the parapet edge of a commercial flat roof in Westminster',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)
   label: 'Commercial flat roof replacement, Westminster 92683',
-  related: ['/commercial-roofing/replacement/', '/commercial-roofing/warehouses/'], // shown as "Related services" here, and this project is linked back from them
+  related: ['/commercial-roofing/replacement/', '/commercial-roofing/orange-county/', '/commercial-roofing/warehouses/', '/service-areas/orange-county/'], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
     1: 'Torn off while the loading yard kept working',
@@ -64,6 +64,6 @@ export const WESTMINSTER_COMMERCIAL_PROJECT = {
     'With the old roof off, the plank deck was in plain view. Where a section of the deck needed it, new plywood went in, so the new roof went down on a sound, continuous base.',
     'A Polyglass base sheet went down first, then the white cap sheet, torched in long rows with every lap sealed. The white surface reflects much of the sun that a dark roof soaks up, which matters on a building this size. Our guide to [torch-down roofing](/blog/torch-down-roofing-app-vs-sbs/) explains how these systems are built.',
     'A flat roof usually leaks where something goes through it or meets it, so the details got the most time. The cap sheet was carried up the parapet walls and around the corners, the AC curbs, exhaust curbs, vent pipes and turbine vents were flashed, and materials were staged on a protective sheet instead of on the new roof.',
-    'Own or manage a commercial building in Westminster, Garden Grove, Fountain Valley, Huntington Beach or elsewhere in Orange County? Our roofers handle [commercial roof replacement](/commercial-roofing/replacement/) and [warehouse roofing](/commercial-roofing/warehouses/) with a written scope and price before any work. [Contact us](/contact-us/) to set up a roof survey.',
+    'Own or manage a commercial building in Westminster, Garden Grove, Fountain Valley, [Huntington Beach](/service-areas/orange-county/huntington-beach/) or elsewhere in [Orange County](/service-areas/orange-county/)? Our roofers handle [commercial roof replacement](/commercial-roofing/replacement/) and [warehouse roofing](/commercial-roofing/warehouses/) with a written scope and price before any work. [Contact us](/contact-us/) to set up a roof survey.',
   ],
 };

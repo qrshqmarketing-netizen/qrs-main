@@ -22,6 +22,7 @@ export const PLACENTIA_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
+    '/service-areas/orange-county/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -58,6 +59,6 @@ export const PLACENTIA_PROJECT = {
     'The home’s roof has a long main ridge, a hip at the back and a front wing that meets the main roof in a valley. Every slope is finished in the same shingles, the courses run in straight lines from the eave up, and the ridges and hips are capped in matching shingles.',
     'The valleys are where two slopes send their water into one channel, so each one got new metal valley flashing before the shingles went on, and the shingles were cut cleanly to it. The hip and ridge caps are laid in line, so the roof reads as one piece from the air.',
     'The roof has box vents, several plumbing pipes and a brick chimney. Each vent and pipe sits on its own metal flashing, set into the shingle courses so water runs over it, and the chimney got new metal flashing at its base on both sides. Read more about [attic ventilation](/residential-roofing/attic-ventilation/) and how we flash around it.',
-    'Own a home in Placentia, Fullerton, Brea, Yorba Linda or elsewhere in north Orange County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across Orange County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Placentia, Fullerton, Brea, Yorba Linda or elsewhere in north Orange County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across [Orange County](/service-areas/orange-county/). Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };
