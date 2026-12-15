@@ -23,7 +23,7 @@ export const WELCOME_EXCLUDE = ['/admin', '/es/', '/start/', '/lp/', '/thank-you
 // The events the site may save (app/api/track): anything else is refused
 export const WELCOME_EVENTS = ['welcome_shown', 'welcome_click', 'welcome_dismiss'];
 
-// On/off switches (owner, December 14 2026: paused for now). True brings back the pop-up (app/layout.js) and the poll cards
+// On/off switches (owner, December 15 2026: on again). True brings back the pop-up (app/layout.js) and the poll cards
 // (app/layout.js for the floating card, components/templates/BlogPost.jsx for the article card). The Polls dashboard keeps working either way.
-export const WELCOME_POPUP = false;
-export const SITE_POLLS = false;
+export const WELCOME_POPUP = true;
+export const SITE_POLLS = true;
