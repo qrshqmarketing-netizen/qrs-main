@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEWS } from '@/data/site';
 // Spanish (Mexico) for the body of the Spanish home page at /es/ (owner, November 3 2026). Keys are the English text exactly as written in
 // app/page.js and components/home/HomeSections.jsx; a text missing here shows in English. Every claim is the English page's own: nothing
 // added. Product names stay in English. Usted throughout. This file is imported by server components only.
@@ -10,7 +11,7 @@ export const ES_HOME_META = {
   h1: 'Quality Roofing Specialists',
   heading: 'Techos bien hechos, desde la __base__.',
   // carries the keyword ("contratista de techos") in the first 100 words, as the English line does
-  text: 'Servicios confiables de reemplazo y reparación de techos. Como contratista de techos certificado por los fabricantes, instalamos materiales de calidad con técnicas probadas y construimos cada techo desde la base para mantener seca su casa o su negocio.',
+  text: `Servicios de reemplazo y reparación de techos mejor valorados, con techadores expertos. Como contratista de techos certificado por los fabricantes, con ${GOOGLE_REVIEWS.count} reseñas en Google, instalamos materiales de calidad con técnicas probadas y construimos cada techo desde la base para mantener seca su casa o su negocio.`,
   cta: 'Agende una evaluación gratuita',
 };
 

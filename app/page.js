@@ -42,7 +42,7 @@ export default async function HomePage() {
             where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
             areas={false}
             title="Quality Roofing Specialists"
-            text="Trusted Roofing Replacement & Repair Services. As a manufacturer-certified roofing contractor, we install quality materials with proven techniques and build every roof from the deck up to keep your home or business dry."
+            text={`Top-rated roofing replacement & repair services from expert roofers. As a manufacturer-certified roofing contractor with ${GOOGLE_REVIEWS.count} Google reviews, we install quality materials with proven techniques and build every roof from the deck up to keep your home or business dry.`}
             actions={[
               { label: 'Free Estimate', href: '#roof-check', style: 'gold' },
               { label: 'View Projects', href: '/projects/', style: 'line' },
