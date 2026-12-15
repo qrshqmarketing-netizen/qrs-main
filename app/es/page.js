@@ -1,27 +1,16 @@
-import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
 import FinalCta from '@/components/sections/FinalCta';
-import PartnerLogos from '@/components/sections/PartnerLogos';
-import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
+import TrustLogos from '@/components/sections/TrustLogos';
 import { QhHero } from '@/components/home/QrsSections';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
-import ProofBar from '@/components/sections/ProofBar';
-import TrustLogos from '@/components/sections/TrustLogos';
-import StudioIntro from '@/components/studio/StudioIntro';
-import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
-import ProjectReel from '@/components/home/ProjectReel';
-import StudioServices from '@/components/studio/StudioServices';
-import JsonLd from '@/components/ui/JsonLd';
-import { ES_HOME_FAQS, ES_HOME_META } from '@/data/i18n/esHome';
-import { HOME_PRODUCTS } from '@/data/homeProducts';
-import { LATEST_PROJECTS } from '@/data/projectPages';
-import { SERVICE_CATEGORIES } from '@/data/serviceCategories';
-import { ROOF_FINANCING } from '@/data/services/programs';
-import { BUSINESS, GOOGLE_REVIEWS, HERO_ANNOTATIONS } from '@/data/site';
+import { SimpleAbout, SimpleProjectsBand, SimpleReviews, SimpleServices, SimpleTrust } from '@/components/home/SimpleHome';
+import LatestArticles from '@/components/sections/LatestArticles';
 import { homeArticles } from '@/lib/articles';
-import { ES_HOME, HOME_LANGUAGES, LANGS, t } from '@/lib/lang';
+import JsonLd from '@/components/ui/JsonLd';
+import { ES_HOME_META } from '@/data/i18n/esHome';
+import { BUSINESS, GOOGLE_REVIEWS, OFFICES } from '@/data/site';
+import { ES_HOME, HOME_LANGUAGES, LANGS } from '@/lib/lang';
 import { th } from '@/lib/langHome';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
@@ -41,13 +30,20 @@ export const metadata = {
   twitter: { ...twitterBase, title, description },
 };
 
+// Stats under the hero, as on the English home page
+const HOME_STATS = [
+  { value: GOOGLE_REVIEWS.count, label: 'Reseñas en Google' },
+  { value: 12, label: 'Cuadrillas de techadores' },
+  { value: OFFICES.length, label: 'Oficinas locales' },
+];
+
+// The short home page in Spanish (owner, December 15 2026: "update the es version"): the same sections as app/page.js, plus the Spanish
+// request form before the closing call (the step-by-step form at /start/ is English only)
 export default async function SpanishHomePage() {
-  const partners = ROOF_FINANCING.partners;
   return (
     <>
-      <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
-      <main id="top" className="studio fm home-page" lang={LANGS.es.code}>
-        {/* The new-theme video hero, as on the English home page (owner, November 10 2026), in Spanish (QhHero lang="es") */}
+      <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, language: LANGS.es.code })} />
+      <main id="top" className="studio fm home-page home-simple" lang={LANGS.es.code}>
         <div className="qh-scope">
           <QhHero
             full
@@ -56,24 +52,22 @@ export default async function SpanishHomePage() {
             areas={false}
             title={h1}
             text={text}
-            checks={HERO_ANNOTATIONS.home.slice(0, 3).map((p) => t(lang, p))}
+            actions={[
+              { label: 'Cotización gratis', href: '#roof-check', style: 'gold' },
+              { label: 'Ver proyectos', href: '/projects/', style: 'line' },
+            ]}
+            stats={HOME_STATS}
             visual={false}
             background={HERO_BACKGROUND}
           />
         </div>
-        <ProofBar strip lang={lang} />
         <TrustLogos lang={lang} />
-        <StudioIntro lang={lang} />
-        <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} />
-        <StudioHowWeWork />
-        <ReviewMarquee
-          heading={t(lang, 'What people say after the job')}
-          text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })}
-        />
-        <ProjectReel lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
-        <PartnerLogos {...partners} heading={t(lang, partners.heading)} intro={t(lang, partners.intro)} />
+        <SimpleAbout lang={lang} />
+        <SimpleReviews lang={lang} />
+        <SimpleTrust lang={lang} />
+        <SimpleProjectsBand lang={lang} />
+        <SimpleServices lang={lang} />
         <LatestArticles lang={lang} posts={await homeArticles()} heading="Featured Roofing __Articles__" />
-        <Faq cta={false} faqs={ES_HOME_FAQS} heading={t(lang, 'Frequently Asked __Questions__')} sub={t(lang, 'Straight answers to the questions homeowners ask us most.')} />
         <RoofCheck lang={lang} />
         <FinalCta lang={lang} />
       </main>

@@ -1,4 +1,8 @@
 import FinalCta from '@/components/sections/FinalCta';
+import Faq from '@/components/sections/Faq';
+import RoofCheck from '@/components/sections/RoofCheck';
+import { LeanAbout, LeanCredentials, LeanIncludes } from '@/components/templates/Lean';
+import { HeroPhoto } from '@/components/templates/qhHeroes';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhBanner, QhHero, QhOffer, QhPoints, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
@@ -42,41 +46,27 @@ const schema = pageJsonLd({
   description,
   type: 'CollectionPage',
   crumbs: page.crumbs,
-  faqs: page.faqs,
+  faqs: page.faqs.slice(0, 3),
   service: { name: page.hero.heading, type: page.keyword, catalog: [...SERVICES, ...BUILDINGS].map((c) => ({ name: c.title, href: c.href })) },
   image: COMMERCIAL.image,
   language: LANGS.es.code,
 });
 
-export default async function SpanishCommercialRoofingPage() {
-  const photos = [COMMERCIAL.image, ...[...SERVICES, ...BUILDINGS].map((c) => c.image)].filter((src, i, a) => src && a.indexOf(src) === i);
+// Lean, as the English commercial hub (owner, December 15 2026: "update the es version"): still hero photo, company-first line and About,
+// why owners choose us, credentials, three FAQs, the request form and the closing call. The survey is never called free.
+export default function SpanishCommercialRoofingPage() {
   return (
-    <main id="top" className="qh" lang="es-MX">
+    <main id="top" className="lean" lang="es-MX">
       <JsonLd data={schema} />
-      <QhHero
-        lang="es"
-        crumbs={page.crumbs}
-        title={page.hero.heading}
-        outcome={page.hero.outcome}
-        text={page.hero.intro}
-        checks={page.hero.highlights}
-        cta="Pida una revisión del techo"
-        visual={<CommercialSurveyPro chips={CHIPS} findings={['Desagüe del techo', 'Tapajuntas del equipo', 'Muro de parapeto']} card={{ title: 'Revisión del techo hecha por un techador', text: 'Fotos, un alcance y precio por escrito antes de cualquier trabajo.' }} rows={['Fotos de cada hallazgo', 'Un alcance por escrito', 'El precio, antes de cualquier trabajo']} />}
-        badges
-      />
-      <ProofBar strip lang="es" />
+      <div className="qh-scope">
+        <QhHero lang="es" crumbs={page.crumbs} title={page.hero.heading} outcome={page.hero.outcome} text={page.lead} full checks={page.hero.highlights} cta="Pida una revisión del techo" visual={<HeroPhoto image={COMMERCIAL.image} alt="Un edificio comercial con un techo plano blanco nuevo, visto desde arriba" />} />
+      </div>
       <TrustLogos lang="es" />
-      <QhStory id="overview" heading={page.overview.heading} paragraphs={page.overview.paragraphs} images={photos.slice(0, 3).map((src) => ({ src, alt: '' }))} />
-      <QhServices id="services" heading={page.servicesGroup.heading} lede={page.servicesGroup.intro} items={SERVICES} />
-      <QhServices id="buildings" heading={page.cards.heading} lede={page.cards.intro} items={BUILDINGS} />
-      <QhAccount lang="es" commercial />
-      <QhPoints id="why-qrs" kicker="Por qué QRS" heading={page.highlights.heading} items={page.highlights.points} />
-      <QhOffer lang="es" offer="commercial" />
-      <QhProjects lang="es" projects={projectsShownOn(COMMERCIAL.href).projects} heading={page.projectsHeading} />
-      <QhReviews lang="es" path={COMMERCIAL.href} heading={page.reviewsHeading} />
-      <QhBanner lang="es" heading={page.banner.heading} text={page.banner.text} image="/images/commercial-low-slope-roof-install-crew-drone-view.webp" cta={page.banner.cta} href={CONTRACTORS_LINK.href} links={false} />
-      <QhPosts lang="es" posts={await articlesFor(COMMERCIAL.href)} heading={page.postsHeading} />
-      <QhStart lang="es" offer="commercial" faqs={page.faqs} heading={page.faqHeading} />
+      <LeanAbout heading={page.overview.heading} paragraphs={[page.about]} image={COMMERCIAL.image} imageAlt="Un edificio comercial con un techo plano blanco nuevo, visto desde arriba" />
+      <LeanIncludes heading={page.highlights.heading} items={page.highlights.points.map((p) => p.title)} />
+      <LeanCredentials lang="es" offer="commercial" />
+      <Faq heading={page.faqHeading} sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
+      <RoofCheck lang="es" tone="white" offer="commercial" />
       <FinalCta lang="es" heading={page.final.heading} text={page.final.text} />
     </main>
   );

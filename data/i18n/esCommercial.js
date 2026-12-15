@@ -6,9 +6,12 @@ export const ES_COMMERCIAL_PATH = '/es/commercial-roofing/';
 
 export const ES_COMMERCIAL = {
   keyword: 'techos comerciales',
-  metaTitle: 'Techos Comerciales | Quality Roofing Specialists',
+  // gemini.google's voice and company first, as the English page (owner, December 15 2026)
+  metaTitle: 'Techos Comerciales — planeados según su edificio',
+  lead: 'Quality Roofing Specialists es un contratista de techos comerciales: reparaciones, reemplazos y mantenimiento programado, planeados según el funcionamiento de su edificio.',
+  about: 'En Quality Roofing Specialists, los techos comerciales incluyen edificios de oficinas, tiendas, iglesias, bodegas, centros comerciales y más. La mayoría de estos edificios tienen techos de baja pendiente, así que nos enfocamos en los desagües, las uniones, los tapajuntas y el equipo en el techo. Cada proyecto empieza con una revisión del techo hecha por un techador y un alcance por escrito.',
   metaDescription:
-    'Techos comerciales para oficinas, comercios, bodegas e iglesias: reparación, reemplazo y mantenimiento. Revisión hecha por un techador y alcance por escrito.',
+    'Conozca los techos comerciales de Quality Roofing Specialists: reparación, reemplazo y mantenimiento, empezando con una revisión hecha por un techador.',
   crumbs: [
     { label: 'Inicio', href: '/es/' },
     { label: 'Techos comerciales', href: ES_COMMERCIAL_PATH },

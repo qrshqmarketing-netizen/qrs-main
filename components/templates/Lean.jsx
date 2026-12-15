@@ -58,7 +58,7 @@ export function LeanIncludes({ heading, items = [] }) {
 }
 
 // The services a hub covers, as plain photo cards (the reference's services index)
-export function LeanCards({ id, heading, intro, cards = [] }) {
+export function LeanCards({ id, heading, intro, cards = [], lang = 'en' }) {
   if (!cards.length) return null;
   return (
     <section className="ln-sec ln-cards" id={id} aria-label={strip(heading)}>
@@ -79,7 +79,7 @@ export function LeanCards({ id, heading, intro, cards = [] }) {
                 </b>
                 {c.text && <span>{strip(c.text)}</span>}
                 <span className="ln-more">
-                  View service <span className="arrow" aria-hidden="true">→</span>
+                  {lang === 'es' ? 'Ver servicio' : 'View service'} <span className="arrow" aria-hidden="true">→</span>
                 </span>
               </SiteLink>
             </li>
@@ -91,8 +91,27 @@ export function LeanCards({ id, heading, intro, cards = [] }) {
 }
 
 // Credentials in one paragraph: the facts anyone can check
-export function LeanCredentials({ offer }) {
+export function LeanCredentials({ offer, lang = 'en' }) {
   const year = String(BUSINESS.licenseSince).slice(0, 4);
+  if (lang === 'es')
+    return (
+      <section className="ln-sec ln-cred" aria-label="Con licencia, certificados y asegurados">
+        <div className="container ln-cred-in">
+          <h2>Con licencia, certificados y asegurados</h2>
+          <p>
+            {BUSINESS.legalName} es un contratista de techos familiar, con licencia desde {year} (CSLB #{BUSINESS.license}), con fianza y seguro, y
+            con calificación {BBB.rating} del BBB. Estamos certificados por Owens Corning, GAF, CertainTeed, IKO y Polyglass, así que el trabajo se hace
+            según sus instrucciones.{' '}
+            {offer === 'commercial'
+              ? 'Cada trabajo empieza con una revisión del techo hecha por un techador y un alcance y precio por escrito.'
+              : 'Las instalaciones tienen una garantía de mano de obra de 10 años (llame para más detalles), y cada trabajo empieza con un alcance y precio por escrito.'}
+          </p>
+          <SiteLink className="ln-link" href="/credentials/" prefetch={false}>
+            Vea nuestras credenciales <span className="arrow" aria-hidden="true">→</span>
+          </SiteLink>
+        </div>
+      </section>
+    );
   return (
     <section className="ln-sec ln-cred" aria-label="Licensed, certified and insured">
       <div className="container ln-cred-in">

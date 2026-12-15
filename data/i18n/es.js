@@ -444,4 +444,14 @@ export const ES = {
   'Santa Clara County': 'Condado de Santa Clara',
   // Footer note line (December 15 2026)
   'Family-owned': 'Empresa familiar',
+  // The commercial offer card (data/offers.js), for /es/commercial-roofing/ (December 15 2026)
+  'Commercial, HOA & partner projects': 'Proyectos comerciales, de HOA y de socios',
+  'Start with a roofer-led roof survey.': 'Empiece con una revisión del techo hecha por un techador.',
+  'Tell us about the building or project and we’ll start with a roofer’s look at the roof, not a sales pitch.': 'Cuéntenos sobre el edificio o el proyecto y empezaremos con un techador que revisa el techo, no con un discurso de ventas.',
+  'Roofer first.': 'Primero, un techador.',
+  'Condition-focused survey of the roof.': 'Una revisión centrada en el estado del techo.',
+  'Photos you can share with owners and tenants.': 'Fotos que puede compartir con dueños e inquilinos.',
+  'Written scope & price.': 'Alcance y precio por escrito.',
+  'Before any work starts.': 'Antes de empezar cualquier trabajo.',
+  'Repair, maintain or replace, in plain English.': 'Reparar, mantener o reemplazar, con palabras claras.',
 };

@@ -3,6 +3,8 @@ import { QhHero } from '@/components/home/QrsSections';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
 import { SimpleAbout, SimpleProjectsBand, SimpleReviews, SimpleServices, SimpleTrust } from '@/components/home/SimpleHome';
+import LatestArticles from '@/components/sections/LatestArticles';
+import { homeArticles } from '@/lib/articles';
 import JsonLd from '@/components/ui/JsonLd';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { BUSINESS, GOOGLE_REVIEWS, HOME_DESCRIPTION, HOME_TITLE, OFFICES } from '@/data/site';
@@ -57,6 +59,8 @@ export default async function HomePage() {
         <SimpleTrust />
         <SimpleProjectsBand />
         <SimpleServices />
+        {/* Blog articles: the dashboard's home spots 1-3, then the newest (owner, December 15 2026) */}
+        <LatestArticles posts={await homeArticles()} heading="Featured Roofing __Articles__" />
         <FinalCta />
       </main>
     </>

@@ -2,14 +2,15 @@
 // app/page.js and components/home/HomeSections.jsx; a text missing here shows in English. Every claim is the English page's own: nothing
 // added. Product names stay in English. Usted throughout. This file is imported by server components only.
 export const ES_HOME_META = {
-  // Meta back to the November 4 wording with the places (owner, November 10 2026), as on the English home page; the hero keeps h1 and text below
-  title: 'Contratista de Techos en Los Ángeles y el Condado de Orange',
+  // Matched to the English home page (owner, December 15 2026: "update the es version"): the legal name as the title, a gemini.google-style
+  // description (it opens with a verb and names the brand), the hero H1 and line as on the English page
+  title: 'Quality Roofing Specialists, Inc.',
   description:
-    'QRS es un contratista de techos familiar en Los Ángeles y el Condado de Orange: reparación y reemplazo de techos, con una evaluación gratuita del techo.',
-  h1: 'Contratista de techos residenciales y comerciales de confianza en Los Ángeles', // owner, November 10 2026: as the English "Trusted Los Angeles …"
+    'Obtenga una evaluación gratuita de su techo con Quality Roofing Specialists, contratista de techos familiar para reparación, reemplazo e inspecciones.',
+  h1: 'Quality Roofing Specialists',
   heading: 'Techos bien hechos, desde la __base__.',
   // carries the keyword ("contratista de techos") in the first 100 words, as the English line does
-  text: 'Techos bien hechos, desde la base. Como contratista de techos familiar, un techador revisa su techo primero, usted recibe fotos y un precio por escrito antes de cualquier trabajo, y las instalaciones tienen nuestra garantía de mano de obra de 10 años (llame para más detalles).',
+  text: 'Servicios confiables de reemplazo y reparación de techos. Como contratista de techos certificado por los fabricantes, instalamos materiales de calidad con técnicas probadas y construimos cada techo desde la base para mantener seca su casa o su negocio.',
   cta: 'Agende una evaluación gratuita',
 };
 

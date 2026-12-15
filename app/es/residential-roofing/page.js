@@ -1,4 +1,7 @@
 import FinalCta from '@/components/sections/FinalCta';
+import Faq from '@/components/sections/Faq';
+import RoofCheck from '@/components/sections/RoofCheck';
+import { LeanAbout, LeanCards, LeanCredentials } from '@/components/templates/Lean';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhFinder, QhHero, QhOffer, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
@@ -42,37 +45,27 @@ const schema = pageJsonLd({
   description,
   type: 'CollectionPage',
   crumbs: page.crumbs,
-  faqs: page.faqs,
+  faqs: page.faqs.slice(0, 3),
   service: { name: page.hero.heading, type: page.keyword, catalog: TYPES.map((t) => ({ name: t.title, href: t.href })) },
   image: HERO_IMAGE,
   language: LANGS.es.code,
 });
 
-export default async function SpanishResidentialRoofingPage() {
+// Lean, as the English page (owner, December 15 2026: "update the es version"): still hero photo, company-first line and About, the roof
+// types, credentials, three FAQs, the request form and the closing call
+export default function SpanishResidentialRoofingPage() {
   return (
-    <main id="top" className="qh" lang="es-MX">
+    <main id="top" className="lean" lang="es-MX">
       <JsonLd data={schema} />
-      <QhHero
-        lang="es"
-        crumbs={page.crumbs}
-        title={page.hero.heading}
-        outcome={page.hero.outcome}
-        text={page.hero.intro}
-        checks={page.hero.highlights}
-        visual={<HeroPhoto image={HERO_IMAGE} alt="A hillside home re-roofed in architectural shingles by QRS in Burbank" />}
-        badges
-      />
-      <ProofBar strip lang="es" />
+      <div className="qh-scope">
+        <QhHero lang="es" crumbs={page.crumbs} title={page.hero.heading} outcome={page.hero.outcome} text={page.lead} full checks={page.hero.highlights} visual={<HeroPhoto image={HERO_IMAGE} alt="Una casa en una ladera con techo nuevo de tejas asfálticas, hecho por QRS en Burbank" />} />
+      </div>
       <TrustLogos lang="es" />
-      <QhStory id="overview" heading={page.overview.heading} paragraphs={page.overview.paragraphs} images={page.overview.images} />
-      <QhServices id="roof-types" heading={page.cards.heading} lede={page.cards.intro} cats={page.serviceLinks} items={TYPES} />
-      <QhFinder heading={page.finder.heading} intro={page.finder.intro} rows={page.finder.rows} />
-      <QhAccount lang="es" />
-      <QhOffer lang="es" />
-      <QhProjects lang="es" projects={projectsShownOn(RESIDENTIAL.href).projects} heading={page.projectsHeading} />
-      <QhReviews lang="es" path={RESIDENTIAL.href} heading={page.reviewsHeading} />
-      <QhPosts lang="es" posts={await articlesFor(RESIDENTIAL.href)} heading={page.postsHeading} />
-      <QhStart lang="es" faqs={page.faqs} heading={page.faqHeading} />
+      <LeanAbout heading={page.overview.heading} paragraphs={[page.about]} image={HERO_IMAGE} imageAlt="Una casa en una ladera con techo nuevo de tejas asfálticas, hecho por QRS en Burbank" />
+      <LeanCards lang="es" id="roof-types" heading={page.cards.heading} cards={TYPES} />
+      <LeanCredentials lang="es" offer="home" />
+      <Faq heading={page.faqHeading} sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
+      <RoofCheck lang="es" tone="white" />
       <FinalCta lang="es" heading={page.final.heading} text={page.final.text} />
     </main>
   );
