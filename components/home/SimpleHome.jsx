@@ -8,10 +8,12 @@ import { LA_90029_PROJECT } from '@/data/pages/la-90029-project';
 import { ES_SIMPLE } from '@/data/i18n/esSimpleHome';
 import { ES_HOME_REVIEWS } from '@/data/i18n/esHome';
 import { esHref } from '@/lib/lang';
+import { HOME_VOICE, REVIEW_HEADLINES } from '@/data/homeVoice';
 import './SimpleHome.css';
 
 // Spanish (owner, December 15 2026): every section takes `lang`; words in data/i18n/esSimpleHome.js, keyed by the English
-const tx = (lang, s, vars = {}) => Object.entries(vars).reduce((out, [k, v]) => out.replaceAll(`{${k}}`, v), lang === 'es' ? ES_SIMPLE[s] ?? s : s);
+// English: the home page's wording in data/homeVoice.js (owner, December 15 2026), keyed by these lines, so the Spanish keys stay valid
+const tx = (lang, s, vars = {}) => Object.entries(vars).reduce((out, [k, v]) => out.replaceAll(`{${k}}`, v), lang === 'es' ? ES_SIMPLE[s] ?? s : HOME_VOICE[s] ?? s);
 
 // The short home page (owner, December 15 2026: "less content, set up like" a reference roofer's home page, keeping our hero video).
 // Sections after the hero, top to bottom: who we are (two photos, a badge, three points, one button), three Google reviews, three trust
@@ -133,6 +135,7 @@ export function SimpleReviews({ lang = 'en' }) {
           {picked.map((r) => (
             <li key={r.name}>
               <span className="sh-qmark" aria-hidden="true">“</span>
+              {lang === 'en' && REVIEW_HEADLINES[r.name] && <p className="sh-qhead">{REVIEW_HEADLINES[r.name]}</p>}
               <blockquote>{shorten(r.text)}</blockquote>
               <p className="sh-who">
                 <span className="sh-av" style={{ background: r.color }} aria-hidden="true">{r.name[0]}</span>

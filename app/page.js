@@ -9,6 +9,7 @@ import JsonLd from '@/components/ui/JsonLd';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { BUSINESS, GOOGLE_REVIEWS, HOME_DESCRIPTION, HOME_TITLE, OFFICES } from '@/data/site';
 import { HOME_LANGUAGES } from '@/lib/lang';
+import { HOME_CLOSING, HOME_HERO } from '@/data/homeVoice';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
 
@@ -39,14 +40,11 @@ export default async function HomePage() {
         <div className="qh-scope">
           <QhHero
             full
-            where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
+            where={HOME_HERO.where.replace('{year}', new Date(BUSINESS.licenseSince).getUTCFullYear())}
             areas={false}
             title="Quality Roofing Specialists"
-            text={`Top-rated roofing replacement & repair services from expert roofers. As a manufacturer-certified roofing contractor with ${GOOGLE_REVIEWS.count} Google reviews, we install quality materials with proven techniques and build every roof from the deck up to keep your home or business dry.`}
-            actions={[
-              { label: 'Free Estimate', href: '#roof-check', style: 'gold' },
-              { label: 'View Projects', href: '/projects/', style: 'line' },
-            ]}
+            text={HOME_HERO.text}
+            actions={HOME_HERO.actions}
             stats={HOME_STATS}
             visual={false}
             background={HERO_BACKGROUND}
@@ -61,7 +59,7 @@ export default async function HomePage() {
         <SimpleServices />
         {/* Blog articles: the dashboard's home spots 1-3, then the newest (owner, December 15 2026) */}
         <LatestArticles posts={await homeArticles()} heading="Featured Roofing __Articles__" />
-        <FinalCta />
+        <FinalCta {...HOME_CLOSING} />
       </main>
     </>
   );
