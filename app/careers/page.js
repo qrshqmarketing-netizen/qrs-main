@@ -25,7 +25,7 @@ export default function CareersPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero
+      <QhHero path="/careers/"
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome('/careers/')}

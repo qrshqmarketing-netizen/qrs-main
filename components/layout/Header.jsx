@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from '@/lib/sitePath';
 import BrandLogo from '@/components/ui/BrandLogo';
 import SiteLink from '@/components/ui/SiteLink';
-import { HEADER_CTA, HEADER_MENU, HEADER_MORE } from '@/data/navigation';
+import { HEADER_CTA, HEADER_MENU } from '@/data/navigation';
 import { isFocusPath, isLandingPath } from '@/lib/landing';
 import HeaderSearch from './HeaderSearch';
 import { PHONE, TEL } from '@/data/site';
@@ -192,11 +192,7 @@ export default function Header() {
                 </li>
               ))}
             </ul>
-            <ul className="hd-more">
-              {HEADER_MORE.map((l, i) => (
-                <li key={l.href} style={{ '--n': i }}>{link(l, 'hd-row')}</li>
-              ))}
-            </ul>
+            {/* The phone menu shows only the top items, as the desktop bar does (owner, December 15 2026); HEADER_MORE stays in data/navigation.js, unused here */}
           </nav>
           <div className="hd-panel-foot">
             <a href={TEL}>{PHONE}</a>

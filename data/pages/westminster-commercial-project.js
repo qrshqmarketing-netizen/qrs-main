@@ -19,7 +19,7 @@ export const WESTMINSTER_COMMERCIAL_PROJECT = {
   imageAlt: 'Rows of new white cap sheet with sealed laps along the parapet edge of a commercial flat roof in Westminster',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)
   label: 'Commercial flat roof replacement, Westminster 92683',
-  related: ['/commercial-roofing/replacement/', '/commercial-roofing/orange-county/', '/commercial-roofing/warehouses/'], // shown as "Related services" here, and this project is linked back from them
+  related: ['/commercial-roofing/replacement/', '/commercial-roofing/warehouses/'], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
     1: 'Torn off while the loading yard kept working',

@@ -30,7 +30,7 @@ export default function ProjectsPage() {
   return (
     <main id="top" className="qh projects-hub">
       <JsonLd data={schema} />
-      <QhHero
+      <QhHero path="/projects/"
         crumbs={CRUMBS}
         title={
           <>

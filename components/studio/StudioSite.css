@@ -524,3 +524,6 @@ html body.studio-site main h2,html body.studio-site main .qh-h2{font-size:clamp(
 html body.studio-site main h3{font-size:clamp(20px,1.8vw,26px)!important;line-height:1.25!important}
 html body.studio-site main :is(.ln-sec p,.ln-checks li,.faq-item p,.post p,.post li){font-size:clamp(17px,1.4vw,20px);line-height:1.4}
 html body.studio-site main .post h2{font-size:clamp(26px,2.6vw,36px)!important}
+
+/* Hero headlines after land-book.com/headlines (owner, December 15 2026; data/headlines.js): one plain sentence, shown in capitals (owner, the same day) */
+html body.studio-site main h1.qh-headline{text-transform:uppercase;letter-spacing:.005em!important;line-height:1.06;max-width:16ch;text-wrap:balance}

@@ -4,7 +4,6 @@ import FinalCta from '@/components/sections/FinalCta';
 import Process from '@/components/sections/Process';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
-import RoofCheck from '@/components/sections/RoofCheck';
 import SplitFeature from '@/components/sections/SplitFeature';
 import StudioProjects from '@/components/studio/StudioProjects';
 import RoofDiagram from '@/components/sections/RoofDiagram';
@@ -58,7 +57,6 @@ export default async function HubPage({ hub, crumbs, eyebrow, image, imageAlt, c
         {extra}
         <LeanCredentials offer={offer} />
         {faqs.length > 0 && <Faq heading={faqHeading(hub.keyword)} sub={null} faqs={faqs} cta={false} />}
-        <RoofCheck tone="white" offer={offer} />
         <FinalCta {...closingCta(hub.keyword, offer)} />
       </main>
     );
@@ -95,7 +93,6 @@ export default async function HubPage({ hub, crumbs, eyebrow, image, imageAlt, c
           <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
         </div>
       )}
-      <RoofCheck tone="white" offer={offer} />
       <FinalCta {...closingCta(hub.keyword, offer)} />
     </main>
   );

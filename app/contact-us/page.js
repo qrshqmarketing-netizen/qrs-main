@@ -69,7 +69,7 @@ export default function ContactPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero
+      <QhHero path="/contact-us/"
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome('/contact-us/')}

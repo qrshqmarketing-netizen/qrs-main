@@ -54,6 +54,6 @@ export const FAQS = [
   },
   {
     q: 'What areas do you serve?',
-    a: `We serve homeowners across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Not sure we reach your address? Call [${PHONE}](${TEL}) and we'll tell you.`,
+    a: `We serve homeowners. Not sure we reach your address? Call [${PHONE}](${TEL}) and we'll tell you.`,
   },
 ];

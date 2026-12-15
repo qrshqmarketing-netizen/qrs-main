@@ -38,6 +38,7 @@ export function ServiceQhHero({ page, crumbs, offer, actions }) {
   return (
     <div className="qh-scope">
       <QhHero
+        path={path}
         crumbs={crumbs}
         title={searchHeading(page.h1 || page.title)}
         outcome={heroOutcome(path)}
@@ -59,6 +60,7 @@ export function HubQhHero({ hub, crumbs, offer, actions, visual, image, imageAlt
   return (
     <div className="qh-scope">
       <QhHero
+        path={path}
         crumbs={crumbs}
         title={searchHeading(hub.hero.heading)}
         outcome={heroOutcome(path)}

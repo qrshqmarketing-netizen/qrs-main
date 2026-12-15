@@ -835,7 +835,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               <input type="range" id="rmSqft" min="500" max={sqft.max} step={sqft.step} value={sqft.value} onChange={(e) => setSqft((s) => ({ ...s, value: Number(e.target.value) }))} />
               <small id="rmSqftHint">
                 {manual
-                  ? 'Not sure? A typical LA home roof is 1,500–2,500 sq ft.'
+                  ? 'Not sure? A typical home roof is 1,500–2,500 sq ft.'
                   : roof?.partial
                     ? 'Trees or shade cover part of this roof, so the satellite may miss some of it. Drag to adjust if you know the size; we confirm every measurement on site.'
                     : 'Drag to adjust if it looks off.'}

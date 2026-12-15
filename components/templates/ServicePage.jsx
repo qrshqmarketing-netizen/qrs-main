@@ -11,7 +11,6 @@ import ProcessSteps from '@/components/sections/ProcessSteps';
 import ServiceStory from '@/components/sections/ServiceStory';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import { diagramFor } from '@/data/roofDiagrams';
-import RoofCheck from '@/components/sections/RoofCheck';
 import WhyChoose from '@/components/sections/WhyChoose';
 import JsonLd from '@/components/ui/JsonLd';
 import { projectsShownOn } from '@/data/projectPages';
@@ -171,7 +170,6 @@ function LeanServicePage({ page, crumbs, offer, actions, hub, finalCta, processI
       <LeanCredentials offer={offer} />
       {faqs.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={null} faqs={faqs} cta={false} />}
       <LeanRelated links={related} />
-      <RoofCheck tone="white" offer={offer} />
       <FinalCta {...finalCta} />
     </main>
   );
@@ -249,7 +247,6 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       {/* Where we do this work, with links to the county and office pages (owner, November 10 2026) */}
       <Overview {...nearYou(page.keyword, offer)} />
       {page.faqs?.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />}
-      <RoofCheck tone="white" offer={offer} />
       <FinalCta {...finalCta} />
     </main>
   );

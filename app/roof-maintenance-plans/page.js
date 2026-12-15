@@ -13,7 +13,6 @@ import '@/components/home/QrsHome.css';
 import { SvcReviews, SvcTrust } from '@/components/svc/SvcSections';
 import PlanScope from '@/components/sections/PlanScope';
 import ProcessSteps from '@/components/sections/ProcessSteps';
-import RoofCheck from '@/components/sections/RoofCheck';
 import ValueGrid from '@/components/sections/ValueGrid';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, PROGRAMS } from '@/data/catalog';
@@ -41,7 +40,7 @@ export default async function RoofMaintenancePlansPage() {
       <JsonLd data={schema} />
       {/* The new-theme hero (owner, November 10 2026) on the earlier layout and content */}
       <div className="qh-scope">
-        <QhHero
+        <QhHero path="/roof-maintenance-plans/"
           crumbs={CRUMBS}
           title={searchHeading(page.hero.heading)}
           outcome={heroOutcome(PROGRAMS.plans.href)}
@@ -60,7 +59,6 @@ export default async function RoofMaintenancePlansPage() {
       <FeatureBand {...page.tuneUp} tone="light" />
       <LeanCredentials offer="home" />
       <Faq heading="Roof Care Plan FAQs" sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
-      <RoofCheck />
       <FinalCta heading={page.final.heading} text={page.final.text} />
     </main>
   );

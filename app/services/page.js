@@ -1,5 +1,4 @@
 import FinalCta from '@/components/sections/FinalCta';
-import RoofCheck from '@/components/sections/RoofCheck';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhHero } from '@/components/home/QrsSections';
 import '@/components/home/QrsHome.css';
@@ -58,13 +57,12 @@ export default function ServicesPage() {
     <main id="top" className="lean">
       <JsonLd data={schema} />
       <div className="qh-scope">
-        <QhHero crumbs={CRUMBS} title={PAGE.title} text={PAGE.intro} visual={false} areas={false} />
+        <QhHero path="/services/" crumbs={CRUMBS} title={PAGE.title} text={PAGE.intro} visual={false} areas={false} />
       </div>
       <TrustLogos />
       <LeanCards id="residential" heading="Residential Roofing Services" cards={RESIDENTIAL} />
       <LeanCards id="commercial" heading="Commercial Roofing Services" cards={COMMERCIAL} />
       <LeanCredentials offer="home" />
-      <RoofCheck tone="white" />
       <FinalCta heading="Not Sure Which Service You Need?" text="Tell us what you’re seeing. A roofer looks at the roof first and gives you a clear next step, with a written scope and price." />
     </main>
   );

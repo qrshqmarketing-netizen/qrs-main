@@ -1,3 +1,4 @@
+import { headlineFor } from '@/data/headlines';
 import Image from 'next/image';
 import HeroVideo from '@/components/widgets/HeroVideo';
 import Link from 'next/link';
@@ -75,7 +76,7 @@ export function shortExcerpt(text) {
   return out;
 }
 
-export function QhHero({ full = false, crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, backdrop = null, badges = false, areas = true, stats = null, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ path, full = false, crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, backdrop = null, badges = false, areas = false /* no county line (owner, December 15 2026: place names only in addresses) */, stats = null, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
   return (
@@ -101,8 +102,15 @@ export function QhHero({ full = false, crumbs, where, title, outcome, text, chec
           ) : (
             where && <p className="qh-where">{where}</p>
           )}
-          <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
-          {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
+          {/* land-book-style headline when the page has one (data/headlines.js): it becomes the H1 and replaces the outcome line */}
+          {headlineFor(path) ? (
+            <h1 id="qh-h1" className="qh-headline">{headlineFor(path)}</h1>
+          ) : (
+            <>
+              <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
+              {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
+            </>
+          )}
           {areas && <AreaLine lang={lang} />}
           <p className="qh-hero-text">
             <Rich text={full ? text : shortExcerpt(text)} />

@@ -48,7 +48,7 @@ export default function RoofingGlossaryPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero
+      <QhHero path="/roofing-glossary/"
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome(page.path)}

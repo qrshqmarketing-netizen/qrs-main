@@ -46,3 +46,6 @@
 .form-card textarea{min-height:96px}
 .field label small{font-weight:400;color:var(--muted)}
 #estimate,#roof-check{scroll-margin-top:84px}
+
+/* No offer card (service and hub pages, December 15 2026): the form alone, centered */
+.check.check-solo .check-grid{grid-template-columns:1fr;max-width:760px;margin-inline:auto}

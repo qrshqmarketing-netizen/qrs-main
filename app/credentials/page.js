@@ -31,7 +31,7 @@ export default function CredentialsPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero
+      <QhHero path="/credentials/"
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome(CREDENTIALS_LINK.href)}

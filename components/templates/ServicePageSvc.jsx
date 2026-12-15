@@ -8,7 +8,6 @@ import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import { diagramFor } from '@/data/roofDiagrams';
-import RoofCheck from '@/components/sections/RoofCheck';
 import JsonLd from '@/components/ui/JsonLd';
 import { projectsShownOn } from '@/data/projectPages';
 import { relatedLinks } from '@/data/content';
@@ -193,7 +192,6 @@ export default async function ServicePageSvc({ page, crumbs, eyebrow, offer, act
           <Faq heading="Frequently Asked __Questions__" sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
         </div>
       )}
-      <RoofCheck tone="white" offer={offer} />
       <FinalCta {...finalCta} />
     </main>
   );

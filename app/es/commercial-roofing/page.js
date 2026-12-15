@@ -1,6 +1,5 @@
 import FinalCta from '@/components/sections/FinalCta';
 import Faq from '@/components/sections/Faq';
-import RoofCheck from '@/components/sections/RoofCheck';
 import { LeanAbout, LeanCredentials, LeanIncludes } from '@/components/templates/Lean';
 import { HeroPhoto } from '@/components/templates/qhHeroes';
 import ProofBar from '@/components/sections/ProofBar';
@@ -66,7 +65,6 @@ export default function SpanishCommercialRoofingPage() {
       <LeanIncludes heading={page.highlights.heading} items={page.highlights.points.map((p) => p.title)} />
       <LeanCredentials lang="es" offer="commercial" />
       <Faq heading={page.faqHeading} sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
-      <RoofCheck lang="es" tone="white" offer="commercial" />
       <FinalCta lang="es" heading={page.final.heading} text={page.final.text} />
     </main>
   );

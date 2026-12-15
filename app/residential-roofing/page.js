@@ -3,7 +3,6 @@ import LatestArticles from '@/components/sections/LatestArticles';
 import FinalCta from '@/components/sections/FinalCta';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
-import RoofCheck from '@/components/sections/RoofCheck';
 import ServiceFinder from '@/components/sections/ServiceFinder';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { QhHero } from '@/components/home/QrsSections';
@@ -57,7 +56,7 @@ export default async function ResidentialRoofingPage() {
       <JsonLd data={schema} />
       {/* The new-theme hero (owner, November 10 2026) on the earlier layout and content */}
       <div className="qh-scope">
-        <QhHero crumbs={CRUMBS} title={page.hero.heading} outcome={heroOutcome(RESIDENTIAL.href)} text={companyFirst(RESIDENTIAL.href).lead} full checks={page.hero.highlights || HERO_ANNOTATIONS.home} visual={<HeroPhoto image={HERO_IMAGE} alt="A hillside home re-roofed in architectural shingles by QRS in Burbank" />} badges />
+        <QhHero path="/residential-roofing/" crumbs={CRUMBS} title={page.hero.heading} outcome={heroOutcome(RESIDENTIAL.href)} text={companyFirst(RESIDENTIAL.href).lead} full checks={page.hero.highlights || HERO_ANNOTATIONS.home} visual={<HeroPhoto image={HERO_IMAGE} alt="A hillside home re-roofed in architectural shingles by QRS in Burbank" />} badges />
       </div>
       {/* Lean (owner, December 15 2026: "shortened but optimized … remove fluff"): logos, about, the roof types, credentials, three FAQs,
           the request form and the closing call. The service finder, offer, projects, reviews and articles are no longer on this page. */}
@@ -66,7 +65,6 @@ export default async function ResidentialRoofingPage() {
       <LeanCards id="roof-types" heading={page.cards.heading} cards={RESIDENTIAL_TYPES.map(typeCard)} />
       <LeanCredentials offer="home" />
       <Faq heading={faqHeading(page.keyword)} sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
-      <RoofCheck tone="white" />
       <FinalCta {...closingCta(page.keyword)} />
     </main>
   );

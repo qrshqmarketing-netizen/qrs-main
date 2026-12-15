@@ -1,6 +1,5 @@
 import FinalCta from '@/components/sections/FinalCta';
 import Faq from '@/components/sections/Faq';
-import RoofCheck from '@/components/sections/RoofCheck';
 import { LeanAbout, LeanCards, LeanCredentials } from '@/components/templates/Lean';
 import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
@@ -65,7 +64,6 @@ export default function SpanishResidentialRoofingPage() {
       <LeanCards lang="es" id="roof-types" heading={page.cards.heading} cards={TYPES} />
       <LeanCredentials lang="es" offer="home" />
       <Faq heading={page.faqHeading} sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
-      <RoofCheck lang="es" tone="white" />
       <FinalCta lang="es" heading={page.final.heading} text={page.final.text} />
     </main>
   );

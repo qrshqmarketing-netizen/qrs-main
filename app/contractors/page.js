@@ -41,7 +41,7 @@ export default function ContractorsPage() {
   return (
     <main id="top" className="qh">
       <JsonLd data={schema} />
-      <QhHero
+      <QhHero path="/contractors/"
         crumbs={CRUMBS}
         title={page.hero.heading}
         outcome={heroOutcome('/contractors/')}

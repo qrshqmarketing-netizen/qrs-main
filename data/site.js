@@ -25,7 +25,7 @@ export const BUSINESS = {
   shortName: 'QRS',
   tagline: 'DETAIL-FIRST ROOFING',
   description:
-    'Detail-first roof repair and replacement for homeowners across Southern California, licensed, bonded and insured and backed by a 10-year workmanship warranty (call for details). CSLB Lic # 1061942.',
+    'Detail-first roof repair and replacement for homeowners, licensed, bonded and insured and backed by a 10-year workmanship warranty (call for details). CSLB Lic # 1061942.',
   email: 'info@qualityroofingspecialists.com',
   license: '1061942', // California CSLB contractor license number
   licenseSince: '2020-01-03', // CSLB license issue date
@@ -150,7 +150,7 @@ export const GOOGLE_ADS_ACCOUNT_ID = 'AW-18556829836';
 export const GOOGLE_ADS_LEAD = 'AW-18556829836/uSFZCIDb38QdEIyBy5BF';
 
 // Home page title and description (search results + link previews). Worded after the searches that bring people to the home page in
-// Search Console ("roofing contractor in Los Angeles") and after how Royal Roofing, the competitor that ranks #1 for "roofing company orange county",
+// Search Console ("roofing contractor") and after how Royal Roofing, the competitor that ranks #1 for "roofing company orange county",
 // words theirs: both counties in the title, description and H1. The H1 (HOME_H1) uses the same phrase; the brand name is in the description.
 export const GOOGLE_REVIEWS = { count: 292, asOf: '2026-12-04' };
 // Home title and description in the voice of the gradient home page (owner, October 29 2026, after the owner's reference homepage: "Brand |
@@ -158,13 +158,13 @@ export const GOOGLE_REVIEWS = { count: 292, asOf: '2026-12-04' };
 // both counties stay in both (October 27 2026: titles without places were rolled back after calls dropped).
 // "Roofer" searches (owner, October 30 2026, from Search Console, last 28 days: "roofer los angeles" 179 impressions at 12, "roofers los angeles"
 // 164 at 17, "roofers in los angeles" 145 at 18, "roofer in los angeles" 140 at 11, plus licensed / best / quality roofers): the title leads with
-// "Roofers in Los Angeles" and keeps "Roofing Contractor" (the home keyword) and both counties. 59 characters, no brand suffix.
+// "Roofers" and keeps "Roofing Contractor" (the home keyword) and both counties. 59 characters, no brand suffix.
 // gemini.google's voice (owner, December 15 2026: "Gemini – Your AI assistant from Google"); it also brings back the home keyword
-export const HOME_TITLE = 'Quality Roofing Specialists, Inc.'; // owner, December 15 2026 (the legal name); before that the same day 'Quality Roofing Specialists – Your roofing contractor' and // earlier the same day: owner, December 15 2026 (the company name; was 'Roofing Contractor in Los Angeles & Orange County, CA')
-export const HOME_H1 = 'Roofing Contractor in Los Angeles & Orange County';
+export const HOME_TITLE = 'Quality Roofing Specialists, Inc.'; // owner, December 15 2026 (the legal name); before that the same day 'Quality Roofing Specialists – Your roofing contractor' and // earlier the same day: owner, December 15 2026 (the company name; was 'Roofing Contractor, CA')
+export const HOME_H1 = 'Roofing Contractor';
 // "Licensed roofers" for those searches; the review count answers the "best roofers" ones without claiming "best". 149 characters.
 export const HOME_DESCRIPTION = // rolled back to the October 28 wording (owner, November 2 2026)
-  // gemini.google's voice (owner, December 15 2026): opens with a verb and names the brand; was 'Roofing company near you in Los Angeles & Orange
+  // gemini.google's voice (owner, December 15 2026): opens with a verb and names the brand; was 'Roofing company near you & Orange
   // County: QRS is a family-owned roofing contractor. Roof repair, replacement and a free roof evaluation.'
   'Get a free roof evaluation from Quality Roofing Specialists, a family-owned roofing contractor for roof repair, replacement and inspections.';
 

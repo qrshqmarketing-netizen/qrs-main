@@ -204,6 +204,7 @@ const isLocation = (path) => path.startsWith('/service-areas/');
 export const REDIRECTS = [
   ...REDIRECTS_ALL.map(([source, to]) => [source, isLocation(to) ? locationTarget(source.startsWith('/service-areas/') ? source : to) : to]),
   ['/service-areas/la-county/vernon/', '/commercial-roofing/'],
+  ['/commercial-roofing/orange-county/', '/commercial-roofing/'], // place names only in addresses (owner, December 15 2026)
   ['/service-areas/', '/residential-roofing/'],
   ['/service-areas/:path*', '/residential-roofing/'],
 ];
