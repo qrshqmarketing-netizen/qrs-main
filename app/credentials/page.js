@@ -23,7 +23,7 @@ const schema = pageJsonLd({
   description: page.metaDescription,
   type: 'AboutPage',
   crumbs: CRUMBS,
-  faqs: page.faqs,
+  faqs: page.faqs.slice(0, 3),
   image: page.hero.image,
 });
 
@@ -49,8 +49,7 @@ export default function CredentialsPage() {
       <div className="lc-keep">
         <Credentials page={page} />
       </div>
-      <QhReviews path={CREDENTIALS_LINK.href} />
-      <QhStart faqs={page.faqs} heading="Credentials FAQs" />
+      <QhStart faqs={page.faqs.slice(0, 3)} heading="Credentials FAQs" />
       <FinalCta certs={false} heading="Work With a Licensed Roofer" text="Start with a free roof evaluation. A roofer looks at your roof and gives you a written scope and price before any work begins." />
     </main>
   );

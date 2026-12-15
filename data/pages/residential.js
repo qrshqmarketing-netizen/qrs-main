@@ -116,7 +116,7 @@ export const RESIDENTIAL_PAGE = {
     },
     {
       q: 'Which areas do you serve?',
-      a: 'Homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, including Los Angeles, Santa Monica, Pasadena, Long Beach, Irvine, Newport Beach, Riverside, Corona, Ontario, Rancho Cucamonga and San Jose. See every city on our [service areas](/service-areas/) page.',
+      a: 'Homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, including Los Angeles, Santa Monica, Pasadena, Long Beach, Irvine, Newport Beach, Riverside, Corona, Ontario, Rancho Cucamonga and San Jose. See every city on our service areas page.',
     },
   ],
 };

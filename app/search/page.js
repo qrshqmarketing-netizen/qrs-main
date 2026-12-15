@@ -26,7 +26,6 @@ const POPULAR = [
   { label: 'Emergency roof repair', href: '/roof-repair/emergency/' },
   { label: 'Tile lift & relay', href: '/residential-roofing/tile-roofing/lift-and-relay/' },
   { label: 'Commercial roofing', href: '/commercial-roofing/' },
-  { label: 'Service areas', href: '/service-areas/' },
   { label: 'Roofing FAQ', href: '/roofing-faq/' },
 ];
 

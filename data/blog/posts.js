@@ -8581,6 +8581,7 @@ export const BLOG_POSTS = [
   // coatings, no prices, no response times, no lifespans.
   {
     slug: 'prepare-your-roof-for-el-nino',
+    revision: 1, // 1: updated for 2027 (owner, December 15 2026): El Niño is here, NOAA expects it through January to March 2027; POST /api/posts/sync/ after the deploy
     title: 'How to Prepare Your Roof for El Niño: A Homeowner’s Checklist for Los Angeles',
     keyword: 'prepare your roof for el niño',
     topics: ['storm', 'maintenance', 'inspection', 'leak'],
@@ -8588,12 +8589,12 @@ export const BLOG_POSTS = [
     metaDescription:
       'How to prepare your roof for El Niño in Los Angeles: a homeowner’s checklist for before, during and after the storms, and what a roofer checks first.',
     datePublished: '2026-11-06',
-    dateModified: '2026-11-06',
+    dateModified: '2026-12-15',
     excerpt:
-      'Forecasters expect a very strong El Niño this winter. Here is how we tell Los Angeles homeowners to prepare their roof before the storms, what to do if water gets in, and what to check after.',
+      'El Niño is here, and forecasters expect it to stay strong through early 2027. Here is how we tell Los Angeles homeowners to prepare their roof before the storms, what to do if water gets in, and what to check after.',
     cardImage: '/images/home-services-residential-shingle-drone-view.webp',
     intro: [
-      'This is how we tell Los Angeles homeowners to prepare your roof for El Niño. Forecasters expect a very strong El Niño this winter ([NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/)), and that usually means more rain and heavier storms than a Southern California roof sees in a normal year.',
+      'This is how we tell Los Angeles homeowners to prepare your roof for El Niño. El Niño is here this winter, and NOAA’s Climate Prediction Center expects a strong to very strong El Niño through January to March 2027 ([NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/)). That usually means more rain and heavier storms than a Southern California roof sees in a normal year.',
       'Most roofs we are called to in the first big storm were not fine one day and broken the next. A pipe boot had been cracking for a while, a flashing had pulled loose, or a valley had filled with leaves over the dry months. Rain finds those spots first. The good news is that most of them are small, and they are far easier to fix before the storms than during one.',
     ],
     sections: [
@@ -8612,7 +8613,7 @@ export const BLOG_POSTS = [
               '**Flat roof drains and scuppers** blocked with debris, so water ponds instead of draining.',
             ],
           },
-          { pov: 'We would much rather replace a cracked pipe boot in November than chase a leak through a ceiling in January. Most El Niño leaks start as something small that was there all summer.' },
+          { pov: 'We would much rather replace a cracked pipe boot between storms than chase a leak through a ceiling in the middle of one. Most El Niño leaks start as something small that was there all summer.' },
         ],
       },
       {
@@ -8628,7 +8629,7 @@ export const BLOG_POSTS = [
               'Trim branches that hang over the roof or rub against it.',
               'On a flat roof or patio cover, make sure drains and scuppers aren’t blocked (from a safe spot, not by walking the roof).',
               'Take photos of anything you notice, with the date, so you have a record before the storms.',
-              'Book a roofer-led roof evaluation before the first big storm.',
+              'Book a roofer-led roof evaluation before the next big storm.',
             ],
           },
           { pov: 'If you only do one thing on this list, make it the last one. A roofer on the roof sees what nobody can see from the driveway, and you get a clear answer before the rain instead of during it.' },
@@ -8682,7 +8683,7 @@ export const BLOG_POSTS = [
       },
     ],
     faqs: [
-      { q: 'When should I prepare my roof for El Niño?', a: 'Before the first big storm. Once the rain starts, everyone calls at once and repairs have to wait for dry weather. A roof evaluation in the fall gives you time to fix small things first.' },
+      { q: 'When should I prepare my roof for El Niño?', a: 'As soon as you can, between storms. NOAA expects El Niño to stay strong through January to March 2027, and with every storm everyone calls at once while repairs wait for dry weather. A roof evaluation in a dry spell gives you time to fix small things before the next one.' },
       { q: 'Is the roof evaluation free?', a: 'Yes, for homes. A roofer on our team looks at the roof, with drone footage of the areas of concern, and gives you photos, a plain-English explanation and a written scope and price for anything that needs work.' },
       { q: 'Should I tarp my own roof before the storms?', a: 'We advise against it. A tarp is a stopgap for damage that’s already there, and climbing on a roof is how many homeowners get hurt. If something needs covering, a roofer can do it safely.' },
       { q: 'Does a tile roof need preparing for El Niño?', a: 'Yes. Tiles often outlast the underlayment beneath them, so a tile roof can leak in heavy rain while every tile looks fine. We check for broken and slipped tiles and for signs that the underlayment is wearing out.' },
@@ -8698,6 +8699,7 @@ export const BLOG_POSTS = [
   },
   {
     slug: 'prepare-a-commercial-roof-for-el-nino',
+    revision: 1, // 1: updated for 2027 (owner, December 15 2026): El Niño is here, NOAA expects it through January to March 2027; POST /api/posts/sync/ after the deploy
     title: 'Commercial Property Owners: How to Prepare a Commercial Roof for El Niño',
     keyword: 'prepare a commercial roof for el niño',
     topics: ['commercial', 'storm', 'maintenance', 'flat'],
@@ -8705,12 +8707,12 @@ export const BLOG_POSTS = [
     metaDescription:
       'How to prepare a commercial roof for El Niño: a checklist for owners and property managers before, during and after the storms, and what a roof survey covers.',
     datePublished: '2026-11-06',
-    dateModified: '2026-11-06',
+    dateModified: '2026-12-15',
     excerpt:
-      'For property owners and managers: how to prepare a commercial roof for a very strong El Niño winter, what to do when a tenant reports a leak, and what to check after the storm.',
+      'For property owners and managers: how to prepare a commercial roof for the strong El Niño winter running into 2027, what to do when a tenant reports a leak, and what to check after the storm.',
     cardImage: '/images/recent-work-commercial-flat-roof-drone-view.webp',
     intro: [
-      'This guide is for commercial property owners and property managers who want to prepare a commercial roof for El Niño. Forecasters expect a very strong El Niño this winter ([NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/)), and on a commercial building a roof leak isn’t only a repair: it is wet inventory, a tenant who can’t open, or equipment that has to shut down.',
+      'This guide is for commercial property owners and property managers who want to prepare a commercial roof for El Niño. El Niño is here, and NOAA’s Climate Prediction Center expects a strong to very strong El Niño through January to March 2027 ([NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/)). On a commercial building a roof leak isn’t only a repair: it is wet inventory, a tenant who can’t open, or equipment that has to shut down.',
       'Most commercial roofs here are flat or low-slope, and a flat roof depends on water leaving it. That makes the drains, the seams and everything that comes through the roof the places to look before the rain, not after.',
     ],
     sections: [
@@ -8741,7 +8743,7 @@ export const BLOG_POSTS = [
               'Check that access to the roof is safe and that you know who holds the keys or ladder.',
               'Tell tenants and staff how and to whom to report a leak, and to take photos when they do.',
               'Decide who your property manager or building engineer calls first if water gets in.',
-              'Book a roofer-led roof survey before the first big storm.',
+              'Book a roofer-led roof survey before the next big storm.',
             ],
           },
           'Leave the roof walk itself to a roofer. Wet membranes are slippery, skylights can give way, and roof edges and openings are a real fall risk.',
@@ -8784,7 +8786,7 @@ export const BLOG_POSTS = [
       },
     ],
     faqs: [
-      { q: 'When should we have our commercial roof checked for El Niño?', a: 'Before the first big storm. Once the rain starts, repairs wait for dry weather, and a roof survey in the fall leaves time to fix the small things first.' },
+      { q: 'When should we have our commercial roof checked for El Niño?', a: 'As soon as you can, between storms. NOAA expects El Niño to stay strong through January to March 2027; repairs wait for dry weather, and a roof survey in a dry spell leaves time to fix the small things before the next storm.' },
       { q: 'What does a roof survey include?', a: 'A roofer walks the roof, photographs the membrane, seams, drains, parapets and rooftop equipment, and talks it through with your property manager or building engineer. You get a written scope and price before any work.' },
       { q: 'Can you work on the roof without disrupting our tenants?', a: 'In most cases, yes. We plan the work, staging and access around your tenants and operations, and keep the site clean every day.' },
       { q: 'Do you work with property managers and HOA boards?', a: 'Yes. Our photo-documented reports and written scopes are made for owners, boards and managers to review and approve before any work.' },
@@ -8793,7 +8795,7 @@ export const BLOG_POSTS = [
     closing: {
       heading: 'Know Where Your Roof Stands Before the Rain',
       blocks: [
-        'An El Niño winter tests every drain, seam and flashing on a commercial roof at once. [Request a roofer-led roof survey](#roof-check) and get photos and a written scope and price before the storms, so your building stays open while the rain does its worst.',
+        'An El Niño winter tests every drain, seam and flashing on a commercial roof at once. [Request a roofer-led roof survey](#roof-check) and get photos and a written scope and price before the next storm, so your building stays open while the rain does its worst.',
       ],
     },
     related: ['/commercial-roofing/maintenance/', '/commercial-roofing/property-managers/', '/commercial-roofing/repair/'],
@@ -10505,15 +10507,15 @@ export const BLOG_POSTS = [
   // laborers", and North County cities (outside the service area). Our voice with three "Our point of view" boxes.
   {
     slug: 'best-roofer-los-angeles',
-    revision: 3, // 3: meta title from Search Console (November 20 2026) // metal roofing taken out while it is hidden (owner, November 2 2026); POST /api/posts/sync/ after the deploy
+    revision: 4, // 4: review count 292 (December 15 2026); 3: meta title from Search Console (November 20 2026) // metal roofing taken out while it is hidden (owner, November 2 2026); POST /api/posts/sync/ after the deploy
     title: 'Best Roofer in LA: A Licensed & Insured Roofing Contractor Serving All of LA County',
     keyword: 'best roofer in la',
     topics: ['replacement', 'repair', 'inspection', 'storm', 'insurance'],
     metaTitle: 'Best Roofer in LA: How to Find a Top-Rated Roofing Company',
     metaDescription:
-      'Looking for the best roofer in LA? Check the license, insurance, warranty and reviews. QRS is licensed, bonded and insured with 281 Google reviews.',
+      'Looking for the best roofer in LA? Check the license, insurance, warranty and reviews. QRS is licensed, bonded and insured with 292 Google reviews.',
     datePublished: '2026-11-02',
-    dateModified: '2026-11-03',
+    dateModified: '2026-12-15',
     excerpt:
       'The best roofer in LA is one you can verify: an active California license, insurance, a written warranty, local work and strong reviews. Here is how we measure up on each, and seven checks to run on any roofer, us included.',
     image: '/images/blog/best-roofer-los-angeles.webp',
@@ -10550,7 +10552,7 @@ export const BLOG_POSTS = [
           { h3: 'Years on LA roofs' },
           'We have roofed in Los Angeles since 2020: Santa Ana wind seasons, heat waves and winter storms, on shingle, tile and flat roofs. We are family-owned, and the [projects we document](/projects/) show the work from tear-off to finished roof.',
           { h3: 'Proven by our reviews' },
-          'Homeowners have left 281 reviews for us on Google. The same things come up again and again: crews that show up on time, clean job sites and honest estimates. You can [read them here](/reviews/).',
+          'Homeowners have left 292 reviews for us on Google. The same things come up again and again: crews that show up on time, clean job sites and honest estimates. You can [read them here](/reviews/).',
           { note: '“I was looking to replace my shingles roof in Encino and contacted a few roofing companies in the neighborhood. Out of four roofers, Quality Roofing Specialist was the only one that worked with my budget as well as my schedule.” Jose, Encino (Google review)' },
           { pov: 'Don’t take our word for any of this, and don’t take any roofer’s. A license number, an insurance certificate and a warranty in writing take minutes to check, and a roofer who is proud of them will hand them over before you ask.' },
         ],
@@ -10642,7 +10644,7 @@ export const BLOG_POSTS = [
     faqs: [
       {
         q: 'Who is the best roofer in LA?',
-        a: 'The best roofer for your home is one with an active CSLB license, liability and workers’ comp insurance, a written warranty and a strong record of recent local reviews. Quality Roofing Specialists has been licensed since 2020 (CSLB #1061942), is licensed, bonded and insured, and has 281 Google reviews.',
+        a: 'The best roofer for your home is one with an active CSLB license, liability and workers’ comp insurance, a written warranty and a strong record of recent local reviews. Quality Roofing Specialists has been licensed since 2020 (CSLB #1061942), is licensed, bonded and insured, and has 292 Google reviews.',
       },
       {
         q: 'How do I check if a roofer is licensed in California?',
@@ -14941,7 +14943,7 @@ export const BLOG_POSTS = [
     // article keeps its rankings and links. `revision` copies this text over the live copy in Supabase once (lib/postsStore.js applyFileRevisions).
     // Left out of the draft: its byline (every article is by Tony G.), its publishing notes and the signing place of AB 1795 (the Department of
     // Insurance's release doesn't give it); "we work with adjusters regularly" follows the owner's own wording (we help where we can).
-    revision: 10, // 10: meta title from Search Console (November 20 2026) // November 9 2026: the 'roof insurance claim help' section, checklist, FAQs and meta (after the HomeAdvisor analysis); POST /api/posts/sync/ after the deploy
+    revision: 11, // 11: AB 1795 worded for 2027 (December 15 2026); 10: meta title from Search Console (November 20 2026) // November 9 2026: the 'roof insurance claim help' section, checklist, FAQs and meta (after the HomeAdvisor analysis); POST /api/posts/sync/ after the deploy
     revisionImage: true, // the new thumbnail goes to the live copy with this revision
     title: 'How to File a Roof Insurance Claim in California: Step-by-Step (and When to Bring in a Roofer)',
     keyword: 'roof insurance claim',
@@ -14950,7 +14952,7 @@ export const BLOG_POSTS = [
     metaDescription:
       'Roof insurance claim help in California: who does what, what to have ready, how to file, insurer deadlines, the adjuster visit and what a roofer can do.',
     datePublished: '2026-10-05',
-    dateModified: '2026-11-09',
+    dateModified: '2026-12-15',
     excerpt:
       'To file a roof insurance claim in California, make the roof safe, photograph the damage, report the loss promptly, get a roofer’s written inspection report and meet the adjuster with it. Here is each step, the deadlines insurers must meet and when to bring in a roofer.',
     image: '/images/blog/how-to-file-roof-insurance-claim-california.webp',
@@ -15113,7 +15115,7 @@ export const BLOG_POSTS = [
               'Requires training for adjusters who handle smoke damage claims',
             ],
           },
-          'The law [takes effect January 1, 2027](https://beinsure.com/news/california-sets-wildfire-smoke-damage-rules-for-home-insurers/), and several technical standards will be developed over the following years. Ask your insurer or the Department of Insurance how it applies to your open claim.',
+          'The law [applies from January 1, 2027](https://beinsure.com/news/california-sets-wildfire-smoke-damage-rules-for-home-insurers/), and several of its technical standards are still being developed. Ask your insurer or the Department of Insurance how it applies to your open claim.',
           'Other special rules can also apply after a declared state of emergency, including extra time to collect your full replacement cost benefits. [United Policyholders](https://uphelp.org/claim-guidance-publications/insurance-claim-rules-in-california-2020/) publishes free guidance for wildfire survivors.',
           { pov: 'On a roof that came through a fire, look before you wash. Heat damage to tile, flashing and underlayment is easy to miss from the ground and easy to wash away with the ash. Document it first; the cleanup can wait a day.' },
         ],

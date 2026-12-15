@@ -18,6 +18,12 @@ import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { projectsShownOn } from '@/data/projectPages';
 import { searchHeading } from '@/lib/headings';
+import { companyFirst } from '@/data/companyFirst';
+import { LeanAbout, LeanCards, LeanCredentials, LeanIncludes, LeanRelated, serviceName } from './Lean';
+
+// Lean hubs (owner, December 15 2026, with the lean service pages): hero, review logos, about, the hub's services as cards, what's included,
+// credentials, three FAQs, the request form and the closing call. Set LEAN to false for the longer layout below.
+const LEAN = true;
 
 // A hub page (e.g. /residential-roofing/tile-roofing/ or /commercial-roofing/): intro, cards for every page in the section,
 // why-choose points and the Roof Check form. Content shape: `hub` in data/services/*.js.
@@ -37,6 +43,26 @@ export default async function HubPage({ hub, crumbs, eyebrow, image, imageAlt, c
     image,
   });
   const path = crumbs.at(-1).href;
+  if (LEAN) {
+    const faqs = (hub.faqs || []).slice(0, 3);
+    const leanSchema = pageJsonLd({ path, title: hub.metaTitle, description: hub.metaDescription, type: "CollectionPage", crumbs, service: { name: crumbs.at(-1).label, type: hub.keyword, catalog: [...(extraGrid?.cards || []), ...cards].map((c) => ({ name: c.title, href: c.href })) }, faqs, image });
+    const name = serviceName(crumbs.at(-1).label);
+    return (
+      <main id="top" className="lean">
+        <JsonLd data={leanSchema} />
+        <HubQhHero hub={hub} crumbs={crumbs} offer={offer} actions={actions} visual={visual} image={image} imageAlt={imageAlt} cards={cards} />
+        <TrustLogos />
+        <LeanAbout heading={hub.overview.heading || `About ${name}`} paragraphs={companyFirst(path)?.about ? [companyFirst(path).about] : hub.overview.paragraphs.slice(0, 2)} image={image} imageAlt={imageAlt} />
+        {/* No "Choose your roof repair" card grid (owner, December 15 2026): the hubs' service cards are off these pages */}
+        <LeanIncludes heading={hub.highlights.heading || `What’s Included in Our ${name}`} items={(hub.highlights.points || []).map((p) => p.title)} />
+        {extra}
+        <LeanCredentials offer={offer} />
+        {faqs.length > 0 && <Faq heading={faqHeading(hub.keyword)} sub={null} faqs={faqs} cta={false} />}
+        <RoofCheck tone="white" offer={offer} />
+        <FinalCta {...closingCta(hub.keyword, offer)} />
+      </main>
+    );
+  }
   // Layout (owner, October 29 2026): the service pages' design after remote.com (components/svc/): the gradient hero with the WebGL roof
   // frame, the proof strip, the overview, the hub's services as photo cards, the roof diagram, credibility with numbers, the highlights,
   // the hub's own extra section, the written-price offer, projects, review cards, articles, FAQ, the request form and the closing call to action.

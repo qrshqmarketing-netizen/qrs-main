@@ -24,7 +24,6 @@ export const SAN_DIMAS_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
-    '/service-areas/la-county/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -46,6 +45,6 @@ export const SAN_DIMAS_PROJECT = {
     'This shingle roof replacement in San Dimas 91773 covered a single-story home on a corner lot: the main roof over the house and the wing beside the driveway. Our roofers re-roofed both in new light gray architectural shingles, so the whole house reads as one roof from the street.',
     'The two roofs meet in a valley where the side wing joins the house, and the shingles are cut cleanly along it. Every slope is laid in even courses from the eave up, and the ridges are capped in matching shingles.',
     'One slope of the main roof carries most of its vents and plumbing pipes, and each one sits on its own flashing, set into the shingle courses. The brick chimney at the end of the house rises through the new roof. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
-    'Own a home in San Dimas or elsewhere in the San Gabriel Valley? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across [Los Angeles County](/service-areas/la-county/). Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in San Dimas or elsewhere in the San Gabriel Valley? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across Los Angeles County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

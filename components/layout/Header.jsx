@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from '@/lib/sitePath';
 import BrandLogo from '@/components/ui/BrandLogo';
 import SiteLink from '@/components/ui/SiteLink';
-import { MoonIcon, PhoneIcon, SunIcon } from '@/components/ui/icons';
 import { HEADER_CTA, HEADER_MENU, HEADER_MORE } from '@/data/navigation';
 import { isFocusPath, isLandingPath } from '@/lib/landing';
 import HeaderSearch from './HeaderSearch';
@@ -23,13 +22,10 @@ const isCurrent = (pathname, href) => href !== '/' && pathname.startsWith(href);
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState('light');
   const pathname = usePathname();
   // Spanish home page (/es/): the menus in Spanish (data/i18n/es.js); the language switcher shows on the two home pages only (owner, November 3 2026)
   const lang = langOf(pathname || '/');
   const T = (x, v) => t(lang, x, v);
-  const pair = langPair(pathname || '');
-  const showLang = Boolean(pair); // pages with a Spanish (or English) version: the home page and Residential (ES_PAGES in lib/lang.js)
   const requestPage = isFocusPath(pathname); // /start/ and the ad landing pages: logo, theme switch and phone only (lib/landing.js)
   const landing = isLandingPath(pathname);
   const button = useRef(null);
@@ -61,10 +57,6 @@ export default function Header() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
   }, [drop]);
 
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-  }, []);
-
   // Frosted glass once the page has scrolled (owner, October 29 2026): data-scrolled on the header, styled at the end of Header.css
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -85,31 +77,6 @@ export default function Header() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
-
-  // Another open tab switched the theme: follow it, so every tab shows the same one (Chrome Modern Web Guidance: storage event)
-  useEffect(() => {
-    const onStorage = (e) => {
-      if (e.key !== 'qrs-theme') return;
-      const next = e.newValue === 'dark' ? 'dark' : 'light';
-      if (next === 'dark') document.documentElement.dataset.theme = 'dark';
-      else document.documentElement.removeAttribute('data-theme');
-      setTheme(next);
-    };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    if (nextTheme === 'dark') document.documentElement.dataset.theme = 'dark';
-    else document.documentElement.removeAttribute('data-theme');
-    try {
-      window.localStorage.setItem('qrs-theme', nextTheme);
-    } catch {
-      // The current page still changes theme when browser storage is unavailable.
-    }
-    setTheme(nextTheme);
-  };
 
   const close = () => { setOpen(false); setDrop(null); };
   const hoverOpen = (label) => { clearTimeout(leave.current); setDrop(label); };
@@ -139,17 +106,7 @@ export default function Header() {
         </div>
         {!requestPage && (
           <nav className="hd-links" aria-label={T('Main')} ref={bar}>
-            {/* Residential | Commercial as a pill switch beside the logo (the current section filled); the other links centered in the bar (owner, December 1 2026) */}
-            <div className="hd-seg">
-              {HEADER_MENU.filter((item) => item.toggle).map((item) => {
-                const on = isCurrent(pathname, item.href) || isCurrent(pathname, esHref(item.href));
-                return (
-                  <SiteLink key={item.href} className={'hd-seg-link' + (on ? ' on' : '')} href={lang === 'es' ? esHref(item.href) : item.href} prefetch={false} aria-current={on ? 'page' : undefined} onClick={close}>
-                    {T(item.label)}
-                  </SiteLink>
-                );
-              })}
-            </div>
+            {/* The Residential | Commercial switch is gone (owner, December 15 2026): the bar is Services, Projects, About, Contact */}
             <div className="hd-center">
             {HEADER_MENU.filter((item) => !item.toggle).map((item) =>
               item.groups ? (
@@ -186,39 +143,13 @@ export default function Header() {
           </nav>
         )}
         <div className="hd-actions">
-          <a className="hd-cell hd-phone" href={TEL} aria-label={T('Call {phone}', { phone: PHONE })}>
-            <PhoneIcon />
-            <span>{PHONE}</span>
-          </a>
+          {/* No phone number in the bar (owner, December 15 2026); the language and theme switches are in the footer (FooterSwitches) */}
           {!requestPage && (
             <SiteLink className="hd-cell hd-cta" href={HEADER_CTA.href} onClick={close}>
               {lang === 'es' ? T('Free Estimate (short)') : HEADER_CTA.label}
             </SiteLink>
           )}
-          {showLang && (
-            <SiteLink
-              className="hd-cell hd-lang"
-              href={pair}
-              hrefLang={LANGS[lang === 'es' ? 'en' : 'es'].code}
-              lang={LANGS[lang === 'es' ? 'en' : 'es'].code}
-              aria-label={lang === 'es' ? 'View in English' : 'Ver en español'}
-              title={lang === 'es' ? 'View in English' : 'Ver en español'}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
-              <span>{LANGS[lang === 'es' ? 'en' : 'es'].short}</span>
-            </SiteLink>
-          )}
           {!requestPage && <HeaderSearch onOpen={() => setOpen(false)} />}
-          <button
-            className="hd-cell hd-theme"
-            type="button"
-            aria-label={T(`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`)}
-            aria-pressed={theme === 'dark'}
-            title={T(`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`)}
-            onClick={toggleTheme}
-          >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
           {!requestPage && (
             <button
               className="hd-cell hd-menu"

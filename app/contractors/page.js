@@ -20,7 +20,7 @@ const schema = pageJsonLd({
   title: page.metaTitle,
   description: page.metaDescription,
   crumbs: CRUMBS,
-  faqs: page.faqs,
+  faqs: page.faqs.slice(0, 3),
   service: { name: 'Roofing Crews for Contractors', type: page.keyword },
 });
 
@@ -83,12 +83,8 @@ export default function ContractorsPage() {
         imageAlt="Roofer on a rooftop smiling while reviewing a scope on a tablet"
         actions={talk()}
       />
-      <DifferenceBand />
-      <QhPoints id="why-qrs" kicker="Why QRS" heading={page.why.heading} paragraphs={[page.why.intro]} items={page.why.points} actions={talk()} />
-      <div className="lc-keep">
-        <RelatedLinks heading="Related pages" links={RELATED} />
-      </div>
-      <QhStart faqs={page.faqs} heading="Contractor FAQs" offer="commercial" />
+      {/* Lean (owner, December 15 2026): the Difference band, "why contractors partner" and related links are no longer on this page */}
+      <QhStart faqs={page.faqs.slice(0, 3)} heading="Contractor FAQs" offer="commercial" />
       <FinalCta heading="Let’s Build Something Together" text="Tell us about your project and we’ll start with a roofer-led look at the roof." cta={{ label: 'Start a Conversation', href: '#roof-check' }} />
     </main>
   );

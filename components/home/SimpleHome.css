@@ -1,0 +1,80 @@
+/* The short home page (components/home/SimpleHome.jsx; owner, December 15 2026). Sections sit in the site's .container; the Formed look
+   (components/formed/Formed.css) adds the numbered labels, buttons and the section colors, so these rules only lay things out. */
+
+/* Hero numbers (QhHero `stats`, the home page only) */
+.qh-scope .qh-hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:30px 0 0;max-width:560px;border-top:1px solid rgba(255,255,255,.22)}
+.qh-scope .qh-hstats>div{padding:16px 14px 0 0}
+.qh-scope .qh-hstats>div+div{padding-left:16px;border-left:1px solid rgba(255,255,255,.22)}
+.qh-scope .qh-hstats dd{margin:0;order:-1;font:400 clamp(30px,6vw,44px)/1 var(--font-heading);color:#fff}
+.qh-scope .qh-hstats>div{display:flex;flex-direction:column;gap:8px}
+.qh-scope .qh-hstats dt{font:500 11.5px/1.3 var(--fm-mono,var(--font-text));letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+
+/* shared */
+main.home-simple>section{padding:clamp(72px,9vw,128px) 0}
+main.home-simple :is(.sh-about,.sh-reviews,.sh-trust,.sh-services) h2{margin:0 0 18px;text-align:left}
+main.home-simple :is(.sh-about-copy,.sh-head)>div>p,main.home-simple .sh-about-copy>p{max-width:60ch}
+
+/* Who we are: two photos with a badge, the copy beside them from 901px */
+.sh-about-in{display:grid;gap:48px;align-items:center}
+.sh-about-photos{position:relative;aspect-ratio:5/4;max-width:620px}
+.sh-ph{position:absolute;overflow:hidden;background:var(--wash)}
+.sh-ph img{object-fit:cover}
+.sh-ph-1{left:0;top:0;width:68%;height:78%}
+.sh-ph-2{right:0;bottom:0;width:52%;height:56%;outline:8px solid var(--fm-paper,var(--paper))}
+.sh-badge{position:absolute;left:6%;bottom:2%;margin:0;padding:16px 20px;background:var(--gold);color:#0b0b0c;display:flex;flex-direction:column;gap:4px}
+.sh-badge b{font:400 36px/1 var(--font-heading)}
+.sh-badge span{font:500 11px/1.2 var(--fm-mono,var(--font-text));letter-spacing:.04em;text-transform:uppercase}
+.sh-points{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:12px}
+.sh-points li{position:relative;padding-left:26px;line-height:1.55}
+.sh-points li:before{content:"✓";position:absolute;left:0;top:0;font-family:var(--font-glyph);color:var(--gold-ink)}
+@media (min-width:901px){.sh-about-in{grid-template-columns:1.05fr 1fr;gap:72px}}
+
+/* Reviews: three quotes */
+.sh-head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+.sh-head>div>p:last-child{margin:0}
+.sh-quotes{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.sh-quotes>li{position:relative;padding:34px 28px 28px;border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column}
+.sh-qmark{font:400 64px/.6 var(--font-heading);color:var(--gold)}
+.sh-quotes blockquote{margin:14px 0 22px;flex:1;line-height:1.6}
+.sh-who{display:flex;align-items:center;gap:12px;margin:0;flex-wrap:wrap}
+.sh-who a{font-weight:600;color:inherit}
+.sh-who small{width:100%;margin-left:52px;margin-top:-10px;color:var(--muted);font-size:12.5px}
+.sh-av{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:600}
+.sh-bbb{margin:28px 0 0;font-size:14px}
+.sh-bbb a{color:inherit}
+@media (min-width:901px){.sh-quotes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Why us: three points in a row */
+.sh-trust-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.sh-trust-grid>li{padding:28px 0;border-bottom:1px solid var(--line)}
+.sh-trust-grid h3{margin:0 0 10px}
+.sh-trust-grid p{margin:0;line-height:1.6}
+@media (min-width:901px){
+  .sh-trust-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sh-trust-grid>li{padding:32px 32px 8px 0;border-bottom:0}
+  .sh-trust-grid>li+li{padding-left:32px;border-left:1px solid var(--line)}
+}
+
+/* Projects: a full-width photo band */
+main.home-simple>section.sh-band{position:relative;isolation:isolate;overflow:hidden;padding:clamp(110px,16vw,200px) 0;color:#fff}
+.sh-band-bg{position:absolute;inset:0;z-index:-2}
+.sh-band-bg img{object-fit:cover}
+.sh-band:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,22,40,.85),rgba(3,22,40,.45))}
+.sh-band-in{max-width:var(--container,1200px)}
+html body.studio-site main.home-simple .sh-band h2{color:#fff!important;margin:0 0 14px;text-align:left}
+html body.studio-site main.home-simple .sh-band p{color:rgba(255,255,255,.85)!important;margin:0 0 28px;max-width:46ch}
+
+/* Services: two cards */
+.sh-svc-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:24px}
+.sh-svc{border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column}
+.sh-svc-ph{position:relative;aspect-ratio:16/9;overflow:hidden}
+.sh-svc-ph img{object-fit:cover;transition:transform .8s cubic-bezier(.76,0,.24,1)}
+.sh-svc-body{padding:26px 26px 30px}
+.sh-svc-body h3{margin:0 0 14px}
+.sh-svc-body h3 a{color:inherit;text-decoration:none}
+.sh-svc-body ul{list-style:none;margin:0;padding:0;display:grid;gap:10px 20px}
+.sh-svc-body li a{color:inherit;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;font-size:15px}
+@media (hover:hover){.sh-svc:hover .sh-svc-ph img{transform:scale(1.04)}}
+@media (min-width:901px){.sh-svc-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:481px){.sh-svc-body ul{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.sh-svc-ph img{transition:none}}

@@ -37,7 +37,7 @@ export const STORM_DAMAGE_ROOF_REPAIR = {
   faqs: [
     {
       q: 'Do you do storm damage roof repair in Los Angeles and Orange County?',
-      a: 'Yes. Roof storm damage repair is a large part of our repair work: wind that lifts shingles and cracks tiles, branches that puncture the roof, and the occasional hail. We handle it across Los Angeles, including Glendale, [Pasadena](/service-areas/la-county/pasadena/) and Whittier, in [Orange County](/service-areas/orange-county/), including Anaheim and Orange, in Riverside and San Bernardino Counties, and around our San Jose office. Our [service area](/service-areas/) page lets you check your ZIP code.',
+      a: 'Yes. Roof storm damage repair is a large part of our repair work: wind that lifts shingles and cracks tiles, branches that puncture the roof, and the occasional hail. We handle it across Los Angeles, including Glendale, Pasadena and Whittier, in Orange County, including Anaheim and Orange, in Riverside and San Bernardino Counties, and around our San Jose office. Our service area page lets you check your ZIP code.',
     },
     {
       q: 'How do I know if my roof has storm damage?',
@@ -146,7 +146,7 @@ export const EMERGENCY_ROOF_REPAIR = {
     },
     {
       q: 'Do you take emergency roof repair calls in Orange County?',
-      a: 'Yes. Emergency calls from Orange County go to the same team, after hours and on weekends too. Call [(310) 340-1643](tel:+13103401643) and we’ll tell you the next available time. See [Orange County roofing](/service-areas/orange-county/).',
+      a: 'Yes. Emergency calls from Orange County go to the same team, after hours and on weekends too. Call [(310) 340-1643](tel:+13103401643) and we’ll tell you the next available time. See Orange County roofing.',
     },
     {
       q: 'What if a leak starts without a storm?',
@@ -195,7 +195,7 @@ export const ROOF_INSPECTION = {
   about: {
     heading: 'Roof Inspection Services Near You',
     paragraphs: [
-      'Looking for a roof inspection company near you? Our roofers inspect roofs from local offices in West Hollywood, Woodland Hills, Vernon and San Jose, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, and from our San Jose office in [Santa Clara County](/service-areas/santa-clara-county/). Find your city on our [service area map](/service-areas/), or start with [Los Angeles County](/service-areas/la-county/) or [Orange County](/service-areas/orange-county/).',
+      'Looking for a roof inspection company near you? Our roofers inspect roofs from local offices in West Hollywood, Woodland Hills, Vernon and San Jose, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, and from our San Jose office in Santa Clara County. Find your city on our service area map, or start with Los Angeles County or Orange County.',
       'A professional roof inspection from QRS is done by a roofer, not a salesperson or a general home inspector, and for homes it is free. Our [12-point roof inspection checklist](/blog/what-does-a-roof-inspection-include/) shows what a thorough inspection covers, from the roofing and flashings to the edges and drains.',
       'Roof inspection and repair come from one team. The roofer who inspects your roof explains how a problem would be fixed, and you get a written scope and price before any work: a [roof repair](/roof-repair/) for a contained problem, or a [roof replacement](/roof-replacement/) when the roof is worn out. Want a ballpark for a new roof before the visit? Try our [free online roof estimate](/free-roof-estimate/). Before you call, a quick [check from the ground](/blog/how-to-check-your-roof-from-the-ground/) helps you tell us what you have noticed.',
     ],
@@ -284,7 +284,7 @@ export const ROOF_INSPECTION = {
     { q: 'Is the roof inspection really free?', a: 'Yes. For homes, our roofer-led roof evaluation is free, with no obligation and nothing to pay up front. We use drone footage to see the roof’s condition, explain what we find in plain English and give you a clear next step. The optional $199 Roof Check is a separate tune-up visit, and the $199 is credited toward a repair or replacement if you move forward.' },
     { q: 'What do I get after the roof evaluation?', a: 'Photos of what we found, a plain-English explanation of what they show and one clear recommendation: repair, monitor, maintain or replace. If work is needed, you get a written scope and price before anything starts, with no pressure to decide on the spot.' },
     { q: 'Do you do roof inspection and repair?', a: 'Yes. The roofer who inspects your roof can explain how a problem would be fixed, and if you want us to do the work, you get a written scope and price first. Small issues often go to [roof repair](/roof-repair/); you’re never obliged to hire us after the evaluation.' },
-    { q: 'Is QRS a roof inspection company near me?', a: 'We inspect roofs across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, from offices in West Hollywood, Woodland Hills, Vernon and San Jose. Our [service area](/service-areas/) page lets you check your ZIP code.' },
+    { q: 'Is QRS a roof inspection company near me?', a: 'We inspect roofs across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, from offices in West Hollywood, Woodland Hills, Vernon and San Jose. Our service area page lets you check your ZIP code.' },
     { q: 'I’m buying a home. Is a general home inspection enough for the roof?', a: 'A general home inspection looks at the whole house, and the roof is one item on a long list. A roofer’s evaluation focuses on the roof alone, with photos of the roofing, flashings and vents. That matters most on tile, which can look sound from the street even when its underlayment is near the end, and on homes with flat sections that are easy to miss from the ground.' },
     { q: 'Can you tell how much life my roof has left?', a: 'We can tell you what condition it’s in and what kind of wear to expect next, but nobody can promise an exact number of years. On tile, most of the underlayment is hidden, so we judge it from the areas we can see, the roof’s history and signs like leaks or stains. The photos help you plan ahead instead of reacting to a leak.' },
     { q: 'Is a free roof evaluation worth it after a storm if nothing is leaking?', a: 'Often, yes. High winds and heavy rain can loosen flashings, shift tiles and break shingle seals without an immediate leak, and a noticeable earthquake can crack ridge mortar and nudge tiles out of place. Those weak spots tend to give way in the next storm. If water is already coming in, our [emergency roof repair](/roof-repair/emergency/) page explains how we handle it.' },

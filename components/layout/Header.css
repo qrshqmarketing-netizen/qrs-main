@@ -450,3 +450,15 @@ body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero
     background:color-mix(in srgb,#041830 66%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important
   }
 }
+
+/* Gemini's menu (owner, December 15 2026): Services, Projects, About, Contact in Google Sans at 20px, sentence case, no tracking. Four links
+   fit in the bar from 901px, so the menu button only shows below that. */
+html body .site-header .hd-link{font:400 20px/1 var(--font-text),sans-serif!important;letter-spacing:0!important;text-transform:none!important;padding:0 18px!important}
+html body .site-header .hd-link:after{left:18px!important;right:18px!important}
+@media (min-width:901px){
+  .site-header .hd-links{display:flex!important;flex:1 1 auto;min-width:0;padding-left:0}
+  .site-header .hd-center{display:flex;flex:1 1 auto;justify-content:center;align-items:stretch;min-width:0}
+  .site-header .hd-menu,.site-header .hd-panel,.site-header .hd-backdrop{display:none!important}
+  .site-header .hd-brand{border-right:0}
+}
+.site-header .hd-seg,.site-header .hd-phone,.site-header .hd-lang,.site-header .hd-theme{display:none!important}

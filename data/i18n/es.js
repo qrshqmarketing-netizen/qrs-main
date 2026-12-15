@@ -442,4 +442,6 @@ export const ES = {
   'Western Riverside County': 'Oeste del Condado de Riverside',
   'Southwest San Bernardino County': 'Suroeste del Condado de San Bernardino',
   'Santa Clara County': 'Condado de Santa Clara',
+  // Footer note line (December 15 2026)
+  'Family-owned': 'Empresa familiar',
 };

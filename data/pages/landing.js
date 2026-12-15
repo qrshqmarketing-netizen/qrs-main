@@ -438,7 +438,7 @@ function countyPage({ name, region, place, cities, image, imageAlt, heading, sub
     sub,
     stepper: { needs: homeNeeds, second: 'roof' },
     quote: quote || RES.quote,
-    faqs: { from: `/service-areas/${region}/`, count: 4 },
+    faqs: { from: 'home', questions: ['Is the roof evaluation free', 'Will I know the price', 'Do you offer financing', 'What kind of warranty'] }, // the county pages were removed (December 15 2026)
     work: { region },
     workSub,
     closing: { heading: `Know where your roof stands in ${place}.`, text: 'A roofer looks first, the price is in writing, and the work is backed.' },

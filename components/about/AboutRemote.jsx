@@ -261,9 +261,6 @@ export function AbrOffices() {
                 {o.address.city}, {o.address.region} {o.address.postalCode}
               </address>
               <a href={o.tel || TEL}>{o.phone || PHONE}</a>
-              <SiteLink className="abr-tile-link" href={cityPath(o.citySlug)}>
-                Roofing near this office <ArrowRight />
-              </SiteLink>
             </li>
           ))}
         </ul>

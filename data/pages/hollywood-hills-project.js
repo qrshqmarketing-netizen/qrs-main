@@ -11,7 +11,7 @@ export const HOLLYWOOD_HILLS_PROJECT = {
   // (the 90046 ZIP code's center falls in West Hollywood)
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Round flat roof, Hollywood Hills West',
-  related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/flat-roofing/repair/', '/service-areas/la-county/los-angeles/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/flat-roofing/repair/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: { 1: 'A 12-sided roof, cut to fit every angle', 2: 'Rooftop deck posts, HVAC and penetrations sealed', 3: 'Flat roofs other roofers have turned down' },
   place: 'Hollywood Hills West, Los Angeles, CA 90046',
@@ -38,7 +38,7 @@ export const HOLLYWOOD_HILLS_PROJECT = {
     'For this flat roof replacement in Hollywood Hills West 90046, QRS installed a new torch-down modified bitumen roof on a one-of-a-kind round home with 12 sides, custom-cut to follow every angle of the roofline and finished with a white reflective cap sheet.',
     'Not every roof is a rectangle. On a roof with 12 sides, each section of the new system was cut to fit its own angle, as part of our *FlatGuard* flat roof system. The white reflective cap sheet on top helps keep the home cooler through Los Angeles summers.',
     'The roof also carries a rooftop deck. The crew sealed around every post of the deck railing so water can’t get in at the posts, and flashed the HVAC unit and every roof penetration for a watertight finish.',
-    'Odd shapes, tight hillside access and rooftop decks are what we do best. If your home has a flat roof that other roofers have turned down, QRS crews handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/) across the Hollywood Hills and the rest of [Los Angeles](/service-areas/la-county/los-angeles/).',
-    'For a roof like this, homeowners can request a [free roof evaluation](/contact-us/) anywhere in our [Los Angeles County service area](/service-areas/la-county/).',
+    'Odd shapes, tight hillside access and rooftop decks are what we do best. If your home has a flat roof that other roofers have turned down, QRS crews handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/) across the Hollywood Hills and the rest of Los Angeles.',
+    'For a roof like this, homeowners can request a [free roof evaluation](/contact-us/) anywhere in our Los Angeles County service area.',
   ],
 };

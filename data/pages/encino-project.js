@@ -25,7 +25,6 @@ export const ENCINO_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/flat-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
-    '/service-areas/la-county/woodland-hills/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -62,6 +61,6 @@ export const ENCINO_PROJECT = {
     'The main house has a hip-and-valley roof with a small front porch roof. Every slope is laid in even courses from the eave up, the hips and the ridge are capped in matching shingles, and the box vents and plumbing vents each sit on their own flashing.',
     'A solar array is held up by bolts that go through the roof, so every one of them is a place a leak can start. On this roof the mounting points were set in rows and flashed into the shingle courses as the roof went on, so the panels can go back up on a roof that is ready for them. Our [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) page explains how we build a roof from the deck up.',
     'Behind the house, the addition and the patio cover are nearly flat, which is no place for shingles. Both got a white cap sheet laid in long rows with sealed laps, and the duct and the plumbing pipes on the addition are sealed where they come through. Read more about [flat roof replacement](/residential-roofing/flat-roofing/replacement/).',
-    'Own a home in Encino, Sherman Oaks, Tarzana or elsewhere in the San Fernando Valley? Our roofers work from our office in [Woodland Hills](/service-areas/la-county/woodland-hills/), with [shingle roofing](/residential-roofing/shingle-roofing/) and flat roofing for homes across the Valley. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Encino, Sherman Oaks, Tarzana or elsewhere in the San Fernando Valley? Our roofers work from our office in Woodland Hills, with [shingle roofing](/residential-roofing/shingle-roofing/) and flat roofing for homes across the Valley. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

@@ -55,7 +55,7 @@ export const CAREERS_PAGE = {
     ],
   },
   faqs: [
-    { q: 'Where are the jobs located?', a: 'Our projects are close to our offices, across the [cities we serve](/service-areas/).' },
+    { q: 'Where are the jobs located?', a: 'Our projects are close to our offices, across the cities we serve.' },
     { q: 'What do you look for?', a: `People who share our core values (${VALUE_NAMES.slice(0, -1).join(', ')} and ${VALUE_NAMES.at(-1)}), take pride in careful work and treat homeowners’ property with respect.` },
     { q: 'What if I don’t see an opening for my role?', a: 'Send us your info anyway. Openings change through the year, and we’re always glad to hear from people who share our standards.' },
     { q: 'How do I apply?', a: `Email [${EMAIL}](mailto:${EMAIL}) with the role you’re interested in and a little about your experience, or call us during business hours.` },

@@ -23,7 +23,6 @@ export const LA_90020_PROJECT = {
     '/residential-roofing/flat-roofing/replacement/',
     '/residential-roofing/hoa-multi-family/',
     '/residential-roofing/attic-ventilation/',
-    '/service-areas/la-county/los-angeles/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -56,6 +55,6 @@ export const LA_90020_PROJECT = {
     'The shingle roof is a hip roof that steps around an open courtyard, so it has a lot of ridges and valleys. The new shingles run in even courses from the eave up, the ridges and hips are finished clean, and the valleys flow into the courtyard side without a break in the pattern.',
     'The flat roof sits along the edge of the building, behind the parapet walls, and that is where water most often finds a way in. The Polyglass roof is white, laid in rows with sealed laps, and carried up the wall so the corner where roof meets parapet is covered as one piece. Our [flat roof replacement](/residential-roofing/flat-roofing/replacement/) page explains how we build these.',
     'A roof like this has a lot of things going through it, and every one is a place to seal. The plumbing vents, exhaust vents and box vents spread across the slopes and the skylights were each flashed into the new roof, so the roof drains clear of all of them and the attic can still breathe. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
-    'Own or manage a multi-family building in Los Angeles, Koreatown, Mid-Wilshire or nearby? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [flat roof replacement](/residential-roofing/flat-roofing/replacement/) for [HOA and multi-family](/residential-roofing/hoa-multi-family/) properties across [Los Angeles](/service-areas/la-county/los-angeles/), with a written scope and price before any work. [Contact us](/contact-us/) to start with a roof evaluation.',
+    'Own or manage a multi-family building in Los Angeles, Koreatown, Mid-Wilshire or nearby? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [flat roof replacement](/residential-roofing/flat-roofing/replacement/) for [HOA and multi-family](/residential-roofing/hoa-multi-family/) properties across Los Angeles, with a written scope and price before any work. [Contact us](/contact-us/) to start with a roof evaluation.',
   ],
 };

@@ -504,3 +504,23 @@ body.studio-site .hero .blog-hero .hero-title{text-transform:uppercase}
 /* Body text in Open Sans, UI in Poppins (owner, December 1 2026): paragraphs, lists and labels use --font-text (Open Sans, app/layout.js);
    buttons keep Poppins (--font-ui) with the menu bar and h3-h6 */
 html body.studio-site .btn{font-family:var(--font-ui),var(--font-text),ui-sans-serif,system-ui,sans-serif!important}
+
+/* One font family for headings and paragraphs (owner, December 15 2026, after gemini.google): every heading, the statements styled as
+   headings and the big numbers are Open Sans like the body (--font-heading now equals --font-text, app/globals.css). h1, h2 and the
+   statement headings are semibold (Open Sans is a variable font, so every weight is in the one file); h3-h6 leave Poppins for Open Sans.
+   Headings stay in capitals (owner, November 10 2026). Product names in headings keep their serif italic (EB Garamond). */
+html body.studio-site :is(h1,h2,h3,h4,h5,h6,.qh-h2){font-family:var(--font-text),ui-sans-serif,system-ui,sans-serif!important}
+html body.studio-site main :is(h1,h2,.qh-h2){font-weight:700!important;letter-spacing:-.01em!important}
+html body.studio-site :is(h3,h4,h5,h6){font-weight:700!important;letter-spacing:0!important}
+/* Bold, one family (owner, December 15 2026): product names in headings in Open Sans italic, everything else Open Sans */
+html body.studio-site :is(h1,h2,h3,h4,h5,h6,.qh-h2) .product-brand{font-family:var(--font-text),sans-serif!important;font-weight:inherit;text-transform:inherit!important}
+html body .product-brand{font-family:var(--font-text),sans-serif}
+
+/* Gemini's type (owner, December 15 2026: "use the font face from the Gemini.Google.com/about site for headings and paragraphs and menu text
+   and size"): Google Sans everywhere (--font-text, app/layout.js) at gemini.google's sizes on a 1440px screen: h1 63px, h2 48px, paragraphs
+   20px/28px, scaled down on smaller screens. h3 is the cards' title size. Headings keep the owner's capitals and bold. */
+html body.studio-site main h1{font-size:clamp(34px,4.4vw,63px)!important;line-height:1.05!important;letter-spacing:-.02em!important}
+html body.studio-site main h2,html body.studio-site main .qh-h2{font-size:clamp(28px,3.35vw,48px)!important;line-height:1.1!important;letter-spacing:-.02em!important}
+html body.studio-site main h3{font-size:clamp(20px,1.8vw,26px)!important;line-height:1.25!important}
+html body.studio-site main :is(.ln-sec p,.ln-checks li,.faq-item p,.post p,.post li){font-size:clamp(17px,1.4vw,20px);line-height:1.4}
+html body.studio-site main .post h2{font-size:clamp(26px,2.6vw,36px)!important}

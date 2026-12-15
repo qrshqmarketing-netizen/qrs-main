@@ -10,7 +10,7 @@ export const WHITE_FLAT_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the home's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'White flat roof, Los Angeles 90049',
-  related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/flat-roofing/repair/', '/service-areas/la-county/los-angeles/', '/service-areas/la-county/santa-monica/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/flat-roofing/repair/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
     1: 'A bright roof that reflects the Southern California sun',
@@ -43,6 +43,6 @@ export const WHITE_FLAT_PROJECT = {
     'A flat roof with this many things coming through it needs care. There are three skylights, a raised window box, a brick chimney and a run of plumbing vents, and each one was detailed on its own: the skylights sit on white-finished curbs, the vents have their own flashing collars, and the chimney is worked into the roof instead of just roofed up to. Those are the spots where flat roofs most often let water in.',
     'The sheets run in long, straight rows across the full length of the roof, with even seams, and the roof edge along the gutter is finished clean. Nothing was left half-detailed: the roof looks as tidy up close as it does from the drone.',
     'This roof covers the home’s upper level, with a glass-railed terrace and a three-car garage below, so it protects the rooms and outdoor space people use every day. Flat roofs like this one are not an afterthought, and the details around the skylights and vents are what keep them watertight for the years ahead.',
-    'Own a home with a flat roof in Brentwood, Santa Monica or elsewhere in Los Angeles? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/) across [Los Angeles](/service-areas/la-county/los-angeles/) and [Santa Monica](/service-areas/la-county/santa-monica/). Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our [Los Angeles County service area](/service-areas/la-county/).',
+    'Own a home with a flat roof in Brentwood, Santa Monica or elsewhere in Los Angeles? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/) across Los Angeles and Santa Monica. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our Los Angeles County service area.',
   ],
 };

@@ -11,7 +11,7 @@ export const VENICE_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the home's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Shingle roof replacement, Venice',
-  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/flat-roofing/replacement/', '/service-areas/la-county/los-angeles/', '/service-areas/la-county/santa-monica/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/flat-roofing/replacement/'], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
     1: 'Old shingles off, deck covered, section by section',
@@ -94,6 +94,6 @@ export const VENICE_PROJECT = {
     'A roof like this has a lot of places for water to find a way in. The new roof was built around the stone chimney, the skylights and every plumbing vent that comes through the deck, each one flashed as part of our *TotalShield* Shingle System, and the roof around the rear terrace was wrapped in underlayment before the next layer went on.',
     'The flat roof section above the home had the most going on: rooftop HVAC units, skylight curbs and plumbing stacks, with worn patches on the old surface. Our roofers opened it down to the roof deck, worked around the equipment and the vents, and laid new boards across the deck, so the flat roof is rebuilt from the deck up instead of patched. It was finished in a white cap sheet, with the mini-split units set back on it and every vent, pipe and skylight sealed where it comes through; the walled flat section beside it got the same white cap sheet, its edges flashed up the walls.',
     'The result is a new charcoal shingle roof with clean, even hips and ridges, a stone chimney that stays the centerpiece, and a roof that is ready for the winter rains. It suits a home on the canals, where the roof is the first thing neighbors and passersby see.',
-    'Own a home in Venice, Mar Vista, Playa del Rey or elsewhere on the Westside? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [flat roof replacement](/residential-roofing/flat-roofing/replacement/) across [Los Angeles](/service-areas/la-county/los-angeles/) and [Santa Monica](/service-areas/la-county/santa-monica/). Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our [Los Angeles County service area](/service-areas/la-county/).',
+    'Own a home in Venice, Mar Vista, Playa del Rey or elsewhere on the Westside? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [flat roof replacement](/residential-roofing/flat-roofing/replacement/) across Los Angeles and Santa Monica. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our Los Angeles County service area.',
   ],
 };

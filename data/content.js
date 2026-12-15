@@ -130,7 +130,6 @@ export const cardFor = (href) => CARDS.get(href);
 // Page names, used for "Related services" links
 const LABELS = new Map([
   [RESIDENTIAL.href, RESIDENTIAL.label],
-  [LOCATIONS_LINK.href, LOCATIONS_LINK.label],
   [ABOUT_LINK.href, ABOUT_LINK.label],
   [CAREERS_LINK.href, CAREERS_LINK.label],
   [CONTRACTORS_LINK.href, 'Contractor Partnerships'],
@@ -141,8 +140,6 @@ const LABELS = new Map([
   ...SECTIONS.flatMap((s) => [[s.href, s.label], ...sectionPages(s).map((svc) => [serviceHref(s, svc), svc.title])]),
   ...SINGLE_PAGES.map((p) => [p.href, p.page.title]),
   ...SERVICE_HUB_PAGES.map((h) => [h.href, h.hub.hero.heading]),
-  ...REGIONS.map((r) => [regionPath(r.slug), `${r.name} Roofing`]),
-  ...LOCATIONS.map((l) => [cityPath(l.slug), `${l.city} Roofing`]),
 ]);
 export const relatedLinks = (hrefs = []) => hrefs.filter((href) => LABELS.has(href)).map((href) => ({ href, label: LABELS.get(href) }));
 
@@ -153,6 +150,7 @@ export const ALL_PATHS = [
   '/es/residential-roofing/', // Residential in Spanish (app/es/residential-roofing/page.js)
   '/es/commercial-roofing/', // Commercial in Spanish (app/es/commercial-roofing/page.js)
   RESIDENTIAL.href,
+  '/services/', // the services index (app/services/page.js, owner, December 15 2026)
   ...SERVICE_HUB_PAGES.map((h) => h.href),
   ...SECTIONS.flatMap((s) => [s.href, ...sectionPages(s).map((svc) => serviceHref(s, svc))]),
   ...SINGLE_PAGES.map((p) => p.href),
@@ -161,8 +159,7 @@ export const ALL_PATHS = [
   ...(CREDENTIALS_PUBLIC ? [CREDENTIALS_LINK.href] : []),
   FAQ_PAGE.path,
   GLOSSARY_PAGE.path,
-  LOCATIONS_LINK.href,
-  ...REGIONS.flatMap((r) => [regionPath(r.slug), ...LOCATIONS.filter((l) => l.region === r.slug).map((l) => cityPath(l.slug))]),
+  // Location pages removed (owner, December 15 2026): /service-areas/ and every county and city page redirect to a service page (data/redirects.js)
   PROJECTS_LINK.href,
   MID_WILSHIRE_PROJECT.path,
   SAN_PEDRO_PROJECT.path,

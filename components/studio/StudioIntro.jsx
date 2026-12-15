@@ -9,7 +9,7 @@ import { BBB, BUSINESS, GOOGLE_REVIEWS, OFFICES } from '@/data/site';
 // link; the facts it used to list are now each said once, in "How we work", StudioHowWeWork.jsx). The lead is the About page's own line.
 const LEAD = 'At QRS, a roofer should look at your roof before anyone tries to __sell__ you one.';
 const MORE = [
-  'That’s how every job starts: a free roof evaluation, photos of what we find and a written scope and price before any work begins. Every [roof replacement](/roof-replacement/), [roof repair](/roof-repair/), [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/) and [flat](/residential-roofing/flat-roofing/) or [shingle roof](/residential-roofing/shingle-roofing/) across [Southern California](/service-areas/) gets the same care.',
+  'That’s how every job starts: a free roof evaluation, photos of what we find and a written scope and price before any work begins. Every [roof replacement](/roof-replacement/), [roof repair](/roof-repair/), [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/) and [flat](/residential-roofing/flat-roofing/) or [shingle roof](/residential-roofing/shingle-roofing/) across Southern California gets the same care.',
 ];
 
 // "Who we are": a small section label at the left, the large belief statement at the right, one quiet paragraph and one link.

@@ -24,7 +24,6 @@ export const BURBANK_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
-    '/service-areas/la-county/burbank/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -60,6 +59,6 @@ export const BURBANK_PROJECT = {
     'The main house has one long gable roof that steps down partway along, with a second gable wing crossing it at the back. Each slope is laid in even courses from the eave up, and the ridges, the step in the ridge and the hips are capped in matching shingles.',
     'A roof leaks at the things that come through it long before it leaks in the open field. Here the brick chimney has a shingled cricket behind it, a small peaked section that splits the water and sends it around both sides. The box vents, the round vent and the plumbing pipes each sit on their own flashing, set into the shingle courses. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
     'The detached garage has a hip roof with a small gable vent at the front. It got the same shingles and the same capped hips as the house, so the two buildings read as one roof from the street and from the air.',
-    'Own a home in [Burbank](/service-areas/la-county/burbank/), in the hills or on the flats? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across the city. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Burbank, in the hills or on the flats? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across the city. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

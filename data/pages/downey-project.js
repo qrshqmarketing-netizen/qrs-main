@@ -23,7 +23,6 @@ export const DOWNEY_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/flat-roofing/torch-down/',
     '/residential-roofing/shingle-roofing/',
-    '/service-areas/la-county/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -50,6 +49,6 @@ export const DOWNEY_PROJECT = {
     'The home has gable roofs running in different directions, joined by hips and valleys. Every slope is finished in the same shingles, laid in even courses from the eave up, with the ridges and hips capped to match and a clean metal edge along the eaves.',
     'Between two of the roofs there is a low, nearly flat section where water collects before it drains. Shingles are the wrong roof for a spot like that, so it got a torch-down flat roof: a white cap sheet fused to the layer below it, carried up under the shingles on both sides. Our [torch down roof installation](/residential-roofing/flat-roofing/torch-down/) page explains how these roofs are built.',
     'The roof has box vents, plumbing pipes and a brick chimney. Each vent and pipe sits on its own flashing set into the shingle courses, including the pipe that comes up through the torch-down section, and the chimney is flashed into the new shingles.',
-    'Own a home in Downey, Pico Rivera, Whittier or elsewhere in southeast Los Angeles County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and flat roof sections like this one across [Los Angeles County](/service-areas/la-county/). Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Downey, Pico Rivera, Whittier or elsewhere in southeast Los Angeles County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and flat roof sections like this one across Los Angeles County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

@@ -144,7 +144,7 @@ export const ES_RESIDENTIAL = {
     },
     {
       q: '¿En qué zonas trabajan?',
-      a: 'Vea todas las ciudades y condados donde trabajamos en nuestra página de [zonas de servicio](/service-areas/), o revise su código postal en el mapa.',
+      a: 'Vea todas las ciudades y condados donde trabajamos en nuestra página de zonas de servicio, o revise su código postal en el mapa.',
     },
   ],
   final: {

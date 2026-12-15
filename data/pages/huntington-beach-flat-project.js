@@ -28,7 +28,6 @@ export const HUNTINGTON_BEACH_FLAT_PROJECT = {
     '/residential-roofing/flat-roofing/replacement/',
     '/residential-roofing/flat-roofing/torch-down/',
     '/residential-roofing/flat-roofing/',
-    '/service-areas/orange-county/huntington-beach/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -68,6 +67,6 @@ export const HUNTINGTON_BEACH_FLAT_PROJECT = {
     'On November 9 the city inspected the new sheathing and approved it before any membrane went down. A new roof is only as solid as the deck under it, and this way the inspector saw the new wood itself, not just the finished roof over it.',
     'On November 10 the crew set out to make the roof watertight by the end of the day and installed the base sheet, Polyglass Elastoflex SA V, which is self-adhered. On November 11 the base sheet was finished, the smooth middle layer went on and the torch work began on the white cap sheet. Our project manager asked for photos of the smooth layer before it was covered, so even the layers hidden under the finished roof are on record, and the progress photos were shared at every stage over the five working days. Up to five roofers were on site on the busiest day.',
     'The crew measured the roof section by section on site rather than relying on the estimate: 32 squares, or 3,164 square feet. Roofing finished on November 12 and 13, the final inspection was booked for November 18, and the inspector asked to see the cap sheet’s original packaging to confirm the white roof meets code. The debris was hauled away the day after the roof was done, and the leftover material went back to the supplier. Our [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [torch down roofing](/residential-roofing/flat-roofing/torch-down/) pages explain how we build these roofs.',
-    'Have a leaking flat roof in [Huntington Beach](/service-areas/orange-county/huntington-beach/) or elsewhere in [Orange County](/service-areas/orange-county/)? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/), and every job starts with a free roof evaluation and a written scope and price before any work. [Contact us](/contact-us/) to book yours.',
+    'Have a leaking flat roof in Huntington Beach or elsewhere in Orange County? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/), and every job starts with a free roof evaluation and a written scope and price before any work. [Contact us](/contact-us/) to book yours.',
   ],
 };

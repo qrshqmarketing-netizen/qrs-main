@@ -4,7 +4,6 @@ import FinalCta from '@/components/sections/FinalCta';
 import PartnerLogos from '@/components/sections/PartnerLogos';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import ServiceArea from '@/components/sections/ServiceArea';
 import { QhHero } from '@/components/home/QrsSections';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
@@ -51,6 +50,7 @@ export default async function SpanishHomePage() {
         {/* The new-theme video hero, as on the English home page (owner, November 10 2026), in Spanish (QhHero lang="es") */}
         <div className="qh-scope">
           <QhHero
+            full
             lang={lang}
             where={th(lang, 'Family-owned · Licensed since {year}', { year: new Date(BUSINESS.licenseSince).getUTCFullYear() })}
             areas={false}
@@ -71,7 +71,6 @@ export default async function SpanishHomePage() {
           text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })}
         />
         <ProjectReel lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
-        <ServiceArea allAreasLink premium />
         <PartnerLogos {...partners} heading={t(lang, partners.heading)} intro={t(lang, partners.intro)} />
         <LatestArticles lang={lang} posts={await homeArticles()} heading="Featured Roofing __Articles__" />
         <Faq cta={false} faqs={ES_HOME_FAQS} heading={t(lang, 'Frequently Asked __Questions__')} sub={t(lang, 'Straight answers to the questions homeowners ask us most.')} />

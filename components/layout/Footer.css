@@ -1,58 +1,62 @@
-/* ---------- Footer: the studio look ----------
-   Solid primary navy (--surface-navy, the logo blue; the neighborhood photo was removed on October 28 2026). The phone number is the big line, with the three offices beside it; the logo and link columns sit
-   under a hairline and the small print comes last. Always dark, in both themes. Mobile first. */
-footer{position:relative;isolation:isolate;overflow:hidden;background:var(--surface-navy);color:#fff;padding:72px 0 96px;border-top:1px solid rgba(212,181,114,.22)} /* bottom room so the chat bubble never covers the copyright */
+/* ---------- Footer, laid out after gemini.google (owner, December 15 2026) ----------
+   A centered note line over a hairline; the brand column (logo, phone, email, hours, social, BBB seal, preferred source) beside four link
+   columns with quiet sentence-case headings and roomy plain links; the article sign-up; a slim bottom row (company name and legal links at
+   the left, copyright and license at the right); the QUALITY word last. Solid navy with the faint photo, always dark. Mobile first. */
+footer{position:relative;isolation:isolate;overflow:hidden;background:var(--surface-navy);color:#fff;padding:0 0 96px;border-top:1px solid rgba(212,181,114,.22)} /* bottom room so the chat bubble never covers the copyright */
 footer .container{position:relative;max-width:1540px}
-.ft-label{margin:0 0 16px;display:flex;align-items:center;gap:12px;font:600 12px/1.2 var(--font-text),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-.ft-label:before{content:"";width:28px;height:1px;background:currentColor}
 
-.ft-top{display:grid;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.18)}
-.ft-phone{display:inline-block;white-space:nowrap;font:300 clamp(34px,9.4vw,76px)/1 var(--font-text),sans-serif;letter-spacing:-.04em;color:#fff;transition:color .2s ease}
-.ft-phone:hover{color:var(--gold-2)}
-.ft-hours{margin:16px 0 0;max-width:260px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.72)}
+.ft-note{margin:0;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.16);text-align:center;font:400 14px/1.6 var(--font-text),sans-serif;color:rgba(255,255,255,.78)}
+
+.ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;padding:48px 0 40px}
+.ft-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+html body footer .ft-col h3{margin:0 0 14px;font:400 16px/1.3 var(--font-text),sans-serif!important;letter-spacing:0!important;text-transform:none;color:rgba(255,255,255,.55)}
+/* 40px tall rows on phones so every link is an easy tap target */
+.ft-col>a{display:flex;align-items:center;min-height:40px;font:400 16.5px/1.35 var(--font-text),sans-serif;color:rgba(255,255,255,.92);transition:color .2s ease}
+.ft-col>a:hover{color:var(--gold-2)}
+.ft-brand{grid-column:1/-1}
+.ft-brand .brand{font-size:26px;margin-bottom:22px}
+.ft-col.ft-brand>a.ft-phone{min-height:0;font:300 clamp(28px,7vw,36px)/1.1 var(--font-text),sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.ft-col.ft-brand>a.ft-email{min-height:0;margin-top:8px;font-size:15.5px;color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.ft-hours{margin:18px 0 0;width:100%;max-width:260px;font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.7)}
 .ft-hours div{display:flex;justify-content:space-between;gap:16px}
 .ft-hours dt,.ft-hours dd{margin:0}
-.ft-hours dt{color:rgba(255,255,255,.92)}
-.ft-offices{display:grid;gap:22px}
-.ft-offices address{font-style:normal;font-size:15px;line-height:1.6;color:rgba(255,255,255,.72)}
-.ft-offices b{display:block;margin-bottom:4px;font:500 17px/1.3 var(--font-text),sans-serif;letter-spacing:-.01em;color:#fff}
-
-.ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px;padding:48px 0 8px}
-.ft-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.ft-col h3{margin:0 0 14px;font:600 12px/1.2 var(--font-text),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-/* 40px tall rows on phones so every link is an easy tap target */
-.ft-col a{display:flex;align-items:center;min-height:40px;font:400 16px/1.35 var(--font-text),sans-serif;color:rgba(255,255,255,.88);transition:color .2s ease}
-.ft-col a:hover{color:var(--gold-2)}
-.ft-brand{grid-column:1/-1}
-.ft-brand .brand{font-size:26px}
-.ft-social{display:flex;gap:6px;margin:14px 0 0 -11px}
+.ft-hours dt{color:rgba(255,255,255,.9)}
+.ft-social{display:flex;gap:6px;margin:16px 0 0 -11px}
 .ft-social a{width:44px;height:44px;color:rgba(255,255,255,.6);display:grid;place-items:center}
 .ft-social a:hover{color:var(--gold)}
 .ft-social svg{width:22px;height:22px}
+.ft-bbb{display:inline-block;margin-top:14px;line-height:0;border-radius:10px}
+.ft-bbb:focus-visible{outline:3px solid rgba(212,181,114,.85);outline-offset:3px}
+.ft-offices{grid-column:1/-1;display:grid;gap:18px;align-content:start}
+.ft-offices h3{margin-bottom:0!important}
+.ft-offices address{font-style:normal;font-size:15px;line-height:1.6;color:rgba(255,255,255,.72)}
+.ft-offices b{display:block;margin-bottom:2px;font:400 16.5px/1.35 var(--font-text),sans-serif;color:#fff}
+.ft-offices a{color:inherit}
+.ft-offices a:hover{color:var(--gold-2)}
 
-.ft-copy{margin:40px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.62);font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.ft-copy{margin:40px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.62);font-size:14px;line-height:1.6;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
+.ft-legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
+.ft-co{font:500 17px/1.3 var(--font-text),sans-serif;color:#fff;letter-spacing:-.01em}
 .ft-copy a{color:inherit;transition:color .2s ease}
-.ft-copy .ft-license{color:#fff} /* the license number stands out in white (owner, October 14 2026) */
 .ft-copy a:hover{color:var(--gold-2)}
+.ft-rights{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.ft-copy .ft-license{color:#fff} /* the license number stands out in white (owner, October 14 2026) */
 .ft-cookie{padding:6px 0;margin:-6px 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:color .2s ease} /* Cookie settings (opens the cookie bar) */
 @media (hover:hover){.ft-cookie:hover{color:var(--gold-2)}}
 
 @media (min-width:621px){
-  footer{padding:96px 0 64px} /* the floating review pop-up and chat bubble sit in the bottom corners: room so they don't cover the company name */
-  .ft-offices{grid-template-columns:repeat(2,1fr);gap:28px} /* four offices (San Jose added November 5 2026): two by two */
-  .ft-grid{grid-template-columns:repeat(4,1fr);gap:40px 28px}
-  .ft-col a{min-height:0;margin-bottom:12px}
-  .ft-copy{gap:8px 22px}
-  .ft-copy span+span{padding-left:22px;border-left:1px solid rgba(255,255,255,.22)}
+  footer{padding:0 0 64px} /* the chat bubble sits in the bottom corner: room so it doesn't cover the company name */
+  .ft-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-col>a{min-height:0;margin-bottom:14px}
+  .ft-offices{grid-template-columns:repeat(2,1fr);gap:22px 24px}
+  .ft-offices h3{grid-column:1/-1}
 }
-@media (min-width:901px){
-  footer{padding-top:120px}
-  .ft-phone{font-size:clamp(48px,5.4vw,92px)}
-  .ft-top{grid-template-columns:1.25fr 1fr;align-items:end;gap:72px;padding-bottom:64px}
-  .ft-offices{grid-template-columns:repeat(2,1fr)}
-  .ft-grid{grid-template-columns:1.3fr repeat(4,1fr);padding-top:60px}
-  .ft-brand{grid-column:1}
-  .ft-social{margin-left:-11px}
+@media (min-width:1101px){
+  .ft-note{padding:30px 0}
+  .ft-grid{grid-template-columns:1.4fr repeat(3,1fr) 1.15fr;gap:40px 32px;padding:56px 0 48px}
+  .ft-brand,.ft-offices{grid-column:auto}
+  .ft-offices{grid-template-columns:1fr;gap:18px}
+  .ft-offices h3{grid-column:auto}
 }
 /* The brand word, large, across the bottom: QUALITY (FooterWord.jsx; it was QRS® at --fit 40.7cqw; 21.64 is measured in Open Sans, November 10 2026), tight letters that fill the footer's width at every screen size (the size is a share
    of the container width, --fit, measured for this word in this font), each letter in its own mask sliding up into view. Inversion effect: the
@@ -68,11 +72,6 @@ footer .container{position:relative;max-width:1540px}
 @media (min-width:901px){.ft-name{margin-top:48px}}
 /* /start/ shows only the small print (HideOnStart): no gap above it */
 footer .container > .ft-copy:first-child{margin-top:0;border-top:0;padding-top:0}
-/* Kept from the later footer: the email under the phone, the BBB seal and the preferred source button in the brand column */
-.ft-call a.ft-email{display:inline-block;margin-top:12px;font-size:16px;color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
-.ft-bbb{display:inline-block;margin-top:14px;line-height:0;border-radius:10px}
-.ft-bbb:focus-visible{outline:3px solid rgba(212,181,114,.85);outline-offset:3px}
-
 /* Photo background (owner, December 9 2026): a neighborhood from above, faintly visible under the navy with a cinematic grade (cool, dark,
    vignette, film grain), fading out at the top where it meets the closing call to action. Decorative and lazy. */
 .ft-photo{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -83,3 +82,39 @@ footer .container > .ft-copy:first-child{margin-top:0;border-top:0;padding-top:0
     radial-gradient(80% 70% at 50% 60%,transparent 35%,rgba(4,24,48,.66) 100%),
     linear-gradient(180deg,var(--surface-navy) 0%,transparent 28%)}
 @media print{.ft-photo{display:none}}
+
+/* ---------- Light footer, no photo (owner, December 15 2026) ----------
+   The footer follows the page's theme tokens: white with ink type in light mode, the dark theme's navy in dark mode. The badge strip
+   (.ft-certs) sits right above it; the language and light/dark switches (FooterSwitches) are in the bottom row. */
+footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+footer .ft-photo{display:none}
+footer .ft-note{color:var(--muted);border-bottom-color:var(--line)}
+footer .ft-col h3{color:var(--muted)!important}
+footer .ft-col>a,footer .ft-col.ft-brand>a.ft-phone,footer .ft-col.ft-brand>a.ft-email,footer .ft-offices b,footer .ft-hours dt,footer .ft-co,footer .ft-copy .ft-license{color:var(--ink)}
+footer .ft-hours,footer .ft-offices address,footer .ft-copy{color:var(--muted)}
+footer .ft-social a{color:var(--muted)}
+footer .ft-copy{border-top-color:var(--line)}
+@media (hover:hover){footer .ft-col>a:hover,footer .ft-copy a:hover,footer .ft-offices a:hover,footer .ft-social a:hover{color:var(--gold-ink)}}
+footer .ft-news{border-top-color:var(--line)}
+footer .ft-news h3,footer .ft-news-done{color:var(--ink)}
+footer .ft-news-copy p{color:var(--muted)}
+footer .ft-news-form input[type='email']{background:var(--paper);border-color:var(--line);color:var(--ink)}
+footer .ft-news-form input[type='email']::placeholder{color:var(--muted)}
+/* The QUALITY word: a pale navy on the light footer, no blend */
+footer .ft-name{mix-blend-mode:normal}
+footer .ft-l>span{color:color-mix(in srgb,var(--navy) 10%,var(--paper))}
+:root[data-theme="dark"] footer .ft-l>span{color:color-mix(in srgb,#fff 10%,var(--paper))}
+/* Language and light/dark switches */
+.ft-switches{display:flex;flex-wrap:wrap;gap:8px}
+.ft-switch{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 14px/1 var(--font-text),sans-serif;cursor:pointer}
+.ft-switch svg{width:16px;height:16px}
+@media (hover:hover){.ft-switch:hover{border-color:var(--gold)}}
+/* The manufacturer badges, above the footer */
+.ft-certs{padding:40px 0;background:var(--paper);border-top:1px solid var(--line);text-align:center}
+.ft-certs p{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ft-certs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ft-certs a{display:flex;align-items:center;justify-content:center;height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ft-certs img{width:auto;height:100%;max-width:104px;object-fit:contain}
+@media (min-width:621px){.ft-certs a{height:62px;padding:10px 18px}.ft-certs img{max-width:124px}}
+footer .ft-pref a{border-color:var(--line);color:var(--ink)}
+@media (hover:hover){footer .ft-pref a:hover{color:var(--ink)}}

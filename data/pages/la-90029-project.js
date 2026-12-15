@@ -24,7 +24,6 @@ export const LA_90029_PROJECT = {
     '/commercial-roofing/replacement/',
     '/commercial-roofing/repair/',
     '/commercial-roofing/',
-    '/service-areas/la-county/los-angeles/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -58,6 +57,6 @@ export const LA_90029_PROJECT = {
     'The cap sheet runs in long rows across the roof, each lap over the one before it, out to the parapet walls on all four sides. From above it reads as one clean white surface beside the dark, older roofs next door, and a white surface reflects much of the sun instead of soaking it up, which helps keep the upper floor cooler.',
     'Where a flat roof meets a parapet wall is one of the places it most often leaks. Here the cap sheet turns up the inside of the walls and over their tops, including every step of the stepped parapet along the street, so the walls are sealed in the same white as the roof instead of ending at a seam at their base.',
     'The roof carries four skylights, two newer curb skylights and two older peaked ones, plus vent hoods and plumbing pipes. Each one is sealed where it comes through the cap sheet, with the sheet carried up around the skylight curbs. Our [commercial roof replacement](/commercial-roofing/replacement/) page explains how we plan and build these roofs.',
-    'Own or manage a commercial building in East Hollywood, Silver Lake or elsewhere in [Los Angeles](/service-areas/la-county/los-angeles/)? Our roofers handle [commercial roof replacement](/commercial-roofing/replacement/) and [commercial roof repair](/commercial-roofing/repair/), and every job starts with a roofer-led roof survey and a written scope and price before any work. [Contact us](/contact-us/) to request yours.',
+    'Own or manage a commercial building in East Hollywood, Silver Lake or elsewhere in Los Angeles? Our roofers handle [commercial roof replacement](/commercial-roofing/replacement/) and [commercial roof repair](/commercial-roofing/repair/), and every job starts with a roofer-led roof survey and a written scope and price before any work. [Contact us](/contact-us/) to request yours.',
   ],
 };

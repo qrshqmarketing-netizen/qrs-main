@@ -38,7 +38,7 @@ export const FAQS = [
   },
   {
     q: 'Is Quality Roofing Specialists a licensed roofing contractor?',
-    a: `Yes. QRS is a licensed, bonded and insured California roofing contractor: CSLB license #${BUSINESS.license}, licensed since ${formatDate(BUSINESS.licenseSince)}. We work on homes and businesses across our [service area](/service-areas/).`,
+    a: `Yes. QRS is a licensed, bonded and insured California roofing contractor: CSLB license #${BUSINESS.license}, licensed since ${formatDate(BUSINESS.licenseSince)}. We work on homes and businesses across our service area.`,
   },
   {
     q: 'Do you work with insurance claims?',
@@ -54,6 +54,6 @@ export const FAQS = [
   },
   {
     q: 'What areas do you serve?',
-    a: `We serve homeowners across our [service area](/service-areas/). Enter your ZIP code in our [service area map](#service-area) to check your city, or call [${PHONE}](${TEL}).`,
+    a: `We serve homeowners across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Not sure we reach your address? Call [${PHONE}](${TEL}) and we'll tell you.`,
   },
 ];

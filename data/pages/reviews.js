@@ -44,7 +44,7 @@ export const REVIEWS_PAGE = {
     heading: 'How Your Review Helps',
     paragraphs: [
       'Reviews on Google and Yelp help homeowners and clients choose a roofer. If you worked with QRS, a few sentences about your roof, the work we did and how it went will help the next person who is deciding. Choose the office that handled your project above.',
-      'Thinking about a roof of your own? See our [recent roofing projects](/projects/) or the [cities we serve](/service-areas/), then [contact us](/contact-us/) to start with a free roof evaluation.',
+      'Thinking about a roof of your own? See our [recent roofing projects](/projects/) or the cities we serve, then [contact us](/contact-us/) to start with a free roof evaluation.',
     ],
   },
 };

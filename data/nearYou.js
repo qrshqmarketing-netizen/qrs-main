@@ -40,7 +40,7 @@ const county = (slug) => REGIONS.find((r) => r.slug === slug);
 const officeTowns = OFFICES.map((o) => o.address.city).join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 export const AREA_LINKS = {
-  text: `**Quality Roofing Specialists** is a family-owned roofing contractor for homeowners and clients across Los Angeles, Orange, Riverside and San Bernardino Counties, with offices in ${officeTowns}. Every home roof starts with a free roof evaluation, and every job with a written scope and price. Call ${PHONE}, or see [every area we serve](/service-areas/).`,
+  text: `**Quality Roofing Specialists** is a family-owned roofing contractor for homeowners and clients across Los Angeles, Orange, Riverside and San Bernardino Counties, with offices in ${officeTowns}. Every home roof starts with a free roof evaluation, and every job with a written scope and price. Call ${PHONE}, or see every area we serve.`,
   columns: [
     { title: 'Roofing in Los Angeles County', links: [...citiesIn('la-county'), { label: 'All of Los Angeles County', href: regionPath('la-county') }] },
     {

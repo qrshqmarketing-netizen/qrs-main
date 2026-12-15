@@ -28,7 +28,6 @@ export const WEST_HOLLYWOOD_FLAT_PROJECT = {
     '/residential-roofing/flat-roofing/replacement/',
     '/residential-roofing/flat-roofing/',
     '/residential-roofing/hoa-multi-family/',
-    '/service-areas/la-county/west-hollywood/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -77,6 +76,6 @@ export const WEST_HOLLYWOOD_FLAT_PROJECT = {
     'A flat roof leaks most often where something goes through it, and these roofs have a lot: an AC unit on a curb, a skylight, plumbing vents and the edges of the slatted openings on every home. Each AC curb was flashed in metal, each skylight curb was wrapped, and the pipe vents got new flashings before the cap sheet went on around them.',
     'With homes side by side and a walkway between the buildings, the crew brought the rolls and tools up with a scissor lift from the walkway instead of carrying them through anyone’s home. The roofs were finished one after another, so in the photos the finished white roofs sit beside the ones still at the base sheet stage.',
     'A week later the row was finished: a white cap sheet on every roof, wrapped up the skylight and AC curbs and run out to the edges of the slatted terraces, so each home reads as one clean white roof from above. A white surface reflects much of the sun instead of soaking it up, which helps the top floor of a three-story townhome. Read more about [cool roofing](/residential-roofing/cool-roofing/).',
-    'Own a townhome or manage a row of them in West Hollywood or nearby? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) for [HOA and multi-family](/residential-roofing/hoa-multi-family/) properties, with a written scope and price before any work, from our office in [West Hollywood](/service-areas/la-county/west-hollywood/). [Contact us](/contact-us/) to start with a roof evaluation.',
+    'Own a townhome or manage a row of them in West Hollywood or nearby? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) for [HOA and multi-family](/residential-roofing/hoa-multi-family/) properties, with a written scope and price before any work, from our office in West Hollywood. [Contact us](/contact-us/) to start with a roof evaluation.',
   ],
 };

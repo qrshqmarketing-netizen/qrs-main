@@ -7,7 +7,7 @@ import '@/components/studio/StudioSite.css'; // the studio look for every page (
 import '@/components/cinema/Cinema.css'; // the projects reel's cinematic look for the sections every page shares (December 9 2026; off while FORMED_THEME)
 import '@/components/formed/Formed.css'; // the Formed look on every page but the ad landing pages (December 11 2026; body.fm-site)
 
-import { Big_Shoulders, EB_Garamond, Geist_Mono, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
+import { Google_Sans } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import HideOnLanding from '@/components/layout/HideOnLanding';
@@ -53,10 +53,13 @@ import { callrailSwapScript } from '@/lib/callrail';
 // December 1 2026 (owner: "a better font family for the paragraph content"): paragraphs and all other reading text are Open Sans again (a
 // variable font, every weight in one file), the classic sans to pair with the Gilda Display headings; Poppins stays for the menu bar, buttons
 // and h3-h6 as --font-ui.
-const bodyFont = Open_Sans({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
-const uiFont = Poppins({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-ui', display: 'swap' });
+// December 15 2026 (owner: "use the font face from the Gemini.Google.com/about site for headings and paragraphs and menu text and size"):
+// Google Sans, the face gemini.google uses (on Google Fonts, SIL OFL; variable 400-700). It replaces Open Sans everywhere.
+const bodyFont = Google_Sans({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
+// December 15 2026 (owner: "use the last heading font family sitewide, bold/strong"): Poppins, Big Shoulders, Geist Mono and EB Garamond
+// are no longer loaded; --font-ui, --font-condensed, --font-fm-mono and --font-brand point at Open Sans (app/globals.css), so every
+// word on the site is Open Sans (headings bold). Arrows, checks and stars stay in var(--font-glyph).
 // Uppercase condensed display face for every heading (h1–h6 and the hero headline): Big Shoulders, a tall, sturdy, signage-style face
-const bigShoulders = Big_Shoulders({ subsets: ['latin'], variable: '--font-condensed' });
 // Headings and the logo's words (owner, October 29 2026): Xmind, the owner's font (SIL Open Font License, app/fonts/Xmind-OFL.txt). The upright
 // variable font (every weight in one file), converted from the owner's TTF to WOFF2 (67 KB); served from this site and preloaded like the others.
 // November 9 2026 (owner: "use the font family of the headings of bakerroofing.com"): that site's headings are Field Gothic XCondensed, a paid
@@ -65,11 +68,10 @@ const bigShoulders = Big_Shoulders({ subsets: ['latin'], variable: '--font-conde
 // h1, h2 and the big numbers: Gilda Display, a classical serif with one weight (owner, November 11 2026, the reference agency site's heading
 // face; it replaced League Gothic). Sizes and the header's type are in the last blocks of StudioSite.css and Header.css.
 // The Formed look's mono labels, buttons and small details (owner, December 11 2026; components/formed/Formed.css)
-const monoFont = Geist_Mono({ subsets: ['latin'], variable: '--font-fm-mono', display: 'swap' });
-const headingFont = Gilda_Display({ subsets: ['latin'], weight: '400', variable: '--font-heading', display: 'swap' });
+// December 15 2026 (owner: "use the same text font family for headings and paragraphs sitewide", after gemini.google): Gilda Display is no
+// longer loaded; --font-heading now points at the body font, Open Sans (app/globals.css), so headings and paragraphs share one family.
 // Product names inside headings (TotalShield, LeakRescue, SecondLife…): EB Garamond italic, a traditional serif, in normal case (owner,
 // November 10 2026; Playfair Display in capitals was tried first). Italic only, not preloaded (needed only where a heading names a product).
-const brandFont = EB_Garamond({ subsets: ['latin'], style: ['italic'], variable: '--font-brand', display: 'swap', preload: false });
 
 // Defaults for every page. A page's own `metadata` export overrides these.
 export const metadata = {
@@ -148,7 +150,7 @@ export default async function RootLayout({ children }) {
 })();`
     : '';
   return (
-    <html lang="en" className={bodyFont.variable + ' ' + uiFont.variable + ' ' + bigShoulders.variable + ' ' + headingFont.variable + ' ' + brandFont.variable + ' ' + monoFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={bodyFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* WebMCP origin trial (components/widgets/WebMcpTools.jsx): set NEXT_PUBLIC_WEBMCP_OT_TOKEN to Google's token for this domain */}
         {process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN && <meta httpEquiv="origin-trial" content={process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN} />}

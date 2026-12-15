@@ -25,7 +25,6 @@ export const GARDEN_GROVE_TILE_PROJECT = {
     '/residential-roofing/tile-roofing/lift-and-relay/',
     '/residential-roofing/tile-roofing/',
     '/residential-roofing/hoa-multi-family/',
-    '/service-areas/orange-county/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -61,6 +60,6 @@ export const GARDEN_GROVE_TILE_PROJECT = {
     'The work moved across the roof one section at a time. Our roofers lifted the tiles by hand and stacked them on the roof beside the spot they came from, took the old underlayment off down to the wood deck and hauled the debris to the trailer in the alley. The rest of the roof stayed in tile until its turn, and the attached roofs on either side were left as they were.',
     'New underlayment went down in overlapping runs over the deck. Where the slopes meet, the valleys were opened up and new valley metal laid in, and every plumbing vent got a new pipe flashing before any tile went back over it. These are the places where a tile roof most often lets water through to the layer underneath.',
     'Once a section was covered, the original clay tiles went back on in their courses, so the roof keeps the color and the weathered look of the rest of the row. That is what a lift and relay gives a townhome: a new waterproof layer underneath, without new tiles that would stand out next to the neighbors. Read more about [tile lift and relay](/residential-roofing/tile-roofing/lift-and-relay/).',
-    'Have a clay tile roof in Garden Grove or elsewhere in [Orange County](/service-areas/orange-county/)? Our roofers handle [tile lift and relay](/residential-roofing/tile-roofing/lift-and-relay/), [tile roof repair](/residential-roofing/tile-roofing/repair/) and [tile roof replacement](/residential-roofing/tile-roofing/replacement/), and homeowners can request a [free roof evaluation](/contact-us/) to start. For townhome communities, see [HOA and multi-family roofing](/residential-roofing/hoa-multi-family/).',
+    'Have a clay tile roof in Garden Grove or elsewhere in Orange County? Our roofers handle [tile lift and relay](/residential-roofing/tile-roofing/lift-and-relay/), [tile roof repair](/residential-roofing/tile-roofing/repair/) and [tile roof replacement](/residential-roofing/tile-roofing/replacement/), and homeowners can request a [free roof evaluation](/contact-us/) to start. For townhome communities, see [HOA and multi-family roofing](/residential-roofing/hoa-multi-family/).',
   ],
 };

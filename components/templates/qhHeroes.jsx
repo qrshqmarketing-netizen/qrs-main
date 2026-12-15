@@ -2,10 +2,23 @@ import { QhHero, QhSurveyFrame } from '@/components/home/QrsSections';
 import { RESIDENTIAL_TYPES } from '@/data/catalog';
 import { cardFor } from '@/data/content';
 import { heroOutcome } from '@/data/heroOutcomes';
+import { companyFirst } from '@/data/companyFirst';
 import { HERO_ANNOTATIONS } from '@/data/site';
 import { searchHeading } from '@/lib/headings';
 import { OTHER_LABELS, VISUALS } from './QhServicePage';
 import '@/components/home/QrsHome.css';
+import Image from 'next/image';
+
+// No animations in the service heroes (owner, December 15 2026): the page's own photo, still, in place of the drawn animations and the
+// photo frame's scan line. VISUALS (QhServicePage.jsx) and QhSurveyFrame stay in the code, unused here.
+export function HeroPhoto({ image, alt = '' }) {
+  if (!image) return null;
+  return (
+    <div className="qh-hero-photo">
+      <Image src={image} alt={alt} fill priority sizes="(min-width: 1081px) 44vw, 92vw" quality={70} />
+    </div>
+  );
+}
 
 // The new-theme heroes (QhHero with each page's own animation) on the service and hub pages' earlier studio layouts and content (owner,
 // November 10 2026: "revert to the previous content and meta data, but use the same hero"). The hero sits in a .qh-scope wrapper, so the
@@ -22,33 +35,19 @@ export function ServiceQhHero({ page, crumbs, offer, actions }) {
       return label && { label: label.replace(/\s*·.*$/, ''), href };
     })
     .filter(Boolean);
-  let visual;
-  try {
-    visual = VISUALS[path]?.(page, links);
-  } catch {
-    visual = undefined; // a page whose earlier data lacks what its animation reads falls back to the photo frame
-  }
   return (
     <div className="qh-scope">
       <QhHero
         crumbs={crumbs}
         title={searchHeading(page.h1 || page.title)}
         outcome={heroOutcome(path)}
-        text={page.hero.intro}
+        text={companyFirst(path)?.lead || page.hero.intro}
+        full={Boolean(companyFirst(path)?.lead)}
         checks={page.heroNotes || HERO_ANNOTATIONS[commercial ? 'commercial' : 'home']}
         cta={commercial ? 'Request a roof survey' : 'Free Estimate'}
         actions={actions}
         badges
-        visual={
-          visual || (
-            <QhSurveyFrame
-              image={page.image}
-              alt={page.imageAlt}
-              chips={links.slice(0, 6)}
-              card={commercial ? { title: 'Roofer-led roof survey', text: 'Photos, a written scope and price before any work.' } : { title: 'Free roof evaluation', text: 'Photos and a written price before any work.' }}
-            />
-          )
-        }
+        visual={<HeroPhoto image={page.image} alt={page.imageAlt} />}
       />
     </div>
   );
@@ -63,21 +62,13 @@ export function HubQhHero({ hub, crumbs, offer, actions, visual, image, imageAlt
         crumbs={crumbs}
         title={searchHeading(hub.hero.heading)}
         outcome={heroOutcome(path)}
-        text={hub.hero.intro}
+        text={companyFirst(path)?.lead || hub.hero.intro}
+        full={Boolean(companyFirst(path)?.lead)}
         checks={hub.heroNotes || HERO_ANNOTATIONS[commercial ? 'commercial' : 'home']}
         cta={commercial ? 'Request a roof survey' : 'Free Estimate'}
         actions={actions}
         badges
-        visual={
-          visual || (
-            <QhSurveyFrame
-              image={image}
-              alt={imageAlt}
-              chips={cards.slice(0, 6).map((c) => ({ label: c.title.replace(/ Roofing$/, ''), href: c.href }))}
-              card={commercial ? { title: 'Roofer-led roof survey', text: 'Photos, a written scope and price before any work.' } : { title: 'Free roof evaluation', text: 'Photos and a written price before any work.' }}
-            />
-          )
-        }
+        visual={<HeroPhoto image={image} alt={imageAlt} />}
       />
     </div>
   );

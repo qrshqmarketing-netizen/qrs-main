@@ -26,7 +26,6 @@ export const SAN_BERNARDINO_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/shingle-roofing/',
     '/residential-roofing/attic-ventilation/',
-    '/service-areas/san-bernardino-county/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -66,6 +65,6 @@ export const SAN_BERNARDINO_PROJECT = {
     'The roof is one long ranch roof with a wing crossing it at the front. Every slope is laid in even courses from the eave up, and the ridge and all the hips are capped in matching shingles, so the roof reads as one piece from the street.',
     'Where two slopes meet, the water from both runs down one valley. Each valley here is lined with metal, and the shingles are cut cleanly along it. The brick chimney sits next to one of those valleys, and it has new metal flashing at its base, set into the new shingles.',
     'A rooftop air conditioner is one of the hardest things on a roof to keep dry, because it sits on a curb and has lines and drains running from it. Here the unit sits on its curb with metal flashing around its base, and the vents, vent caps and plumbing pipes each have their own flashing. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
-    'Own a home in San Bernardino or elsewhere in [San Bernardino County](/service-areas/san-bernardino-county/)? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across the Inland Empire. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in San Bernardino or elsewhere in San Bernardino County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [shingle roof repair](/residential-roofing/shingle-roofing/repair/) across the Inland Empire. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

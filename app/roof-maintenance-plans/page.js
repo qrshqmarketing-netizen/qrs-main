@@ -1,4 +1,7 @@
 import CarePlanPricing from '@/components/sections/CarePlanPricing';
+import { companyFirst } from '@/data/companyFirst';
+import { LeanCredentials } from '@/components/templates/Lean';
+import { HeroPhoto } from '@/components/templates/qhHeroes';
 import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FeatureBand from '@/components/sections/FeatureBand';
@@ -28,13 +31,13 @@ const LINK = PROGRAMS.plans;
 export const metadata = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: LINK.href });
 
 const CRUMBS = [HOME, { label: LINK.label, href: LINK.href }];
-const schema = pageJsonLd({ path: LINK.href, title: page.metaTitle, description: page.metaDescription, crumbs: CRUMBS, faqs: page.faqs, image: page.image });
+const schema = pageJsonLd({ path: LINK.href, title: page.metaTitle, description: page.metaDescription, crumbs: CRUMBS, faqs: page.faqs.slice(0, 3), image: page.image });
 
 export default async function RoofMaintenancePlansPage() {
   return (
     // Layout (owner, October 29 2026): the service pages' gradient hero with the WebGL roof frame, credibility and review cards (components/svc/);
     // the plan's own sections (pricing, scope, schedule, tune-up, member benefits) stay as they were
-    <main id="top" className="svc">
+    <main id="top" className="lean">
       <JsonLd data={schema} />
       {/* The new-theme hero (owner, November 10 2026) on the earlier layout and content */}
       <div className="qh-scope">
@@ -42,37 +45,21 @@ export default async function RoofMaintenancePlansPage() {
           crumbs={CRUMBS}
           title={searchHeading(page.hero.heading)}
           outcome={heroOutcome(PROGRAMS.plans.href)}
-          text={page.hero.intro}
+          text={companyFirst(LINK.href)?.lead || page.hero.intro}
+          full
           checks={page.hero.highlights}
           badges
-          visual={
-            <QhSeasonDial
-              labels={['Sep & Oct: before the rains', 'May & Jun: after the rains', 'A written photo report every time']}
-              caption="Two visits, timed to the season."
-              links={[
-                { label: 'One-time tune-up', href: '#tune-up' },
-                { label: 'Roof Inspection', href: '/roof-inspection/' },
-                { label: 'Roof Repair', href: '/roof-repair/' },
-              ]}
-            />
-          }
+          visual={<HeroPhoto image={page.image} alt={page.imageAlt || ''} />}
         />
       </div>
-      <ProofBar strip />
-      {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
+      {/* Lean (owner, December 15 2026): logos, the price, what each visit covers, the one-time tune-up, credentials, three FAQs, the form.
+          "What goes wrong", the visit-by-roof-type grid, the schedule, member benefits, reviews and articles are no longer on this page. */}
       <TrustLogos />
-      <ValueGrid heading={page.whatGoesWrong.heading} items={page.whatGoesWrong.items} tone="wash" pattern />
       <CarePlanPricing />
       <PlanScope />
-      {/* Google reviews, a few sections below the hero (owner, October 14 2026) */}
-      <SvcReviews path={PROGRAMS.plans.href} />
-      <ValueGrid id="roof-types" heading={page.byRoof.heading} intro={page.byRoof.intro} items={page.byRoof.items} columns={3} tone="wash" />
-      <ProcessSteps heading={page.schedule.heading} steps={page.schedule.steps} scene="scene-inspect" image={page.schedule.image} imageAlt={page.schedule.imageAlt} tone="white" />
       <FeatureBand {...page.tuneUp} tone="light" />
-      <FeatureBand eyebrow={page.memberBenefits.eyebrow} heading={page.memberBenefits.heading} paragraphs={page.memberBenefits.paragraphs} points={page.memberBenefits.points} cta={{ label: 'Get Started', href: '#roof-check' }} />
-      <SvcTrust path={PROGRAMS.plans.href} />
-      <LatestArticles posts={await articlesFor(PROGRAMS.plans.href)} heading="Related Roofing Articles" />
-      <Faq heading="Roof Care Plan FAQs" sub="Straight answers about how the plan works." faqs={page.faqs} />
+      <LeanCredentials offer="home" />
+      <Faq heading="Roof Care Plan FAQs" sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
       <RoofCheck />
       <FinalCta heading={page.final.heading} text={page.final.text} />
     </main>

@@ -21,7 +21,6 @@ export const GARDEN_GROVE_FLAT_PROJECT = {
     '/residential-roofing/shingle-roofing/replacement/',
     '/residential-roofing/flat-roofing/replacement/',
     '/residential-roofing/attic-ventilation/',
-    '/service-areas/orange-county/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -55,6 +54,6 @@ export const GARDEN_GROVE_FLAT_PROJECT = {
     'The home has a roof with many hips, ridges and valleys, and every one is finished in matching shingles. The courses run in even rows from the eave up, the ridge and hip caps are straight, and the rear building has the same new shingle roof as the house.',
     'Where two roof planes meet in a low spot, or where a roof is nearly flat, shingles are the wrong tool. Those sections got a white Polyglass flat roof in rows with sealed laps, carried up to the shingles and the walls, so water that collects there has a roof built for it. Our [flat roof replacement](/residential-roofing/flat-roofing/replacement/) page explains how we build these.',
     'The roof has two skylights, box vents and plumbing pipes. Each was flashed into the new roof, so the roof drains clear of all of them and the attic can still breathe. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',
-    'Own a home in Garden Grove, Anaheim, Santa Ana or elsewhere in north Orange County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [flat roof replacement](/residential-roofing/flat-roofing/replacement/) across [Orange County](/service-areas/orange-county/). Homeowners can request a [free roof evaluation](/contact-us/) to start.',
+    'Own a home in Garden Grove, Anaheim, Santa Ana or elsewhere in north Orange County? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) and [flat roof replacement](/residential-roofing/flat-roofing/replacement/) across Orange County. Homeowners can request a [free roof evaluation](/contact-us/) to start.',
   ],
 };

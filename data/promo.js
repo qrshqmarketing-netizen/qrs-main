@@ -15,7 +15,7 @@ export const SEASON_PROMO = {
   cta: { label: 'Claim My Free Evaluation' }, // opens the El Niño landing page, tagged by the popup type (components/widgets/SeasonPromo.jsx)
   rain: true, // faint rain falling inside the popup (components/widgets/PromoRain.jsx); false switches it off
   // The home page shows it too now that its hero is a background video (add '/' to keep it off the home page only)
-  exclude: ['/es/', '/start/', '/free-roof-estimate/', '/thank-you/', '/el-nino-roof-check/', '/lp/', '/commercial-roofing/', '/residential-roofing/hoa-multi-family/', '/service-areas/la-county/vernon/', '/contractors/', '/careers/'],
+  exclude: ['/es/', '/start/', '/free-roof-estimate/', '/thank-you/', '/el-nino-roof-check/', '/lp/', '/commercial-roofing/', '/residential-roofing/hoa-multi-family/', '/contractors/', '/careers/'],
 };
 
 // The old heading fade-ups (every h2 faded up on load) are off and stay off; true brings them back (app/layout.js).

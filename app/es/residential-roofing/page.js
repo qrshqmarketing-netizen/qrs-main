@@ -3,6 +3,7 @@ import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhFinder, QhHero, QhOffer, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
 import HomeStreetPro from '@/components/home/HomeStreetPro';
+import { HeroPhoto } from '@/components/templates/qhHeroes';
 import JsonLd from '@/components/ui/JsonLd';
 import { RESIDENTIAL, RESIDENTIAL_TYPES } from '@/data/catalog';
 import { ES_RESIDENTIAL as page, ES_RESIDENTIAL_PATH as PATH } from '@/data/i18n/esResidential';
@@ -18,7 +19,9 @@ import { pageJsonLd } from '@/lib/structuredData';
 // home page. hreflang both ways (languagesFor in lib/lang.js), and the header's EN/ES switch links the two.
 const title = page.metaTitle;
 const description = page.metaDescription;
-const HERO_IMAGE = '/images/home-hero-drone-view.webp';
+import { BURBANK_PROJECT } from '@/data/pages/burbank-project';
+// A real QRS job from a project page (owner, December 15 2026: no stand-in or AI house photos)
+const HERO_IMAGE = BURBANK_PROJECT.image;
 
 export const metadata = {
   title: { absolute: title },
@@ -56,7 +59,7 @@ export default async function SpanishResidentialRoofingPage() {
         outcome={page.hero.outcome}
         text={page.hero.intro}
         checks={page.hero.highlights}
-        visual={<HomeStreetPro items={TYPES} caption={page.fanCaption} photoLabel="Fotos con dron" />}
+        visual={<HeroPhoto image={HERO_IMAGE} alt="A hillside home re-roofed in architectural shingles by QRS in Burbank" />}
         badges
       />
       <ProofBar strip lang="es" />

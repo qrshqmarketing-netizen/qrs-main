@@ -10,7 +10,7 @@ export const LA_90057_PROJECT = {
   // Map pin on /projects/: the center of the ZIP code, not the property's address, so the client's address stays private
   // Short name for the "Recent projects" links on the service pages this project is listed under (`related`)
   label: 'Shingle roof replacement, Westlake 90057',
-  related: ["/residential-roofing/shingle-roofing/replacement/", "/service-areas/la-county/los-angeles/", "/service-areas/la-county/westlake/"], // service and city pages: shown as "Related services" here, and this project is linked back from them
+  related: ["/residential-roofing/shingle-roofing/replacement/"], // service and city pages: shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: { 1: "Every gable, hip and valley, finished clean", 2: "A chimney and vents that stay watertight", 3: "One consistent roof, edge to edge", 4: "Roofing for Craftsman homes across Los Angeles" },
   place: 'Westlake, Los Angeles, CA 90057',
@@ -35,6 +35,6 @@ export const LA_90057_PROJECT = {
     "A roof with this much shape is harder to do well than a plain one. Every gable, hip and valley was worked on its own: the ridges are straight, the ridge caps run unbroken, and the white-trimmed gable ends are framed by clean shingle edges, so the new roof follows the lines of the house.",
     "The roof also carries a chimney and a scattering of box vents and pipe vents. Each of them was flashed as part of our *TotalShield* Shingle System, since the points where something comes up through a roof are where leaks most often start.",
     "From above, the finished roof is one even gray surface with no patchwork: the same shingle, the same courses and the same neat edge from the front gable to the back of the house. It gives the home a fresh, uniform look that suits its Craftsman style.",
-    "Own a Craftsman bungalow or an older home in Westlake, Echo Park, Koreatown or elsewhere in Los Angeles? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) across [Los Angeles](/service-areas/la-county/los-angeles/), including homes with complicated rooflines. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our [Los Angeles County service area](/service-areas/la-county/).",
+    "Own a Craftsman bungalow or an older home in Westlake, Echo Park, Koreatown or elsewhere in Los Angeles? Our roofers handle [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/) across Los Angeles, including homes with complicated rooflines. Homeowners can request a [free roof evaluation](/contact-us/) anywhere in our Los Angeles County service area.",
   ],
 };

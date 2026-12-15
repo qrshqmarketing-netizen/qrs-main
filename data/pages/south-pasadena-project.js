@@ -24,7 +24,6 @@ export const SOUTH_PASADENA_PROJECT = {
     '/residential-roofing/flat-roofing/replacement/',
     '/residential-roofing/flat-roofing/',
     '/residential-roofing/cool-roofing/',
-    '/service-areas/la-county/pasadena/',
   ], // shown as "Related services" here, and this project is linked back from them
   // An H2 above the paragraph at each position below (they describe the paragraphs, nothing is added to the story)
   headings: {
@@ -65,6 +64,6 @@ export const SOUTH_PASADENA_PROJECT = {
     'The cap sheet runs in long rows across the roof, each lap over the one before it, out to the edges and around all four sides of the courtyard opening. A white surface reflects much of the sun instead of soaking it up, which suits a roof this size. Read more about [cool roofing](/residential-roofing/cool-roofing/).',
     'A flat roof most often leaks where something comes through it. The rooftop air conditioning unit sits on a curb with the cap sheet carried up around its base, every plumbing vent is sealed where it comes through the roof, and the brick chimney is flashed along its base where it meets the roof.',
     'At the back, a lower roof over a curved wall beside the pool follows that curve at its edge. In the middle, the flat roof meets the shingle hip roof on all four sides, a joint where the two kinds of roofing have to work together to shed water. Our [flat roof replacement](/residential-roofing/flat-roofing/replacement/) page explains how we build these roofs.',
-    'Have a flat roof in South Pasadena, [Pasadena](/service-areas/la-county/pasadena/) or elsewhere in [Los Angeles County](/service-areas/la-county/)? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/), and every job starts with a free roof evaluation and a written scope and price before any work. [Contact us](/contact-us/) to book yours.',
+    'Have a flat roof in South Pasadena, Pasadena or elsewhere in Los Angeles County? Our roofers handle [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and [flat roof repair](/residential-roofing/flat-roofing/repair/), and every job starts with a free roof evaluation and a written scope and price before any work. [Contact us](/contact-us/) to book yours.',
   ],
 };
