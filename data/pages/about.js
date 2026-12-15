@@ -12,12 +12,12 @@ export const ABOUT_PAGE = {
   hero: {
     eyebrow: 'About Our Company',
     heading: 'Meet Quality Roofing Specialists',
-    intro: `Quality Roofing Specialists, Inc. (QRS) is a family-owned roofing contractor built on one idea: a roofer should look at your roof before anyone tries to sell you one. Co-founded by Tony and Adva Goldberg and licensed in California since 2020 (CSLB #${BUSINESS.license}), QRS repairs and replaces tile, shingle and flat roofs on homes and businesses.`,
+    intro: `Quality Roofing Specialists, Inc. (QRS) is a family-owned roofing contractor you can count on, built on one honest idea: a roofer should look at your roof before anyone tries to sell you one. Co-founded by Tony and Adva Goldberg and licensed in California since 2020 (CSLB #${BUSINESS.license}), QRS repairs and replaces tile, shingle and flat roofs on homes and businesses.`,
   },
   // "Who we are" (owner, October 15 2026, after the story approach of maben.com.au): what we do and where, then who owns us. How a job runs is
   // said once, in `process` below.
   intro: {
-    heading: 'Your Detail-First Roofing Team',
+    heading: 'Meet Your Detail-First Roofing Team',
     paragraphs: [
       'We repair and replace tile, shingle and flat roofs on homes, [HOA and multi-family](/residential-roofing/hoa-multi-family/) buildings and [commercial](/commercial-roofing/) properties, from a single [roof repair](/roof-repair/) to a full [roof replacement](/roof-replacement/). Our approach is simple: a roofer should look at your roof before anyone tries to sell you one.',
       `QRS is family-owned, woman-owned and locally owned. It was co-founded by **Tony Goldberg** and **Adva Goldberg**, and has been a licensed, bonded and insured California contractor since 2020 (CSLB #${BUSINESS.license}).`,

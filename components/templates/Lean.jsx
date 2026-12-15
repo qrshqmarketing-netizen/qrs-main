@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
-import { BBB, BUSINESS } from '@/data/site';
+import { BBB, BUSINESS, PHONE, TEL } from '@/data/site';
+import { titleCase } from './shared';
 import './Lean.css';
 
 // The lean service and hub pages (owner, December 15 2026: "shortened but optimized … remove fluff and micro target these pages", after a
@@ -37,13 +38,44 @@ export function LeanAbout({ heading, paragraphs = [], image, imageAlt = '' }) {
 }
 
 // What is included: a short checklist, no more than 8 lines
-export function LeanIncludes({ heading, items = [] }) {
+// The phone line under a section, as on redlillyplumbing.com's service pages ("For immediate assistance … contact us at …"); commercial pages
+// ask for a roof survey (never called free)
+export function CallLine({ topic, offer = 'home' }) {
+  return (
+    <p className="ln-call">
+      For help with your {topic}, call us at <a href={TEL}>{PHONE}</a> or{' '}
+      <SiteLink href="/start/" prefetch={false}>{offer === 'commercial' ? 'request a roof survey' : 'schedule your free estimate'}</SiteLink>.
+    </p>
+  );
+}
+
+// One topic explained, then the phone line (the reference's "Clearing Bathroom Drains" section)
+export function LeanExplainer({ heading, paragraphs = [], topic, offer }) {
+  if (!heading || !paragraphs.length) return null;
+  const title = titleCase(strip(heading).replace(/[.:]$/, ''));
+  return (
+    <section className="ln-sec ln-explain" aria-label={title}>
+      <div className="container ln-narrow">
+        <h2>{title}</h2>
+        {paragraphs.map((p, i) => (
+          <p key={i}>
+            <Rich text={p} />
+          </p>
+        ))}
+        <CallLine topic={topic} offer={offer} />
+      </div>
+    </section>
+  );
+}
+
+export function LeanIncludes({ heading, items = [], intro, topic, offer }) {
   const list = [...new Set(items.map(strip).filter(Boolean))].slice(0, 8);
   if (!list.length) return null;
   return (
     <section className="ln-sec ln-incl" aria-label={strip(heading)}>
       <div className="container">
         <h2>{strip(heading)}</h2>
+        {intro && <p className="ln-intro">{intro}</p>}
         <ul className="ln-checks">
           {list.map((item) => (
             <li key={item}>
@@ -52,6 +84,7 @@ export function LeanIncludes({ heading, items = [] }) {
             </li>
           ))}
         </ul>
+        {topic && <CallLine topic={topic} offer={offer} />}
       </div>
     </section>
   );
@@ -113,13 +146,13 @@ export function LeanCredentials({ offer, lang = 'en' }) {
       </section>
     );
   return (
-    <section className="ln-sec ln-cred" aria-label="Licensed, certified and insured">
+    <section className="ln-sec ln-cred" aria-label="Credentials you can check">
       <div className="container ln-cred-in">
-        <h2>Licensed, Certified and Insured</h2>
+        <h2>Credentials You Can Check</h2>
         <p>
-          {BUSINESS.legalName} is a family-owned roofing contractor, licensed since {year} (CSLB #{BUSINESS.license}), bonded and insured, with an{' '}
-          {BBB.rating} rating from the BBB. We are certified with Owens Corning, GAF, CertainTeed, IKO and Polyglass, so the work is done to their
-          instructions. {offer === 'commercial' ? 'Every job starts with a roofer-led roof survey and a written scope and price.' : 'Installs carry a 10-year workmanship warranty (call for details), and every job starts with a written scope and price.'}
+          {BUSINESS.legalName} is a family-owned roofing contractor you can trust: licensed since {year} (CSLB #{BUSINESS.license}), bonded and
+          insured, with an {BBB.rating} rating from the BBB. We’re certified with Owens Corning, GAF, CertainTeed, IKO and Polyglass, so the work on
+          your roof is done to their instructions, the right way. {offer === 'commercial' ? 'Every job starts with a roofer-led roof survey and a written scope and price.' : 'Installs carry a 10-year workmanship warranty (call for details), and every job starts with a written scope and price.'}
         </p>
         <SiteLink className="ln-link" href="/credentials/" prefetch={false}>
           See our credentials <span className="arrow" aria-hidden="true">→</span>
@@ -134,9 +167,9 @@ export function LeanRelated({ links = [] }) {
   const list = links.filter((l, i) => l?.href && links.findIndex((x) => x?.href === l.href) === i);
   if (!list.length) return null;
   return (
-    <nav className="ln-sec ln-rel" aria-label="Related services">
+    <nav className="ln-sec ln-rel" aria-label="More ways we can help">
       <div className="container">
-        <h2>Related Services</h2>
+        <h2>More Ways We Can Help</h2>
         <ul>
           {list.map((l) => (
             <li key={l.href}>

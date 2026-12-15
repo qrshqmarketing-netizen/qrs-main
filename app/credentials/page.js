@@ -49,8 +49,8 @@ export default function CredentialsPage() {
       <div className="lc-keep">
         <Credentials page={page} />
       </div>
-      <QhStart faqs={page.faqs.slice(0, 3)} heading="Credentials FAQs" />
-      <FinalCta certs={false} heading="Work With a Licensed Roofer" text="Start with a free roof evaluation. A roofer looks at your roof and gives you a written scope and price before any work begins." />
+      <QhStart faqs={page.faqs.slice(0, 3)} heading="Your Questions About Our Credentials, Answered" />
+      <FinalCta certs={false} heading="Work With Roofers You Can Trust" text="Start with a free roof evaluation. A roofer looks at your roof and gives you a written scope and price before any work begins." />
     </main>
   );
 }

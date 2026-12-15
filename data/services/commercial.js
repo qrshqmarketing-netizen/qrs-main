@@ -175,7 +175,7 @@ export const COMMERCIAL_CONTENT = {
       metaTitle: 'Industrial Roofing', // rolled back to the October 28 wording (owner, November 2 2026)
       metaDescription: 'Industrial roofing in LA & Orange County: surveys, repairs and replacement planned around production, rooftop equipment and safe access. Request an estimate.',
       image: '/images/vernon-industrial.webp',
-      imageAlt: 'Industrial property in Vernon, California',
+      imageAlt: 'An industrial property with a low-slope roof',
       // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
       about: {
         heading: 'Industrial Roof Repair, Replacement and Maintenance',
@@ -343,7 +343,7 @@ export const COMMERCIAL_CONTENT = {
       metaTitle: 'Property Management Roofing Services', // Search Console, Nov 12-18 2026 (owner, November 20 2026): property management roofing services (289 impressions at 8.5); was '...'
       metaDescription: 'Property management roofing in LA & Orange County: roofer-led surveys, photo reports and written scopes owners can approve. Request a roof survey.',
       image: '/images/projects/commercial-flat-roof-replacement-westminster-92683/commercial-flat-roof-westminster-92683-14.webp',
-      imageAlt: 'Rows of new white cap sheet with sealed laps along the parapet edge of a commercial flat roof in Westminster',
+      imageAlt: 'Rows of new white cap sheet with sealed laps along the parapet edge of a commercial flat roof',
       hero: {
         intro: 'Property management roofing for every building you look after. Apartment and condo buildings, retail, offices and warehouses. A roofer surveys each roof. You get photos and a written scope to send to the owner or board. The work is planned around your tenants.',
         highlights: ['Photo reports for owners and boards', 'Written scope and price before any work', 'Work planned around tenants'],

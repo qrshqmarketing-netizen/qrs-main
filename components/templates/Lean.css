@@ -47,3 +47,15 @@
 @media (min-width:1101px){
   .ln-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* Service pages after redlillyplumbing.com (December 15 2026): the list's lead-in, the phone line, the one-topic explainer */
+.ln-intro{margin:0 0 14px;font-weight:600}
+.ln-call{margin:20px 0 0;font-weight:600}
+.ln-call a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+.ln-narrow{max-width:820px}
+
+/* The home page's reviews and trust sections on service and hub pages: the same top and bottom padding as the other sections (owner,
+   December 15 2026); their own padding rule only applies on the home page (main.home-simple) */
+main.lean>section:is(.sh-reviews,.sh-trust){padding:56px 0}
+@media (min-width:901px){main.lean>section:is(.sh-reviews,.sh-trust){padding:80px 0}}
+main.lean .sh-bbb{margin:24px 0 0}

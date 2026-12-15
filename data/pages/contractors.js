@@ -6,7 +6,7 @@ export const CONTRACTORS_PAGE = {
   metaDescription: 'Roofing crews for contractors, builders and property management clients: roofer-led scopes, photo records and white-label roofing under your brand.',
   hero: {
     heading: 'Roofing Crews for Contractors',
-    intro: 'Roofing crews for contractors, builders and remodelers. When the roof is one trade in a bigger job, it should be the one you don’t have to chase. You get roofer-led assessments, written scopes you can build on and photo documentation for your records and your clients.',
+    intro: 'Roofing crews for contractors, builders and remodelers that you can count on. When the roof is one trade in a bigger job, it should be the one you never have to chase, so we bring roofer-led assessments, written scopes you can build on and photo documentation you can share with your clients.',
     highlights: ['Roofer-led assessments and scopes', 'Photo documentation you can share', 'White-label service under your brand'],
   },
   overview: {

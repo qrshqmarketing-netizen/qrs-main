@@ -133,7 +133,7 @@ export function AbrNumbers() {
   return (
     <section className="abr-section abr-numbers" aria-labelledby="abr-numbers">
       <div className="abr-wrap">
-        <h2 id="abr-numbers" className="abr-center">A few numbers about us</h2>
+        <h2 id="abr-numbers" className="abr-center">A Few Numbers We’re Proud Of</h2>
         <dl className="abr-num-grid">
           {NUMBERS.map((n) => (
             <div key={n.label}>
@@ -246,7 +246,7 @@ export function AbrOffices() {
     <section className="abr-section abr-grid-sec" aria-labelledby="abr-offices">
       <div className="abr-wrap">
         <div className="abr-head abr-center">
-          <h2 id="abr-offices">Our offices</h2>
+          <h2 id="abr-offices">Offices Close to Home</h2>
           <p>
             Our crews work from {OFFICES.length} offices. Each office has its own number, or call our main line, <a href={TEL}>{PHONE}</a>.
           </p>

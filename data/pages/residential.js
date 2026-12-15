@@ -23,7 +23,7 @@ export const RESIDENTIAL_PAGE = {
     ],
   },
   cards: {
-    heading: 'Roofing by Roof Type',
+    heading: 'Find the Right Roof for Your Home',
     intro: 'Choose your roof type to see the replacement, repair and care services we offer for it.',
   },
   finder: {

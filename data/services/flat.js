@@ -187,7 +187,7 @@ export const FLAT_CONTENT = {
       metaTitle: 'Torch Down Roof Installation',
       metaDescription: 'Torch down roof installation: modified bitumen base and cap sheets fused with heat, every seam and flashing detailed.',
       image: '/images/projects/flat-roof-replacement-hollywood-hills-west-90046/hollywood-hills-west-round-flat-roof-finished.webp',
-      imageAlt: 'Aerial view of a finished torch-down flat roof with a white reflective cap sheet on a round home in Hollywood Hills West',
+      imageAlt: 'Aerial view of a finished torch-down flat roof with a white reflective cap sheet on a round home',
       hero: {
         intro: 'Torch down roof installation by trained roofers. A torch-down roof is modified bitumen: a base sheet on the deck and a cap sheet on top, each warmed with a torch so it fuses to the layer below and every overlap melts into one waterproof surface. Part of our *FlatGuard* Roof System, on homes, ADUs, garages and small buildings. It starts with a free roof evaluation.',
         highlights: ['Base sheet and cap sheet, fused with heat', 'Full tear-off down to the deck', 'White reflective cap sheet available'],

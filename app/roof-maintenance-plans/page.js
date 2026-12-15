@@ -58,7 +58,7 @@ export default async function RoofMaintenancePlansPage() {
       <PlanScope />
       <FeatureBand {...page.tuneUp} tone="light" />
       <LeanCredentials offer="home" />
-      <Faq heading="Roof Care Plan FAQs" sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
+      <Faq heading="Your Roof Care Plan __Questions__, Answered" sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
       <FinalCta heading={page.final.heading} text={page.final.text} />
     </main>
   );

@@ -84,7 +84,7 @@ export default function ContractorsPage() {
         actions={talk()}
       />
       {/* Lean (owner, December 15 2026): the Difference band, "why contractors partner" and related links are no longer on this page */}
-      <QhStart faqs={page.faqs.slice(0, 3)} heading="Contractor FAQs" offer="commercial" />
+      <QhStart faqs={page.faqs.slice(0, 3)} heading="Your Partnership Questions, Answered" offer="commercial" />
       <FinalCta heading="Let’s Build Something Together" text="Tell us about your project and we’ll start with a roofer-led look at the roof." cta={{ label: 'Start a Conversation', href: '#roof-check' }} />
     </main>
   );

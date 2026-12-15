@@ -68,7 +68,7 @@ export default function CareersPage() {
         rows={page.roles.items.map((r, i) => ({ id: `role-${i + 1}`, title: r.title, text: r.text, links: [r.link] }))}
       />
       <div className="lc-keep">
-        <Faq heading="Careers FAQs" sub="Straight answers about working at QRS." faqs={page.faqs.slice(0, 3)} cta={false} />
+        <Faq heading="Your Questions About Working at QRS, __Answered__" sub="Straight answers from the people you’d work with." faqs={page.faqs.slice(0, 3)} cta={false} />
       </div>
       <QhSteps
         heading={page.apply.heading}

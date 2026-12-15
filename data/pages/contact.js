@@ -13,7 +13,7 @@ export const CONTACT_PAGE = {
     heading: 'Contact Quality Roofing Specialists',
     image: '/images/contact-hero-homeowners-phone.webp',
     imageAlt: 'Homeowners smiling at a phone outside their home',
-    intro: `To contact Quality Roofing Specialists, call [${PHONE}](${TEL}) (${hoursText(BUSINESS.hours)}), email [${BUSINESS.email}](mailto:${BUSINESS.email}) or send your project details through the [estimate form](#roof-check). You reach roofers, not a call center, and our team gets back to you with a clear next step.`,
+    intro: `To contact Quality Roofing Specialists, call [${PHONE}](${TEL}) (${hoursText(BUSINESS.hours)}), email [${BUSINESS.email}](mailto:${BUSINESS.email}) or send your project details through the [estimate form](#roof-check). You reach real roofers, not a call center, and we get back to you with a straight answer and a clear next step. We’re here when you need us.`,
   },
   ways: {
     heading: 'How to Reach Us',

@@ -19,7 +19,7 @@ const PAGE = {
   metaDescription:
     'Roofing services from Quality Roofing Specialists: roof repair, roof replacement and inspections for shingle, tile and flat roofs, plus commercial roofing. Free estimate for homes.',
   intro:
-    'Quality Roofing Specialists provides roofing services for homes and commercial buildings: roof repair, roof replacement, inspections and maintenance for shingle, tile and flat roofs. Every job starts with a roofer looking at the roof and a written scope and price before any work.',
+    'Quality Roofing Specialists provides roofing services you can count on for homes and commercial buildings: roof repair, roof replacement, inspections and maintenance for shingle, tile and flat roofs. Every job starts the same honest way, with a roofer looking at your roof and a written scope and price before any work.',
 };
 
 const hubCard = (h, text) => ({ title: h.label, text, href: h.href, image: h.image });

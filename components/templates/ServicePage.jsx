@@ -16,7 +16,7 @@ import JsonLd from '@/components/ui/JsonLd';
 import { projectsShownOn } from '@/data/projectPages';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { pageJsonLd } from '@/lib/structuredData';
-import { closingCta, faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from './shared';
+import { closingCta, faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING, voiceLine } from './shared';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { searchHeading } from '@/lib/headings';
@@ -27,7 +27,8 @@ import PmPacket from '@/components/sections/PmPacket';
 import FinancingForm from '@/components/sections/FinancingForm';
 import { relatedLinks } from '@/data/content';
 import { companyFirst } from '@/data/companyFirst';
-import { LeanAbout, LeanCredentials, LeanIncludes, LeanRelated, serviceName } from './Lean';
+import { LeanAbout, LeanExplainer, LeanIncludes, LeanRelated, serviceName } from './Lean';
+import { SimpleReviews, SimpleTrust } from '@/components/home/SimpleHome';
 
 const PROCESS_PHOTOS = {
   tile: [
@@ -145,6 +146,8 @@ function LeanServicePage({ page, crumbs, offer, actions, hub, finalCta, processI
     ...(page.process?.steps || []).map((s) => s.title),
     ...(page.why?.points || []).map((p) => p.title),
   ];
+  // One topic explained (redlillyplumbing.com's service pages): the story's first principle, else the first "why" point
+  const explainer = page.story?.principles?.[0] || page.why?.points?.[0];
   const faqs = (page.faqs || []).slice(0, 3);
   const related = relatedLinks([...new Set([...(page.related || []).map((h) => h.split('#')[0]), ...(hub ? [hub.href] : [])])].filter((h) => h !== path));
   const schema = pageJsonLd({
@@ -162,12 +165,14 @@ function LeanServicePage({ page, crumbs, offer, actions, hub, finalCta, processI
       <JsonLd data={schema} />
       <ServiceQhHero page={page} crumbs={crumbs} offer={offer} actions={actions} />
       <TrustLogos />
-      <LeanAbout heading={`About ${name}`} paragraphs={about} image={image} imageAlt={page.story?.image ? page.story.imageAlt : processImageAlt} />
+      <LeanAbout heading={`Expert ${name} You Can Count On`} paragraphs={[...about, voiceLine(offer)]} image={image} imageAlt={page.story?.image ? page.story.imageAlt : processImageAlt} />
       {page.financingForm && <FinancingForm />}
-      <LeanIncludes heading={`What’s Included in Our ${name}`} items={includes} />
+      <LeanIncludes heading={`${name} Services`} intro="Give us a call for help with:" items={includes} topic={name.toLowerCase().replace(/\bhoa\b/g, 'HOA').replace(/\btpo\b/g, 'TPO')} offer={offer} />
+      <LeanExplainer heading={explainer?.title} paragraphs={explainer ? [explainer.text] : []} topic={name.toLowerCase().replace(/\bhoa\b/g, 'HOA').replace(/\btpo\b/g, 'TPO')} offer={offer} />
       {page.leadMagnet === 'pm-packet' && <PmPacket />}
       {page.partners && <PartnerLogos {...page.partners} />}
-      <LeanCredentials offer={offer} />
+      <SimpleReviews />
+      <SimpleTrust />
       {faqs.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={null} faqs={faqs} cta={false} />}
       <LeanRelated links={related} />
       <FinalCta {...finalCta} />

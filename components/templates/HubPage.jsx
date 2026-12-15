@@ -12,13 +12,14 @@ import JsonLd from '@/components/ui/JsonLd';
 import { HubQhHero } from './qhHeroes';
 import { SvcCardGrid, SvcIncludes, SvcIntro, SvcOffer, SvcReviews, SvcTrust } from '@/components/svc/SvcSections';
 import { pageJsonLd } from '@/lib/structuredData';
-import { closingCta, faqHeading, faqSub, nearYou, REVIEWS_HEADING } from './shared';
+import { closingCta, faqHeading, faqSub, nearYou, REVIEWS_HEADING, voiceLine } from './shared';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { projectsShownOn } from '@/data/projectPages';
 import { searchHeading } from '@/lib/headings';
 import { companyFirst } from '@/data/companyFirst';
-import { LeanAbout, LeanCards, LeanCredentials, LeanIncludes, LeanRelated, serviceName } from './Lean';
+import { LeanAbout, LeanCards, LeanCredentials, LeanExplainer, LeanIncludes, LeanRelated, serviceName } from './Lean';
+import { SimpleReviews, SimpleTrust } from '@/components/home/SimpleHome';
 
 // Lean hubs (owner, December 15 2026, with the lean service pages): hero, review logos, about, the hub's services as cards, what's included,
 // credentials, three FAQs, the request form and the closing call. Set LEAN to false for the longer layout below.
@@ -51,11 +52,13 @@ export default async function HubPage({ hub, crumbs, eyebrow, image, imageAlt, c
         <JsonLd data={leanSchema} />
         <HubQhHero hub={hub} crumbs={crumbs} offer={offer} actions={actions} visual={visual} image={image} imageAlt={imageAlt} cards={cards} />
         <TrustLogos />
-        <LeanAbout heading={hub.overview.heading || `About ${name}`} paragraphs={companyFirst(path)?.about ? [companyFirst(path).about] : hub.overview.paragraphs.slice(0, 2)} image={image} imageAlt={imageAlt} />
+        <LeanAbout heading={`Expert ${name} You Can Count On`} paragraphs={[...(companyFirst(path)?.about ? [companyFirst(path).about] : hub.overview.paragraphs.slice(0, 2)), voiceLine(offer)]} image={image} imageAlt={imageAlt} />
         {/* No "Choose your roof repair" card grid (owner, December 15 2026): the hubs' service cards are off these pages */}
-        <LeanIncludes heading={hub.highlights.heading || `What’s Included in Our ${name}`} items={(hub.highlights.points || []).map((p) => p.title)} />
+        <LeanIncludes heading={`${name} Services`} intro="Give us a call for help with:" items={cards.length ? cards.map((c) => c.title) : (hub.highlights.points || []).map((p) => p.title)} topic={name.toLowerCase()} offer={offer} />
+        <LeanExplainer heading={hub.highlights.points?.[0]?.title} paragraphs={hub.highlights.points?.[0]?.text ? [hub.highlights.points[0].text] : []} topic={name.toLowerCase()} offer={offer} />
         {extra}
-        <LeanCredentials offer={offer} />
+        <SimpleReviews />
+        <SimpleTrust />
         {faqs.length > 0 && <Faq heading={faqHeading(hub.keyword)} sub={null} faqs={faqs} cta={false} />}
         <FinalCta {...closingCta(hub.keyword, offer)} />
       </main>

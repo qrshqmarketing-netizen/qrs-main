@@ -47,9 +47,9 @@ export default function AboutPage() {
       <AbrStory story={{ ...page.story, paragraphs: page.story.paragraphs.slice(0, 1) }} />
       {/* Lean (owner, December 15 2026): values, process, reviews, giving back and the careers/partners cards are no longer on this page */}
       <AbrOffices />
-      <QhStart faqs={page.faqs.slice(0, 3)} heading="About QRS: FAQs" />
+      <QhStart faqs={page.faqs.slice(0, 3)} heading="Your Questions About QRS, Answered" />
       <FinalCta
-        heading="Work With a Roofer-Led Team"
+        heading="Roofers You Can Count On"
         text="QRS is family-owned and local. Tell us about your roof and a roofer, not a salesperson, gives you a clear next step with a written scope and price."
       />
     </main>

@@ -23,6 +23,7 @@ import { pageMetadata } from '@/lib/pages';
 import { pageJsonLd } from '@/lib/structuredData';
 import { articlesFor } from '@/lib/articles';
 import { LeanAbout, LeanCards, LeanCredentials } from '@/components/templates/Lean';
+import { voiceLine } from '@/components/templates/shared';
 import { faqHeading } from '@/components/templates/shared';
 
 const base = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: RESIDENTIAL.href });
@@ -56,12 +57,12 @@ export default async function ResidentialRoofingPage() {
       <JsonLd data={schema} />
       {/* The new-theme hero (owner, November 10 2026) on the earlier layout and content */}
       <div className="qh-scope">
-        <QhHero path="/residential-roofing/" crumbs={CRUMBS} title={page.hero.heading} outcome={heroOutcome(RESIDENTIAL.href)} text={companyFirst(RESIDENTIAL.href).lead} full checks={page.hero.highlights || HERO_ANNOTATIONS.home} visual={<HeroPhoto image={HERO_IMAGE} alt="A hillside home re-roofed in architectural shingles by QRS in Burbank" />} badges />
+        <QhHero path="/residential-roofing/" crumbs={CRUMBS} title={page.hero.heading} outcome={heroOutcome(RESIDENTIAL.href)} text={companyFirst(RESIDENTIAL.href).lead} full checks={page.hero.highlights || HERO_ANNOTATIONS.home} visual={<HeroPhoto image={HERO_IMAGE} alt="A hillside home re-roofed in architectural shingles by QRS" />} badges />
       </div>
       {/* Lean (owner, December 15 2026: "shortened but optimized … remove fluff"): logos, about, the roof types, credentials, three FAQs,
           the request form and the closing call. The service finder, offer, projects, reviews and articles are no longer on this page. */}
       <TrustLogos />
-      <LeanAbout heading={page.overview.heading} paragraphs={[companyFirst(RESIDENTIAL.href).about]} image={HERO_IMAGE} imageAlt="A hillside home re-roofed in architectural shingles by QRS in Burbank" />
+      <LeanAbout heading="Residential Roofing You Can Count On" paragraphs={[companyFirst(RESIDENTIAL.href).about, voiceLine()]} image={HERO_IMAGE} imageAlt="A hillside home re-roofed in architectural shingles by QRS" />
       <LeanCards id="roof-types" heading={page.cards.heading} cards={RESIDENTIAL_TYPES.map(typeCard)} />
       <LeanCredentials offer="home" />
       <Faq heading={faqHeading(page.keyword)} sub={null} faqs={page.faqs.slice(0, 3)} cta={false} />
