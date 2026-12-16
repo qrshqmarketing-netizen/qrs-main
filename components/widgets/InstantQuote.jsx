@@ -8,9 +8,8 @@ import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { flushSync } from 'react-dom';
 import { CloseIcon } from '@/components/ui/icons';
 import { COATING, FINANCE, FINANCING_URL, PRICING, SHINGLE_LAYERS } from '@/data/instantQuote';
-import { FOUND_US_OPTIONS } from '@/data/estimateOptions';
 import { currentAttribution } from '@/lib/attribution';
-import { trackLead } from '@/lib/tracking';
+import { trackEvent, trackLead } from '@/lib/tracking';
 import { PHONE, TEL } from '@/data/site';
 import { postLead } from '@/lib/endpoints';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
@@ -72,6 +71,14 @@ const SHOW_ADJUST = false;
 export default function InstantQuote({ openFrom = null, onReady, inline = false, titleTag = 'h2', lead = '', title = 'Instant Quote', kicker = 'Free roof measurement · 30 seconds', tabTo = null, tabLabel = 'Instant Quote' }) {
   const [open, setOpen] = useState(inline);
   const [step, setStep] = useState(1);
+  // Funnel events for GA4 (December 16 2026): iq_step with the step reached (2 measured, 3 contact, 4 estimate), once each per visit to the
+  // step, and iq_error when measuring fails, so the drop-off between address, measurement, contact and estimate can be seen.
+  const seenStep = useRef(1);
+  useEffect(() => {
+    if (step === seenStep.current) return;
+    seenStep.current = step;
+    if (step > 1) trackEvent('iq_step', { step, step_name: STEPS[step - 1], iq_page: inline ? 'page' : 'drawer' });
+  }, [step, inline]);
   const [news, setNews] = useState(true); // "email me the latest news": checked by default (owner, November 12 2026), counts only with an email, and a confirmation email still has to be clicked
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -233,6 +240,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       setUnsure(pt.precise === false);
     } catch (e) {
       setError(ERRORS[e] || ERRORS.api);
+      trackEvent('iq_error', { reason: ERRORS[e] ? String(e) : 'api' });
     } finally {
       busyRef.current = false;
       setBusy(false);
@@ -577,7 +585,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     // The newsletter checkbox (owner, November 12 2026): a confirmation email is requested; it never affects the estimate
     if (news && String(q.email || '').trim()) subscribeNewsletter({ email: q.email, name: q.name, source: 'instant-quote' }, { keepalive: true }).catch(() => {});
     // The lead goes to the lead endpoint (lib/endpoints.js: email + leads spreadsheet + database) while the visitor sees their estimate
-    postLead({ ...q, foundUs: f.get('foundUs') || '', website: f.get('website') || '', source: 'instant-quote', consent: CONSENT_VERSION, page: window.location.pathname, utm: currentAttribution() }, { keepalive: true })
+    postLead({ ...q, website: f.get('website') || '', source: 'instant-quote', consent: CONSENT_VERSION, page: window.location.pathname, utm: currentAttribution() }, { keepalive: true })
       .then((res) => res.ok && trackLead('instant_quote'))
       .catch(() => {});
     setStep(4);
@@ -962,14 +970,14 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             <p id="rmNote">{measuredNote}</p>
             <div className="rm-actions">
               <button className="rm-back" type="button" onClick={() => setStep(1)}>Back</button>
-              <button className="btn btn-gold" type="button" onClick={() => setStep(3)}>Looks right</button>
+              <button className="btn btn-gold" type="button" onClick={() => setStep(3)}>Looks right: see my price</button>
             </div>
           </section>
 
           {/* Step 3: contact */}
           <section data-panel="3" hidden={step !== 3}>
-            <h3>Where should we send your estimate?</h3>
-            <p>Your price range and monthly payment options are on the next screen.</p>
+            <h3>Your roof is measured. Where should we send your estimate?</h3>
+            <p>{sqft.value ? `About ${fmt(sqft.value)} sq ft of roof. ` : ''}Your price range and monthly payments show right after this, on the next screen.</p>
             <form id="rmContact" ref={contactRef} onSubmit={onContact}>
               <div className="field">
                 <label htmlFor="rmName">Name</label>
@@ -985,15 +993,6 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 </label>
                 <input id="rmEmail" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
               </div>
-              <div className="field">
-                <label htmlFor="rmFoundUs">
-                  How did you find us? <span className="rm-optional">(optional)</span>
-                </label>
-                <select id="rmFoundUs" name="foundUs" defaultValue="">
-                  <option value="">Choose one</option>
-                  {FOUND_US_OPTIONS.map((option) => <option key={option}>{option}</option>)}
-                </select>
-              </div>
               {/* Spam trap: hidden from people, but bots fill it in (the server then quietly drops the request) */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="rmWebsite">Leave this field empty</label>
@@ -1001,8 +1000,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               </div>
               <div className="rm-actions">
                 <button className="rm-back" type="button" onClick={() => setStep(2)}>Back</button>
-                <button className="btn btn-gold" type="submit">See my estimate</button>
+                <button className="btn btn-gold" type="submit">Show my price</button>
               </div>
+              <p className="rm-reassure">No obligation · We never sell your data</p>
               <NewsletterCheck id="rmNews" checked={news} onChange={setNews} />
               <ContactConsent />
             </form>

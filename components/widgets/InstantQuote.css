@@ -455,3 +455,6 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .oe-ms line,.oe-ms path{pointer-events:none}
 :root[data-theme="dark"] .rm-nearby button{border-color:var(--gold);color:var(--gold)}
 :root[data-theme="dark"] .rm-nearby button.on{background:var(--gold);color:#0b2440}
+
+/* Under the contact step's button (December 16 2026) */
+.rm-reassure{margin:10px 0 0;color:var(--muted);font-size:13px;text-align:center}
