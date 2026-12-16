@@ -8,10 +8,14 @@ export const QUOTE_PAGE_PATH = '/free-roof-estimate/';
 
 export const QUOTE_PAGE = {
   path: QUOTE_PAGE_PATH,
-  keyword: 'free online roof estimate',
-  metaTitle: 'Free Online Roof Estimate | Instant Roofing Estimator',
+  // Search Console, September 17 to December 15 2026: 5,570 impressions, 5 clicks, average position 20.5. "free roof estimate" 2,607
+  // impressions at 20.2, "free roof estimates" 872 at 23.5, "free roofing estimate" 562 at 28.4, "free online roof estimate" only 16; the
+  // clicks came from "free roof measurement(s)" (8.5). So the keyword is "free roof estimate" and the title names the roof measurement
+  // (owner, December 16 2026: more clicks from Google and more estimates).
+  keyword: 'free roof estimate',
+  metaTitle: 'Free Roof Estimate by Address | Satellite Roof Measurement',
   metaDescription:
-    'Get a free online roof estimate in about 30 seconds: our online roofing estimator measures your roof from satellite imagery and shows a price range.',
+    'Get a free roof estimate by address. See your satellite roof measurement and compare replacement costs by material in about 30 seconds. No visit required.',
   label: 'Free Online Roof Estimate',
   eyebrow: 'Online roofing estimator',
   heading: 'Free Online Roof __Estimate__',
@@ -24,8 +28,8 @@ export const QUOTE_PAGE = {
     'Example monthly payments',
     'Exact price in writing after a free roof evaluation',
   ],
-  toolTitle: 'Free Online Roof Estimate',
-  toolLead: 'Your free online roof estimate starts with the address. We measure the roof from satellite imagery: no ladder, no visit needed yet.',
+  toolTitle: 'Get Your Free Roof Estimate by Address',
+  toolLead: 'Add your address to measure your roof by satellite and compare replacement costs by material. No tape measure or site visit needed.',
   // The only section under the estimator (owner, December 8 2026): what the numbers are and aren't
   disclaimer: {
     heading: 'About this estimate: for education and ballpark figures only',
@@ -35,7 +39,7 @@ export const QUOTE_PAGE = {
       'The example monthly payments are for illustration only and are not an offer of credit; financing is subject to credit approval. Your actual price comes in a written scope after a free roof evaluation by a roofer on site.',
     ],
   },
-  toolKicker: 'Free roof measurement · 30 seconds',
+  toolKicker: 'Online estimate · About 30 seconds',
 
   steps: {
     heading: 'How the online roof estimator works',
@@ -43,7 +47,7 @@ export const QUOTE_PAGE = {
     items: [
       { title: 'Enter the address', text: 'Type the property address, or use your location if you are standing at the house. The estimator finds the building on Google satellite imagery.' },
       { title: 'Check your roof', text: 'It measures the roof area and pitch from the imagery and shows each roof section. Wrong building? Tap your roof on the map. You can also drag the size, pick the pitch and stories, and say what is on the roof now.' },
-      { title: 'Tell us where to send it', text: 'Your name and phone number, and an email if you want a copy. The estimate shows on the next screen right away.' },
+      { title: 'Add your contact details', text: 'Your name and phone number, and an email if you want a copy. The estimate shows on the next screen right away.' },
       { title: 'See your price range', text: 'A roof replacement price range for each material you compare, with an example monthly payment over 5, 10 or 15 years.' },
     ],
   },
@@ -92,6 +96,14 @@ export const QUOTE_PAGE = {
     'The estimate shows an example monthly payment. Financing is through Momnt Financing or Service Financing, subject to credit approval. Read more about [roof financing](/roof-financing/).',
 
   faqs: [
+    {
+      q: 'How do I calculate the square footage of a roof?',
+      a: 'Take the area the house covers from above, add the eave overhang, and multiply by the pitch multiplier: 1.054 for a 4/12 roof, 1.118 for 6/12, 1.202 for 8/12, 1.414 for 12/12. A 1,800 sq ft footprint with a 6/12 roof is about 2,000 sq ft of roof before waste. The free roof estimate on this page does this from satellite imagery for every section of your actual roof.',
+    },
+    {
+      q: 'How many squares and bundles of shingles do I need?',
+      a: 'One roofing square is 100 square feet of roof. Divide the roof area by 100, add a waste allowance (about 10% for a simple roof, more with many hips and valleys), and most asphalt shingles come three bundles to a square. Enter your address above to measure your roof by satellite.',
+    },
     {
       q: 'Is the online roof estimate really free?',
       a: 'Yes. The online estimate costs nothing, and so does the roof evaluation on site for homes. You get a written scope and price before any work.',
