@@ -3,6 +3,10 @@ import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
 import { ArrowRight } from '@/components/ui/icons';
 import { cardFor } from '@/data/content';
+import MobileFold from '@/components/ui/MobileFold';
+
+// On phones the first FOLD_AT cards show and the rest wait behind "Show N more" (components/ui/MobileFold.jsx; owner, December 16 2026)
+const FOLD_AT = 3;
 
 // A home page section of plain links to service pages (owner, November 10 2026, from the home page search review): a label, a heading that
 // names the work, one line, then each page as a hairline card with its own name and card line (data/content.js cardFor, so nothing is
@@ -26,9 +30,10 @@ export default function StudioLinks({ id, label, heading, text, links = [], more
             )}
           </div>
         </div>
+        <MobileFold total={cards.length} shown={FOLD_AT} more="Show {n} more services">
         <ul className="st-links-grid">
-          {cards.map((c) => (
-            <li key={c.href}>
+          {cards.map((c, i) => (
+            <li key={c.href} className={i >= FOLD_AT ? 'mfold-x' : undefined}>
               <SiteLink href={c.href}>
                 <b><Rich text={c.title} /></b>
                 <span>{c.text}</span>
@@ -37,6 +42,7 @@ export default function StudioLinks({ id, label, heading, text, links = [], more
             </li>
           ))}
         </ul>
+        </MobileFold>
       </div>
     </section>
   );

@@ -1,0 +1,16 @@
+/* Mobile folds (components/ui/MobileFold.jsx): phones only, and only with JavaScript (html[data-js]) */
+.mfold{scroll-margin-top:calc(var(--hd-h,60px) + 16px)}
+/* the one max-width query here: hiding below 761px leaves each item's own display (flex, grid…) untouched on larger screens */
+@media (max-width:760.98px){html[data-js] .mfold:not(.is-open) .mfold-x{display:none}}
+.mfold-btn{display:none}
+html[data-js] .mfold-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:14px 0 0;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px/1.2 var(--font-btn,var(--font-text)),sans-serif;cursor:pointer}
+.mfold-btn:focus-visible{outline:3px solid var(--focus-ring,var(--gold));outline-offset:3px}
+.mfold-chev{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.mfold.is-open .mfold-chev{transform:translateY(2px) rotate(-135deg)}
+/* the newly shown items ease in */
+html[data-js] .mfold.is-open .mfold-x{animation:mfoldIn .35s ease both}
+@keyframes mfoldIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (hover:hover){.mfold-btn:hover{border-color:var(--gold)}}
+@media (prefers-reduced-motion:reduce){html[data-js] .mfold.is-open .mfold-x{animation:none}.mfold-chev{transition:none}}
+@media (min-width:761px){html[data-js] .mfold-btn{display:none}}
+@media print{.mfold-btn{display:none!important}}

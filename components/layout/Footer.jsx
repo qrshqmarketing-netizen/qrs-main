@@ -10,6 +10,7 @@ import SiteLink from '@/components/ui/SiteLink';
 import { FOOTER } from '@/data/navigation';
 import { BUSINESS, FOOTER_HOURS, OFFICES, PHONE, SOCIAL, TEL } from '@/data/site';
 import CopyrightYear from './CopyrightYear';
+import FooterColumn from './FooterColumn';
 import FooterWord from './FooterWord';
 import HideOnStart from './HideOnStart';
 import './Footer.css';
@@ -80,11 +81,11 @@ export default function Footer() {
               <BbbBadge width={200} className="ft-bbb" />
               <PreferredSource className="ft-pref" />
             </div>
+            {/* each column is an accordion on phones (FooterColumn.jsx) */}
             {FOOTER.columns.map((col) => (
-              <nav className="ft-col" aria-label={col.title} key={col.title}>
-                <h3><T>{col.title}</T></h3>
+              <FooterColumn title={col.title} key={col.title}>
                 {links(col.links)}
-              </nav>
+              </FooterColumn>
             ))}
           </div>
 

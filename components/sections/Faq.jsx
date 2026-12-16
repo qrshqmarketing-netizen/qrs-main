@@ -3,6 +3,9 @@ import SiteLink from '@/components/ui/SiteLink';
 import { FAQS } from '@/data/faqs';
 import './Faq.css';
 import Mark from '@/components/ui/Mark';
+import MobileFold from '@/components/ui/MobileFold';
+
+const FOLD_AT = 5; // questions shown on phones before "Show N more questions" (components/ui/MobileFold.jsx; every answer stays in the page)
 
 // FAQ accordion. The home page uses data/faqs.js; other pages pass their own questions.
 export default function Faq({
@@ -18,9 +21,10 @@ export default function Faq({
       <div className="container">
         <h2 id={titleId}><Mark text={heading} /></h2>
         {sub && <p className="faq-sub">{sub}</p>}
+        <MobileFold total={faqs.length} shown={FOLD_AT} more="Show {n} more questions">
         <div className="faq-list">
           {faqs.map((faq, i) => (
-            <details className="faq-item" open={i === 0} key={faq.q}>
+            <details className={'faq-item' + (i >= FOLD_AT ? ' mfold-x' : '')} open={i === 0} key={faq.q}>
               <summary>{faq.q}</summary>
               <p>
                 <Rich text={faq.a} />
@@ -28,6 +32,7 @@ export default function Faq({
             </details>
           ))}
         </div>
+        </MobileFold>
         {cta && (
           <div className="faq-cta">
             <SiteLink className="btn btn-gold" href="#roof-check">Free Estimate</SiteLink>
