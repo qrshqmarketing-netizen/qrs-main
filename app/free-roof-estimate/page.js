@@ -1,3 +1,4 @@
+import StepPreview from './StepPreview';
 import Link from 'next/link';
 import InstantQuote from '@/components/widgets/InstantQuote';
 import Faq from '@/components/sections/Faq';
@@ -43,6 +44,7 @@ export default function FreeRoofEstimatePage() {
           <ol className="fre-step-list">
             {P.steps.items.map((s, i) => (
               <li key={s.title}>
+                <StepPreview index={i} />
                 <span className="fre-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>

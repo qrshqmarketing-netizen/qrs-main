@@ -683,7 +683,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
         </header>
         <ol className="rm-steps" aria-label="Progress">
           {STEPS.map((label, i) => (
-            <li className={i < step ? 'on' : undefined} key={label}>{label}</li>
+            <li aria-current={i + 1 === step ? 'step' : undefined} className={i < step ? 'on' : undefined} key={label}>{label}</li>
           ))}
         </ol>
 

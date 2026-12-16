@@ -90,3 +90,104 @@ main.fre .fre-hero{padding-block:16px 24px}
   .fre #rmGo{width:auto}
   .fre .rm-inline section[data-panel="1"]{max-width:760px;margin-inline:auto}
 }
+
+.fre-preview{
+  display:block;
+  width:100%;
+  max-width:330px;
+  height:auto;
+  margin:0 auto 20px;
+  overflow:hidden;
+  border-radius:var(--radius-sm);
+  box-shadow:0 0 0 1px var(--line),0 5px 14px rgb(15 30 48 / 8%);
+}
+
+/* Address estimator */
+main.fre .fre-hero > .fre-card{padding:0;border:0;background:transparent}
+.fre .rm-inline .rm-head{
+  background:
+    linear-gradient(95deg,#091e35 5%,rgba(9,30,53,.88) 45%,transparent),
+    linear-gradient(#abd8ff14 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg,#abd8ff14 1px,transparent 1px) 0 0/24px 24px,
+    #184567;
+  padding:22px 20px;
+  border-bottom:3px solid #e1bd73;
+}
+.fre .rm-head div > span{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#ffdb91;
+  font-size:clamp(10px,2.6vw,12px);
+  letter-spacing:.09em;
+  margin-bottom:10px;
+}
+.fre .rm-head div > span::before{
+  content:"";
+  width:14px;
+  height:14px;
+  border:1.5px solid;
+  border-radius:50%;
+  background:linear-gradient(currentColor,currentColor) 50% 30%/1px 4px no-repeat,
+    linear-gradient(currentColor,currentColor) 68% 55%/3px 1px no-repeat;
+}
+html body.studio-site main.fre .rm-head #rmTitle{
+  font:600 clamp(26px,3.5vw,46px)/1.1 var(--font-head)!important;
+  letter-spacing:-.035em!important;
+  max-width:22ch;
+  text-wrap:balance;
+  color:white;
+}
+.fre .rm-inline .rm-steps{
+  counter-reset:stage;
+  padding:16px 10px 14px;
+  background:var(--wash);
+  border-bottom:1px solid var(--line);
+}
+.fre .rm-steps li{
+  counter-increment:stage;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:0;
+  border:0;
+  font-size:clamp(10px,2.8vw,14px);
+}
+.fre .rm-steps li::before{
+  content:counter(stage);
+  display:grid;
+  place-items:center;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.fre .rm-steps li.on::before{background:#e6c57f;color:#10243a}
+.fre .rm-steps [aria-current]::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent)}
+.fre .rm-steps li+li::after{
+  content:"";
+  position:absolute;
+  top:13px;
+  right:calc(50% + 21px);
+  width:calc(100% - 36px);
+  height:2px;
+  background:var(--line);
+}
+.fre .rm-steps li.on::after{background:var(--gold)}
+.fre #rmAddrForm input{border:1.5px solid var(--gold-ink);background:var(--paper);color:var(--ink)}
+.fre #rmAddrForm input:focus{outline:3px solid var(--gold);outline-offset:2px}
+@media(min-width:700px){
+  .fre .rm-inline .rm-head{padding:28px 5%}
+  .fre .rm-head::after{
+    content:"";
+    width:29%;
+    align-self:stretch;
+    background:url('./roof-plan.svg') center/contain no-repeat;
+  }
+  .fre .rm-inline .rm-steps{padding:20px 7%}
+  .fre .rm-steps li::before{width:32px;height:32px}
+  .fre .rm-steps li+li::after{top:16px}
+}
