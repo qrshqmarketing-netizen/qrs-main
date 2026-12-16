@@ -1,18 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { usePathname } from '@/lib/sitePath';
 
-// The Formed look's motion on every page but the ad landing pages (owner, December 11 2026, after formed.framer.media; styles in
-// components/formed/Formed.css; mounted in app/layout.js while FORMED_THEME, starting again on each page change):
-// (1) the small mono labels decode letter by letter as they come into view (each letter flickers through random characters and settles,
-//     left to right); the label's own text is put back at the end, so search engines and screen readers always read the real words;
-// (2) photos open like a curtain from the bottom while settling from a slight zoom (the service cards, the article pictures, the roofing
-//     systems preview);
-// (3) link cells, article cards and FAQ rows rise 80px on a soft spring, one after another.
-// Only parts still below the fold at load are touched (nothing on the first screen hides), the marks are removed when the effect ends, and
-// nothing runs for reduced motion, in print, or for search crawlers and speed tests. Headings don't move (owner, December 11 2026).
-const LABELS = '.st-label, .rmq-label, .pr-label, .check .eyebrow, .qh-where, .qh-kicker, .sv-label, .sv-eyebrow, .lc-kicker, .abr-kicker, .pd-label, .ab-label';
+// Leave text readable throughout. Only reveal media and rows below the first screen.
 const CURTAINS = '.st-cat, .art-media, .st-preview, .sv-card-img, .lc-feat-img, .post-figure';
 const RISES = [
   ['.st-links-grid', ':scope > li', 70],
@@ -30,47 +21,31 @@ const RISES = [
   ['.qrs-way .steps', ':scope > *', 90],
   ['.post-faqs', ':scope > .post-faq', 45],
 ];
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+[]';
-
-function decode(el) {
-  if (el.dataset.fmDecoded || el.children.length) return;
-  el.dataset.fmDecoded = '1';
-  const text = el.textContent;
-  if (!text.trim()) return;
-  const total = 24;
-  let frame = 0;
-  el.style.minWidth = `${el.getBoundingClientRect().width}px`;
-  el.setAttribute('aria-label', text);
-  // a timer puts the real words back even if the browser holds animation frames (a hidden tab)
-  const restore = setTimeout(() => {
-    frame = total;
-    el.textContent = text;
-    el.style.minWidth = '';
-    el.removeAttribute('aria-label');
-  }, 1400);
-  const step = () => {
-    if (frame >= total) return;
-    frame += 1;
-    const settled = Math.floor((frame / total) * text.length);
-    let out = '';
-    for (let i = 0; i < text.length; i += 1) {
-      const c = text[i];
-      out += i < settled || /\s|·/.test(c) ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-    }
-    el.textContent = out;
-    if (frame < total) requestAnimationFrame(step);
-    else {
-      clearTimeout(restore);
-      el.textContent = text;
-      el.style.minWidth = '';
-      el.removeAttribute('aria-label');
-    }
-  };
-  requestAnimationFrame(step);
-}
 
 export default function FormedMotion() {
   const pathname = usePathname();
+  const previous = useRef(pathname);
+  const line = useRef(null);
+
+  // Animate after a route commits. Never delay navigation or recreate the page tree.
+  useLayoutEffect(() => {
+    const changed = previous.current !== pathname;
+    previous.current = pathname;
+    if (!changed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const main = document.querySelector('body.fm-site main:not(.lp)');
+    if (!main?.animate || !line.current) return;
+    const fade = main.animate([{ opacity: 0.72 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    const sweep = line.current.animate([
+      { transform: 'scaleX(0)', opacity: 1 },
+      { transform: 'scaleX(1)', opacity: 1, offset: 0.68 },
+      { transform: 'scaleX(1)', opacity: 0 },
+    ], { duration: 620, easing: 'cubic-bezier(.22,.68,.32,1)' });
+    return () => {
+      fade.cancel();
+      sweep.cancel();
+    };
+  }, [pathname]);
+
   useEffect(() => {
     if (pathname.startsWith('/admin') || !document.body.classList.contains('fm-site')) return undefined;
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -87,18 +62,16 @@ export default function FormedMotion() {
       timers.add(t);
     };
 
-    // (1) labels: the hero's label decodes at once, the others when they reach the screen
-    const labelIo = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          labelIo.unobserve(e.target);
-          decode(e.target);
-        }
-      },
-      { threshold: 0.6 }
-    );
-    main.querySelectorAll(LABELS).forEach((el) => labelIo.observe(el));
+    // Draw each section rule once, even for sections taller than the viewport.
+    const rules = [...main.querySelectorAll(':scope > section:not(.proofbar-strip,.hero,.qh-hero,.pd-hero,.pr,.final)')];
+    const ruleIo = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        ruleIo.unobserve(entry.target);
+        entry.target.setAttribute('data-fm-rule', '');
+      }
+    });
+    rules.filter(below).forEach((section) => ruleIo.observe(section));
 
     // (2) photo curtains
     const curtains = [...main.querySelectorAll(CURTAINS)].filter(below);
@@ -126,7 +99,7 @@ export default function FormedMotion() {
         if (!items.length || items.length > 24) return;
         items.forEach((it, i) => {
           it.setAttribute('data-fm-rise', '');
-          it.style.setProperty('--fm-d', `${i * gap}ms`);
+          it.style.setProperty('--fm-d', `${Math.min(i * gap, 240)}ms`);
         });
         groups.push([holder, items]);
       });
@@ -145,20 +118,22 @@ export default function FormedMotion() {
           }), 1400 + group[1].length * 110);
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -8% 0px', threshold: 0 }
     );
     groups.forEach(([h]) => riseIo.observe(h));
 
     return () => {
-      labelIo.disconnect();
+      ruleIo.disconnect();
+      rules.forEach((section) => section.removeAttribute('data-fm-rule'));
       imgIo.disconnect();
       riseIo.disconnect();
       timers.forEach(clearTimeout);
       main.querySelectorAll('[data-fm-img],[data-fm-rise]').forEach((el) => {
         el.removeAttribute('data-fm-img');
         el.removeAttribute('data-fm-rise');
+        el.style.removeProperty('--fm-d');
       });
     };
   }, [pathname]);
-  return null;
+  return <span ref={line} className="fm-route-line" aria-hidden="true" />;
 }

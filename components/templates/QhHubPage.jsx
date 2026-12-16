@@ -1,5 +1,4 @@
 import FinalCta from '@/components/sections/FinalCta';
-import ProofBar from '@/components/sections/ProofBar';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhBanner, QhHero, QhOffer, QhPoints, QhPosts, QhProjects, QhReviews, QhServices, QhSteps, QhStart, QhStory, QhSurveyFrame } from '@/components/home/QrsSections';
@@ -54,7 +53,6 @@ export default async function QhHubPage({ hub, crumbs, image, imageAlt, cards, e
           />
         }
       />
-      <ProofBar strip />
       <TrustLogos />
       <QhStory
         id="overview"

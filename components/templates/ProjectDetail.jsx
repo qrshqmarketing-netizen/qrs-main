@@ -75,29 +75,22 @@ export default function ProjectDetail({ page }) {
   const chapters = chaptersOf(page, [page.image, reveal?.before.src, reveal?.after.src]);
   const at = PROJECT_PAGES.findIndex((p) => p.path === page.path);
   const next = PROJECT_PAGES.length > 1 ? PROJECT_PAGES[(at + 1) % PROJECT_PAGES.length] : null;
-  const words = page.title.split(' ');
-  const cut = Math.ceil(words.length / 2);
 
   return (
     <main id="top" className="project-detail">
       <JsonLd data={schema} />
 
-      <section className="pd-hero" aria-label={page.title}>
+      <div className="pd-hero">
         <Image className="pd-hero-img" src={page.image} alt={page.imageAlt || ''} fill sizes="100vw" quality={75} preload fetchPriority="high" />
-        <div className="pd-hero-shade" aria-hidden="true"></div>
-        <div className="container pd-hero-inner">
-          <Breadcrumbs items={crumbs} />
-          <div className="pd-hero-bottom">
-            <h1>
-              <span>{words.slice(0, cut).join(' ')}</span> <span>{words.slice(cut).join(' ')}</span>
-            </h1>
-            {zip && <ProjectCounter value={zip} label="ZIP code" />}
-          </div>
-        </div>
-      </section>
+      </div>
       <ProofBar strip />
 
       <section className="pd-intro">
+        <div className="container pd-heading">
+          <Breadcrumbs items={crumbs} />
+          <h1>{page.title}</h1>
+          {zip && <ProjectCounter value={zip} label="ZIP code" />}
+        </div>
         <div className="container pd-intro-grid">
           <dl className="pd-facts">
             <div>

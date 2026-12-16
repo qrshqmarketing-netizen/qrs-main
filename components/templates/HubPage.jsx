@@ -2,7 +2,6 @@ import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FinalCta from '@/components/sections/FinalCta';
 import Process from '@/components/sections/Process';
-import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import RoofCheck from '@/components/sections/RoofCheck';
 import SplitFeature from '@/components/sections/SplitFeature';
@@ -45,7 +44,6 @@ export default async function HubPage({ hub, crumbs, eyebrow, image, imageAlt, c
       <JsonLd data={schema} />
       {/* The new-theme hero with the hub's own animation on the earlier layout (owner, November 10 2026; qhHeroes.jsx) */}
       <HubQhHero hub={hub} crumbs={crumbs} offer={offer} actions={actions} visual={visual} image={image} imageAlt={imageAlt} cards={cards} />
-      <ProofBar strip />
       {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
       <TrustLogos />
       <SvcIntro heading={hub.overview.heading} paragraphs={hub.overview.paragraphs} />

@@ -5,6 +5,8 @@ import { leadAttribution } from './attribution.js';
 import { sendAutoReply } from './autoReply.js';
 import { deliverLead, leadChannelSettings } from './leads.js';
 import { clientIp, clip, corsHeaders, hashIp, json } from './util.js';
+// keep in step with data/consent.js on the site
+const CONSENT_VERSIONS = ['2026-12-16'];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const list = (v, max = 6) => (Array.isArray(v) ? v.filter((s) => typeof s === 'string').slice(0, max).map((s) => s.slice(0, 40)) : []);
@@ -88,6 +90,8 @@ export async function handleLead(request, ctx) {
     message: clip(body?.message, 3000),
     quote: source === 'instant-quote' ? quoteSummary(body) : '',
     page: page.startsWith('/') ? page : '',
+    // the consent wording the form showed (data/consent.js on the site), for the text follow-ups
+    consent: CONSENT_VERSIONS.includes(body?.consent) ? `form:${body.consent}` : '',
     ...leadAttribution(body?.utm),
   };
 

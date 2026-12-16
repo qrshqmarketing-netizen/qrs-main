@@ -149,11 +149,12 @@ export function createHolidaySnow(canvas, { reducedMotion = false, onBuild = () 
     last = now;
     draw(dt || 1 / 30);
   };
+  let visible = true;
   const onVisibility = () => {
-    if (document.hidden && raf) {
+    if ((!visible || document.hidden) && raf) {
       cancelAnimationFrame(raf);
       raf = 0;
-    } else if (!document.hidden && !reducedMotion && !raf) {
+    } else if (visible && !document.hidden && !reducedMotion && !raf) {
       last = 0;
       raf = requestAnimationFrame(loop);
     }
@@ -177,6 +178,11 @@ export function createHolidaySnow(canvas, { reducedMotion = false, onBuild = () 
 
   return {
     resize,
+    setVisible(next) {
+      if (next === visible) return;
+      visible = next;
+      onVisibility();
+    },
     destroy() {
       if (raf) cancelAnimationFrame(raf);
       document.removeEventListener('visibilitychange', onVisibility);

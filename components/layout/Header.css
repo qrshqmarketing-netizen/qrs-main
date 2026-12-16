@@ -204,20 +204,7 @@ html:not([data-theme="dark"]) body:has(main :is(.hero,.st-hero,.promo-home,.pd-h
   .site-header[data-scrolled] .hd-bar:before{background:color-mix(in srgb,var(--paper) 66%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
 }
 
-/* Over a hero (owner, October 29 2026): on a page that opens with a hero, the header floats over it with no background and white type until
-   the page scrolls (data-scrolled) or the menu opens; then the frosted glass above takes over. From 1240px, where the main links sit in the
-   bar, the logo is hidden at the top and the links start at the left edge; on scroll the logo slides in and pushes the links right. Phones
-   keep the logo (white over the hero). Pages without a hero, /start/ and the ad landing pages keep the solid sticky bar. */
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start){position:fixed;top:0;left:0;right:0}
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open){
-  --hd-ink:#fff;--hd-line:rgba(255,255,255,.22);background:transparent}
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-bar{background:transparent!important;border-bottom-color:transparent}
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) :is(.brand-word,.brand-sub){color:#fff}
-/* The official logo's white-text version while the bar is see-through over a photo hero */
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .brand-img-light{display:none}
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .brand-img-dark{display:block}
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-link:before{
-  background-image:linear-gradient(115deg,var(--gold) 0%,var(--gold-2) 38%,#fffaf0 50%,var(--gold-2) 62%,var(--gold) 100%)}
+/* Keep the sticky, theme-colored bar in normal flow above the cover. */
 @media (min-width:1240px){
   .hd-brand{max-width:340px;overflow:hidden;transition:max-width .5s cubic-bezier(.2,.8,.2,1),padding .5s cubic-bezier(.2,.8,.2,1),margin .5s ease,opacity .35s ease,border-color .35s ease}
   .hd-links{transition:padding .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1)}
@@ -401,7 +388,6 @@ html body .hd-search-hits li a b{font:500 15px/1.25 var(--font-text),sans-serif;
    Below 1280px nothing changes: the menu button opens the panel with every link. */
 .site-header{--hd-seg-on-bg:var(--navy);--hd-seg-on-ink:#fff}
 :root[data-theme="dark"] .site-header{--hd-seg-on-bg:#fff;--hd-seg-on-ink:#021428}
-body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open){--hd-seg-on-bg:#fff;--hd-seg-on-ink:#021428}
 .hd-seg{display:none}
 .hd-center{display:contents}
 @media (min-width:1280px){
@@ -421,25 +407,9 @@ body:has(main :is(.hero,.pd-hero,.hg-hero,.promo-home,.sv-hero)) .site-header:no
 /* The menu bar, its cells and the menu panel keep Poppins (--font-ui) now that body text is Open Sans (owner, December 1 2026) */
 html body .site-header :is(.hd-link,.hd-cta,.hd-phone,.hd-seg-link,.hd-row,.hd-lang,.hd-panel-foot a){font-family:var(--font-ui),var(--font-text),sans-serif!important}
 
-/* Float the shared menu over every opening hero (including the QH home hero).
-   The bar is fully clear at the top in either theme; its theme glass returns
-   as soon as Header.jsx adds data-scrolled. */
-body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open){
-  position:fixed;top:0;left:0;right:0;--hd-ink:#fff;--hd-line:rgba(255,255,255,.2);color:#fff;background:transparent
-}
-body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-bar{
-  background:transparent!important;border-bottom-color:transparent!important
-}
-body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-bar:before{
-  display:none!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important
-}
-body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-brand .brand-img-light{display:none!important}
-body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) .hd-brand .brand-img-dark{display:block!important}
-body:has(main :is(.hero,.st-hero,.qh-hero,.pd-hero,.hg-hero,.promo-home,.sv-hero,.lp-hero)) .site-header:not(.is-lp):not(.is-start):not([data-scrolled]):not(.is-open) :is(.brand-word,.brand-sub){color:#fff!important}
-
 /* Dark mode frosted bar (owner, December 11 2026: "dark header menu background should be frosted like the light mode"): once the page has
    scrolled, the dark bar is see-through deep navy with the page blurred behind, the same 66% / 18px glass as the light bar (drawn on
-   .hd-bar:before, as there). At the top of a page it stays solid, and over a photo hero it stays clear, as in light mode. */
+   .hd-bar:before, as there). At the top of a page it stays solid in both themes. */
 :root[data-theme="dark"] body .site-header[data-scrolled] .hd-bar{background:transparent!important}
 :root[data-theme="dark"] body .site-header[data-scrolled] .hd-bar:before{
   display:block!important;background:color-mix(in srgb,#041830 94%,transparent)!important;

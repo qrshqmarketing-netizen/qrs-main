@@ -9,6 +9,8 @@ import { postLead } from '@/lib/endpoints';
 import { rememberChatGptUser } from '@/components/ui/ChatGptPixel';
 import { rememberLead, trackLead } from '@/lib/tracking';
 import useLang from '@/components/ui/useLang';
+import ContactConsent from '@/components/ui/ContactConsent';
+import { CONSENT_VERSION } from '@/data/consent';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 // The form's own styles (the error box stays hidden until a send fails) live with the request section; loaded here so every page that
@@ -67,6 +69,7 @@ function Form({ pathname }) {
     try {
       const res = await postLead({
         source: 'estimate-form',
+        consent: CONSENT_VERSION,
         name: f.name.trim(),
         phone: f.phone.trim(),
         email: f.email.trim(),
@@ -148,9 +151,7 @@ function Form({ pathname }) {
         {state.status === 'sending' ? tr('Sending…') : <>{tr('Request My Free Estimate')} <span className="arrow">→</span></>}
       </button>
       <NewsletterCheck id="ef-news" checked={news} onChange={setNews} tr={tr} />
-      <p className="form-note">
-        {tr('By submitting, you agree QRS may contact you by phone, text or email about your request, including with automated technology. Message and data rates may apply; consent isn’t required to do business with us. See our')} <a href="/privacy-policy/">{tr('Privacy Policy')}</a> {tr('and')} <a href="/terms-and-conditions/">{tr('Terms & Conditions')}</a>.
-      </p>
+      <ContactConsent />
       <div className={'form-error' + (state.status === 'error' ? ' show' : '')} role="alert">
         {tr('Sorry, your request didn’t go through. Please try again, or call us at')} <a href={TEL}>{PHONE}</a>.
       </div>

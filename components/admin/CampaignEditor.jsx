@@ -28,7 +28,11 @@ export default function CampaignEditor({ campaign, me = '' }) {
     max_age_days: campaign.max_age_days ? String(campaign.max_age_days) : '',
     active: Boolean(campaign.active),
     steps: (campaign.steps || []).map((s) => ({ delay_days: s.delay_days ?? 0, subject: s.subject || '', body: s.body || '', image: s.image || '', image_alt: s.image_alt || '', image_at: s.image_at || 'top' })),
+    // the text series after the last email (December 16 2026; lib/smsRun.js)
+    sms_steps: (campaign.sms_steps || []).map((s) => ({ delay_days: s.delay_days ?? 2, body: s.body || '' })),
+    had_sms: Boolean(campaign.sms_steps?.length),
   }));
+  const setSms = (i, k, v) => setForm((f) => ({ ...f, sms_steps: f.sms_steps.map((s, j) => (j === i ? { ...s, [k]: v } : s)) }));
   const [testTo, setTestTo] = useState(me);
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState('');
@@ -239,6 +243,47 @@ export default function CampaignEditor({ campaign, me = '' }) {
           <AdminIcon name="plus" /> Add an email
         </button>
       )}
+
+      <section className="adm-card adm-step">
+        <h2>Then text them (optional)</h2>
+        <p className="adm-note">
+          After the last email, leads with a phone number and consent to texts on file get these texts, one at a time, weekdays 9 AM to 8 PM Pacific. A
+          lead who texts back, changes status or texts STOP gets no more. Each text names QRS and ends with “Reply STOP to opt out.” {'{first_name}'} and
+          {' {phone}'} are filled in. Keep each under 160 characters (one text), and no prices, dates or promises.
+        </p>
+        {form.sms_steps.map((s, i) => (
+          <div className="adm-sms-step" key={i}>
+            <div className="adm-field adm-field-sm">
+              <label htmlFor={`sms-d-${i}`}>{i === 0 ? 'Days after the last email' : 'Days after the text before'}</label>
+              <input id={`sms-d-${i}`} type="number" min="0" max="90" value={s.delay_days} onChange={(e) => setSms(i, 'delay_days', e.target.value)} />
+            </div>
+            <div className="adm-field">
+              <label htmlFor={`sms-b-${i}`}>Text {i + 1}</label>
+              <textarea id={`sms-b-${i}`} rows={3} maxLength={480} value={s.body} onChange={(e) => setSms(i, 'body', e.target.value)} />
+              <span className="adm-hint">
+                {s.body.length} characters{s.body.length > 140 ? ' · over one text once “Reply STOP to opt out.” is added' : ''}
+              </span>
+            </div>
+            <button className="adm-btn adm-btn-danger" type="button" onClick={() => setForm((f) => ({ ...f, sms_steps: f.sms_steps.filter((_, j) => j !== i) }))}>
+              Remove text
+            </button>
+          </div>
+        ))}
+        {form.sms_steps.length < 5 && (
+          <button
+            className="adm-btn"
+            type="button"
+            onClick={() =>
+              setForm((f) => ({
+                ...f,
+                sms_steps: [...f.sms_steps, { delay_days: f.sms_steps.length ? 4 : 2, body: f.sms_steps.length ? 'Hi {first_name}, last check-in from QRS. If you still want a roofer to look at your roof, reply here or call {phone}.' : 'Hi {first_name}, this is QRS Roofing. Still want a roofer to take a look at your roof? Reply with a good day and time, or call {phone}.' }],
+              }))
+            }
+          >
+            <AdminIcon name="plus" /> Add a text
+          </button>
+        )}
+      </section>
 
       <section className="adm-card">
         <div className="adm-field">

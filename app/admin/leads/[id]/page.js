@@ -4,9 +4,13 @@ import AdminIcon from '@/components/admin/AdminIcons';
 import LeadDelete from '@/components/admin/LeadDelete';
 import LeadEditor from '@/components/admin/LeadEditor';
 import PageHead from '@/components/admin/PageHead';
+import SmsThread from '@/components/admin/SmsThread';
 import { isAdmin } from '@/lib/adminAuth';
 import { getLead, LEAD_STATUSES } from '@/lib/adminLeads';
 import { listMeasurements } from '@/lib/roofMeasurements';
+import { prettyPhone, sendingOn } from '@/lib/sms';
+import { aiReady } from '@/lib/smsAi';
+import { threadView } from '@/lib/smsInbox';
 
 // /admin/leads/<id>/: one lead. Call, email, Edit and Delete buttons, the status and notes the team keeps (LeadEditor), then everything the lead sent: the job
 // details, their message, the Instant Quote estimate, the chat transcript and where they came from (page, campaign tags).
@@ -19,6 +23,7 @@ const DETAILS = [
   ['preferred_date', 'Preferred date'],
   ['preferred_time', 'Preferred time'],
   ['found_us', 'How they found us'],
+  ['contact_consent', 'Consent to calls & texts'],
   ['page', 'Sent from page'],
   ['landing_page', 'First page'],
   ['utm_source', 'Campaign source'],
@@ -34,6 +39,8 @@ export default async function LeadPage({ params }) {
   const name = lead.name || lead.phone || lead.email || 'Lead';
   // Roof measurements linked to this lead (/admin/measure/); none, or no table yet, shows just the button
   const measurements = await listMeasurements({ leadId: lead.id, limit: 10 }).catch(() => []);
+  // Their texts (lib/smsInbox.js); none until scripts/supabase-sms.sql is run, or when the phone isn't a US number
+  const texts = lead.phone ? await threadView({ leadId: lead.id }).catch(() => null) : null;
 
   return (
     <div className="adm-page">
@@ -91,6 +98,7 @@ export default async function LeadPage({ params }) {
               </ul>
             </section>
           )}
+          {texts && <SmsThread compact phone={texts.phone} pretty={prettyPhone(texts.phone)} lead={texts.lead} messages={texts.messages} suppressed={texts.suppressed} consent={texts.consent} textedUs={texts.textedUs} live={sendingOn()} ai={aiReady()} />}
           {lead.message && (
             <section className="adm-card">
               <h2>Message</h2>

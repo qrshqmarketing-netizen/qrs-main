@@ -1,5 +1,7 @@
 'use client';
 
+import ContactConsent from '@/components/ui/ContactConsent';
+import { CONSENT_VERSION } from '@/data/consent';
 import { useState } from 'react';
 import { ArrowRight } from '@/components/ui/icons';
 import { currentAttribution } from '@/lib/attribution';
@@ -31,6 +33,7 @@ export default function QuickLeadForm({ title = 'Book your free roof evaluation'
     try {
       const res = await postLead({
         source,
+        consent: CONSENT_VERSION,
         name: f.name.trim(),
         phone: f.phone.trim(),
         email: f.email.trim(),
@@ -89,6 +92,7 @@ export default function QuickLeadForm({ title = 'Book your free roof evaluation'
       </button>
       <NewsletterCheck id="qlf-news" checked={news} onChange={setNews} className="qlf-check" />
       {fine && <p className="qlf-fine">{fine}</p>}
+      <ContactConsent className="qlf-fine qlf-consent" />
     </form>
   );
 }

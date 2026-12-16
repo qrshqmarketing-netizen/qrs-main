@@ -508,3 +508,41 @@ body .adm-dialog-head h2{margin:0;font-family:var(--font-text),system-ui,sans-se
 .adm-pack-meta{display:block;margin-top:3px;font-size:12.5px;color:var(--a-muted,#5d6570)}
 .adm-pack-list .adm-btn{flex:none}
 @media (max-width:620px){.adm-pack-list li{flex-direction:column;align-items:flex-start}}
+
+/* Texts (December 16 2026; /admin/texts/, SmsThread on the lead page) */
+.sms-checks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.sms-checks li{padding:6px 12px;border-radius:99px;border:1px solid var(--a-line);background:var(--a-card);font-size:13px}
+.sms-checks li.ok{border-color:rgba(36,128,76,.35);color:#1f6b40}
+.sms-checks li.ok:before{content:"✓ ";font-family:var(--font-glyph)}
+.sms-checks li.no{border-color:rgba(212,181,114,.8);background:rgba(212,181,114,.12)}
+.sms-run{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sms-run .adm-note{margin:0}
+.sms-inbox{display:grid;gap:18px}
+.sms-threads{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sms-thread{display:block;padding:12px 14px;border:1px solid var(--a-line);border-radius:10px;background:var(--a-card);color:var(--a-text);text-decoration:none}
+.sms-thread b{display:flex;align-items:center;gap:8px;font-weight:500}
+.sms-thread.unread b{font-weight:800}
+.sms-thread .s{display:block;color:var(--a-soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sms-thread.is-on{border-color:var(--a-primary);box-shadow:inset 3px 0 0 var(--a-primary)}
+.sms-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.sms-pane{min-width:0}
+.sms-head h2{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.sms-head .adm-ico{width:18px;height:18px}
+.sms-list{display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:0;list-style:none}
+.sms-msg{max-width:min(520px,88%);padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.sms-msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sms-msg.in{align-self:flex-start;background:var(--wash,#f1f3f6);border-bottom-left-radius:4px}
+.sms-msg.out{align-self:flex-end;background:var(--a-primary);color:var(--a-on-primary);border-bottom-right-radius:4px}
+.sms-msg.out.bad{background:rgba(163,45,45,.12);color:var(--a-text);border:1px solid rgba(163,45,45,.35)}
+.sms-meta{display:block;margin-top:4px;font-size:11.5px;opacity:.75}
+.sms-draft{margin:0 0 14px;padding:12px;border:1px dashed var(--gold);border-radius:12px;background:rgba(212,181,114,.1)}
+.sms-draft-label{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--gold-ink)}
+.sms :is(.sms-draft,.sms-compose) textarea{width:100%;min-height:76px;padding:10px 12px;border:1px solid var(--a-line);border-radius:8px;background:var(--a-card);color:var(--a-text);font:inherit;resize:vertical}
+.sms-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}
+.sms-count{margin-right:auto;color:var(--a-soft);font-size:12.5px}
+.sms-consent{margin-top:10px}
+@media (min-width:901px){.sms-inbox{grid-template-columns:minmax(240px,320px) 1fr;align-items:start}.sms-threads{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.adm-sms-step{display:grid;gap:4px 14px;padding:12px 0;border-top:1px solid var(--a-line)}
+.adm-sms-step .adm-btn{justify-self:start}
+.adm-sms-step .adm-hint{display:block;margin-top:4px;color:var(--a-soft);font-size:12.5px}
+@media (min-width:761px){.adm-sms-step{grid-template-columns:170px 1fr auto;align-items:start}.adm-sms-step .adm-btn{margin-top:28px}}

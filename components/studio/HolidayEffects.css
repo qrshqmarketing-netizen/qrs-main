@@ -2,10 +2,19 @@
 .holiday-snow{z-index:50;display:block;opacity:.86}
 .holiday-garland-layer{z-index:49;overflow:hidden}
 .holiday-garland{position:absolute;top:0;left:0;width:100%;height:54px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.16));opacity:.74;will-change:transform;visibility:hidden}
-/* a garland or snowbank shows only once it is in place (HolidayEffects.jsx adds is-placed), never at the top by the header first */
-.holiday-garland.is-placed,.holiday-snowbank.is-placed{visibility:visible}
+/* a garland shows only once it is in place (HolidayEffects.jsx adds is-placed), never at the top by the header first */
+.holiday-garland.is-placed{visibility:visible}
 .holiday-garland svg{display:block;width:100%;height:100%;overflow:visible}
-.holiday-snowbank{position:absolute;top:0;left:0;width:100%;min-height:3px;pointer-events:none;will-change:transform;visibility:hidden;background:linear-gradient(180deg,#fff 0%,#f6faff 48%,rgba(236,245,252,.94) 100%);clip-path:polygon(0 20%,3% 11%,6% 19%,10% 8%,14% 18%,18% 12%,23% 21%,28% 9%,33% 17%,38% 11%,43% 20%,48% 8%,53% 17%,58% 11%,63% 20%,68% 8%,73% 17%,78% 10%,83% 20%,88% 9%,93% 18%,97% 10%,100% 18%,100% 100%,0 100%);filter:drop-shadow(0 -2px 4px rgba(255,255,255,.3))}
+/* The snow rests on the strip itself. Only the track inside it scrolls. */
+@media screen{
+  html.holiday-on main .proofbar-strip{position:relative;overflow:visible}
+  html.holiday-on main .proofbar-strip::before{
+    content:"";position:absolute;inset-inline:0;bottom:100%;z-index:2;pointer-events:none;
+    height:var(--hero-snow-height,16px);
+    background:linear-gradient(180deg,#fff 10%,#f4f8ff 58%,#dae7f5 100%);
+    clip-path:polygon(0 30%,4% 14%,9% 32%,13% 19%,18% 36%,23% 18%,28% 25%,33% 9%,39% 28%,44% 15%,50% 33%,56% 18%,61% 29%,68% 12%,73% 25%,78% 17%,83% 33%,90% 15%,96% 26%,100% 14%,100% 100%,0 100%);
+  }
+}
 .garland-wire{fill:none;stroke:#80652e;stroke-width:1.4;opacity:.78}
 .garland-tinsel{fill:none;stroke:#b49a5b;stroke-width:2.8;stroke-dasharray:1 4;stroke-linecap:round;opacity:.8}
 .garland-ornaments{fill:#8f2634;stroke:#e3c989;stroke-width:1.2}
@@ -14,10 +23,6 @@
 .garland-holly circle{fill:#9e2837;stroke:#f0dca9;stroke-width:.7}
 html.holiday-on body.studio-site main :is(h1,h2){text-shadow:0 0 .7px rgba(255,255,255,.42),0 0 16px rgba(241,247,255,.14)}
 :root.holiday-on[data-theme="dark"] body.studio-site main :is(h1,h2){text-shadow:0 0 1px rgba(255,255,255,.5),0 0 18px rgba(241,247,255,.18)}
-/* These page-wide rules apply only while the decorations are on (html.holiday-on, set by HolidayEffects.jsx). Leave a clear cushion above the snow edge for each hero layout. */
-html.holiday-on body.studio-site main :is(.hero .hero-inner,.qh-hero-in,.st-hero-inner,.hg-hero,.pd-hero-inner,.lp-hero-inner,.ty-hero,.sv-hero){
-  padding-bottom:max(72px,calc(var(--hero-snow-height,4px) + 28px))!important
-}
 html.holiday-on footer:before{
   content:"";position:absolute;z-index:2;top:-1px;left:0;width:100%;height:calc(min(var(--footer-snow-height,0px),24px) + 1px);pointer-events:none;
   background:linear-gradient(180deg,#fff 0%,#f4f8fb 76%,rgba(244,248,251,.6) 100%);

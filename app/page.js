@@ -104,7 +104,8 @@ export default async function HomePage() {
         <div className="qh-scope">
           <QhHero
             where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
-            areas={false}
+            contentBelowVideo
+            afterVideo={<ProofBar strip />}
             title="Trusted Los Angeles Residential & Commercial Roofing Contractor"
             text={HERO_TEXT}
             checks={HOME_HERO.points}
@@ -112,7 +113,6 @@ export default async function HomePage() {
             background={HERO_BACKGROUND}
           />
         </div>
-        <ProofBar strip />
         {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
         <TrustLogos />
         <StudioIntro />

@@ -1,5 +1,7 @@
 'use client';
 
+import ContactConsent from '@/components/ui/ContactConsent';
+import { CONSENT_VERSION } from '@/data/consent';
 import { useEffect, useRef, useState } from 'react';
 import { FOUND_US_OPTIONS, VISIT_TIMES } from '@/data/estimateOptions';
 import { OFFERS } from '@/data/offers';
@@ -119,7 +121,7 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
     setStatus('sending');
     try {
       // `page` is the page the visitor was on before /start/, so the lead says where it came from
-      const res = await postLead({ ...leadFields(answers, contact), website: contact.website, source: 'estimate-form', page: lastPage() || START_PATH, utm: currentAttribution() });
+      const res = await postLead({ ...leadFields(answers, contact), website: contact.website, source: 'estimate-form', consent: CONSENT_VERSION, page: lastPage() || START_PATH, utm: currentAttribution() });
       if (!res.ok) throw new Error(String(res.status));
       if (news && contact.email.trim()) subscribeNewsletter({ email: contact.email, name: contact.name, source: 'start-form' }, { keepalive: true }).catch(() => {});
       setStatus('sent');
@@ -340,9 +342,7 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
               </button>
             </div>
             <NewsletterCheck id="st-news" checked={news} onChange={setNews} />
-            <p className="form-note">
-              By submitting, you agree QRS may contact you by phone, text or email about your request, including with automated technology. Message and data rates may apply; consent isn't required to do business with us. See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-and-conditions/">Terms &amp; Conditions</a>.
-            </p>
+            <ContactConsent />
             <div className={'form-error' + (error ? ' show' : '')} role="alert">{error}</div>
             <div className={'form-error' + (status === 'error' ? ' show' : '')} role="alert">
               Sorry, your request didn&rsquo;t go through. Please try again, or call us at <a href={TEL}>{PHONE}</a>.

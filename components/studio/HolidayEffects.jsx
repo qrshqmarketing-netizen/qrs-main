@@ -24,29 +24,28 @@ export default function HolidayEffects() {
     let sectionTargets = [];
     let heroTargets = [];
     let garlandItems = [];
-    let snowbankItems = [];
-    let snowDepth = 4;
     let mutationObserver;
 
     let lastTargets = [];
     let checkTimer = 0;
 
-    // Place every garland and snowbank where it belongs (now, or on the next frame while scrolling); a new one stays hidden until it is
+    // Place every garland where it belongs (now, or on the next frame while scrolling); a new one stays hidden until it is
     // placed, so nothing ever shows at the top of the screen by the header (owner, December 11 2026: "a flicker ... by the header menu").
     const positionAll = () => {
       const footer = document.querySelector('footer');
+      // The canvas is fixed. Clip it to the visible cover, ending exactly at the marquee.
+      const cover = heroTargets[0]?.getBoundingClientRect();
+      const top = Math.max(0, cover?.top ?? 0);
+      const bottom = Math.min(canvas.clientHeight, cover?.bottom ?? 0);
+      const visible = bottom > top;
+      canvas.style.clipPath = visible ? `inset(${top}px 0 ${canvas.clientHeight - bottom}px)` : 'inset(100% 0 0)';
+      stage?.setVisible(visible);
       const targets = [...sectionTargets, ...(footer ? [footer] : [])];
       garlandItems.forEach((item, index) => {
         const target = targets[index];
         if (!target) return;
         const top = target.tagName === 'FOOTER' ? target.getBoundingClientRect().top - 10 : target.getBoundingClientRect().bottom - 13;
         item.style.transform = `translate3d(0,${Math.round(top)}px,0)`;
-        item.classList.add('is-placed');
-      });
-      snowbankItems.forEach((item, index) => {
-        const target = heroTargets[index];
-        if (!target) return;
-        item.style.transform = `translate3d(0,${Math.round(target.getBoundingClientRect().bottom - snowDepth)}px,0)`;
         item.classList.add('is-placed');
       });
     };
@@ -62,9 +61,9 @@ export default function HolidayEffects() {
     // Rebuild only when the sections that carry a garland change; otherwise the same garlands just move. (It used to rebuild on every
     // change to the page, and each new garland sat at the top until the next frame: that was the flicker by the header while loading.)
     const placeGarlands = () => {
-      const heroSelector = '.hero,.qh-hero,.st-hero,.hg-hero,.pd-hero,.promo-home,.sv-hero,.lp-hero,.ty-hero';
+      const heroSelector = '.qh-project-cover,.hero,.qh-hero:not(.qh-illustration),.st-hero,.hg-hero,.pd-hero,.promo-home,.sv-hero,.lp-hero,.ty-hero';
       const heroes = [...document.querySelectorAll(`main :is(${heroSelector})`)];
-      const sections = [...document.querySelectorAll('main section')].filter((section) => !section.parentElement.closest('section') && !section.matches(heroSelector));
+      const sections = [...document.querySelectorAll('main section')].filter((section) => !section.parentElement.closest('section') && !section.matches(heroSelector) && !section.matches('.proofbar-strip'));
       const stride = Math.max(2, Math.ceil(sections.length / 5));
       const picked = sections.filter((_, index) => index > 0 && index % stride === 0);
       const footer = document.querySelector('footer');
@@ -83,14 +82,7 @@ export default function HolidayEffects() {
         item.innerHTML = GARLAND_SVG;
         return item;
       });
-      snowbankItems = heroTargets.map(() => {
-        const item = document.createElement('div');
-        item.className = 'holiday-snowbank';
-        item.setAttribute('aria-hidden', 'true');
-        item.style.height = `${snowDepth}px`;
-        return item;
-      });
-      trimLayer.replaceChildren(...garlandItems, ...snowbankItems);
+      trimLayer.replaceChildren(...garlandItems);
       positionAll();
     };
 
@@ -110,12 +102,12 @@ export default function HolidayEffects() {
         stage = createHolidaySnow(canvas, {
           reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           onBuild: (amount) => {
-            snowDepth = amount * 44;
+            const snowDepth = 14 + amount * 18;
             document.documentElement.style.setProperty('--hero-snow-height', `${snowDepth.toFixed(2)}px`);
             document.documentElement.style.setProperty('--footer-snow-height', `${(amount * 24).toFixed(2)}px`);
-            snowbankItems.forEach((item) => { item.style.height = `${snowDepth.toFixed(2)}px`; });
           },
         });
+        positionAll();
         if (!stage || cancelled) {
           stage?.destroy();
           return;
@@ -132,7 +124,11 @@ export default function HolidayEffects() {
     placeGarlands();
     window.addEventListener('scroll', updateGarlandPositions, { passive: true });
     window.addEventListener('resize', updateGarlandPositions, { passive: true });
-    resizeObserver = new ResizeObserver(updateGarlandPositions);
+    resizeObserver = new ResizeObserver((entries) => {
+      if (entries.some(({ target }) => target === canvas)) stage?.resize();
+      updateGarlandPositions();
+    });
+    resizeObserver.observe(canvas);
     const main = document.querySelector('main');
     if (main) resizeObserver.observe(main);
     const footer = document.querySelector('footer');

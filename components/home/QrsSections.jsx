@@ -1,3 +1,6 @@
+import ProofBar from '@/components/sections/ProofBar';
+import { projectCover } from '@/data/projectPages';
+import { useId } from 'react';
 import Image from 'next/image';
 import HeroVideo from '@/components/widgets/HeroVideo';
 import Link from 'next/link';
@@ -7,7 +10,7 @@ import SiteLink from '@/components/ui/SiteLink';
 import { BLOG_LINK, blogPath } from '@/data/catalog';
 import { GOOGLE_REVIEWS as REVIEWS } from '@/data/reviews';
 import { OFFERS } from '@/data/offers';
-import { ALL_PLACES, REGIONS } from '@/data/locations';
+import { ALL_PLACES } from '@/data/locations';
 import { CREDENTIALS_PAGE, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
 import { BBB, BUSINESS, GOOGLE_REVIEWS, PHONE, TEL, TRUST_LOGOS } from '@/data/site';
 import { START_PATH } from '@/data/start';
@@ -28,54 +31,82 @@ export const Check = () => (
   </svg>
 );
 
-// Every county we serve, linked, under the H1 of every page that isn't a location page (owner, December 1 2026: visitors from Riverside, San
-// Bernardino and the San Jose area landed on pages that only named Los Angeles and Orange County and left). Built from REGIONS, so a new
-// county shows up here by itself. Location pages and /service-areas/ pass areas={false}: their own place is the subject there.
-const COUNTY_ES = { 'Los Angeles County': 'Los Ángeles' };
-const countyShort = (r) => r.name.replace(/\s+County$/, '');
-export function AreaLine({ lang = 'en', className = 'qh-areas' }) {
-  const es = lang === 'es';
-  const names = REGIONS.map((r) => ({ href: `/service-areas/${r.slug}/`, label: es ? COUNTY_ES[r.name] || countyShort(r) : countyShort(r) }));
-  return (
-    <p className={className}>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-      <span>
-        {es ? 'Servimos los condados de ' : 'Serving '}
-        {names.map((n, i) => (
-          <span key={n.href}>
-            {i > 0 && (i === names.length - 1 ? (es ? ' y ' : ' & ') : ', ')}
-            <Link href={n.href} prefetch={false}>{n.label}</Link>
-          </span>
-        ))}
-        {es ? '' : ' Counties'}
-      </span>
-    </p>
-  );
-}
-
 // Hero buttons from the site's action lists ({ label, href, style: 'gold' | 'plum' | 'line' })
 const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 
-// Hero: dark blue gradient, an optional breadcrumb trail (sub pages), the H1, one line, two buttons, check points and the exploded roof layers
+// Shared opening: media, marquee, centered copy and optional supporting illustration.
 // background: { poster, alt, sources } puts a photo with a muted looping video over it (HeroVideo: on every screen size, after load; the photo is the
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
-export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, background, backdrop = null, badges = false, areas = true, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, contentBelowVideo = false, afterVideo, commercial = false, hideControls = false, background, backdrop = null, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
+  const controls = (
+    <>
+      <div className="qh-actions">
+        {actions ? (
+          actions.map((a) =>
+            a.drawer ? (
+              <button type="button" className={`qh-btn ${BTN[a.style] || 'qh-btn-sun'}`} data-rm-open="" key={a.label}>{a.label}</button>
+            ) : (
+              <SiteLink className={`qh-btn ${BTN[a.style] || 'qh-btn-sun'}`} href={a.href} key={a.href}>{a.label}</SiteLink>
+            )
+          )
+        ) : (
+          <>
+            <SiteLink className="qh-btn qh-btn-sun" href="#roof-check">{cta}</SiteLink>
+            <a className="qh-btn qh-btn-ghost" href={TEL}>{T('Call {phone}', { phone: PHONE })}</a>
+          </>
+        )}
+      </div>
+      <ul className="qh-checks">
+        {checks.map((p) => (
+          <li key={p}>
+            <Check />
+            {p}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+  const media = background && (
+    <div className="qh-hero-bg">
+      <Image src={background.poster} alt={background.alt || ''} fill priority sizes="100vw" quality={70} />
+      {background.sources && <HeroVideo sources={background.sources} />}
+    </div>
+  );
+  const heading = (
+    <>
+      <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
+      {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
+      <p className="qh-hero-text"><Rich text={text} /></p>
+    </>
+  );
+  const cover = contentBelowVideo || background ? null : projectCover(crumbs?.at(-1)?.href || '/', commercial);
+  const illustration = visual === false ? null : visual || (
+    <div className="qh-stack" aria-hidden="true">
+      <div className="qh-layer qh-l-deck" />
+      <div className="qh-layer qh-l-under" />
+      <div className="qh-layer qh-l-shingle" />
+      <b className="qh-tag qh-t1">{T(layers[0])}</b>
+      <b className="qh-tag qh-t2">{T(layers[1])}</b>
+      <b className="qh-tag qh-t3">{T(layers[2])}</b>
+      <span className="qh-stack-cap">{T('Every QRS roof, built from the deck up')}</span>
+    </div>
+  );
   return (
-    <section className={`qh-hero${background ? ' qh-hero-media' : ''}`} aria-labelledby="qh-h1">
-      {/* backdrop: a layer behind the content (the location pages' faded street map, components/loc/HeroMapBg.jsx) */}
-      {backdrop}
-      {background && (
-        <div className="qh-hero-bg">
-          <Image src={background.poster} alt={background.alt || ''} fill priority sizes="100vw" quality={70} />
-          {background.sources && <HeroVideo sources={background.sources} />}
+    <div className="qh-scope qh-opening">
+      {cover ? (
+        <div className="qh-project-cover">
+          <Image src={cover.src} alt={cover.alt || ''} fill sizes="100vw" quality={75} preload style={cover.position ? { objectPosition: cover.position } : undefined} />
         </div>
+      ) : (
+        <div className="qh-hero qh-hero-media qh-home-film">{media}</div>
       )}
-      <div className="qh-wrap qh-hero-in">
-        <div>
+      {afterVideo || <ProofBar strip lang={lang} />}
+      <section className={`qh-wrap qh-home-intro${illustration ? ' qh-split-intro' : ''}`} aria-labelledby="qh-h1">
+        <div className="qh-intro-copy">
           {crumbs ? (
-            <nav className="qh-crumbs" aria-label="Breadcrumb">
+            <nav className="qh-crumbs" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
               <ol>
                 {crumbs.map((c, i) => (
                   <li key={c.href}>{i < crumbs.length - 1 ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}</li>
@@ -83,53 +114,19 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
               </ol>
             </nav>
           ) : (
-            where && <p className="qh-where">{where}</p>
+            where && <p className="qh-home-label">{where}</p>
           )}
-          <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
-          {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
-          {areas && <AreaLine lang={lang} />}
-          <p className="qh-hero-text">
-            <Rich text={text} />
-          </p>
-          <div className="qh-actions">
-            {actions ? (
-              actions.map((a) =>
-                a.drawer ? (
-                  <button type="button" className={`qh-btn ${BTN[a.style] || 'qh-btn-sun'}`} data-rm-open="" key={a.label}>{a.label}</button>
-                ) : (
-                  <SiteLink className={`qh-btn ${BTN[a.style] || 'qh-btn-sun'}`} href={a.href} key={a.href}>{a.label}</SiteLink>
-                )
-              )
-            ) : (
-              <>
-                <SiteLink className="qh-btn qh-btn-sun" href="#roof-check">{cta}</SiteLink>
-                <a className="qh-btn qh-btn-ghost" href={TEL}>{T('Call {phone}', { phone: PHONE })}</a>
-              </>
-            )}
+          {heading}
+          {!hideControls && controls}
+        </div>
+        {illustration && (
+          <div className="qh-hero qh-illustration">
+            {backdrop}
+            <div className="qh-illustration-inner">{illustration}</div>
           </div>
-          <ul className="qh-checks">
-            {checks.map((p) => (
-              <li key={p}>
-                <Check />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-        {visual === false ? null : visual || (
-        <div className="qh-stack" aria-hidden="true">
-          <div className="qh-layer qh-l-deck" />
-          <div className="qh-layer qh-l-under" />
-          <div className="qh-layer qh-l-shingle" />
-          <b className="qh-tag qh-t1">{T(layers[0])}</b>
-          <b className="qh-tag qh-t2">{T(layers[1])}</b>
-          <b className="qh-tag qh-t3">{T(layers[2])}</b>
-          <span className="qh-stack-cap">{T('Every QRS roof, built from the deck up')}</span>
-        </div>
         )}
-      </div>
-      {/* the manufacturer row moved to the closing call to action (owner, December 11 2026); `badges` is kept so callers don't break */}
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -472,6 +469,34 @@ export function QhReroof({ links = [] }) {
   );
 }
 
+// A stationary daylight pass over the moving courses. The narrow gradient
+// models the shadow cast by the eave or parapet onto the surface below it.
+function SurfaceLight({ d, eave = false, ...rect }) {
+  const id = useId();
+  const Surface = d ? 'path' : 'rect';
+  return (
+    <g pointerEvents="none">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="0.55">
+          <stop stopColor="#fff1ce" stopOpacity=".19" />
+          <stop offset=".42" stopColor="#fff7e5" stopOpacity=".025" />
+          <stop offset="1" stopColor="#071a32" stopOpacity=".29" />
+        </linearGradient>
+        {eave && (
+          <linearGradient id={id + '-edge'} x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#081323" stopOpacity=".48" />
+            <stop offset=".035" stopColor="#0e1c31" stopOpacity=".24" />
+            <stop offset=".15" stopColor="#142438" stopOpacity="0" />
+          </linearGradient>
+        )}
+      </defs>
+      <Surface {...rect} d={d} fill={`url(#${id})`} />
+      {eave && <Surface {...rect} d={d} fill={`url(#${id}-edge)`} />}
+    </g>
+  );
+}
+
+
 // Shingle Roof Replacement hero visual (owner, November 6 2026): one roof slope built from the deck up, the way the page describes it: the deck
 // checked, drip edge and underlayment, starter strips, the shingle courses laid from the eave up (staggered, row by row), step flashing and a pipe
 // boot, then the ridge cap, with the matching step lighting up in the list beside it; then a gold glint sweeps the finished roof. Drawn once
@@ -547,6 +572,7 @@ export function QhShingleCourses({ caption, links = [] }) {
           ))}
           </g>
           <rect x="0" y="0" width="560" height="300" filter="url(#qhScGrain)" opacity="0.22" style={{ mixBlendMode: 'multiply' }} clipPath="url(#qhScShingles)" />
+          <SurfaceLight d={slope} />
           <g className="qh-sc-l qh-sc-ridge">
             <rect x="0" y={top - 2} width="560" height="12" fill="#5d6570" />
             {Array.from({ length: 19 }, (_, i) => <path key={i} d={`M${left(top) + i * 30} ${top - 2}v12`} stroke="rgba(0,0,0,.4)" />)}
@@ -659,6 +685,7 @@ export function QhShingleFix({ caption, links = [] }) {
           {[0.25, 0.5, 0.75].map((f) => (
             <circle key={f} className="qh-sf-seal" cx={tx + W * f} cy={ty + 6} r="3" fill="#0e1114" opacity=".7" />
           ))}
+          <SurfaceLight width="560" height="300" rx="12" />
           <circle className="qh-sf-ring" cx={tx + W / 2} cy={ty + H / 2} r="44" fill="none" stroke="#f0b43c" strokeWidth="3" />
         </g>
         <g className="qh-sf-stamp" transform={`translate(${tx + W + 34} ${ty + 4})`}>
@@ -739,6 +766,7 @@ export function QhFlatReroof({ caption, links = [] }) {
         {/* Ground and the building: stucco wall, a belt course, framed windows with glass and mullions, a door */}
         <path d="M20 270h520" stroke="rgba(255,255,255,.3)" strokeWidth="2" />
         <rect x="64" y="172" width="432" height="98" fill="url(#qhFrWall)" />
+        <SurfaceLight x="64" y="172" width="432" height="98" eave />
         <rect x="64" y="172" width="432" height="98" filter="url(#qhFrGrain)" opacity="0.22" style={{ mixBlendMode: 'multiply' }} />
         <rect x="64" y="172" width="432" height="6" fill="rgba(0,0,0,.18)" />
         <rect x="64" y="172" width="432" height="98" fill="none" stroke="rgba(255,255,255,.28)" strokeWidth="1.5" />
@@ -890,6 +918,7 @@ export function QhFlatFix({ caption, links = [] }) {
           <feComponentTransfer><feFuncA type="linear" slope="0.5" /></feComponentTransfer>
         </filter>
         <rect x="64" y="142" width="432" height="118" fill="url(#qhFfWall)" />
+        <SurfaceLight x="64" y="142" width="432" height="118" eave />
         <rect x="64" y="252" width="432" height="8" fill="#9c7a52" />
         <rect x="64" y="248" width="432" height="4" fill="#fff" />
         <rect x="376" y="166" width="78" height="64" rx="2" fill="#fff" />
@@ -992,6 +1021,7 @@ export function QhFlatInstall({ caption, links = [] }) {
         </linearGradient>
         <g className="qh-fi-built">
           <path d="M60 262V150H280V262Z" fill="url(#qhFiWall)" />
+          <SurfaceLight d="M60 262V150H280V262Z" eave />
           <rect x="60" y="150" width="220" height="4" fill="rgba(0,0,0,.2)" />
           <path d="M40 150L170 72L300 150Z" fill="url(#qhFiShingle)" />
           <path d="M162 78l8-6 8 6" fill="none" stroke="#5a3a26" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
@@ -1003,6 +1033,7 @@ export function QhFlatInstall({ caption, links = [] }) {
           <path d="M144 180v48M120 204h48" stroke="#f3efe6" strokeWidth="2" />
           <ellipse cx="90" cy="262" rx="24" ry="8" fill="#4d7a3a" />
           <path d="M280 262V172H500V262Z" fill="url(#qhFiWall)" />
+          <SurfaceLight d="M280 262V172H500V262Z" eave />
           <rect x="280" y="172" width="220" height="4" fill="rgba(0,0,0,.2)" />
           <path d="M280 156L500 164V172H280Z" fill="#59606a" />
           <path d="M280 164L500 172" stroke="rgba(0,0,0,.35)" />
@@ -1151,6 +1182,7 @@ export function QhTileReroof({ caption, links = [] }) {
           <g className="qh-tr-p qh-tr-p1"><Rows id="qhTrBarrel" /></g>
           <g className="qh-tr-p qh-tr-p2"><Rows id="qhTrS" /></g>
           <g className="qh-tr-p qh-tr-p3"><Rows id="qhTrFlat" flat /><rect width="560" height="300" filter="url(#qhTrGrain)" opacity="0.3" style={{ mixBlendMode: 'multiply' }} /></g>
+          <SurfaceLight d={slope} />
           <g className="qh-tr-l qh-tr-ridge">
             <rect x="0" y={top - 2} width="560" height="12" fill="#c9c2b6" />
             <rect x="0" y={top - 4} width="560" height="12" rx="6" fill="#a8532f" />
@@ -1261,6 +1293,7 @@ export function QhTileFix({ caption, links = [] }) {
               <ellipse cx="13" cy="5" rx="6" ry="10" fill="#f0b43c" opacity=".8" />
             </g>
           ))}
+          <SurfaceLight width="560" height="280" rx="12" />
           <circle className="qh-tf-ring" cx={tx + 15} cy={ty + h / 2} r="30" fill="none" stroke="#f0b43c" strokeWidth="3" strokeDasharray="6 5" />
         </g>
         <g className="qh-tf-stamp" transform={`translate(${tx + 52} ${ty + 8})`}>
@@ -1301,7 +1334,7 @@ export function QhTileRelay({ caption, links = [] }) {
   const X0 = 30;
   const Y0 = 24;
   const broken = [3, 2]; // column, row
-  const stack = (k) => [462, 228 - (k % 10) * 7];
+  const stack = (k) => [444 + Math.floor(k / 10) * 23, 232 - (k % 10) * 7];
   const capPath = (x, y) => `M${x + 8} ${y - 2}V${y + H - 13}a14 14 0 0 0 28 0V${y - 2}Z`;
   const tiles = [];
   for (let r = 0; r < rows; r++) {
@@ -1319,6 +1352,13 @@ export function QhTileRelay({ caption, links = [] }) {
     <div className="qh-tl">
       <svg className="qh-tl-svg" viewBox="0 0 560 300" aria-hidden="true">
         <defs>
+          <linearGradient id="qhTlCurve">
+            <stop stopColor="#361507" stopOpacity=".52" />
+            <stop offset=".29" stopColor="#ffdfad" stopOpacity=".32" />
+            <stop offset=".56" stopColor="#ffcc99" stopOpacity=".04" />
+            <stop offset=".91" stopColor="#451807" stopOpacity=".42" />
+            <stop offset="1" stopColor="#280d06" stopOpacity=".68" />
+          </linearGradient>
           <clipPath id="qhTlPanel">
             <rect x={X0} y={Y0 - 4} width={panelW} height={panelH + 4} rx="8" />
           </clipPath>
@@ -1357,9 +1397,10 @@ export function QhTileRelay({ caption, links = [] }) {
             className={`qh-tl-tile${t.broken ? ' broken' : ''}`}
             style={{ '--dx': `${t.dx}px`, '--dy': `${t.dy}px`, animationDelay: `${(t.k % cols) * 0.05 + Math.floor(t.k / cols) * 0.08}s` }}
           >
-            <rect x={t.x} y={t.y} width={W} height={H - 4} fill="#7e3f26" />
+            <rect x={t.x} y={t.y} width={W} height={H} fill="#73371f" />
             <path d={`M${t.x + 2} ${t.y + 2}q20 10 40 0`} fill="none" stroke="rgba(0,0,0,.3)" strokeWidth="2" />
             <path d={capPath(t.x, t.y)} fill={t.tone} />
+            <path d={capPath(t.x, t.y)} fill="url(#qhTlCurve)" />
             <path d={`M${t.x + 14} ${t.y}V${t.y + H - 16}`} stroke="rgba(255,255,255,.18)" strokeWidth="3.5" strokeLinecap="round" />
             <path d={`M${t.x + 32} ${t.y + 2}V${t.y + H - 16}`} stroke="rgba(0,0,0,.25)" strokeWidth="3" strokeLinecap="round" />
             <path d={`M${t.x + 8} ${t.y + H - 13}a14 14 0 0 0 28 0`} fill="none" stroke="rgba(0,0,0,.35)" strokeWidth="1.5" />
@@ -1371,8 +1412,9 @@ export function QhTileRelay({ caption, links = [] }) {
           .filter((t) => t.broken)
           .map((t) => (
             <g key="match" className="qh-tl-match">
-              <rect x={t.x} y={t.y} width={W} height={H - 4} fill="#7e3f26" />
+              <rect x={t.x} y={t.y} width={W} height={H} fill="#73371f" />
               <path d={capPath(t.x, t.y)} fill="#c4683f" />
+              <path d={capPath(t.x, t.y)} fill="url(#qhTlCurve)" />
               <path d={`M${t.x + 14} ${t.y}V${t.y + H - 16}`} stroke="rgba(255,255,255,.18)" strokeWidth="3.5" strokeLinecap="round" />
               <circle className="qh-tl-ring" cx={t.x + W / 2} cy={t.y + H / 2} r="34" fill="none" stroke="#f0b43c" strokeWidth="3" strokeDasharray="6 5" />
             </g>
@@ -1485,6 +1527,7 @@ export function QhSlateRoof({ caption, links = [] }) {
             </g>
           </g>
         </g>
+        <SurfaceLight d={slope} />
         <linearGradient id="qhSlSweep" x1="0" x2="1">
           <stop offset="0" stopColor="#f0b43c" stopOpacity="0" />
           <stop offset=".5" stopColor="#f0b43c" stopOpacity=".55" />
@@ -1668,6 +1711,7 @@ export function QhTorchDown({ caption, links = [] }) {
           <stop offset="1" stopColor="#2f5f8f" />
         </linearGradient>
         <rect x={x0} y="194" width={run + 16} height="70" fill="url(#qhTdWall)" />
+        <SurfaceLight x={x0} y="194" width={run + 16} height="70" eave />
         <rect x={x0} y="194" width={run + 16} height="4" fill="rgba(0,0,0,.2)" />
         <rect x="120" y="212" width="52" height="40" rx="2" fill="#f3efe6" />
         <rect x="124" y="216" width="44" height="32" fill="url(#qhTdGlass)" />
@@ -1796,6 +1840,7 @@ export function QhPhasedReroof({ caption, links = [] }) {
             </text>
           </g>
         ))}
+        <SurfaceLight x={X} y={Y} width={SW * 4} height={SH} eave />
         {/* section lines, parapet, rooftop units and drains */}
         {[1, 2, 3].map((i) => (
           <path key={i} d={`M${X + i * SW} ${Y}V${Y + SH}`} stroke="#f0b43c" strokeWidth="2" strokeDasharray="6 5" />
@@ -1886,6 +1931,7 @@ export function QhTpoWeld({ caption, links = [] }) {
         <rect x={X - 10} y="30" width={W + 20} height="238" rx="5" fill="url(#qhTpCoping)" stroke="rgba(0,0,0,.35)" />
         <path d={`M${X - 4} 36h${W + 8}v226H${X - 4}z M${X} 40v218h${W}V40z`} fill="#4c5159" fillRule="evenodd" />
         <rect x={X} y="40" width={W} height="218" rx="2" fill="url(#qhTpMem)" />
+        <SurfaceLight x={X} y="40" width={W} height="218" rx="2" eave />
         {/* Roll edges and their overlaps, with the fastener plates along each lap */}
         {seams.map((y) => (
           <g key={y}>
@@ -1898,6 +1944,7 @@ export function QhTpoWeld({ caption, links = [] }) {
         <rect className="qh-tp-weld" x={X} y={seams[1] - 1.5} width={W} height="3" fill="#aab3bc" />
         <rect className="qh-tp-heat" x={X} y={seams[1] - 4} width={W} height="8" fill="#ffb33c" opacity=".35" />
         {/* The unit on its membrane-flashed curb, the drain, the pipe boot and a walk pad */}
+        <path d="M190 248l9 7h77v-38l-12-9v40Z" fill="#132a41" opacity=".28" />
         <rect x="190" y="208" width="74" height="40" rx="3" fill="#c4ccd4" stroke="#f0b43c" strokeWidth="3" />
         <rect x="198" y="214" width="58" height="28" rx="2" fill="#8a949f" />
         <rect x="198" y="214" width="58" height="5" rx="2" fill="rgba(0,0,0,.2)" />
@@ -1912,6 +1959,10 @@ export function QhTpoWeld({ caption, links = [] }) {
         {/* the welder on the seam */}
         <g className="qh-tp-welder">
           <rect x={X - 20} y={seams[1] - 20} width="38" height="40" rx="6" fill="#3b4652" stroke="#f0b43c" strokeWidth="2" />
+          <rect x={X - 15} y={seams[1] - 15} width="26" height="30" rx="3" fill="#667787" />
+          <rect x={X - 12} y={seams[1] - 12} width="19" height="8" rx="1" fill="#142839" />
+          <circle cx={X + 3} cy={seams[1] - 8} r="1.6" fill="#80e6a5" />
+          {[3, 7, 11].map((dy) => <path key={dy} d={`M${X - 11} ${seams[1] + dy}h18`} stroke="#253340" strokeWidth="2" />)}
           <rect x={X + 14} y={seams[1] - 4} width="14" height="8" rx="2" fill="#ffb33c" />
           <path d={`M${X - 6} ${seams[1] - 20}V${seams[1] - 44}H${X - 26}`} stroke="#9aa3ad" strokeWidth="4" fill="none" strokeLinecap="round" />
         </g>
@@ -1958,6 +2009,7 @@ export function QhCoolRoof({ colors = [], caption, links = [] }) {
   const house = (x, roofFill, attic, cls, pat) => (
     <g className={cls}>
       <rect x={x + 20} y="160" width="200" height="96" fill="url(#qhCrWall)" />
+      <SurfaceLight x={x + 20} y="160" width="200" height="96" eave />
       <rect x={x + 20} y="160" width="200" height="4" fill="rgba(0,0,0,.2)" />
       <rect x={x + 38} y="184" width="44" height="34" rx="2" fill="#f3efe6" />
       <rect x={x + 41} y="187" width="38" height="28" fill="url(#qhCrGlass)" />
@@ -2073,6 +2125,7 @@ export function QhCommercialFix({ caption, links = [] }) {
         </defs>
         {/* The building: wall, the three suites' storefronts, the deck on its joists, the cap sheet and the parapets */}
         <rect x="40" y="104" width="480" height="150" fill="url(#qhCfWall)" />
+        <SurfaceLight x="40" y="104" width="480" height="150" eave />
         <rect x="40" y="104" width="480" height="150" filter="url(#qhCfGrain)" opacity="0.2" style={{ mixBlendMode: 'multiply' }} />
         <path d="M200 104V254M360 104V254" stroke="rgba(0,0,0,.25)" strokeWidth="3" />
         {[56, 216, 376].map((x) => (
@@ -2191,6 +2244,7 @@ export function QhAtticFlow({ caption, links = [] }) {
         </defs>
         {/* The room below */}
         <rect x="70" y="206" width="420" height="70" fill="url(#qhAfWall)" />
+        <SurfaceLight x="70" y="206" width="420" height="70" eave />
         <rect x="70" y="270" width="420" height="6" fill="#9c7a52" />
         <rect x="70" y="266" width="420" height="3" fill="#fff" />
         <rect x="372" y="222" width="52" height="36" rx="2" fill="#fff" />
@@ -2301,6 +2355,7 @@ export function QhRoofCare({ caption, links = [] }) {
         <rect x="22" y="22" width="386" height="212" rx="5" fill="url(#qhRcCoping)" stroke="rgba(0,0,0,.35)" />
         <path d="M30 30h370v196H30z M38 38v180h354V38z" fill="#4c5159" fillRule="evenodd" />
         <rect x="38" y="38" width="354" height="180" fill="#d9dee3" />
+        <SurfaceLight x="38" y="38" width="354" height="180" eave />
         <rect x="38" y="38" width="354" height="180" filter="url(#qhRcGrain)" opacity="0.3" style={{ mixBlendMode: 'multiply' }} />
         {[74, 110, 146, 182].map((y) => (
           <g key={y}>
@@ -2424,6 +2479,10 @@ export function QhDroneScan({ caption, links = [] }) {
     <div className="qh-ds">
       <svg className="qh-ds-svg" viewBox="0 0 560 300" aria-hidden="true">
         <defs>
+          <linearGradient id="qhDsBeamLight" x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#fff4cf" stopOpacity=".52" />
+            <stop offset="1" stopColor="#ffc25d" stopOpacity=".04" />
+          </linearGradient>
           <pattern id="qhDsShingle" width="40" height="13" patternUnits="userSpaceOnUse">
             <rect width="40" height="13" fill="#4a515b" />
             <rect x="0" y="0" width="20" height="12" fill="#505863" />
@@ -2444,10 +2503,11 @@ export function QhDroneScan({ caption, links = [] }) {
           </linearGradient>
         </defs>
         <clipPath id="qhDsRoof">
-          <path d="M70 196L250 96L430 196Z" />
+          <path d="M70 196L132 96H374L430 196Z" />
         </clipPath>
         {/* The wall, windows, door and hedge */}
         <rect x="100" y="196" width="300" height="70" fill="url(#qhDsWall)" />
+        <SurfaceLight x="100" y="196" width="300" height="70" eave />
         <rect x="100" y="196" width="300" height="4" fill="rgba(0,0,0,.2)" />
         {[130, 330].map((x) => (
           <g key={x}>
@@ -2460,29 +2520,45 @@ export function QhDroneScan({ caption, links = [] }) {
         <rect x="220" y="216" width="40" height="50" fill="#4a3a2c" />
         <rect x="226" y="222" width="28" height="16" fill="url(#qhDsGlass)" opacity="0.9" />
         <circle cx="254" cy="246" r="1.8" fill="#d6c08a" />
-        <ellipse cx="300" cy="266" rx="30" ry="9" fill="#4d7a3a" />
-        <ellipse cx="90" cy="266" rx="22" ry="8" fill="#4d7a3a" />
-        <path d="M40 268h480" stroke="rgba(255,255,255,.3)" strokeWidth="2" />
+        <path d="M48 268h390" stroke="#728b82" strokeWidth="2" />
+        <path d="M204 268h74l-13-6h-50Z" fill="#b8afa0" />
+        {[82, 288, 376].map((x) => (
+          <g key={x} transform={`translate(${x} 267)`}>
+            <ellipse rx="34" ry="4" fill="#091927" opacity=".48" />
+            <path d="M-26 0q-4-14 10-14Q-8-31 7-18Q21-20 24-9Q30-7 28 0Z" fill="#31563e" />
+            <path d="M-26-3q-2-13 10-11Q-6-31 7-18Q-2-18-7-10Q-20-12-26-3" fill="#779354" />
+            <path d="M-7-2q5-14 16-9q12-1 14 9Z" fill="#496f43" />
+          </g>
+        ))}
         {/* The roof: shingles, ridge cap, the skylight, the pipe boot, the chimney with its flashing, gutters and fascia */}
-        <path d="M70 196L250 96L430 196Z" fill="url(#qhDsShingle)" />
-        <path d="M250 96L430 196L70 196Z" fill="rgba(0,0,0,.1)" />
-        <path d="M242 101l8-7 8 7" fill="none" stroke="#353b44" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M70 196L132 96H374L430 196Z" fill="url(#qhDsShingle)" />
+        <SurfaceLight d="M70 196L132 96H374L430 196Z" />
+        <path d="M70 196L132 96L148 96L92 196Z" fill="#07152a" opacity=".21" />
+        <path d="M132 96H374" stroke="#85909b" strokeWidth="5" />
+        <path d="M132 99H374" stroke="#222932" strokeWidth="3" />
+        <path d="M136 96H372" stroke="#333c49" strokeDasharray="2 18" strokeWidth="5" />
         <g clipPath="url(#qhDsRoof)">
+          <path d="M166 154h44v-28l7 6v28h-44Z" fill="#101a27" opacity=".6" />
           <rect x="166" y="126" width="44" height="28" rx="3" fill="#2f4a64" stroke="#d9d4c8" strokeWidth="2.5" />
           <rect x="170" y="130" width="36" height="20" rx="2" fill="rgba(160,210,255,.75)" />
           <path d="M174 134c8-4 18-5 26-2" fill="none" stroke="rgba(255,255,255,.85)" strokeWidth="1.5" strokeLinecap="round" />
           <ellipse cx="300" cy="150" rx="9" ry="5" fill="#8a949f" stroke="var(--qh-sun)" strokeWidth="2" />
           <rect x="297" y="134" width="6" height="14" fill="#2b323a" />
+          <path d="M298 135v12" stroke="#91a2b2" />
+          <ellipse cx="300" cy="134" rx="3" ry="1.5" fill="#101622" stroke="#9faeb8" />
         </g>
-        <rect x="350" y="96" width="22" height="40" fill="url(#qhDsBrick)" />
-        <rect x="347" y="93" width="28" height="5" rx="1" fill="#a39b8c" />
+        <path d="M349 137h26l21 14h-28Z" fill="#111b28" opacity=".48" />
+        <path d="M372 76l8 5v56l-8-3Z" fill="#55372c" />
+        <rect x="350" y="76" width="22" height="60" fill="url(#qhDsBrick)" />
+        <rect x="347" y="73" width="34" height="5" rx="1" fill="#a39b8c" />
         <path d="M346 138l4-4h22l6 8" fill="none" stroke="var(--qh-sun)" strokeWidth="3" strokeLinecap="round" />
-        <path d="M70 196L250 96L430 196" fill="none" stroke="#2c3138" strokeWidth="6" strokeLinejoin="round" />
+        <path d="M70 196L132 96M374 96L430 196" fill="none" stroke="#2c3138" strokeWidth="6" strokeLinejoin="round" />
         <path d="M64 198h372" stroke="#aeb6bf" strokeWidth="5" strokeLinecap="round" />
         <path d="M66 200v66M434 200v66" stroke="#aeb6bf" strokeWidth="3" />
         {/* The drone: four arms, props with their blur, the body and a camera gimbal */}
         <g className="qh-ds-drone">
-          <path className="qh-ds-beam" d="M0 18L-58 118H58Z" fill="rgba(240,180,60,.16)" />
+          <path className="qh-ds-beam" d="M0 18L-50 143H50Z" fill="url(#qhDsBeamLight)" />
+          {[-30, 30].map((x) => <rect key={x} x={x - 3} y="2" width="6" height="10" rx="2" fill="#354659" />)}
           <path d="M-30 4L30 8M-30 8L30 4" stroke="#aeb6bf" strokeWidth="2.5" strokeLinecap="round" />
           <rect x="-16" y="2" width="32" height="12" rx="5" fill="#dbe7f3" stroke="#8a949f" />
           <rect x="-6" y="14" width="12" height="6" rx="2" fill="#4c555e" />
@@ -2574,6 +2650,7 @@ export function QhShingleInstall({ caption, links = [] }) {
         </defs>
         {/* The existing home */}
         <rect x="46" y="176" width="220" height="90" fill="url(#qhSiWall)" />
+        <SurfaceLight x="46" y="176" width="220" height="90" eave />
         <rect x="46" y="176" width="220" height="4" fill="rgba(0,0,0,.2)" />
         <rect x="70" y="196" width="46" height="36" rx="2" fill="#f3efe6" />
         <rect x="73" y="199" width="40" height="30" fill="url(#qhSiGlass)" />
@@ -3431,6 +3508,7 @@ export function QhOfficeLeak({ labels = [], caption, links = [] }) {
           </defs>
           <path d="M30 412h500" stroke="rgba(255,255,255,.3)" strokeWidth="2" />
           <rect x="70" y="120" width="420" height="292" fill="url(#qhOfWall)" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
+          <SurfaceLight x="70" y="120" width="420" height="292" eave />
           {floors.map((f) => (
             <g key={f}>
               <rect x="70" y={182 + f * 56} width="420" height="8" fill="#3b4d61" />
@@ -3566,6 +3644,7 @@ export function QhStorefront({ labels = [], caption, links = [] }) {
           <path d="M36 178h488" stroke="#8a949f" strokeWidth="4" />
           {/* The store: wall, sign, window onto the sales floor, glass doors, sidewalk */}
           <rect x="52" y="178" width="456" height="200" fill="url(#qhStoWall)" />
+          <SurfaceLight x="52" y="178" width="456" height="200" eave />
           <rect x="52" y="178" width="456" height="4" fill="rgba(0,0,0,.2)" />
           <rect x="190" y="192" width="180" height="30" rx="4" fill="#0b1b2e" stroke="#5d6570" strokeWidth="1.5" />
           <path d="M210 207h96M316 207h32" stroke="var(--qh-sun)" strokeWidth="6" strokeLinecap="round" />
@@ -3653,6 +3732,7 @@ export function QhChurchCampus({ labels = [], caption, links = [] }) {
           <rect x="30" y="378" width="510" height="14" fill="#2f4a2e" />
           {/* Bell tower */}
           <rect x="72" y="96" width="62" height="282" fill="url(#qhChWall)" stroke="rgba(0,0,0,.25)" strokeWidth="1.5" />
+          <SurfaceLight x="72" y="96" width="62" height="282" eave />
           <rect x="72" y="96" width="62" height="282" filter="url(#qhChGrain)" opacity="0.2" style={{ mixBlendMode: 'multiply' }} />
           <rect x="68" y="160" width="70" height="5" fill="#c9bfae" />
           <rect x="68" y="236" width="70" height="5" fill="#c9bfae" />
@@ -3668,6 +3748,7 @@ export function QhChurchCampus({ labels = [], caption, links = [] }) {
           <path d="M242 68l6-5 6 5" fill="none" stroke="#6f351f" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M248 64V172" stroke="var(--qh-sun)" strokeWidth="2.5" opacity=".85" />
           <rect x="146" y="172" width="204" height="206" fill="url(#qhChWall)" stroke="rgba(0,0,0,.25)" strokeWidth="1.5" />
+          <SurfaceLight x="146" y="172" width="204" height="206" eave />
           <rect x="146" y="172" width="204" height="206" filter="url(#qhChGrain)" opacity="0.2" style={{ mixBlendMode: 'multiply' }} />
           <path d="M146 172h204" stroke="#8a949f" strokeWidth="4" />
           {[146, 338].map((x) => <path key={x} d={`M${x} 378v-110l12 0v110z`} fill="#c9bfae" stroke="rgba(0,0,0,.25)" />)}
@@ -3688,6 +3769,7 @@ export function QhChurchCampus({ labels = [], caption, links = [] }) {
           {[0, 45, 90, 135].map((a) => <path key={a} d="M248 194v36" stroke="#5a3a26" strokeWidth="1.5" transform={`rotate(${a} 248 212)`} />)}
           {/* Fellowship hall: stucco, framed windows, the low-slope roof with coping and a drain */}
           <rect x="350" y="226" width="174" height="152" fill="url(#qhChWall)" stroke="rgba(0,0,0,.25)" strokeWidth="1.5" />
+          <SurfaceLight x="350" y="226" width="174" height="152" eave />
           <rect x="350" y="226" width="174" height="152" filter="url(#qhChGrain)" opacity="0.2" style={{ mixBlendMode: 'multiply' }} />
           <rect className="qh-church-s3" x="344" y="212" width="186" height="16" fill="#8f99a4" />
           <rect x="342" y="208" width="190" height="6" rx="2" fill="#a39b8c" stroke="rgba(0,0,0,.3)" />
@@ -3756,6 +3838,7 @@ export function QhIndustrialRoof({ labels = [], caption, links = [] }) {
           <rect x="24" y="292" width="512" height="8" fill="#3d434b" />
           <path d="M24 296h512" stroke="#d9c86b" strokeWidth="1" strokeDasharray="10 10" />
           <rect x="40" y="112" width="480" height="186" fill="url(#qhInWall)" stroke="rgba(0,0,0,.3)" strokeWidth="1.5" />
+          <SurfaceLight x="40" y="112" width="480" height="186" eave />
           {[160, 280, 400].map((x) => <path key={x} d={`M${x} 112v186`} stroke="rgba(0,0,0,.25)" strokeWidth="2" />)}
           <path d="M40 132h480" stroke="rgba(0,0,0,.15)" strokeWidth="2" />
           <rect x="34" y="104" width="492" height="10" fill="#3b4d61" />
@@ -3864,6 +3947,7 @@ export function QhWarehouseSections({ labels = [], caption, links = [] }) {
           <rect x="12" y="12" width="536" height="336" rx="5" fill="url(#qhWhCoping)" stroke="rgba(0,0,0,.35)" />
           <path d="M22 22h516v316H22z M30 30v300h500V30z" fill="#4c5159" fillRule="evenodd" />
           <rect x="30" y="30" width="500" height="300" fill="#d4d8dc" />
+          <SurfaceLight x="30" y="30" width="500" height="300" eave />
           <rect x="30" y="30" width="500" height="300" filter="url(#qhWhGrain)" opacity="0.3" style={{ mixBlendMode: 'multiply' }} />
           {[60, 100, 140, 180, 220, 260, 300].map((y) => (
             <g key={y}>
@@ -3973,6 +4057,7 @@ export function QhShopPatches({ labels = [], caption, links = [] }) {
           </defs>
           {/* The roof seen from slightly above */}
           <path d="M64 112H496L536 200H24Z" fill="#c4c9ce" />
+          <SurfaceLight d="M64 112H496L536 200H24Z" eave />
           <g clipPath="url(#qhShRoof)">
             <rect x="24" y="112" width="512" height="88" filter="url(#qhShGrain)" opacity="0.35" style={{ mixBlendMode: 'multiply' }} />
             {[130, 148, 166, 184].map((y) => <path key={y} d={`M24 ${y}H536`} stroke="rgba(60,70,80,.25)" strokeWidth="1.2" />)}
@@ -4007,6 +4092,7 @@ export function QhShopPatches({ labels = [], caption, links = [] }) {
           <path d="M540 250h8M540 320h8" stroke="#4c555e" strokeWidth="3" />
           {/* The shop front */}
           <rect x="24" y="200" width="512" height="182" fill="url(#qhShWall)" />
+          <SurfaceLight x="24" y="200" width="512" height="182" eave />
           <rect x="24" y="200" width="512" height="4" fill="rgba(0,0,0,.2)" />
           <rect x="190" y="208" width="180" height="26" rx="3" fill="#0b1b2e" stroke="#5d6570" strokeWidth="1.5" />
           <path d="M210 221h96M316 221h32" stroke="var(--qh-sun)" strokeWidth="5" strokeLinecap="round" />
@@ -4529,6 +4615,7 @@ export function QhStormTarp({ labels = [], caption }) {
           <rect x="358" y="368" width="56" height="12" fill="rgba(240,180,60,.18)" />
           {/* The house: wall, windows with frames and mullions, the door and its porch light */}
           <rect x="110" y="198" width="340" height="170" fill="url(#qhStWall)" stroke="rgba(255,255,255,.25)" strokeWidth="1.5" />
+          <SurfaceLight x="110" y="198" width="340" height="170" eave />
           {[146, 358].map((x) => (
             <g key={x}>
               <rect x={x - 4} y="232" width="64" height="56" rx="2" fill="#c9c2b6" />
@@ -5244,6 +5331,7 @@ export function QhHomeStreet({ items = [], caption = 'Shingle, tile and flat roo
         {/* The drone and its scan beam */}
         <g className="qh-hs-drone">
           <path className="qh-hs-beam" d="M0 18L-46 92H46Z" fill="rgba(240,180,60,.18)" />
+          {[-30, 30].map((x) => <rect key={x} x={x - 3} y="2" width="6" height="10" rx="2" fill="#354659" />)}
           <path d="M-30 4L30 8M-30 8L30 4" stroke="#aeb6bf" strokeWidth="2.5" strokeLinecap="round" />
           <rect x="-16" y="2" width="32" height="12" rx="5" fill="#dbe7f3" stroke="#8a949f" />
           <rect x="-6" y="14" width="12" height="6" rx="2" fill="#4c555e" />

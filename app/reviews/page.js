@@ -1,7 +1,7 @@
-import { QhHero, QhReviewCompose, QhReviews } from '@/components/home/QrsSections';
+import { QhHero, QhReviewCompose } from '@/components/home/QrsSections';
 import IndexNote from '@/components/sections/IndexNote';
 import ReviewDestinations from '@/components/sections/ReviewDestinations';
-import RoofCheck from '@/components/sections/RoofCheck';
+import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import TrustLogos from '@/components/sections/TrustLogos';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, REVIEWS_LINK } from '@/data/catalog';
@@ -16,10 +16,6 @@ export const metadata = pageMetadata({ title: page.metaTitle, description: page.
 const CRUMBS = [HOME, REVIEWS_LINK];
 const schema = pageJsonLd({ path: REVIEWS_LINK.href, title: page.metaTitle, description: page.metaDescription, crumbs: CRUMBS });
 
-// The reviews page (content in data/pages/reviews.js), in the new home page's theme (owner, November 6 2026; components/home/QrsSections.jsx,
-// QrsHome.css): the hero with the page's photo and a review being written over it (QhReviewCompose), then the Google, BBB and Yelp logos, the
-// rotating reviews (QhReviews: hand-picked first, live Google reviews added in the browser), the office picker with Google and Yelp links (offices
-// labelled by street and phone, no city names), how a review helps, and the request form.
 export default function ReviewsPage() {
   return (
     <main id="top" className="qh">
@@ -37,10 +33,12 @@ export default function ReviewsPage() {
         visual={<QhReviewCompose image={page.hero.image} alt={page.hero.imageAlt} caption="A few sentences about your roof help the next homeowner decide." />}
       />
       <TrustLogos />
-      <QhReviews path={REVIEWS_LINK.href} />
+      <ReviewMarquee
+        heading="Roofing reviews from the people we work for"
+        text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`}
+      />
       <ReviewDestinations />
       <IndexNote note={page.note} />
-      <RoofCheck tone="white" />
     </main>
   );
 }

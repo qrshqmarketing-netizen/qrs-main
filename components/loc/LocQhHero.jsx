@@ -45,7 +45,7 @@ export function LocCityHero({ crumbs, title, outcome, text, location, region, of
   const visual = placeForm({ place: location.city, countyName: region.name, commercial });
   return (
     <QhHero
-      areas={false}
+      commercial={commercial}
       crumbs={crumbs}
       title={title}
       outcome={outcome}

@@ -3,6 +3,7 @@ import { POSTS_TAG, addNewFilePosts } from '@/lib/postsStore';
 import { updateReviewCount } from '@/lib/googleReviewCount';
 import { runDrips } from '@/lib/drips';
 import { notifyNewArticles } from '@/lib/newsletter';
+import { runSms } from '@/lib/smsRun';
 
 // Publishes scheduled articles on time (owner, October 30 2026). An article dated in the future goes live at 8:00 AM Pacific on its date
 // (isLive in lib/postsStore.js; or the hour in PUBLISH_HOURS); this route, run by the daily Vercel Cron Jobs in vercel.json at those hours, refreshes the cached article list so
@@ -33,5 +34,9 @@ export async function GET(request) {
   // The article newsletter (owner, November 12 2026; lib/newsletter.js): email each new article to the confirmed subscribers. It runs on both daily
   // runs (an article can go live at 8 or 9 AM), after the cache refresh above, and carries on where it stopped if a run ran out of budget.
   const newsletter = await notifyNewArticles().catch((e) => ({ ok: false, error: e.message }));
-  return Response.json({ ok: true, refreshed: POSTS_TAG, ...(reviewCount && { reviewCount }), ...(drips && { drips }), newsletter });
+  // Text follow-ups after finished email campaigns (owner, December 16 2026; lib/smsRun.js), on both runs, after the drips so a lead that just
+  // finished its emails is enrolled the same day. Texts go out only inside texting hours (weekdays 9 AM to 8 PM Pacific), so in winter the
+  // 8 AM run only enrolls and the 9 AM run sends. With SMS_SENDING off it's a dry run. On Vercel Pro an hourly run would spread them out.
+  const texts = await runSms().catch((e) => ({ ok: false, error: e.message }));
+  return Response.json({ ok: true, refreshed: POSTS_TAG, ...(reviewCount && { reviewCount }), ...(drips && { drips }), newsletter, texts });
 }

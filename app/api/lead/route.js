@@ -1,6 +1,7 @@
 // Receives the request steps on /start/ (components/sections/StartStepper.jsx) and the Instant Quote drawer
 // (components/widgets/InstantQuote.jsx), checks the fields and hands the lead to lib/leads.js (email + Google Sheet). A visitor who gave
 // an email also gets the confirmation email in lib/autoReply.js.
+import { CONSENT_VERSIONS } from '@/data/consent';
 import { after } from 'next/server';
 import { callrailStatus } from '@/lib/callrail';
 import { FOUND_US_OPTIONS, ROOF_TYPES, SERVICE_OPTIONS, VISIT_TIMES } from '@/data/estimateOptions';
@@ -96,6 +97,8 @@ export async function POST(request) {
     message: clip(body?.message, 3000),
     quote: source === 'instant-quote' ? quoteSummary(body) : '',
     page: page.startsWith('/') ? page : '',
+    // the consent wording the form showed (data/consent.js), for the text follow-ups
+    consent: CONSENT_VERSIONS.includes(body?.consent) ? `form:${body.consent}` : '',
     ...leadAttribution(body?.utm),
   };
 

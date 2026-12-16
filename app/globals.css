@@ -446,3 +446,15 @@ html.page-arrive :is(main .hero-title,.pd-hero h1,.promo-home .promo-title){anim
 :focus-visible{outline-color:var(--focus-ring)!important}
 :is(input,select,textarea):user-invalid{border-color:#b3261e!important;box-shadow:inset 3px 0 0 #b3261e}
 input:autofill,select:autofill,textarea:autofill{box-shadow:inset 4px 0 0 var(--gold),inset 0 0 0 100px var(--paper)!important;-webkit-text-fill-color:var(--ink)}
+
+/* A soft edge vignette and a warm highlight leave the center of the footage clear.
+   The overlay sits inside the media layer, below the snow and any foreground UI. */
+:root{
+  --qrs-film-light:
+    radial-gradient(ellipse 80% 84% at 50% 44%,transparent 42%,rgba(3,16,32,.21) 100%),
+    linear-gradient(160deg,rgba(255,221,165,.08),transparent 42%),
+    linear-gradient(0deg,rgba(4,21,39,.17),transparent 46%);
+}
+main :is(.qh-home-film .qh-hero-bg,.qh-project-cover,.pd-hero)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:var(--qrs-film-light);
+}

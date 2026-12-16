@@ -145,12 +145,22 @@ export function leadRow(lead) {
     utm_campaign: orNull(lead.utmCampaign),
     landing_page: orNull(lead.landingPage),
     transcript: orNull(transcriptText(lead.transcript)),
+    // consent to calls and texts (data/consent.js on the site); left out when empty
+    ...(lead.consent && { contact_consent: String(lead.consent).slice(0, 60) }),
   };
 }
 
 async function saveToDatabase(lead, { db }) {
   if (!db.configured) return 'off';
-  await db.request('leads', { method: 'POST', body: leadRow(lead), prefer: 'return=minimal' });
+  const row = leadRow(lead);
+  try {
+    await db.request('leads', { method: 'POST', body: row, prefer: 'return=minimal' });
+  } catch (err) {
+    // the contact_consent column isn't there yet (scripts/supabase-sms.sql not run): save the lead without it rather than lose it
+    if (!row.contact_consent || !/contact_consent/.test(String(err?.message || err))) throw err;
+    const { contact_consent, ...rest } = row;
+    await db.request('leads', { method: 'POST', body: rest, prefer: 'return=minimal' });
+  }
   return 'sent';
 }
 

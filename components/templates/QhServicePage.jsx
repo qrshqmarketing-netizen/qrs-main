@@ -1,7 +1,6 @@
 import FeatureBand from '@/components/sections/FeatureBand';
 import FinalCta from '@/components/sections/FinalCta';
 import PartnerLogos from '@/components/sections/PartnerLogos';
-import ProofBar from '@/components/sections/ProofBar';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhDroneScan, QhShingleInstall, QhCommunityPlan, QhCenterPhases, QhPortfolio, QhRoofCare, QhAtticFlow, QhCommercialFix, QhCoolRoof, QhTpoWeld, QhPhasedReroof, QhTorchDown, QhConcreteStack, QhSlateRoof, QhTileRelay, QhTileFix, QhTileReroof, QhFlatInstall, QhFlatFix, QhFlatReroof, QhShingleFix, QhShingleCourses, QhChurchCampus, QhFinancePath, QhHero, QhStormTarp, QhSteps, QhIndustrialRoof, QhShopPatches, QhWarehouseSections, QhOfficeLeak, QhStorefront, QhPoints, QhPosts, QhProjects, QhReviews, QhStart, QhStory } from '@/components/home/QrsSections';
@@ -166,7 +165,6 @@ export default async function QhServicePage({ page, crumbs, eyebrow, offer, acti
         badges
         visual={VISUALS[path]?.(page, links)}
       />
-      <ProofBar strip />
       <TrustLogos />
       {story ? (
         <>

@@ -1,7 +1,6 @@
 import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FinalCta from '@/components/sections/FinalCta';
-import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import RoofCheck from '@/components/sections/RoofCheck';
 import ServiceFinder from '@/components/sections/ServiceFinder';
@@ -53,7 +52,6 @@ export default async function ResidentialRoofingPage() {
       <div className="qh-scope">
         <QhHero crumbs={CRUMBS} title={page.hero.heading} outcome={heroOutcome(RESIDENTIAL.href)} text={page.hero.intro} checks={page.hero.highlights || HERO_ANNOTATIONS.home} visual={<HomeStreetPro items={TYPES} />} badges />
       </div>
-      <ProofBar strip />
       {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
       <TrustLogos />
       <SvcIntro heading={page.overview.heading} paragraphs={page.overview.paragraphs} />

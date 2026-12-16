@@ -13,6 +13,7 @@ const fail = (status, error) => Response.json({ ok: false, error }, { status });
 const missingTables = (err) => /PGRST205|relation .* does not exist|Could not find the table/i.test(err.message || '');
 // the December 14 2026 columns (segment, max_age_days) before the SQL file was run again
 const missingColumns = (err) => /PGRST204|segment|max_age_days|column/i.test(err.message || '');
+const missingSms = (err) => /sms_steps/i.test(err.message || '');
 
 export async function POST(request) {
   if (!(await sameOrigin())) return fail(403, 'Not allowed.');
@@ -49,6 +50,7 @@ export async function POST(request) {
   } catch (err) {
     console.error('[admin campaigns]', err.message);
     if (missingTables(err)) return fail(503, 'The campaign tables are not set up yet: run scripts/supabase-campaigns.sql once in the Supabase SQL Editor.');
+    if (missingSms(err)) return fail(503, 'Texts need their tables first: run scripts/supabase-sms.sql once in the Supabase SQL Editor.');
     if (missingColumns(err)) return fail(503, 'The campaign tables need two new columns: run scripts/supabase-campaigns.sql again in the Supabase SQL Editor (it is safe to run again).');
     return fail(502, 'Supabase did not accept the change. Try again in a moment.');
   }

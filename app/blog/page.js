@@ -1,4 +1,4 @@
-import Hero from '@/components/sections/Hero';
+import { QhHero } from '@/components/home/QrsSections';
 import { titleOverPicture } from '@/data/blog/thumbnails';
 import HeroLatestPost from '@/components/sections/HeroLatestPost';
 import IndexNote from '@/components/sections/IndexNote';
@@ -52,15 +52,13 @@ export default async function BlogPage() {
   return (
     <main id="top">
       <JsonLd data={schema} />
-      <Hero
+      <QhHero
         crumbs={CRUMBS}
-        eyebrow="Roofing Blog"
         title={page.hero.heading}
         outcome={heroOutcome('/blog/')}
-        intro={page.hero.intro}
-        breath={false}
-        className="blog-hero"
-        {...(featured && { aside: <HeroLatestPost post={featured} /> })}
+        text={page.hero.intro}
+        hideControls
+        visual={featured ? <HeroLatestPost post={featured} /> : false}
       />
       <BlogBrowser posts={cards} heading={published.length ? 'Browse Articles' : 'Coming Soon'} />
       <div className="container">

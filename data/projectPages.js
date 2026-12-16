@@ -2,6 +2,21 @@
 // home page hero photos. The list itself is PROJECT_PAGES in data/pages/projects.js (newest first, the order of the Projects
 // page): add a new project there and it shows up everywhere. Each project lists the pages it relates to in `related`
 // (data/pages/*-project.js) and has a short `label` for the link.
+import { HOLLYWOOD_HILLS_PROJECT as hollywood } from './pages/hollywood-hills-project';
+import { SAN_BERNARDINO_PROJECT as inland } from './pages/san-bernardino-project';
+import { LOCATIONS } from './locations';
+import { LA_90029_PROJECT as commercial } from './pages/la-90029-project';
+import { WESTMINSTER_COMMERCIAL_PROJECT as warehouse } from './pages/westminster-commercial-project';
+import { LA_90063_HILLSIDE_PROJECT as hillside } from './pages/la-90063-hillside-project';
+import { LA_90065_PROJECT as solar } from './pages/la-90065-project';
+import { LA_90048_PROJECT as valley } from './pages/la-90048-project';
+import { LA_90020_PROJECT as apartments } from './pages/la-90020-project';
+import { GARDEN_GROVE_TILE_PROJECT as relay } from './pages/garden-grove-tile-project';
+import { SOUTH_PASADENA_PROJECT as cool } from './pages/south-pasadena-project';
+import { WEST_HOLLYWOOD_FLAT_PROJECT as townhomes } from './pages/west-hollywood-flat-project';
+import { GARDEN_GROVE_PROJECT as tearoff } from './pages/garden-grove-project';
+import { MID_WILSHIRE_PROJECT as tile } from './pages/mid-wilshire-project';
+import { HUNTINGTON_BEACH_FLAT_PROJECT as coastal } from './pages/huntington-beach-flat-project';
 import { PROJECT_PAGES } from './pages/projects';
 
 export { PROJECT_PAGES };
@@ -55,4 +70,113 @@ export function projectsShownOn(href, limit = 4) {
   const exact = projects.length > 0 && projects[0].related?.includes(href);
   const heading = exact ? 'This work, on real __roofs__' : roof ? `Recent ${roof} roof __projects__` : 'Recent roofing __projects__';
   return { projects, exact, roof, heading };
+}
+
+// One-based gallery positions, not file numbers. Each cover keeps its original
+// alt text. For systems without a completed example, show preparation work.
+const covers = {
+  '/residential-roofing/': [valley, 10],
+  '/residential-roofing/hoa-multi-family/': [apartments, 1],
+  '/residential-roofing/attic-ventilation/': [solar, 11],
+  '/residential-roofing/cool-roofing/': [cool, 1],
+  '/residential-roofing/shingle-roofing/': [solar, 7],
+  '/residential-roofing/shingle-roofing/installation/': [hillside, 7],
+  '/residential-roofing/shingle-roofing/repair/': [valley, 3],
+  '/residential-roofing/shingle-roofing/replacement/': [hillside, 8],
+  '/residential-roofing/tile-roofing/': [tile, 3],
+  '/residential-roofing/tile-roofing/lift-and-relay/': [relay, 2],
+  '/residential-roofing/tile-roofing/repair/': [relay, 9],
+  '/residential-roofing/tile-roofing/replacement/': [tile, 2],
+  '/residential-roofing/tile-roofing/slate/': [hillside, 5],
+  '/residential-roofing/tile-roofing/concrete/': [hillside, 2],
+  '/residential-roofing/flat-roofing/': [cool, 6],
+  '/residential-roofing/flat-roofing/installation/': [townhomes, 8],
+  '/residential-roofing/flat-roofing/repair/': [coastal, 3],
+  '/residential-roofing/flat-roofing/replacement/': [coastal, 6],
+  '/residential-roofing/flat-roofing/torch-down/': [townhomes, 10],
+  '/residential-roofing/metal-roofing/': [hillside, 1],
+  '/residential-roofing/metal-roofing/standing-seam/': [hillside, 6],
+  '/residential-roofing/metal-roofing/repair/': [hillside, 3],
+  '/roof-repair/': [relay, 10],
+  '/roof-repair/storm-damage/': [coastal, 2],
+  '/roof-replacement/': [tearoff, 6],
+  '/roof-inspection/': [solar, 4],
+  '/roof-maintenance-plans/': [solar, 8],
+  '/roof-financing/': [hillside, 10],
+
+  '/commercial-roofing/': [commercial, 1],
+  '/commercial-roofing/inspection/': [commercial, 9],
+  '/commercial-roofing/maintenance/': [warehouse, 18],
+  '/commercial-roofing/repair/': [commercial, 8],
+  '/commercial-roofing/replacement/': [warehouse, 8],
+  '/commercial-roofing/tpo-roofing/': [warehouse, 1],
+  '/commercial-roofing/industrial/': [warehouse, 19],
+  '/commercial-roofing/industrial-roof-repair/': [warehouse, 13],
+  '/commercial-roofing/warehouses/': [warehouse, 7],
+  '/commercial-roofing/malls/': [warehouse, 9],
+  '/commercial-roofing/property-managers/': [commercial, 11],
+  '/commercial-roofing/office-buildings/': [commercial, 4],
+  '/commercial-roofing/shops/': [commercial, 6],
+  '/commercial-roofing/retail/': [commercial, 2],
+  '/commercial-roofing/churches/': [commercial, 10],
+  '/commercial-roofing/orange-county/': [warehouse, 6],
+
+  '/about-us/': [relay, 5],
+  '/careers/': [hillside, 4],
+  '/contractors/': [tearoff, 1],
+  '/credentials/': [hillside, 17],
+  '/projects/': [tile, 1],
+  '/contact-us/': [relay, 3],
+  '/roofing-faq/': [valley, 5],
+  '/roofing-glossary/': [solar, 12],
+  '/blog/': [valley, 7],
+  '/service-areas/': [solar, 6],
+  '/service-areas/la-county/': [hillside, 9],
+  '/service-areas/orange-county/': [coastal, 9],
+  '/service-areas/san-bernardino-county/': [inland, 1],
+  '/service-areas/riverside-county/': [inland, 2],
+  '/service-areas/santa-clara-county/': [valley, 2],
+  '/service-areas/santa-clara-county/san-jose/': [solar, 9],
+  '/service-areas/la-county/los-angeles/': [solar, 3],
+  '/service-areas/la-county/hollywood-hills/': [hollywood, 1],
+  '/service-areas/la-county/pasadena/': [cool, 3],
+  '/service-areas/la-county/long-beach/': [coastal, 7],
+  '/service-areas/la-county/mid-wilshire/': [tile, 4],
+  '/service-areas/orange-county/newport-beach/': [coastal, 8],
+  '/service-areas/la-county/vernon/': [warehouse, 17],
+};
+
+export function projectCover(href, isCommercial = false) {
+  const path = href.replace(/^\/es\//, '/');
+  if (path === '/reviews/') {
+    return {
+      src: '/images/contact-hero-homeowners-phone.webp',
+      alt: 'Two homeowners smiling as they look at a phone outside their home',
+      position: '50% 39%',
+    };
+  }
+  if (path === '/roof-repair/emergency/') {
+    return {
+      src: '/images/emergency-roof-repair-hero.webp',
+      alt: 'A roofer reviews a tablet with two homeowners beside a home with a blue roof tarp',
+      position: '50% 30%',
+    };
+  }
+  const [project, number] = covers[path] || [];
+  if (project && PROJECT_PAGES.includes(project) && project.photos[number - 1]) {
+    return project.photos[number - 1];
+  }
+
+  // Use the nearest documented job when a city has no project of its own.
+  const business = isCommercial || path.startsWith('/commercial-roofing/');
+  const { projects } = projectsShownOn(business ? '/commercial-roofing/' : path, PROJECT_PAGES.length);
+  const candidates = projects.filter((p) => business || !p.related?.some((link) => link.startsWith('/commercial-roofing/')));
+  const city = LOCATIONS.find((place) => path === `/service-areas/${place.region}/${place.slug}/`);
+  const exact = candidates.find((p) => p.related?.includes(path) || (city && p.place?.startsWith(city.city + ',')));
+  if (city && !exact) {
+    const distance = ({ geo: [lat, lng] }) => (lat - city.lat) ** 2 + ((lng - city.lng) * Math.cos(city.lat * Math.PI / 180)) ** 2;
+    candidates.sort((a, b) => distance(a) - distance(b));
+  }
+  const fallback = exact || candidates[0] || (business ? commercial : solar);
+  return { src: fallback.image, alt: fallback.imageAlt };
 }

@@ -201,7 +201,7 @@ main.studio .section,main.studio .faq,main.studio .latest-articles{background-im
 .st-how-body p{margin:0;color:var(--muted);font-size:16px;line-height:1.6;max-width:56ch}
 .st-how-body .st-link{margin-top:10px}
 .st-how-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.st-how-media{position:relative;aspect-ratio:5/6;border-radius:var(--radius);overflow:hidden;background:#06172b}
+.st-how-media{position:relative;width:100%;min-height:520px;aspect-ratio:5/6;border-radius:var(--radius);overflow:hidden;background:#06172b}
 .st-how-media > .hw-stage{position:absolute;inset:0;aspect-ratio:auto;border-radius:inherit}
 @media (min-width:621px){.st-how-media{aspect-ratio:4/3}}
 @media (min-width:901px){

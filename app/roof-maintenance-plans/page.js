@@ -3,7 +3,6 @@ import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FeatureBand from '@/components/sections/FeatureBand';
 import FinalCta from '@/components/sections/FinalCta';
-import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhHero, QhSeasonDial } from '@/components/home/QrsSections';
 import '@/components/home/QrsHome.css';
@@ -58,7 +57,6 @@ export default async function RoofMaintenancePlansPage() {
           }
         />
       </div>
-      <ProofBar strip />
       {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
       <TrustLogos />
       <ValueGrid heading={page.whatGoesWrong.heading} items={page.whatGoesWrong.items} tone="wash" pattern />

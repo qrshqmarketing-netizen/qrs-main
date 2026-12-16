@@ -1037,7 +1037,7 @@ main.qh.abr{--abr-inset:0px !important}
 :is(main.qh,main .qh-scope) .qh-tl-under{transform-box:fill-box;transform-origin:0 50%}
 :is(main.qh,main .qh-scope) .qh-tl-steps li:before{background:var(--qh-sun);color:var(--qh-sun-ink)}
 @media (prefers-reduced-motion:no-preference){
-  :is(main.qh,main .qh-scope) .qh-tl-tile{animation:qhTlTile 12s cubic-bezier(.45,0,.3,1) infinite}
+  :is(main.qh,main .qh-scope) .qh-tl-tile{transform-box:fill-box;transform-origin:0 0;animation:qhTlTile 12s cubic-bezier(.45,0,.3,1) infinite}
   :is(main.qh,main .qh-scope) .qh-tl-tile.broken{opacity:1;animation-name:qhTlBroken}
   :is(main.qh,main .qh-scope) .qh-tl-under{animation:qhTlUnder 12s cubic-bezier(.45,0,.55,1) infinite}
   :is(main.qh,main .qh-scope) .qh-tl-match{animation:qhTlMatch 12s cubic-bezier(.2,.8,.2,1) infinite}
@@ -1325,7 +1325,13 @@ main.qh.abr{--abr-inset:0px !important}
   :is(main.qh,main .qh-scope) .qh-ds-card{animation:qhDsCard 12s cubic-bezier(.2,.8,.2,1) infinite}
   :is(main.qh,main .qh-scope) .qh-ds-pick rect{animation:qhDsPick 12s ease infinite}
 }
-@keyframes qhDsFly{0%{transform:translate(60px,24px)}55%{transform:translate(400px,24px)}70%,100%{transform:translate(250px,10px)}}
+@keyframes qhDsFly{
+  0%,100%{transform:translate(100px,30px) rotate(-2deg)}
+  21%{transform:translate(188px,20px) rotate(2deg)}
+  35%{transform:translate(300px,26px) rotate(1deg)}
+  49%{transform:translate(368px,18px) rotate(-1deg)}
+  65%,80%{transform:translate(250px,28px) rotate(-3deg)}
+}
 @keyframes qhDsBeam{0%,4%{opacity:0}8%,55%{opacity:1}62%,100%{opacity:0}}
 @keyframes qhDsProp{from{transform:scaleX(1)}to{transform:scaleX(.4)}}
 @keyframes qhDsP1{0%,18%{opacity:0;transform:translateY(-8px)}22%,96%{opacity:1;transform:none}100%{opacity:0}}
@@ -1497,11 +1503,7 @@ main.qh.abr{--abr-inset:0px !important}
 @keyframes qhCrDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes qhCrGlint{0%,70%,100%{opacity:0;transform:translateX(-10px)}80%{opacity:.5;transform:translateX(70px)}}
 @keyframes qhCrIn{from{opacity:0;transform:translateX(-14px)}}
-/* Every county we serve, under the hero H1 of pages that aren't location pages (AreaLine, owner, December 1 2026) */
-:is(main.qh,main .qh-scope) .qh-areas{display:flex;align-items:flex-start;gap:8px;margin:-4px 0 18px;font-size:14.5px;line-height:1.5;color:#cfe0f2}
-:is(main.qh,main .qh-scope) .qh-areas svg{flex:none;margin-top:2px;color:var(--qh-sun)}
-:is(main.qh,main .qh-scope) .qh-areas a{color:#fff;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--qh-sun) 70%,transparent);text-underline-offset:3px}
-@media (hover:hover){:is(main.qh,main .qh-scope) .qh-areas a:hover{color:var(--qh-sun)}}
+
 
 /* Hero colors: (1) The video/photo hero's overlay is rich deep navy-black for contrast. (2) Non-media heroes use the primary footer navy (#062d57)
    with a warm gold glow and deep navy depth instead of bright blue. */
@@ -1519,32 +1521,66 @@ main.qh.abr{--abr-inset:0px !important}
   radial-gradient(ellipse 70% 85% at 82% 44%,rgba(10,57,105,.48) 0%,rgba(6,45,87,.22) 45%,transparent 72%),
   linear-gradient(115deg,#021224 0%,#041e3c 52%,#062d57 100%)}
 
-/* Home video hero: keep the message in a compact left column so the motion
-   footage has an open, unobstructed area beside it on wide screens. */
-main.home-page .qh-hero-media .qh-hero-in{
-  min-height:min(90svh,860px);
-  padding-top:calc(var(--hd-h,60px) + 72px);
-  padding-bottom:76px;
+/* Full-width media and proof strip, then the introduction with its optional scene. */
+main .qh-project-cover{position:relative;height:clamp(240px,38vw,60svh);overflow:hidden}
+main .qh-project-cover img{object-fit:cover;object-position:50% 46%}
+main .qh-opening .qh-home-intro .qh-crumbs ol{justify-content:center;color:var(--muted)}
+main .qh-opening .qh-home-intro .qh-crumbs a{color:var(--ink)}
+main .qh-opening .qh-home-intro .qh-crumbs li+li:before{color:var(--muted)}
+main .qh-opening .qh-home-intro .qh-crumbs [aria-current]{color:var(--gold-ink)}
+main .qh-opening .qh-home-intro :is(.qh-outcome,.qh-h1-outcome){margin:0 auto 16px;color:var(--gold-ink);text-wrap:balance}
+main .qh-opening .qh-split-intro{
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(28px,4vw,72px);
 }
-main.home-page .qh-hero-media .qh-where{margin-bottom:14px;font-size:14px}
-main.home-page .qh-hero-media h1{max-width:15ch;margin-bottom:16px;font-size:clamp(36px,9vw,48px);line-height:1.03}
-main.home-page .qh-hero-media .qh-hero-text{max-width:48ch;font-size:16px;line-height:1.5}
-main.home-page .qh-hero-media .qh-actions{gap:10px 14px;margin:22px 0 18px}
-main.home-page .qh-hero-media .qh-checks{gap:8px 18px;font-size:13px}
+main .qh-opening .qh-illustration{
+  width:100%;max-width:740px;justify-self:center;border-radius:var(--radius);text-align:left;
+}
+main .qh-opening .qh-illustration-inner{
+  position:relative;padding:clamp(28px,3vw,52px) clamp(16px,2vw,36px);
+}
+main .qh-opening .qh-illustration-inner>*{margin-inline:auto}
+main.home-page .qh-home-film{height:clamp(260px,62vw,68svh)}
+main.home-page .qh-hero.qh-home-film:before{content:none}
+main .qh-scope.qh-opening .qh-home-intro{
+  padding-block:clamp(36px,4vw,72px);text-align:center;
+  background:var(--paper);color:var(--ink);border-top:3px solid var(--gold);
+}
+main .qh-scope.qh-opening .qh-home-intro .qh-home-label{
+  margin:0 auto 14px;color:var(--gold-ink);font:600 13px/1.5 var(--font-text),sans-serif;
+  letter-spacing:.06em;text-transform:uppercase;text-wrap:balance;
+}
+main .qh-scope.qh-opening .qh-home-intro #qh-h1{
+  margin:0 auto 18px;max-width:29ch;text-align:center;color:var(--ink);
+  font-size:clamp(32px,4.2vw,66px);line-height:1.07;letter-spacing:-.025em;text-wrap:balance;
+}
+main .qh-scope.qh-opening .qh-home-intro .qh-hero-text{
+  margin-inline:auto;max-width:68ch;color:var(--muted);font-size:clamp(16px,1.25vw,19px);text-wrap:balance;
+}
+main .qh-scope.qh-opening .qh-home-intro .qh-hero-text a{color:var(--ink)}
+main .qh-scope.qh-opening .qh-home-intro .qh-actions{justify-content:center;gap:12px;margin:24px 0 20px}
+html body main .qh-scope.qh-opening .qh-home-intro .qh-actions .qh-btn-ghost{
+  color:var(--ink);border-color:currentColor;
+}
+main .qh-scope.qh-opening .qh-home-intro .qh-checks{
+  justify-content:center;align-items:center;flex-direction:column;gap:10px 24px;
+  color:var(--ink);font-size:14px;text-wrap:balance;
+}
+main .qh-scope.qh-opening .qh-home-intro .qh-checks svg{color:var(--gold-ink)}
 @media (min-width:901px){
-  main.home-page .qh-hero-media .qh-hero-in{
-    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-    gap:clamp(28px,5vw,84px);
-    min-height:min(94svh,920px);
-    padding-top:calc(var(--hd-h,68px) + 108px);
-    padding-bottom:92px;
+  main .qh-scope.qh-opening .qh-home-intro .qh-checks{flex-direction:row}
+  main .qh-opening .qh-split-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  main .qh-opening .qh-split-intro .qh-intro-copy{text-align:left;min-width:0}
+  main .qh-scope.qh-opening .qh-split-intro .qh-intro-copy #qh-h1{
+    margin-inline:0;text-align:left;font-size:clamp(34px,3.45vw,58px);overflow-wrap:anywhere;
   }
-  main.home-page .qh-hero-media .qh-hero-in>div:first-child{grid-column:1;max-width:680px}
-  main.home-page .qh-hero-media h1{max-width:14ch;font-size:clamp(48px,4.25vw,66px)}
-  main.home-page .qh-hero-media .qh-hero-text{max-width:44ch;font-size:17px}
-  main.home-page .qh-hero-media:before{
-    background:linear-gradient(90deg,rgba(2,16,32,.76) 0%,rgba(2,16,32,.52) 30%,rgba(2,16,32,.16) 48%,transparent 62%),
-      linear-gradient(180deg,rgba(2,16,32,.24) 0%,transparent 22%,transparent 76%,rgba(2,16,32,.28) 100%);
+  main .qh-scope.qh-opening .qh-split-intro .qh-intro-copy :is(.qh-outcome,.qh-hero-text){
+    margin-inline:0;text-wrap:pretty;
+  }
+  main .qh-scope.qh-opening .qh-split-intro .qh-intro-copy :is(.qh-crumbs ol,.qh-actions,.qh-checks){
+    justify-content:flex-start;
+  }
+  main .qh-scope.qh-opening .qh-split-intro .qh-intro-copy .qh-checks{
+    flex-direction:column;align-items:flex-start;
   }
 }
 

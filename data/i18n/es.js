@@ -173,6 +173,8 @@ export const ES = {
   'Please check your email address, or leave it empty.': 'Revise su correo electrónico, o déjelo vacío.',
   'By submitting, you agree QRS may contact you by phone, text or email about your request, including with automated technology. Message and data rates may apply; consent isn’t required to do business with us. See our':
     'Al enviar, usted acepta que QRS lo contacte por teléfono, mensaje de texto o correo electrónico sobre su solicitud, incluso con tecnología automatizada. Pueden aplicar cargos por mensajes y datos; su consentimiento no es necesario para hacer negocios con nosotros. Consulte nuestra',
+  'By submitting, you agree QRS may contact you by phone, text or email about your request and related roofing services, including with automated technology and prerecorded or AI-generated voice. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent isn’t required to do business with us. See our':
+    'Al enviar, usted acepta que QRS lo contacte por teléfono, mensaje de texto o correo electrónico sobre su solicitud y servicios de techado relacionados, incluso con tecnología automatizada y voz pregrabada o generada por IA. La frecuencia de los mensajes varía. Pueden aplicar cargos por mensajes y datos. Responda STOP para no recibir más mensajes y HELP para obtener ayuda. Su consentimiento no es necesario para hacer negocios con nosotros. Consulte nuestra',
   // Mobile folds (components/ui/MobileFold.jsx)
   'Show {n} more services': 'Ver {n} servicios más',
   'Show all {total} roofing systems': 'Ver los {total} sistemas de techo',

@@ -1,5 +1,4 @@
 import FinalCta from '@/components/sections/FinalCta';
-import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhFinder, QhHero, QhOffer, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
 import HomeStreetPro from '@/components/home/HomeStreetPro';
@@ -59,7 +58,6 @@ export default async function SpanishResidentialRoofingPage() {
         visual={<HomeStreetPro items={TYPES} caption={page.fanCaption} photoLabel="Fotos con dron" />}
         badges
       />
-      <ProofBar strip lang="es" />
       <TrustLogos lang="es" />
       <QhStory id="overview" heading={page.overview.heading} paragraphs={page.overview.paragraphs} images={page.overview.images} />
       <QhServices id="roof-types" heading={page.cards.heading} lede={page.cards.intro} cats={page.serviceLinks} items={TYPES} />

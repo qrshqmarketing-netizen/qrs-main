@@ -1,6 +1,6 @@
 // The "How we work" 3D stage (components/studio/HowStage.jsx; owner, October 20 2026: the section's AI photos replaced by 3D scenes). Plain Three.js,
-// fetched only when the section is about to scroll into view. Four stations, one per principle, built side by side in one scene; on wide screens
-// the camera flies from station to station as the section scrolls, on phones each principle gets its own small stage with just its station.
+// fetched only when the section is about to scroll into view. Four stations, one per principle, built side by side in one scene; the camera flies
+// between stations as the active tab changes.
 //   0  A roofer looks first. The price is in writing.   a home with a drone circling it, its spotlight and scan beam sweeping the roof
 //   1  Clear answers. Plain English.                   a roof close-up with three pulsing markers (chimney flashing, vent boot, skylight)
 //                                                       (the floating photo frames were removed, owner, October 27 2026)
@@ -20,8 +20,8 @@ const COL = {
 };
 const SPACING = 64; // world units between stations
 const VIEWS = [
-  { pos: [13.5, 9.2, 15.5], target: [0, 2.6, 0] },
-  { pos: [10.5, 9.5, 14.5], target: [0.2, 2.4, -0.6] },
+  { pos: [13.5, 9.2, 15.5], target: [0, 3.85, 0] },
+  { pos: [10.5, 9.5, 14.5], target: [0.2, 1.6, -0.6] },
   { pos: [-2.4, 23, 17.5], target: [-2.8, 0, 0.6] },
   { pos: [9.5, 10.5, 13], target: [0.4, 2.9, 0] },
 ];
@@ -53,12 +53,12 @@ const shingles = (repeat) =>
     const r = rand(7);
     g.fillStyle = '#2b2f36';
     g.fillRect(0, 0, w, h);
-    const rows = 8, rh = h / rows;
+    const rows = 12, rh = h / rows;
     for (let y = 0; y < rows; y++) {
       let x = (y % 2) * -28 - r() * 20;
       while (x < w) {
-        const tw = 46 + r() * 34;
-        const v = 52 + Math.floor(r() * 26);
+        const tw = 42 + r() * 48;
+        const v = 63 + Math.floor(r() * 34);
         g.fillStyle = `rgb(${v},${v + 3},${v + 9})`;
         g.fillRect(x + 1, y * rh + 2, tw - 2, rh - 4);
         // granules
@@ -69,11 +69,11 @@ const shingles = (repeat) =>
         }
         x += tw;
       }
-      const grad = g.createLinearGradient(0, y * rh + rh - 9, 0, y * rh + rh);
+      const grad = g.createLinearGradient(0, y * rh + 10, 0, y * rh);
       grad.addColorStop(0, 'rgba(0,0,0,0)');
       grad.addColorStop(1, 'rgba(0,0,0,.55)');
       g.fillStyle = grad;
-      g.fillRect(0, y * rh + rh - 9, w, 9);
+      g.fillRect(0, y * rh, w, 10);
     }
   }, repeat);
 
@@ -157,6 +157,32 @@ function stage(radius = 11) {
   return g;
 }
 
+function block(parent, material, size, position) {
+  const part = mesh(new THREE.BoxGeometry(...size), material);
+  part.position.set(...position);
+  parent.add(part);
+  return part;
+}
+
+function masonry() {
+  const map = canvasTexture(256, 512, (c, w, h) => {
+    const r = rand(43);
+    c.fillStyle = '#b29c88';
+    c.fillRect(0, 0, w, h);
+    for (let row = 0; row < 16; row++) {
+      for (let x = -(row % 2) * 32; x < w; x += 64) {
+        c.fillStyle = `hsl(${13 + r() * 8},35%,${34 + r() * 14}%)`;
+        c.fillRect(x, row * 32, 61, 29);
+      }
+    }
+  });
+  return std(0xffffff, { map, bumpMap: map, bumpScale: 0.045 });
+}
+
+function asphalt(map) {
+  return std(0xffffff, { map, bumpMap: map, bumpScale: 0.12, roughness: 0.88 });
+}
+
 // A gable house: walls, two shingled slopes, gable ends, ridge cap, fascia, windows lit from inside, a door and a chimney
 function house({ w = 7, d = 5, h = 3.2, rise = 2.2, roofTex }) {
   const g = new THREE.Group();
@@ -167,7 +193,7 @@ function house({ w = 7, d = 5, h = 3.2, rise = 2.2, roofTex }) {
   const slope = Math.hypot(half, rise);
   const angle = Math.atan2(rise, half);
   for (const s of [1, -1]) {
-    const roof = mesh(new THREE.BoxGeometry(w + 0.8, 0.12, slope), std(0xffffff, { map: roofTex, roughness: 0.78 }));
+    const roof = mesh(new THREE.BoxGeometry(w + 0.8, 0.12, slope), asphalt(roofTex));
     roof.rotation.x = s * angle;
     roof.position.set(0, h + rise / 2 + 0.04, (s * half) / 2);
     g.add(roof);
@@ -175,32 +201,50 @@ function house({ w = 7, d = 5, h = 3.2, rise = 2.2, roofTex }) {
     fascia.position.set(0, h - 0.02, s * (half + 0.02));
     g.add(fascia);
   }
+  // Close the gap under the overhang and finish the rake edges.
+  const trim = std(COL.trim);
+  const shoulder = rise * (1 - d / (2 * half));
+  block(g, trim, [w, shoulder, d], [0, h + shoulder / 2, 0]);
+  for (const side of [-1, 1]) {
+    for (const pitch of [-1, 1]) {
+      block(g, trim, [0.1, 0.18, slope], [side * (w / 2 + 0.36), h + rise / 2 - 0.09, pitch * half / 2]).rotation.x = pitch * angle;
+    }
+  }
   const tri = new THREE.Shape();
   tri.moveTo(-d / 2, 0);
-  tri.lineTo(0, rise);
+  tri.lineTo(0, rise - shoulder);
   tri.lineTo(d / 2, 0);
   tri.closePath();
   for (const s of [1, -1]) {
     const gable = mesh(new THREE.ShapeGeometry(tri), std(COL.stucco, { roughness: 0.9, side: THREE.DoubleSide }));
     gable.rotation.y = Math.PI / 2;
-    gable.position.set((s * w) / 2, h, 0);
+    gable.position.set((s * w) / 2, h + shoulder, 0);
     g.add(gable);
   }
   const ridge = mesh(new THREE.BoxGeometry(w + 0.85, 0.16, 0.34), std(COL.charcoal, { roughness: 0.7 }));
   ridge.position.y = h + rise + 0.08;
   g.add(ridge);
   const glassMat = std(0x1c2a3a, { emissive: COL.glassWarm, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.1 });
-  for (const x of [-2.2, 0, 2.2]) {
-    const win = mesh(new THREE.BoxGeometry(1.1, 1.05, 0.08), glassMat, { cast: false });
-    win.position.set(x, h * 0.55, d / 2 + 0.02);
-    const frame = mesh(new THREE.BoxGeometry(1.26, 1.2, 0.05), std(COL.trim), { cast: false });
-    frame.position.set(x, h * 0.55, d / 2 + 0.005);
-    g.add(frame, win);
+  const bronze = std(0x303844, { metalness: 0.48, roughness: 0.36 });
+  for (const side of [false, true]) {
+    const face = new THREE.Group();
+    face.rotation.y = side ? Math.PI / 2 : 0;
+    if (side) face.position.x = w / 2;
+    else face.position.z = d / 2;
+    g.add(face);
+    for (const x of side ? [-1.1, 1.1] : [-2.1, 2.1]) {
+      block(face, bronze, [1.38, 1.52, 0.12], [x, 1.68, 0]);
+      block(face, glassMat, [1.22, 1.36, 0.04], [x, 1.68, 0.06]);
+      block(face, bronze, [0.055, 1.4, 0.05], [x, 1.68, 0.09]);
+      block(face, bronze, [1.26, 0.055, 0.05], [x, 1.95, 0.09]);
+      block(face, trim, [1.52, 0.1, 0.23], [x, 0.9, 0.06]);
+    }
   }
-  const door = mesh(new THREE.BoxGeometry(0.95, 1.9, 0.08), std(COL.navy, { roughness: 0.5 }), { cast: false });
-  door.position.set(-3.1 + w / 2 - 0.9, 0.95, -d / 2 - 0.02);
-  g.add(door);
-  const chimney = mesh(new THREE.BoxGeometry(0.75, 2.1, 0.75), std(COL.brick, { roughness: 0.95 }));
+  block(g, bronze, [1.22, 2.42, 0.16], [0, 1.21, d / 2]);
+  block(g, std(0x885439), [1, 2.2, 0.08], [0, 1.2, d / 2 + 0.1]);
+  block(g, glassMat, [0.64, 0.65, 0.04], [0, 1.85, d / 2 + 0.15]);
+  block(g, trim, [1.85, 0.14, 0.85], [0, 0.07, d / 2 + 0.42]);
+  const chimney = mesh(new THREE.BoxGeometry(0.75, 2.1, 0.75), masonry());
   chimney.position.set(w / 2 - 1.6, h + rise - 0.35, -0.9);
   g.add(chimney);
   const cap = mesh(new THREE.BoxGeometry(0.95, 0.12, 0.95), std(COL.trim));
@@ -212,7 +256,7 @@ function house({ w = 7, d = 5, h = 3.2, rise = 2.2, roofTex }) {
 function bushes(g, spots) {
   const mat = std(COL.leaf, { roughness: 1, flatShading: true });
   for (const [x, z, s] of spots) {
-    const b = mesh(new THREE.IcosahedronGeometry(s, 0), mat);
+    const b = mesh(new THREE.IcosahedronGeometry(s, 2), mat);
     b.position.set(x, s * 0.7, z);
     g.add(b);
   }
@@ -238,6 +282,9 @@ function stationInspect(ctx) {
     arm.position.set(x / 2, 0.02, z / 2);
     arm.rotation.y = Math.atan2(z, x) * -1;
     drone.add(arm);
+    const motor = mesh(new THREE.CylinderGeometry(0.085, 0.07, 0.16, 16), dark);
+    motor.position.set(x, 0.01, z);
+    drone.add(motor);
     const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.012, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false }));
     rotor.position.set(x, 0.1, z);
     drone.add(rotor);
@@ -268,8 +315,18 @@ function stationInspect(ctx) {
     c.fillRect(0, 0, w, hh);
   });
   const beam = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 7.2), new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
-  beam.rotation.y = Math.PI / 2;
-  g.add(beam);
+  // Fold the scan stripe over both pitches, just above the shingle surface.
+  const stripe = new THREE.Group();
+  const pitch = Math.atan2(2.2, 2.85);
+  beam.geometry.scale(0.52, Math.hypot(2.85, 2.2) / 7.2, 1);
+  for (const sign of [-1, 1]) {
+    const panel = beam.clone();
+    panel.rotation.x = sign * pitch - Math.PI / 2;
+    panel.position.set(0, 4.45, sign * 1.425);
+    stripe.add(panel);
+  }
+  g.add(stripe);
+  const below = new THREE.Vector3();
 
   const anchors = { 's0-drone': new THREE.Vector3(), 's0-roof': new THREE.Vector3(1.8, 5.6, 1.4) };
   const update = (t) => {
@@ -278,13 +335,14 @@ function stationInspect(ctx) {
     drone.rotation.y = -a + Math.PI / 2;
     drone.rotation.z = Math.sin(t * 1.1) * 0.06;
     rotors.forEach((r, i) => (r.rotation.y = t * 38 + i));
-    const below = new THREE.Vector3(drone.position.x * 0.6, 4.2, drone.position.z * 0.55);
+    stripe.position.x = drone.position.x * 0.77;
+    below.set(stripe.position.x, 5.55 - Math.abs(drone.position.z) * 0.42, drone.position.z * 0.55);
+    cone.scale.y = drone.position.distanceTo(below) / 4;
     spot.position.copy(drone.position);
     spot.target.position.copy(below);
     cone.position.set((drone.position.x + below.x) / 2, (drone.position.y + below.y) / 2, (drone.position.z + below.z) / 2);
     cone.lookAt(drone.position);
     cone.rotateX(Math.PI / 2);
-    beam.position.set(Math.sin(t * 0.9) * 3.9, 3.6, 0);
     beam.material.opacity = 0.35 + Math.abs(Math.cos(t * 0.9)) * 0.3;
     led.material.opacity = 0.55 + Math.sin(t * 6) * 0.35;
     anchors['s0-drone'].copy(drone.position).add(new THREE.Vector3(0, 0.7, 0));
@@ -298,10 +356,10 @@ function stationExplain(ctx) {
   g.add(stage(10));
   const tex = shingles([4, 2.4]);
   const roof = new THREE.Group();
-  const deck = mesh(new THREE.BoxGeometry(10, 0.2, 6.4), std(0xffffff, { map: tex, roughness: 0.78 }));
+  const deck = mesh(new THREE.BoxGeometry(10, 0.2, 6.4), asphalt(tex));
   roof.add(deck);
   // Chimney with metal flashing at its base
-  const chimney = mesh(new THREE.BoxGeometry(1.1, 2.2, 1.1), std(COL.brick, { roughness: 0.95 }));
+  const chimney = mesh(new THREE.BoxGeometry(1.1, 2.2, 1.1), masonry());
   chimney.position.set(-2.6, 1.0, -0.6);
   chimney.rotation.x = 0.32; // upright, against the roof's slope
   roof.add(chimney);
@@ -311,28 +369,40 @@ function stationExplain(ctx) {
   roof.add(capS);
   const flash = mesh(new THREE.BoxGeometry(1.45, 0.12, 1.45), std(COL.metal, { metalness: 0.75, roughness: 0.32 }));
   flash.position.set(-2.6, 0.12, -0.6);
+  flash.position.z = -0.88;
   roof.add(flash);
+  block(roof, flash.material, [1.18, 0.29, 1.2], [-2.6, 0.31, -0.84]);
+  block(roof, flash.material, [1.06, 0.05, 1.16], [1.4, 0.13, 1.16]);
+  block(roof, flash.material, [1.94, 0.06, 1.54], [2.9, 0.14, -1.3]);
   // Vent pipe with its rubber boot
-  const boot = mesh(new THREE.ConeGeometry(0.45, 0.4, 24), std(0x16191d, { roughness: 0.6 }));
+  const boot = mesh(new THREE.CylinderGeometry(0.19, 0.43, 0.38, 32), std(0x16191d, { roughness: 0.6 }));
   boot.position.set(1.4, 0.3, 1.2);
-  boot.rotation.x = 0.32;
+
   const pipe = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.9, 20), std(COL.metal, { metalness: 0.7, roughness: 0.35 }));
   pipe.position.set(1.4, 0.6, 1.3);
   pipe.rotation.x = 0.32;
+  const bore = mesh(new THREE.CircleGeometry(0.13, 24), std(0x080c12));
+  bore.rotation.x = -Math.PI / 2;
+  bore.position.y = 0.452;
+  pipe.add(bore);
   roof.add(boot, pipe);
   // Skylight
-  const curb = mesh(new THREE.BoxGeometry(1.6, 0.3, 1.2), std(COL.trim));
+  const curb = mesh(new THREE.BoxGeometry(1.6, 0.3, 1.2), std(0x424e5a));
   curb.position.set(2.9, 0.22, -1.3);
   const glass = mesh(new THREE.BoxGeometry(1.4, 0.06, 1.0), std(0x9cc3e6, { roughness: 0.08, metalness: 0.4, envMapIntensity: 1.4 }), { cast: false });
   glass.position.set(2.9, 0.39, -1.3);
   roof.add(curb, glass);
   roof.rotation.x = -0.32;
-  roof.position.y = 1.0;
+  roof.position.y = 1.35;
   g.add(roof);
   // Supports under the tilted roof
-  const wall = mesh(new THREE.BoxGeometry(9.2, 0.6, 5.4), std(0x3b4657, { roughness: 0.9 }));
-  wall.position.y = 0.3;
-  g.add(wall);
+  const support = new THREE.BoxGeometry(9.2, 1, 5.4);
+  const vertices = support.attributes.position;
+  for (let i = 0; i < vertices.count; i++) {
+    vertices.setY(i, vertices.getY(i) > 0 ? 1.25 + vertices.getZ(i) * Math.tan(0.32) : 0);
+  }
+  support.computeVertexNormals();
+  g.add(mesh(support, std(0x39485b)));
 
   // Markers: a stem, a glowing head and a ring that pulses out
   const pins = [];
@@ -353,10 +423,12 @@ function stationExplain(ctx) {
     pins.push({ ring, halo });
     return p;
   };
-  const pinFlash = markerAt(-2.6, 2.2, 0.1);
-  const pinBoot = markerAt(1.4, 0.9, 1.2);
-  const pinSky = markerAt(2.9, 0.4, -1.3);
+  const pinFlash = markerAt(-2.96, 0.19, -0.23);
+  const pinBoot = markerAt(1.76, 0.17, 1.55);
+  const pinSky = markerAt(2.9, 0.4, -1.65);
 
+  pinFlash.scale.y = 1.9;
+  pinSky.scale.y = 1.95;
   const tmp = new THREE.Vector3();
   const anchors = { 's1-flashing': new THREE.Vector3(), 's1-boot': new THREE.Vector3(), 's1-skylight': new THREE.Vector3() };
   const update = (t) => {
@@ -409,7 +481,8 @@ function stationLocal(ctx, offices) {
   g.add(field);
 
   const rings = mainlandRings();
-  const slabMat = std(0x0e3560, { roughness: 0.7, metalness: 0.15 });
+  const slabMat = std(0x205787, { roughness: 0.48, metalness: 0.28 });
+  const edgeFinish = std(0x102f50, { metalness: 0.58, roughness: 0.32 });
   const edgeMat = new THREE.LineBasicMaterial({ color: COL.gold2, transparent: true, opacity: 0.7 });
   const map = new THREE.Group();
   rings.forEach((ring, i) => {
@@ -419,7 +492,7 @@ function stationLocal(ctx, offices) {
     }));
     const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.45 + (i % 2) * 0.12, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 1 });
     geo.rotateX(-Math.PI / 2);
-    const slab = mesh(geo, slabMat);
+    const slab = mesh(geo, [slabMat, edgeFinish]);
     map.add(slab);
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), edgeMat);
     map.add(edges);
@@ -519,19 +592,25 @@ function stationBacked(ctx) {
   const g = new THREE.Group();
   g.add(stage(10));
   const stack = new THREE.Group();
-  const layer = (map, color, y, thick, rough) => {
-    const m = mesh(new THREE.BoxGeometry(6.4, thick, 4.2), std(color, { map, roughness: rough }));
+  const layer = (material, y, thick) => {
+    const m = mesh(new THREE.BoxGeometry(6.4, thick, 4.2), material);
     m.userData.base = y;
     stack.add(m);
     return m;
   };
-  const deck = layer(decking([1.4, 0.9]), 0xffffff, 0, 0.22, 0.85);
-  const under = layer(underlay([1.6, 1]), 0xffffff, 0.2, 0.06, 0.6);
-  const top = layer(shingles([2.6, 1.7]), 0xffffff, 0.34, 0.16, 0.78);
+  const roofSurface = shingles([2.6, 1.7]);
+  const deck = layer(std(0xffffff, { map: decking([1.4, 0.9]) }), 0, 0.22);
+  const under = layer(std(0xffffff, { map: underlay([1.6, 1]), roughness: 0.6 }), 0.14, 0.06);
+  const top = layer(asphalt(roofSurface), 0.25, 0.16);
+  // Exposed plywood plies move with the deck.
+  const ply = std(0x996539);
+  for (const y of [-0.06, 0, 0.06]) {
+    block(deck, ply, [6.405, 0.018, 4.205], [0, y, 0]);
+  }
   // Rafters under the deck
   for (let x = -2.8; x <= 2.8; x += 1.4) {
-    const raf = mesh(new THREE.BoxGeometry(0.18, 0.5, 4.4), std(0xb08455, { roughness: 0.9 }));
-    raf.position.set(x, -0.38, 0);
+    const raf = mesh(new THREE.BoxGeometry(0.18, 0.5, 4.4), deck.material);
+    raf.position.set(x, -0.36, 0);
     stack.add(raf);
   }
   stack.rotation.set(0.34, 0.62, 0);
@@ -589,7 +668,7 @@ function stationBacked(ctx) {
     });
     stack.updateMatrixWorld();
     const o = ctx.origin(3);
-    anchors['s3-top'].copy(top.localToWorld(tmp.set(-1.6, 0.1, -2.1))).sub(o);
+    anchors['s3-top'].copy(top.localToWorld(tmp.set(-0.8, 0.1, -1.65))).sub(o);
     anchors['s3-under'].copy(under.localToWorld(tmp.set(3.2, 0, -0.6))).sub(o);
     anchors['s3-deck'].copy(deck.localToWorld(tmp.set(3.2, -0.1, 1.6))).sub(o);
     anchors['s3-shield'].copy(shield.position).add(tmp.set(0, 1.9, 0));
@@ -630,27 +709,29 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
   const ctx = { glow: glowTex, origin: (i) => origins[i] || new THREE.Vector3() };
 
   scene.add(new THREE.HemisphereLight(0xc9dcff, 0x0a1a2c, 0.62));
+  // Directional lights affect the entire scene. Follow the camera with one rig
+  // so desktop and single-station mobile stages have the same exposure.
+  const keyLight = new THREE.DirectionalLight(0xffe6ce, 3.1);
+  keyLight.castShadow = true;
+  const shadow = keyLight.shadow;
+  const resolution = small ? 1024 : 2048;
+  shadow.mapSize.set(resolution, resolution);
+  Object.assign(shadow.camera, { left: -11, bottom: -11, right: 11, top: 11 });
+  shadow.camera.updateProjectionMatrix();
+  shadow.bias = -0.0003;
+  shadow.normalBias = 0.018;
+  shadow.radius = 3;
+  const rim = new THREE.DirectionalLight(0x9ccaff, 1.65);
+  rim.position.set(-10, 7, -12);
+  scene.add(keyLight, keyLight.target, rim);
   const built = {};
-  stations.forEach((i, n) => {
+  stations.forEach((i) => {
     const origin = new THREE.Vector3(i * SPACING, 0, 0);
     origins[i] = origin;
     const st = BUILDERS[i](ctx, offices);
     st.group.position.copy(origin);
     scene.add(st.group);
-    // Each station has its own warm key light (only the active one casts shadows) and a cool rim light
-    const key = new THREE.DirectionalLight(0xffe6c2, 2.4);
-    key.position.copy(origin).add(new THREE.Vector3(9, 15, 8));
-    key.target.position.copy(origin);
-    key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
-    key.shadow.camera.left = key.shadow.camera.bottom = -13;
-    key.shadow.camera.right = key.shadow.camera.top = 13;
-    key.shadow.bias = -0.0004;
-    key.shadow.radius = 4;
-    const rim = new THREE.DirectionalLight(0x8fb6ff, 1.1);
-    rim.position.copy(origin).add(new THREE.Vector3(-10, 6, -12));
-    rim.target.position.copy(origin);
-    scene.add(key, key.target, rim, rim.target);
-    built[i] = { ...st, key, n };
+    built[i] = st;
   });
 
   // Labels in the page that follow 3D points: [data-anchor="s1-flashing"]
@@ -665,9 +746,6 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
   let from = view(active), to = from, tStart = 0, tDur = 0;
   const camPos = from.pos.clone(), camTarget = from.target.clone();
   const pointer = new THREE.Vector2(), pointerEase = new THREE.Vector2();
-  const setShadows = () => Object.entries(built).forEach(([i, b]) => (b.key.castShadow = Number(i) === active));
-  setShadows();
-
   let w = 0, h = 0;
   const resize = () => {
     const r = canvas.parentElement.getBoundingClientRect();
@@ -675,8 +753,11 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
     h = Math.max(1, r.height);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Narrow frames: pull back a little so the station fits
-    camera.fov = w / h < 0.9 ? 44 : 34;
+    // Fit a virtual square above the caption. Keep the full canvas for the floor.
+    const reserve = Math.min(190, h * 0.36);
+    const size = Math.min(w * 0.96, h - reserve);
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(17 * Math.PI / 180) * h / size));
+    camera.setViewOffset(w, h, 0, reserve / 2, w, h);
     camera.updateProjectionMatrix();
     if (still || !running) frame(performance.now());
   };
@@ -690,7 +771,7 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
       const p = built[l.st].anchors[l.key];
       if (!p) continue;
       v3.copy(p).add(origins[l.st]).project(camera);
-      const behind = v3.z > 1;
+      const behind = v3.z > 1 || Math.abs(v3.x) > 1 || Math.abs(v3.y) > 1;
       l.el.style.transform = `translate3d(${((v3.x + 1) / 2) * w}px, ${((1 - v3.y) / 2) * h}px, 0)`;
       l.el.toggleAttribute('data-off', behind);
     }
@@ -699,8 +780,8 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
   const clock = { t0: performance.now() };
   let running = false, raf = 0, last = performance.now();
   function frame(now) {
-    const t = still ? 2.4 : (now - clock.t0) / 1000;
-    for (const b of Object.values(built)) b.update(t);
+    const t = still ? 0.3 : (now - clock.t0) / 1000;
+
     // Camera: fly between stations (a rising arc), then drift gently, with a little pointer parallax
     const k = tDur ? Math.min(1, (now - tStart) / tDur) : 1;
     const e = ease(k);
@@ -711,6 +792,12 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
       pointerEase.lerp(pointer, 0.05);
       camPos.x += Math.sin(t * 0.25) * 0.6 + pointerEase.x * 0.9;
       camPos.y += Math.cos(t * 0.2) * 0.3 - pointerEase.y * 0.5;
+    }
+    keyLight.target.position.set(camTarget.x, 0, 0);
+    keyLight.position.set(camTarget.x + 6, 13, 10);
+    for (const station of Object.values(built)) {
+      station.group.visible = Math.abs(station.group.position.x - camTarget.x) < SPACING / 2;
+      if (station.group.visible) station.update(t);
     }
     camera.position.copy(camPos);
     camera.lookAt(camTarget);
@@ -737,9 +824,8 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
       from = { pos: camera.position.clone(), target: camTarget.clone() };
       to = view(i);
       active = i;
-      setShadows();
       tStart = performance.now();
-      tDur = still ? 0 : 1700;
+      tDur = still ? 0 : 1050;
       if (still || !running) frame(performance.now());
     },
     start() {
@@ -764,6 +850,7 @@ export function createHowStage({ canvas, root, stations = [0, 1, 2, 3], active: 
           mm.dispose?.();
         });
       });
+      shadow.dispose();
       env.dispose();
       pmrem.dispose();
       renderer.dispose();

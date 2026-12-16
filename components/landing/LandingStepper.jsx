@@ -1,5 +1,7 @@
 'use client';
 
+import ContactConsent from '@/components/ui/ContactConsent';
+import { CONSENT_VERSION } from '@/data/consent';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, PhoneIcon } from '@/components/ui/icons';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
@@ -107,6 +109,7 @@ export default function LandingStepper({ page, variant, free = false }) {
     try {
       const res = await postLead({
         source: 'landing-page',
+        consent: CONSENT_VERSION,
         name: f.name.trim(),
         phone: f.phone.trim(),
         email: f.email.trim(),
@@ -280,6 +283,7 @@ export default function LandingStepper({ page, variant, free = false }) {
         <li className="t-lock">We never sell your data</li>
       </ul>
       {form.fine && !/^(free and )?no obligation/i.test(form.fine) && <p className="lps-fine">{form.fine}</p>}
+      <ContactConsent className="lps-fine lps-consent" />
     </div>
   );
 }

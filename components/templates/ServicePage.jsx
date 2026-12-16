@@ -22,7 +22,6 @@ import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { searchHeading } from '@/lib/headings';
 import ServicePageSvc from './ServicePageSvc';
-import ProofBar from '@/components/sections/ProofBar';
 import { ServiceQhHero } from './qhHeroes';
 import PmPacket from '@/components/sections/PmPacket';
 import FinancingForm from '@/components/sections/FinancingForm';
@@ -148,7 +147,6 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       <JsonLd data={schema} />
       {/* The new-theme hero with the page's own animation on the earlier layout (owner, November 10 2026; qhHeroes.jsx) */}
       <ServiceQhHero page={page} crumbs={crumbs} offer={offer} actions={actions} />
-      <ProofBar strip />
       {/* Google, BBB and Yelp logos under the proof strip, as on the studio home page */}
       <TrustLogos />
       {/* Pages rewritten the home page's way have a `story` (ServiceStory: statement + "How we …" principles), which replaces the overview, the

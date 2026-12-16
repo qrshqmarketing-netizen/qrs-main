@@ -53,7 +53,8 @@ export default async function SpanishHomePage() {
           <QhHero
             lang={lang}
             where={th(lang, 'Family-owned · Licensed since {year}', { year: new Date(BUSINESS.licenseSince).getUTCFullYear() })}
-            areas={false}
+            contentBelowVideo
+            afterVideo={<ProofBar strip lang={lang} />}
             title={h1}
             text={text}
             checks={HERO_ANNOTATIONS.home.slice(0, 3).map((p) => t(lang, p))}
@@ -61,7 +62,6 @@ export default async function SpanishHomePage() {
             background={HERO_BACKGROUND}
           />
         </div>
-        <ProofBar strip lang={lang} />
         <TrustLogos lang={lang} />
         <StudioIntro lang={lang} />
         <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} />

@@ -18,6 +18,7 @@ const NAV = [
   { href: '/admin/measure/', label: 'Roof measure', icon: 'ruler' },
   { href: '/admin/analytics/', label: 'Analytics', icon: 'chart' },
   { href: '/admin/campaigns/', label: 'Campaigns', icon: 'mail' },
+  { href: '/admin/texts/', label: 'Texts', icon: 'phone' },
   { href: '/admin/subscribers/', label: 'Subscribers', icon: 'user' },
   { href: '/admin/polls/', label: 'Polls', icon: 'target' },
   { href: '/admin/articles/', label: 'Articles', icon: 'articles', also: ['/admin/posts/', '/admin/new/', '/admin/preview/'] },

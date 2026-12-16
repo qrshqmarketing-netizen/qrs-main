@@ -1,5 +1,7 @@
 'use client';
 
+import ContactConsent from '@/components/ui/ContactConsent';
+import { CONSENT_VERSION } from '@/data/consent';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
@@ -575,7 +577,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     // The newsletter checkbox (owner, November 12 2026): a confirmation email is requested; it never affects the estimate
     if (news && String(q.email || '').trim()) subscribeNewsletter({ email: q.email, name: q.name, source: 'instant-quote' }, { keepalive: true }).catch(() => {});
     // The lead goes to the lead endpoint (lib/endpoints.js: email + leads spreadsheet + database) while the visitor sees their estimate
-    postLead({ ...q, foundUs: f.get('foundUs') || '', website: f.get('website') || '', source: 'instant-quote', page: window.location.pathname, utm: currentAttribution() }, { keepalive: true })
+    postLead({ ...q, foundUs: f.get('foundUs') || '', website: f.get('website') || '', source: 'instant-quote', consent: CONSENT_VERSION, page: window.location.pathname, utm: currentAttribution() }, { keepalive: true })
       .then((res) => res.ok && trackLead('instant_quote'))
       .catch(() => {});
     setStep(4);
@@ -1002,7 +1004,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 <button className="btn btn-gold" type="submit">See my estimate</button>
               </div>
               <NewsletterCheck id="rmNews" checked={news} onChange={setNews} />
-              <p className="form-note">By sending, you agree QRS may call or text you about your project. No spam, ever. See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-and-conditions/">Terms &amp; Conditions</a>.</p>
+              <ContactConsent />
             </form>
           </section>
 

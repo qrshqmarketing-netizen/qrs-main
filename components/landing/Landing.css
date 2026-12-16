@@ -172,8 +172,8 @@ body.studio-site main.lp .rmq-label,body.studio-site main.lp .rmq-sub{justify-co
 .lp-hero-inner{padding-top:92px}
 @media (min-width:901px){.lp-hero-inner{padding-top:116px}}
 
-/* The landing hero's film shade (the site-wide --hero-cinema token went with the October 20 theme; kept here for the ad landing pages) */
-.lp-hero{--hero-cinema:radial-gradient(ellipse 88% 78% at 50% 46%,transparent 42%,rgba(2,8,16,.5) 80%,rgba(2,8,16,.78) 100%),linear-gradient(180deg,rgba(4,18,32,.76) 0%,rgba(6,24,40,.54) 24%,rgba(28,20,10,.38) 50%,rgba(10,10,12,.52) 72%,rgba(2,8,16,.9) 100%)}
+/* The shared film finish plus a local shade behind white landing-page copy. */
+.lp-hero{--hero-cinema:var(--qrs-film-light),linear-gradient(180deg,rgba(4,18,32,.42),rgba(4,18,32,.28) 55%,rgba(4,18,32,.46))}
 /* The BBB seal leads the badge row (it is wider than the manufacturer logos) */
 .lp-badges li.lp-bbb{width:180px}
 .lp-badges .bbb-badge{line-height:0}
@@ -429,7 +429,7 @@ body .lp .lp-hero .lp-call-btn{order:4;font-size:18px}
 
 /* El Niño hero photo (owner, December 4 2026: the homeowner under storm clouds over downtown LA): a lighter shade than the other landing heroes, so the
    damaged roof, the skyline and the homeowner read through it; the left side stays dark enough for the copy */
-main.lp-el-nino .lp-hero{--hero-cinema:radial-gradient(ellipse 95% 85% at 55% 50%,transparent 55%,rgba(2,8,16,.45) 100%),linear-gradient(180deg,rgba(4,18,32,.45) 0%,rgba(4,18,32,.12) 35%,rgba(4,18,32,.05) 70%,rgba(2,8,16,.35) 100%)}
+main.lp-el-nino .lp-hero{--hero-cinema:var(--qrs-film-light),linear-gradient(180deg,rgba(4,18,32,.45) 0%,rgba(4,18,32,.12) 35%,rgba(4,18,32,.05) 70%,rgba(2,8,16,.35) 100%)}
 main.lp-el-nino .lp-storm .lp-hero-photo{object-position:50% 78%;transform-origin:50% 78%;filter:brightness(1.12)}
 /* the site's left-aligned studio headings win over the rule above without this */
 html body main.lp :is(.lp-video,.lp-now) h2{text-align:center!important;margin-left:auto;margin-right:auto}

@@ -55,7 +55,7 @@ export const PRIVACY_POLICY = {
       items: [
         'To respond to your requests, schedule roof evaluations and Roof Checks and prepare estimates and written scopes',
         'To provide our roofing services and follow up after the work',
-        'To contact you by phone, text or email about your request or project',
+        'To contact you by phone, text or email about your request or project, including automated texts after your request (sent through our texting provider, Twilio) and replies our team writes with the help of an AI writing tool (Anthropic’s Claude); a person on our team reads every reply before it is sent. Message frequency varies; message and data rates may apply. Reply STOP to any text to stop them, or HELP for help',
         'To email you our latest articles, only if you subscribe (in the footer, or with the checkbox on a request form): you confirm by clicking a link in an email, and every email has an unsubscribe link',
         'To see which of our emails are opened and which links are clicked, so we can improve them: our emails to you (the roof-care series and the article newsletter) contain a tiny image and tracked links, which record the time, the link and your mail app’s type, never your IP address or location',
         'To keep the website working, secure and useful',
@@ -67,6 +67,7 @@ export const PRIVACY_POLICY = {
       paragraphs: [
         'We share information only as needed to run our business: with service providers that work for us (such as hosting, customer management, email, phone and mapping services); with a financing provider if you choose to apply for financing; when the law requires it or to protect our rights and the safety of others; and as part of a merger or sale of the business.',
         '**We do not sell your personal information, and we do not share it for cross-context behavioral advertising.**',
+        'Text messaging: your mobile phone number and your consent to receive texts are never shared with or sold to third parties or affiliates for their marketing or promotional purposes. Text messaging originator opt-in data and consent are not shared with any third parties, except the service providers that deliver our texts for us.',
       ],
     },
     {
@@ -142,7 +143,10 @@ export const TERMS = {
     },
     {
       heading: 'How we contact you',
-      paragraphs: ['When you send a request through this site, you agree that QRS may contact you by phone, text message or email about that request, including with automated tools. Message and data rates may apply. You can ask us to stop at any time, for example by replying STOP to a text. Agreeing to be contacted isn’t a condition of buying anything from us.'],
+      paragraphs: [
+        'When you send a request through this site, you agree that QRS may contact you by phone, text message or email about that request and related roofing services, including with automated technology and prerecorded or AI-generated voice. Message and data rates may apply. You can ask us to stop at any time, for example by replying STOP to a text. Agreeing to be contacted isn’t a condition of buying anything from us.',
+        '**Text messages (SMS).** Program: Quality Roofing Specialists follow-up texts about your roofing request (appointment scheduling, estimate follow-up and roofing service updates). Message frequency varies, usually a few texts after a request. Message and data rates may apply. Reply STOP to cancel at any time; you will get one text confirming you’re unsubscribed. Reply HELP for help, or call us at (310) 340-1643. Carriers are not liable for delayed or undelivered messages. See our [Privacy Policy](/privacy-policy/).',
+      ],
     },
     {
       heading: 'Photos and information you send',

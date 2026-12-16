@@ -34,8 +34,8 @@ export const REVIEWS_PAGE = {
     'Read customer reviews of Quality Roofing Specialists and leave your own: pick the office you worked with, then write a review on Google or Yelp.',
   hero: {
     heading: 'Customer Reviews',
-    image: '/images/reviews-hero-bg.webp',
-    imageAlt: 'Homeowners sharing feedback outside their home',
+    image: '/images/how-we-work-plain-english-homeowners.webp',
+    imageAlt: 'Homeowners reviewing roof photos with a roofer at a backyard table',
     intro:
       'Customer reviews from the people we roof for, and a quick way to leave yours. Pick the office you worked with below, then Google or Yelp. A few sentences about your roof and how the job went help the next homeowner deciding on a roofer.',
   },

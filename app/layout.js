@@ -21,6 +21,7 @@ import ScrollToTop from '@/components/ui/ScrollToTop';
 import WebMcpTools from '@/components/widgets/WebMcpTools';
 import ScrollDraw from '@/components/ui/ScrollDraw';
 import ScrollScenes from '@/components/ui/ScrollScenes';
+import ReviewToast from '@/components/widgets/ReviewToast';
 import CookieNotice from '@/components/widgets/CookieNotice';
 import InstantQuoteLoader from '@/components/widgets/InstantQuoteLoader';
 import MobileActionBar from '@/components/widgets/MobileActionBar';
@@ -175,6 +176,7 @@ export default async function RootLayout({ children }) {
           {/* No chat bubble on the ad landing pages (lib/landing.js) */}
           <HideOnLanding>
             <RoofAssistant />
+            <ReviewToast />
           </HideOnLanding>
           {INSTANT_QUOTE_ENABLED && <InstantQuoteLoader />}
           <CookieNotice />
