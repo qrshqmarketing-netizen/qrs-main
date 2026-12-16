@@ -25,7 +25,7 @@ import './Landing.css';
 // The paid-ad landing page template (data/pages/landing.js; owner, October 19 2026). Built to convert:
 //  1. Hero (December 3 2026, conversion pass): the offer as an uppercase H1 (FREE ROOF ESTIMATE, THE $199 ROOF CHECK, a written commercial price;
 //     the variant's offer for the ad that sent the visitor), the ad's message-match line and text, the social proof (review avatars, the Google
-//     review count, BBB A+, one Google review word for word) and the call button at the left; the three-step form (LandingStepper) in a white
+//     review count, BBB A+, one Google review word for word) and the call button at the left; the quick form (LandingStepper: name, phone, ZIP) in a white
 //     card at the right (id="estimate", so every button and the phone action bar scroll to it). Phones: offer, line, proof, then the form.
 //  2. Proof strip, the manufacturer badges, "What we do" (service cards without links; residential and commercial), 3. three steps, 4. Google reviews, 5. recent work (photos only, no links away), 6. FAQs (links removed), 7. a closing call
 //     with a button back up to the form and the phone number.

@@ -7,7 +7,7 @@ import { HERO_ANNOTATIONS, OFFICES, PHONE, TEL } from '@/data/site';
 
 // The location pages' hero in the new home page's theme (owner, November 6 2026): the city or county heading (with its city terms), the page's
 // own line, check points and buttons (a city with an office calls that office's number). On the right it used to be a map of the service area
-// zoomed to the place; since November 11 2026 (owner) it is a quick contact form for that place: name, phone, optional email and ZIP, posted
+// zoomed to the place; since November 11 2026 (owner) it is a quick contact form for that place: name, phone and ZIP (December 16 2026), posted
 // like the other request forms (email, sheet, Supabase) with the page and place in the message. A commercial page asks for a roof survey (never
 // called free) and adds the company or property field. The county hub pages keep the map (owner, November 11 2026): the county's shape
 // highlighted with its places, offices and city guides, linking to its city pages (Santa Clara County is drawn from its own outline).
