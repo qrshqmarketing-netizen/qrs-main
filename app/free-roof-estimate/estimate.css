@@ -191,3 +191,43 @@ html body.studio-site main.fre .rm-head #rmTitle{
   .fre .rm-steps li::before{width:32px;height:32px}
   .fre .rm-steps li+li::after{top:16px}
 }
+
+/* Keep the estimate tool distinct from the near-black page in dark mode. */
+:root[data-theme="dark"] .fre .rm-inline .rm-drawer{
+  border-color:#768fa4;
+  box-shadow:0 16px 48px rgb(0 0 0 / 35%);
+}
+:root[data-theme="dark"] .fre .rm-inline .rm-steps{
+  background:#10253b;
+  border-bottom-color:#526d86;
+}
+:root[data-theme="dark"] .fre .rm-steps li:not(.on){color:#d2e1f0}
+:root[data-theme="dark"] .fre .rm-steps li:not(.on)::before{
+  background:#243f59;
+  border-color:#829db7;
+}
+:root[data-theme="dark"] .fre .rm-steps li:not(.on)::after{background:#6886a1}
+:root[data-theme="dark"] .fre .rm-steps li.on{color:#ffe1a2}
+:root[data-theme="dark"] .fre .rm-body:has([data-panel="1"]:not([hidden])){
+  background:linear-gradient(115deg,#162f49,#204464 55%,#162f49);
+  padding-block:clamp(24px,3vw,42px);
+}
+:root[data-theme="dark"] .fre .rm-body [data-panel="1"] > p:not(.rm-err){
+  color:#e0ecf8;
+  margin:6px 0 20px;
+  font-size:16px;
+}
+:root[data-theme="dark"] .fre #rmAddrForm label{
+  color:white;
+  font-size:15px;
+}
+:root[data-theme="dark"] .fre #rmAddr{
+  color-scheme:light;
+  color:#10243a;
+  background:#f6faff;
+  border-color:#c9dcef;
+  caret-color:#10243a;
+}
+:root[data-theme="dark"] .fre #rmAddr::placeholder{color:#50637a;opacity:1}
+:root[data-theme="dark"] .fre #rmGeo{color:#fff}
+:root[data-theme="dark"] .fre #rmErr button{color:inherit}
