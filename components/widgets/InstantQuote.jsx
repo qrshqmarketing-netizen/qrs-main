@@ -31,8 +31,8 @@ import './InstantQuote.css';
 const SECTION_COLORS = { Flat: '#ffffff', Shingle: '#5b8def', Tile: '#e07a4f' };
 const NO_HOLES = []; // a stable empty list, so the outline memo below doesn't rebuild every render
 
-const STEPS = ['Address', 'Pitch', 'Stories', 'Roof', 'Estimate'];
-const MAP_STEP = 5; // the estimate page, where the map and the measurements show
+const STEPS = ['Address', 'Pitch', 'Stories', 'Roof', 'Contact', 'Estimate'];
+const MAP_STEP = 6; // the estimate page, where the map and the measurements show
 const PITCHES = [
   { value: 'Flat', note: '0–1/12', path: 'M4 11h36M4 16h36' },
   { value: 'Low', note: '2–3/12', path: 'M3 19 22 12l19 7Z' },
@@ -72,8 +72,8 @@ const SHOW_ADJUST = false;
 export default function InstantQuote({ openFrom = null, onReady, inline = false, titleTag = 'h2', lead = '', title = 'Instant Quote', kicker = 'Free roof measurement · 30 seconds', tabTo = null, tabLabel = 'Instant Quote' }) {
   const [open, setOpen] = useState(inline);
   const [step, setStep] = useState(1);
-  // Funnel events for GA4 (December 16 2026): iq_step with the step reached (2 pitch, 3 stories, 4 roof now, 5 estimate; since December 17),
-  // once each per visit to the step, iq_error when measuring fails, then generate_lead when the estimate page's form is sent.
+  // Funnel events for GA4 (December 16 2026): iq_step with the step reached (2 pitch, 3 stories, 4 roof now, 5 contact, 6 estimate; since
+  // December 17), once each per visit to the step, iq_error when measuring fails, and generate_lead when the contact step is sent.
   const seenStep = useRef(1);
   useEffect(() => {
     if (step === seenStep.current) return;
@@ -95,7 +95,6 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const [stories, setStories] = useState('');
   const [layers, setLayers] = useState(''); // old shingle layers to tear off (owner, December 8 2026)
   const [quote, setQuote] = useState(null);
-  const [sent, setSent] = useState(null); // the estimate page's form went out: { first }
   const [term, setTerm] = useState(FINANCE.defaultTerm);
 
   const rootRef = useRef(null);
@@ -105,6 +104,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const addrRef = useRef(null);
   const closeRef = useRef(null);
   const contactRef = useRef(null);
+  const sendingLead = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [contactError, setContactError] = useState('');
   const mapEl = useRef(null);
   const wrapEl = useRef(null);
   // Full screen: the browser's own full screen where it has one for elements, else (iPhone) the map fills the window with CSS
@@ -567,7 +569,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   };
 
   // ----- Step 4 → the estimate page -----
-  // The estimate is built from the answers (no contact details needed since December 17 2026); the page's form sends it as a lead
+  // Prepare the estimate for the contact form submission.
   const buildQuote = () => {
     // The estimate starts with what's on the roof now. "Not sure" is priced as shingle (or flat, if every pitch picked is flat). A tile roof is
     // compared with tile lift & relay too (keeping the tiles and replacing what's under them).
@@ -587,39 +589,60 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       measured: roof ? { sqft: roof.sqft, pitch: roof.rise + '/12', sections: roof.facets.length } : null,
     };
   };
-  const showEstimate = () => {
+  const goToContact = () => {
     typesTouched.current = true; // the answers stand from here: a late detection can't reprice the estimate
     pitchTouched.current = true;
-    setQuote(buildQuote());
-    setSent(null);
+    setContactError('');
     setStep(5);
   };
   // On the estimate page the size slider and the roofs added on the lot change the price at once
   useEffect(() => {
-    if (step !== 5) return;
+    if (step !== MAP_STEP) return;
     setQuote((q) => (q ? { ...q, sqft: sqft.value, parapetSqft, mix, materials: mix ? [] : q.materials.length ? q.materials : ['Shingle'] } : q));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, sqft.value, parapetSqft, mix]);
 
-  const onContact = (e) => {
+  const onContact = async (e) => {
     e.preventDefault();
-    if (!quote) return;
-    const f = new FormData(e.target);
-    const q = { ...quote, name: f.get('name'), phone: f.get('phone'), email: f.get('email') };
+    if (sendingLead.current || step !== 5) return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const digits = String(f.get('phone')).replace(/\D/g, '').length;
+    if (!String(f.get('name')).trim() || digits < 10 || digits > 15) {
+      setContactError('Enter your name and a phone number with 10 to 15 digits.');
+      return;
+    }
+    const q = { ...buildQuote(), name: f.get('name'), phone: f.get('phone'), email: f.get('email') };
     // Sent to the lead endpoint: one estimate per material, with the example monthly payment
     q.termYears = term;
     q.estimates = estimatesFor(q).map((est) => ({ material: est.material, low: est.low, high: est.high, monthly: Math.round(monthly((est.low + est.high) / 2, term)) }));
-    // The newsletter checkbox (owner, November 12 2026): a confirmation email is requested; it never affects the estimate
+    sendingLead.current = true;
+    setSubmitting(true);
+    setContactError('');
+    try {
+      const response = await postLead({ ...q, website: f.get('website') || '', source: 'instant-quote', consent: CONSENT_VERSION, page: window.location.pathname, utm: currentAttribution() }, { keepalive: true });
+      if (!response.ok || !(await response.json()).ok) {
+        setContactError(response.status === 400 ? 'Check your contact details and try again.'
+          : response.status === 429 ? 'Please wait a few minutes before trying again.'
+          : 'We couldn’t save your request. Please try again or call us.');
+        return;
+      }
+    } catch {
+      setContactError('We couldn’t confirm your request. Check your connection and try again.');
+      return;
+    } finally {
+      sendingLead.current = false;
+      setSubmitting(false);
+    }
+    setQuote(q);
+    setStep(6);
+    trackLead('instant_quote');
     if (news && String(q.email || '').trim()) subscribeNewsletter({ email: q.email, name: q.name, source: 'instant-quote' }, { keepalive: true }).catch(() => {});
-    // The lead goes to the lead endpoint (lib/endpoints.js: email + leads spreadsheet + database)
-    postLead({ ...q, website: f.get('website') || '', source: 'instant-quote', consent: CONSENT_VERSION, page: window.location.pathname, utm: currentAttribution() }, { keepalive: true })
-      .then((res) => res.ok && trackLead('instant_quote'))
-      .catch(() => {});
-    setSent({ first: String(q.name || '').trim().split(' ')[0] });
   };
 
   const startOver = () => {
     flushSync(() => {
+      setQuote(null);
       setAddress('');
       setStories('');
       setLayers('');
@@ -628,7 +651,6 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       setStep(1);
     });
     contactRef.current?.reset();
-    setSent(null);
     addrRef.current.focus();
   };
 
@@ -829,389 +851,396 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             )}
             <div className="rm-actions">
               <button className="rm-back" type="button" onClick={() => setStep(3)}>Back</button>
-              <button className="btn btn-gold" type="button" onClick={showEstimate}>See my estimate</button>
+              <button className="btn btn-gold" type="button" onClick={goToContact}>Next</button>
             </div>
           </section>
 
-          {/* Step 5: the estimate page: map, size and price, then the form for the exact price (owner, December 17 2026: the estimate shows
-              right after the questions, with the contact form on it) */}
-          <section data-panel="5" hidden={step !== 5} className="rm-quote rm-result">
-            <span className="rm-kicker">✓ Estimate ready</span>
-            <h3 id="rmDoneTitle">Here&rsquo;s your roof estimate</h3>
-            <div className={'rm-mapwrap rm-measured' + (full ? ' is-full' : '')} ref={wrapEl}>
-              <div className={'rm-map' + (busy ? ' is-busy' : '')} id="rmMap" ref={mapEl} role="img" aria-label={flat ? 'Satellite view of the property with the roof outlined' : '3D view of the property with the roof outlined'} aria-busy={busy}></div>
-              <button type="button" className="rm-full" onClick={toggleFull} aria-pressed={full} aria-label={full ? 'Exit full screen' : 'View the map full screen'}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
-                </svg>
-              </button>
+          {/* Step 5: contact, before the estimate (owner, December 17 2026) */}
+          <section data-panel="5" hidden={step !== 5}>
+            <h3>Enter your contact details</h3>
+            <p>{sqft.value ? `About ${fmt(sqft.value)} sq ft of roof. ` : ''}Your price range and monthly payments show right after this, on the next screen.</p>
+            <form id="rmContact" ref={contactRef} onSubmit={onContact} aria-busy={submitting}>
+              <fieldset disabled={submitting} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }} aria-label="Contact details">
+              <div className="field">
+                <label htmlFor="rmName">Name</label>
+                <input id="rmName" name="name" autoComplete="name" required placeholder="Your name" />
+              </div>
+              <div className="field">
+                <label htmlFor="rmPhone">Phone</label>
+                <input id="rmPhone" name="phone" type="tel" autoComplete="tel" required placeholder="(310) 555-0123" />
+              </div>
+              <div className="field">
+                <label htmlFor="rmEmail">
+                  Email <span className="rm-optional">(optional)</span>
+                </label>
+                <input id="rmEmail" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+              </div>
+              {/* Spam trap: hidden from people, but bots fill it in (the server then quietly drops the request) */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="rmWebsite">Leave this field empty</label>
+                <input id="rmWebsite" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
+              <div className="rm-actions">
+                <button className="rm-back" type="button" onClick={() => setStep(4)}>Back</button>
+                <button className="btn btn-gold" type="submit">{submitting ? 'Submitting…' : 'Show my estimate'}</button>
+              </div>
+              <p className="rm-reassure">No obligation · We never sell your data</p>
+              <NewsletterCheck id="rmNews" checked={news} onChange={setNews} />
+              <ContactConsent />
+              </fieldset>
+              {contactError && <p className="rm-err" role="alert">{contactError} <a href={TEL}>{PHONE}</a></p>}
+            </form>
+          </section>
+
+          {/* Step 6: the estimate page (owner, December 17 2026): full-width map, price and report */}
+          <section data-panel="6" hidden={step !== 6} className="rm-quote rm-result">
+            <div className="rm-result-top">
+              <div className="rm-result-map">
+              <div className={'rm-mapwrap rm-measured' + (full ? ' is-full' : '')} ref={wrapEl}>
+                <div className={'rm-map' + (busy ? ' is-busy' : '')} id="rmMap" ref={mapEl} role="img" aria-label={flat ? 'Satellite view of the property with the roof outlined' : '3D view of the property with the roof outlined'} aria-busy={busy}></div>
+                <button type="button" className="rm-full" onClick={toggleFull} aria-pressed={full} aria-label={full ? 'Exit full screen' : 'View the map full screen'}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    {full ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+                  </svg>
+                </button>
+                {SHOW_ADJUST && baseImagery?.picture && !editing && (
+                  <button type="button" className="rm-adjust rm-adjust-full" onClick={() => setEditing(true)}>
+                    {fixed ? 'Adjust the outline, edges or solar again' : 'Adjust outline, edges, sections or solar'}
+                  </button>
+                )}
+                {full && roof && !editing && !busy && (
+                  <details className="rm-data" open={dataOpen} onToggle={(e) => e.currentTarget.open !== dataOpen && setDataOpen(e.currentTarget.open)} data-lenis-prevent="">
+                    <summary>
+                      Roof data
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                    </summary>
+                    <dl>
+                      <div className="rm-data-big"><dt>{extrasSqft > 0 ? 'Roof area · with added roof' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
+                      <div><dt>Measured pitch</dt><dd>{roof.rise}/12</dd></div>
+                      {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.count > 0 && g.label !== 'Small pieces').length}</dd></div>}
+                      {mix && mix.map((x) => <div key={x.material}><dt>{x.material}</dt><dd>{fmt(x.sqft)} sq ft</dd></div>)}
+                      {roofImagery?.report && <>
+                        <div><dt>Footprint, from above</dt><dd>{fmt(roofImagery.report.footprintSqft)} sq ft</dd></div>
+                        <div><dt>Roof edge</dt><dd>{fmt(roofImagery.report.edgeFt)} ft</dd></div>
+                        {roofImagery.report.heightFt ? <div><dt>Highest point</dt><dd>about {roofImagery.report.heightFt} ft</dd></div> : null}
+                        {roofImagery.report.edges && EDGE_TYPES.filter(([k]) => k !== 'unknown' && roofImagery.report.edges[k] > 0.5).map(([k, label]) => (
+                          <div key={k}><dt>{label}</dt><dd>{fmt(roofImagery.report.edges[k])} ft</dd></div>
+                        ))}
+                        {roofImagery.report.parapet?.avgFt ? <div><dt>Parapet height</dt><dd>about {roofImagery.report.parapet.avgFt.toFixed(1)} ft</dd></div> : null}
+                        <div><dt>Solar panels</dt><dd>{roofImagery.report.solar ? `about ${fmt(roofImagery.report.solar.sqft)} sq ft, ${roofImagery.report.solar.panels} panels` : roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</dd></div>
+                        <div><dt>Equipment, larger items</dt><dd>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</dd></div>
+                        <div><dt>Small items</dt><dd>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</dd></div>
+                        {likelyMaterial(roofImagery.report, roof?.rise || 0) && <div><dt>Likely material</dt><dd>{likelyMaterial(roofImagery.report, roof?.rise || 0)}</dd></div>}
+                        <div><dt>Trees over the roof</dt><dd>{roofImagery.report.trees ? `about ${fmt(roofImagery.report.trees.overSqft)} sq ft` : 'none found'}</dd></div>
+                        {roofImagery.report.lowSpots?.length > 0 && <div><dt>Possible low spots</dt><dd>{roofImagery.report.lowSpots.length}</dd></div>}
+                        {roofImagery.report.measures?.length > 0 && <div><dt>Measurements</dt><dd>{roofImagery.report.measures.length}</dd></div>}
+                      </>}
+                    </dl>
+                    <p>{roof.date ? `Google imagery, ${roof.date}. ` : ''}Approximate. We confirm every measurement on site.</p>
+                    {teamUser && <button type="button" className="rm-data-save" onClick={() => printRoofReport({ roof, imagery: roofImagery, areaSqft: sqft.value, adjusted: extrasSqft > 0, mix, sides: sideGroups })}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+                      Save or print the roof map
+                    </button>}
+                  </details>
+                )}
+                <MapControls host={mapEl} wrap={wrapEl} active={step === MAP_STEP && flat === false && Boolean(roof) && !editing && !busy} />
+                {editing && baseImagery?.picture && (
+                  <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startSolar={fixedSolar} startEdges={fixedEdges} startMeasures={fixedMeasures} facets={roofImagery?.picture?.facets} report={baseImagery.report} edgeCtx={baseImagery.edgeCtx} rise={roof?.rise || 0} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
+                )}
+              </div>
               {SHOW_ADJUST && baseImagery?.picture && !editing && (
-                <button type="button" className="rm-adjust rm-adjust-full" onClick={() => setEditing(true)}>
-                  {fixed ? 'Adjust the outline, edges or solar again' : 'Adjust outline, edges, sections or solar'}
+                <button type="button" className="rm-adjust rm-measured" onClick={() => setEditing(true)}>
+                  {fixed ? 'Adjust the outline, edges, sections or solar panels again' : 'Adjust the outline and edges, mark sections and solar panels, or add roof we missed'}
                 </button>
               )}
-              {full && roof && !editing && !busy && (
-                <details className="rm-data" open={dataOpen} onToggle={(e) => e.currentTarget.open !== dataOpen && setDataOpen(e.currentTarget.open)} data-lenis-prevent="">
-                  <summary>
-                    Roof data
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-                  </summary>
-                  <dl>
-                    <div className="rm-data-big"><dt>{extrasSqft > 0 ? 'Roof area · with added roof' : 'Roof area · measured'}</dt><dd>{fmt(sqft.value)} sq ft<small>{squaresLine(sqft.value)}</small></dd></div>
-                    <div><dt>Measured pitch</dt><dd>{roof.rise}/12</dd></div>
-                    {sideGroups.length > 0 && <div><dt>Roof sides</dt><dd>{sideGroups.filter((g) => g.count > 0 && g.label !== 'Small pieces').length}</dd></div>}
-                    {mix && mix.map((x) => <div key={x.material}><dt>{x.material}</dt><dd>{fmt(x.sqft)} sq ft</dd></div>)}
-                    {roofImagery?.report && <>
-                      <div><dt>Footprint, from above</dt><dd>{fmt(roofImagery.report.footprintSqft)} sq ft</dd></div>
-                      <div><dt>Roof edge</dt><dd>{fmt(roofImagery.report.edgeFt)} ft</dd></div>
-                      {roofImagery.report.heightFt ? <div><dt>Highest point</dt><dd>about {roofImagery.report.heightFt} ft</dd></div> : null}
-                      {roofImagery.report.edges && EDGE_TYPES.filter(([k]) => k !== 'unknown' && roofImagery.report.edges[k] > 0.5).map(([k, label]) => (
-                        <div key={k}><dt>{label}</dt><dd>{fmt(roofImagery.report.edges[k])} ft</dd></div>
-                      ))}
-                      {roofImagery.report.parapet?.avgFt ? <div><dt>Parapet height</dt><dd>about {roofImagery.report.parapet.avgFt.toFixed(1)} ft</dd></div> : null}
-                      <div><dt>Solar panels</dt><dd>{roofImagery.report.solar ? `about ${fmt(roofImagery.report.solar.sqft)} sq ft, ${roofImagery.report.solar.panels} panels` : roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</dd></div>
-                      <div><dt>Equipment, larger items</dt><dd>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</dd></div>
-                      <div><dt>Small items</dt><dd>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</dd></div>
-                      {likelyMaterial(roofImagery.report, roof?.rise || 0) && <div><dt>Likely material</dt><dd>{likelyMaterial(roofImagery.report, roof?.rise || 0)}</dd></div>}
-                      <div><dt>Trees over the roof</dt><dd>{roofImagery.report.trees ? `about ${fmt(roofImagery.report.trees.overSqft)} sq ft` : 'none found'}</dd></div>
-                      {roofImagery.report.lowSpots?.length > 0 && <div><dt>Possible low spots</dt><dd>{roofImagery.report.lowSpots.length}</dd></div>}
-                      {roofImagery.report.measures?.length > 0 && <div><dt>Measurements</dt><dd>{roofImagery.report.measures.length}</dd></div>}
-                    </>}
+              <p className="rm-maphint rm-measured">{flat ? 'Gold line: the roof we measured. Wrong building? Tap your roof on the map.' : 'Gold line: the roof we measured. Drag to look around. Wrong building? Tap your roof.'}</p>
+              </div>
+              <div className="rm-result-sum">
+                <span className="rm-kicker">✓ Estimate ready</span>
+                <h3 id="rmDoneTitle">{quote?.name ? `Thanks, ${String(quote.name).trim().split(' ')[0]}! Here's your estimate` : "Here's your estimate"}</h3>
+              <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
+              {unsure && (
+                <p className="rm-unsure rm-measured" role="status">
+                  <b>Is the gold outline on your roof?</b> We couldn&rsquo;t pin this exact address, so we measured the building nearest to it. If it&rsquo;s a neighbor&rsquo;s, tap your roof on the map.
+                </p>
+              )}
+              <h3 className="rm-manual-only" id="rmManualTitle" hidden={!manual}>Tell us about your roof</h3>
+              <p className="rm-manual-only" hidden={!manual}>An approximation is fine. We confirm every detail on site.</p>
+              <div className="rm-stats">
+                <div className="rm-stat big">
+                  <span id="rmAreaLabel">{manual ? 'Your estimate' : extrasSqft > 0 ? 'Total roof area · measured + added roof' : 'Total roof area · measured'}</span>
+                  <b id="rmArea">{fmt(sqft.value)} sq ft</b>
+                  <small id="rmSquares">{squaresLine(sqft.value)}</small>
+                  {!manual && extrasSqft > 0 && <small className="rm-extras-note">Includes {fmt(extrasSqft)} sq ft of roof you added</small>}
+                </div>
+              </div>
+              <div className="rm-price" aria-live="polite">
+                <span id="rmPriceLabel">{ests.length === 1 ? ests[0].label : ests.length ? 'Roof replacement: ' + ests.map((e) => e.material).join(', ') : 'Roof replacement'}</span>
+                <b id="rmPrice">{ests.length ? money(low) + ' – ' + money(high) : '—'}</b>
+                {ests.length > 1 && (
+                  <dl className="rm-compare">
+                    {ests.map((e) => (
+                      <div key={e.material}>
+                        <dt>{e.material}</dt>
+                        <dd>{money(e.low)} – {money(e.high)}</dd>
+                      </div>
+                    ))}
                   </dl>
-                  <p>{roof.date ? `Google imagery, ${roof.date}. ` : ''}Approximate. We confirm every measurement on site.</p>
-                  {teamUser && <button type="button" className="rm-data-save" onClick={() => printRoofReport({ roof, imagery: roofImagery, areaSqft: sqft.value, adjusted: extrasSqft > 0, mix, sides: sideGroups })}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
-                    Save or print the roof map
-                  </button>}
-                </details>
-              )}
-              <MapControls host={mapEl} wrap={wrapEl} active={step === MAP_STEP && flat === false && Boolean(roof) && !editing && !busy} />
-              {editing && baseImagery?.picture && (
-                <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startSolar={fixedSolar} startEdges={fixedEdges} startMeasures={fixedMeasures} facets={roofImagery?.picture?.facets} report={baseImagery.report} edgeCtx={baseImagery.edgeCtx} rise={roof?.rise || 0} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
-              )}
-            </div>
-            {SHOW_ADJUST && baseImagery?.picture && !editing && (
-              <button type="button" className="rm-adjust rm-measured" onClick={() => setEditing(true)}>
-                {fixed ? 'Adjust the outline, edges, sections or solar panels again' : 'Adjust the outline and edges, mark sections and solar panels, or add roof we missed'}
-              </button>
-            )}
-            <p className="rm-addr rm-measured" id="rmAddrOut">{roof?.label}</p>
-            {unsure && (
-              <p className="rm-unsure rm-measured" role="status">
-                <b>Is the gold outline on your roof?</b> We couldn&rsquo;t pin this exact address, so we measured the building nearest to it. If it&rsquo;s a neighbor&rsquo;s, tap your roof on the map.
-              </p>
-            )}
-            <p className="rm-maphint rm-measured">{flat ? 'Gold line: the roof we measured. Wrong building? Tap your roof on the map.' : 'Gold line: the roof we measured. Drag to look around. Wrong building? Tap your roof.'}</p>
-            <h3 className="rm-manual-only" id="rmManualTitle" hidden={!manual}>Tell us about your roof</h3>
-            <p className="rm-manual-only" hidden={!manual}>An approximation is fine. We confirm every detail on site.</p>
-            <div className="rm-stats">
-              <div className="rm-stat big">
-                <span id="rmAreaLabel">{manual ? 'Your estimate' : extrasSqft > 0 ? 'Total roof area · measured + added roof' : 'Total roof area · measured'}</span>
-                <b id="rmArea">{fmt(sqft.value)} sq ft</b>
-                <small id="rmSquares">{squaresLine(sqft.value)}</small>
-                {!manual && extrasSqft > 0 && <small className="rm-extras-note">Includes {fmt(extrasSqft)} sq ft of roof you added</small>}
-              </div>
-            </div>
-            {!manual && pieces.length > 0 && (
-              <div className="rm-nearby rm-measured">
-                {lotPx && pieces.some(onLot) ? (
-                  <p>
-                    <b>Every roof on your lot is in the total</b> We found {pieces.filter(onLot).length === 1 ? 'one more roof' : pieces.filter(onLot).length + ' more roofs'} on this property (a detached garage, an ADU, a shed), inside the county&rsquo;s lot lines, and added {pieces.filter(onLot).length === 1 ? 'it' : 'them'}. Tap to take one out.
-                  </p>
-                ) : (
-                  <p>
-                    <b>Other roofs on your lot?</b> We found {pieces.length === 1 ? 'a roof' : pieces.length + ' roofs'} right next to the house. Add any that are yours (a detached garage, an ADU, a shed) and they&rsquo;re measured too.
-                  </p>
                 )}
-                <ul>
-                  {pieces.map((n, i) => {
-                    const added = nearbyAdded(n);
-                    return (
-                      <li key={i}>
-                        <span>
-                          {lotPx ? (onLot(n) ? 'On your lot' : 'Next door (outside your lot)') : 'Detached roof ' + (i + 1)}
-                          <small>about {fmt(Math.round((n.sqft * (roof?.factor || 1)) / 10) * 10)} sq ft · {Math.max(1, Math.round(n.gapM * 3.28084))} ft from the house</small>
-                        </span>
-                        {/* no Add button on a roof outside the county's lot lines (owner, December 11 2026) */}
-                        {!(lotPx && !onLot(n)) && (
-                          <button type="button" className={added ? 'on' : ''} aria-pressed={added} onClick={() => toggleNearby(n)}>
-                            {added ? <><i className="rm-check" aria-hidden="true">✓</i> Added</> : 'Add'}
-                          </button>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-                <div className="rm-nearby-all">
-                  {fixedExtras.length > 0 ? (
-                    <button type="button" onClick={() => applyExtras(startEdit(baseImagery.picture), [])}>Main building only</button>
-                  ) : pieces.some(onLot) ? (
-                    <button type="button" onClick={() => { const cur = startEdit(baseImagery.picture); applyExtras(cur, pieces.filter(onLot).map(toExtra(cur))); }}>Every roof on the lot</button>
-                  ) : null}
-                  <small>Added roofs show on the map in their roof color.{lotPx ? '' : ' Not yours? Leave it off.'}</small>
-                </div>
+                <small id="rmPriceMeta">{priceMeta}</small>
               </div>
-            )}
-            {mix && (
-              <p className="rm-mix rm-measured">
-                {mix[0]?.auto ? 'Found on the roof: ' : 'Marked: '}{mix.map((x, i) => <Fragment key={x.material}>{i ? ' + ' : ''}<b>{x.material}</b> {fmt(x.sqft)} sq ft</Fragment>)}
-              </p>
-            )}
-            <div className="field rm-range">
-              <label htmlFor="rmSqft">
-                Roof size <output id="rmSqftOut" htmlFor="rmSqft">{fmt(sqft.value)} sq ft</output>
-              </label>
-              <input type="range" id="rmSqft" min="500" max={sqft.max} step={sqft.step} value={sqft.value} onChange={(e) => setSqft((s) => ({ ...s, value: Number(e.target.value) }))} />
-              <small id="rmSqftHint">
-                {manual
-                  ? 'Not sure? A typical LA home roof is 1,500–2,500 sq ft.'
-                  : roof?.partial
-                    ? 'Trees or shade cover part of this roof, so the satellite may miss some of it. Drag to adjust if you know the size; we confirm every measurement on site.'
-                    : 'Drag to adjust if it looks off.'}
-              </small>
-            </div>
-            {roof && (
-              <details className="rm-facets rm-measured">
-                <summary id="rmFacetSum">See the roof breakdown</summary>
-                <h4 className="rm-fh">Roof sides</h4>
-                <ul id="rmList">
-                  {sideGroups.map((g) => (
-                    <li key={g.label}>
-                      <span>
-                        {g.label}
-                        <small>{g.pitch}{g.count > 1 ? ` · ${g.count} sections` : ''}</small>
-                      </span>
-                      <em>{fmt(g.sqft)} sq ft</em>
-                    </li>
-                  ))}
-                </ul>
-                <h4 className="rm-fh">On the roof</h4>
-                {roofImagery?.report ? (
-                  <ul>
-                    <li>
-                      <span>Solar panels</span>
-                      <em>{roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</em>
-                    </li>
-                    <li>
-                      <span>
-                        Equipment and larger items<small>AC units, skylights, hatches</small>
-                      </span>
-                      <em>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</em>
-                    </li>
-                    <li>
-                      <span>
-                        Small items<small>Vents, pipes, chimneys</small>
-                      </span>
-                      <em>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</em>
-                    </li>
-                    {likelyMaterial(roofImagery.report, roof?.rise || 0) && (
-                      <li>
-                        <span>Likely roof material<small>From the colors on the roof and its pitch</small></span>
-                        <em>{likelyMaterial(roofImagery.report, roof?.rise || 0)}</em>
-                      </li>
-                    )}
-                    <li>
-                      <span>Trees over the roof<small>Branches over it or against its edge</small></span>
-                      <em>{roofImagery.report.trees ? `about ${fmt(roofImagery.report.trees.overSqft)} sq ft over, ${fmt(roofImagery.report.trees.nearSqft)} at the edge` : 'none found'}</em>
-                    </li>
-                    {roofImagery.report.lowSpots?.length > 0 && (
-                      <li>
-                        <span>Possible low spots<small>Flat parts where water may stand</small></span>
-                        <em>{roofImagery.report.lowSpots.length}</em>
-                      </li>
-                    )}
-                  </ul>
-                ) : (
-                  <p className="rm-fnote">Reading the aerial photo for solar panels and equipment…</p>
-                )}
-                <p className="rm-fnote">From Google imagery, so approximate. Small pipes and vents often don&rsquo;t show; a roofer checks on site.</p>
-              </details>
-            )}
-            <p id="rmNote">{measuredNote}</p>
-            <div className="rm-price" aria-live="polite">
-              <span id="rmPriceLabel">{ests.length === 1 ? ests[0].label : ests.length ? 'Roof replacement: ' + ests.map((e) => e.material).join(', ') : 'Roof replacement'}</span>
-              <b id="rmPrice">{ests.length ? money(low) + ' – ' + money(high) : '—'}</b>
-              {ests.length > 1 && (
-                <dl className="rm-compare">
-                  {ests.map((e) => (
-                    <div key={e.material}>
-                      <dt>{e.material}</dt>
-                      <dd>{money(e.low)} – {money(e.high)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              <small id="rmPriceMeta">{priceMeta}</small>
-            </div>
 
-            <div className="rm-get" id="rmGet">
-              {sent ? (
-                <div className="rm-sent" role="status">
-                  <b>Thanks{sent.first ? `, ${sent.first}` : ''}! A roofer will call you.</b>
-                  <p>We&rsquo;ll set up your free roof evaluation and give you a written scope and price before any work. Can&rsquo;t wait? Call us at <a href={TEL}>{PHONE}</a>.</p>
-                </div>
-              ) : (
-                <form id="rmContact" ref={contactRef} onSubmit={onContact}>
-                  <b className="rm-get-title">Get your exact price in writing</b>
-                  <p>This is a ballpark. Leave your name and number and a roofer will call to set up a free roof evaluation and a written price.</p>
-                  <div className="field">
-                    <label htmlFor="rmName">Name</label>
-                    <input id="rmName" name="name" autoComplete="name" required placeholder="Your name" />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="rmPhone">Phone</label>
-                    <input id="rmPhone" name="phone" type="tel" autoComplete="tel" required placeholder="(310) 555-0123" />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="rmEmail">
-                      Email <span className="rm-optional">(optional)</span>
-                    </label>
-                    <input id="rmEmail" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
-                  </div>
-                  {/* Spam trap: hidden from people, but bots fill it in (the server then quietly drops the request) */}
-                  <div className="sr-only" aria-hidden="true">
-                    <label htmlFor="rmWebsite">Leave this field empty</label>
-                    <input id="rmWebsite" name="website" tabIndex={-1} autoComplete="off" />
-                  </div>
-                  <button className="btn btn-gold rm-get-go" type="submit">Get my exact price</button>
-                  <p className="rm-reassure">No obligation · We never sell your data</p>
-                  <NewsletterCheck id="rmNews" checked={news} onChange={setNews} />
-                  <ContactConsent />
-                </form>
-              )}
-            </div>
-
-            <fieldset className="rm-types">
-              <legend>
-                Compare materials <small>Pick one or more</small>
-              </legend>
-              <div id="rmMats">
-                {quote && MATERIALS.map((material, i) => (
-                  <Fragment key={material}>
-                    <input
-                      type="checkbox"
-                      name="rmMat"
-                      id={`rmMat${i}`}
-                      value={material}
-                      checked={quote.materials.includes(material)}
-                      onChange={() => setQuote((q) => {
-                        const next = toggle(q.materials, material, MATERIALS);
-                        return next.length || q.mix ? { ...q, materials: next } : q; // always at least one price
-                      })}
-                    />
-                    <label htmlFor={`rmMat${i}`}>{material}</label>
-                  </Fragment>
-                ))}
-                {quote && teamUser && flatSqft > 0 && (
-                  <>
-                    <input
-                      type="checkbox"
-                      name="rmMat"
-                      id="rmMatCoat"
-                      checked={Boolean(quote.coating)}
-                      onChange={() => setQuote((q) => ({ ...q, coating: !q.coating, flatSqft, coatRate: q.coatRate || COATING.rate }))}
-                    />
-                    <label htmlFor="rmMatCoat">Coating (flat)</label>
-                  </>
-                )}
-              </div>
-              {quote?.coating && teamUser && flatSqft > 0 && (
-                <div className="rm-coat">
-                  <label htmlFor="rmCoatRate">
-                    Coating price <b>${(quote.coatRate || COATING.rate).toFixed(2)}</b> per sq ft <small>on {fmt(flatSqft)} sq ft of flat roof</small>
-                  </label>
-                  <input
-                    type="range"
-                    id="rmCoatRate"
-                    min={COATING.min}
-                    max={COATING.max}
-                    step={COATING.step}
-                    value={quote.coatRate || COATING.rate}
-                    onChange={(e) => { const v = Number(e.target.value); setQuote((q) => ({ ...q, coatRate: v, flatSqft })); }}
-                  />
-                </div>
-              )}
-            </fieldset>
-
-            {roof && teamUser && (
-              <button
-                type="button"
-                className="rm-adjust rm-print"
-                onClick={() =>
-                  printRoofReport({
-                    roof,
-                    imagery: roofImagery,
-                    areaSqft: sqft.value,
-                    adjusted: extrasSqft > 0,
-                    mix: quote?.mix,
-                    sides: sideGroups,
-                    estimates: ests.map((e) => ({ label: e.label, range: money(e.low) + ' – ' + money(e.high) })),
-                    priceMeta,
-                  })
-                }
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg>
-                Print or save the roof map and report
-              </button>
-            )}
-            <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={extrasSqft > 0} mix={quote?.mix} showColors={Boolean(quote?.materials.includes('Shingle') || quote?.mix?.some((x) => x.material === 'Shingle'))} />
-
-            <div className="rm-fin">
-              <div className="rm-fin-head">
-                <b>Financing</b>
-                <span>
-                  As low as <strong id="rmFinLow">{ests.length ? money(monthly(low, LONGEST_TERM)) + '/mo' : '—'}</strong>
-                </span>
-              </div>
-              <fieldset className="rm-types rm-terms">
-                <legend>Loan term</legend>
-                <div id="rmTerms">
-                  {FINANCE.terms.map((years, i) => (
-                    <Fragment key={years}>
-                      <input type="radio" name="rmTermPick" id={`rmTermPick${i}`} value={String(years)} checked={term === years} onChange={() => setTerm(years)} />
-                      <label htmlFor={`rmTermPick${i}`}>{years} years</label>
+              <fieldset className="rm-types">
+                <legend>
+                  Compare materials <small>Pick one or more</small>
+                </legend>
+                <div id="rmMats">
+                  {quote && MATERIALS.map((material, i) => (
+                    <Fragment key={material}>
+                      <input
+                        type="checkbox"
+                        name="rmMat"
+                        id={`rmMat${i}`}
+                        value={material}
+                        checked={quote.materials.includes(material)}
+                        onChange={() => setQuote((q) => {
+                          const next = toggle(q.materials, material, MATERIALS);
+                          return next.length || q.mix ? { ...q, materials: next } : q; // always at least one price
+                        })}
+                      />
+                      <label htmlFor={`rmMat${i}`}>{material}</label>
                     </Fragment>
                   ))}
-                </div>
-              </fieldset>
-              <div className="rm-fin-row">
-                <span>Est. monthly payment</span>
-                <b id="rmMonthly" className={payments.length > 1 ? 'rm-range-pay' : undefined}>
-                  {ests.length ? (
+                  {quote && teamUser && flatSqft > 0 && (
                     <>
-                      {money(Math.min(...payments))}
-                      {payments.length > 1 && ' – ' + money(Math.max(...payments))}
-                      <small>/mo</small>
+                      <input
+                        type="checkbox"
+                        name="rmMat"
+                        id="rmMatCoat"
+                        checked={Boolean(quote.coating)}
+                        onChange={() => setQuote((q) => ({ ...q, coating: !q.coating, flatSqft, coatRate: q.coatRate || COATING.rate }))}
+                      />
+                      <label htmlFor="rmMatCoat">Coating (flat)</label>
                     </>
-                  ) : '—'}
-                </b>
+                  )}
+                </div>
+                {quote?.coating && teamUser && flatSqft > 0 && (
+                  <div className="rm-coat">
+                    <label htmlFor="rmCoatRate">
+                      Coating price <b>${(quote.coatRate || COATING.rate).toFixed(2)}</b> per sq ft <small>on {fmt(flatSqft)} sq ft of flat roof</small>
+                    </label>
+                    <input
+                      type="range"
+                      id="rmCoatRate"
+                      min={COATING.min}
+                      max={COATING.max}
+                      step={COATING.step}
+                      value={quote.coatRate || COATING.rate}
+                      onChange={(e) => { const v = Number(e.target.value); setQuote((q) => ({ ...q, coatRate: v, flatSqft })); }}
+                    />
+                  </div>
+                )}
+              </fieldset>
+
+              <div className="field rm-range">
+                <label htmlFor="rmSqft">
+                  Roof size <output id="rmSqftOut" htmlFor="rmSqft">{fmt(sqft.value)} sq ft</output>
+                </label>
+                <input type="range" id="rmSqft" min="500" max={sqft.max} step={sqft.step} value={sqft.value} onChange={(e) => setSqft((s) => ({ ...s, value: Number(e.target.value) }))} />
+                <small id="rmSqftHint">
+                  {manual
+                    ? 'Not sure? A typical LA home roof is 1,500–2,500 sq ft.'
+                    : roof?.partial
+                      ? 'Trees or shade cover part of this roof, so the satellite may miss some of it. Drag to adjust if you know the size; we confirm every measurement on site.'
+                      : 'Drag to adjust if it looks off.'}
+                </small>
               </div>
-              {FINANCE.promo && (
-                <div className="rm-fin-row rm-fin-promo">
-                  <span>{FINANCE.promo.label} <small>{FINANCE.promo.note}</small></span>
-                  <b>
+              </div>
+            </div>
+            <div className="rm-result-more">
+              {!manual && pieces.length > 0 && (
+                <div className="rm-nearby rm-measured">
+                  {lotPx && pieces.some(onLot) ? (
+                    <p>
+                      <b>Every roof on your lot is in the total</b> We found {pieces.filter(onLot).length === 1 ? 'one more roof' : pieces.filter(onLot).length + ' more roofs'} on this property (a detached garage, an ADU, a shed), inside the county&rsquo;s lot lines, and added {pieces.filter(onLot).length === 1 ? 'it' : 'them'}. Tap to take one out.
+                    </p>
+                  ) : (
+                    <p>
+                      <b>Other roofs on your lot?</b> We found {pieces.length === 1 ? 'a roof' : pieces.length + ' roofs'} right next to the house. Add any that are yours (a detached garage, an ADU, a shed) and they&rsquo;re measured too.
+                    </p>
+                  )}
+                  <ul>
+                    {pieces.map((n, i) => {
+                      const added = nearbyAdded(n);
+                      return (
+                        <li key={i}>
+                          <span>
+                            {lotPx ? (onLot(n) ? 'On your lot' : 'Next door (outside your lot)') : 'Detached roof ' + (i + 1)}
+                            <small>about {fmt(Math.round((n.sqft * (roof?.factor || 1)) / 10) * 10)} sq ft · {Math.max(1, Math.round(n.gapM * 3.28084))} ft from the house</small>
+                          </span>
+                          {/* no Add button on a roof outside the county's lot lines (owner, December 11 2026) */}
+                          {!(lotPx && !onLot(n)) && (
+                            <button type="button" className={added ? 'on' : ''} aria-pressed={added} onClick={() => toggleNearby(n)}>
+                              {added ? <><i className="rm-check" aria-hidden="true">✓</i> Added</> : 'Add'}
+                            </button>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="rm-nearby-all">
+                    {fixedExtras.length > 0 ? (
+                      <button type="button" onClick={() => applyExtras(startEdit(baseImagery.picture), [])}>Main building only</button>
+                    ) : pieces.some(onLot) ? (
+                      <button type="button" onClick={() => { const cur = startEdit(baseImagery.picture); applyExtras(cur, pieces.filter(onLot).map(toExtra(cur))); }}>Every roof on the lot</button>
+                    ) : null}
+                    <small>Added roofs show on the map in their roof color.{lotPx ? '' : ' Not yours? Leave it off.'}</small>
+                  </div>
+                </div>
+              )}
+              {mix && (
+                <p className="rm-mix rm-measured">
+                  {mix[0]?.auto ? 'Found on the roof: ' : 'Marked: '}{mix.map((x, i) => <Fragment key={x.material}>{i ? ' + ' : ''}<b>{x.material}</b> {fmt(x.sqft)} sq ft</Fragment>)}
+                </p>
+              )}
+              {roof && (
+                <details className="rm-facets rm-measured">
+                  <summary id="rmFacetSum">See the roof breakdown</summary>
+                  <h4 className="rm-fh">Roof sides</h4>
+                  <ul id="rmList">
+                    {sideGroups.map((g) => (
+                      <li key={g.label}>
+                        <span>
+                          {g.label}
+                          <small>{g.pitch}{g.count > 1 ? ` · ${g.count} sections` : ''}</small>
+                        </span>
+                        <em>{fmt(g.sqft)} sq ft</em>
+                      </li>
+                    ))}
+                  </ul>
+                  <h4 className="rm-fh">On the roof</h4>
+                  {roofImagery?.report ? (
+                    <ul>
+                      <li>
+                        <span>Solar panels</span>
+                        <em>{roofImagery.report.panels ? `about ${fmt(roofImagery.report.panels.sqft)} sq ft` : 'none found'}</em>
+                      </li>
+                      <li>
+                        <span>
+                          Equipment and larger items<small>AC units, skylights, hatches</small>
+                        </span>
+                        <em>{roofImagery.report.items.filter((it) => it.kind === 'large').length || 'none found'}</em>
+                      </li>
+                      <li>
+                        <span>
+                          Small items<small>Vents, pipes, chimneys</small>
+                        </span>
+                        <em>{roofImagery.report.items.filter((it) => it.kind !== 'large').length || 'none found'}</em>
+                      </li>
+                      {likelyMaterial(roofImagery.report, roof?.rise || 0) && (
+                        <li>
+                          <span>Likely roof material<small>From the colors on the roof and its pitch</small></span>
+                          <em>{likelyMaterial(roofImagery.report, roof?.rise || 0)}</em>
+                        </li>
+                      )}
+                      <li>
+                        <span>Trees over the roof<small>Branches over it or against its edge</small></span>
+                        <em>{roofImagery.report.trees ? `about ${fmt(roofImagery.report.trees.overSqft)} sq ft over, ${fmt(roofImagery.report.trees.nearSqft)} at the edge` : 'none found'}</em>
+                      </li>
+                      {roofImagery.report.lowSpots?.length > 0 && (
+                        <li>
+                          <span>Possible low spots<small>Flat parts where water may stand</small></span>
+                          <em>{roofImagery.report.lowSpots.length}</em>
+                        </li>
+                      )}
+                    </ul>
+                  ) : (
+                    <p className="rm-fnote">Reading the aerial photo for solar panels and equipment…</p>
+                  )}
+                  <p className="rm-fnote">From Google imagery, so approximate. Small pipes and vents often don&rsquo;t show; a roofer checks on site.</p>
+                </details>
+              )}
+              <p id="rmNote">{measuredNote}</p>
+              {roof && teamUser && (
+                <button
+                  type="button"
+                  className="rm-adjust rm-print"
+                  onClick={() =>
+                    printRoofReport({
+                      roof,
+                      imagery: roofImagery,
+                      areaSqft: sqft.value,
+                      adjusted: extrasSqft > 0,
+                      mix: quote?.mix,
+                      sides: sideGroups,
+                      estimates: ests.map((e) => ({ label: e.label, range: money(e.low) + ' – ' + money(e.high) })),
+                      priceMeta,
+                    })
+                  }
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg>
+                  Print or save the roof map and report
+                </button>
+              )}
+              <RoofReport roof={roof} imagery={roofImagery} areaSqft={sqft.value} adjusted={extrasSqft > 0} mix={quote?.mix} showColors={Boolean(quote?.materials.includes('Shingle') || quote?.mix?.some((x) => x.material === 'Shingle'))} />
+
+              <div className="rm-fin">
+                <div className="rm-fin-head">
+                  <b>Financing</b>
+                  <span>
+                    As low as <strong id="rmFinLow">{ests.length ? money(monthly(low, LONGEST_TERM)) + '/mo' : '—'}</strong>
+                  </span>
+                </div>
+                <fieldset className="rm-types rm-terms">
+                  <legend>Loan term</legend>
+                  <div id="rmTerms">
+                    {FINANCE.terms.map((years, i) => (
+                      <Fragment key={years}>
+                        <input type="radio" name="rmTermPick" id={`rmTermPick${i}`} value={String(years)} checked={term === years} onChange={() => setTerm(years)} />
+                        <label htmlFor={`rmTermPick${i}`}>{years} years</label>
+                      </Fragment>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="rm-fin-row">
+                  <span>Est. monthly payment</span>
+                  <b id="rmMonthly" className={payments.length > 1 ? 'rm-range-pay' : undefined}>
                     {ests.length ? (
                       <>
-                        {money(Math.min(...ests.map((e) => (e.low + e.high) / 2)) / FINANCE.promo.months)}
-                        {ests.length > 1 && ' – ' + money(Math.max(...ests.map((e) => (e.low + e.high) / 2)) / FINANCE.promo.months)}
+                        {money(Math.min(...payments))}
+                        {payments.length > 1 && ' – ' + money(Math.max(...payments))}
                         <small>/mo</small>
                       </>
                     ) : '—'}
                   </b>
                 </div>
-              )}
-              <p id="rmFinNote">
-                {ests.length > 0 &&
-                  `Example ${ests.length > 1 ? 'payments on the middle of each material’s range' : 'payment on the middle of your range'}, ${term} years at ${FINANCE.apr}% APR${FINANCE.promo ? `, or ${FINANCE.promo.label.replace(' APR', '')} (${FINANCE.promo.months} equal payments, on approved credit)` : ''}, through Momnt Financing or Service Financing. For illustration only, not an offer of credit. Subject to credit approval.`}
-              </p>
-              <a className="btn btn-dark" id="rmFinBtn" href={FINANCING_URL || TEL} {...(FINANCING_URL ? { target: '_blank', rel: 'noopener' } : {})}>
-                Check my financing options
-              </a>
-            </div>
+                {FINANCE.promo && (
+                  <div className="rm-fin-row rm-fin-promo">
+                    <span>{FINANCE.promo.label} <small>{FINANCE.promo.note}</small></span>
+                    <b>
+                      {ests.length ? (
+                        <>
+                          {money(Math.min(...ests.map((e) => (e.low + e.high) / 2)) / FINANCE.promo.months)}
+                          {ests.length > 1 && ' – ' + money(Math.max(...ests.map((e) => (e.low + e.high) / 2)) / FINANCE.promo.months)}
+                          <small>/mo</small>
+                        </>
+                      ) : '—'}
+                    </b>
+                  </div>
+                )}
+                <p id="rmFinNote">
+                  {ests.length > 0 &&
+                    `Example ${ests.length > 1 ? 'payments on the middle of each material’s range' : 'payment on the middle of your range'}, ${term} years at ${FINANCE.apr}% APR${FINANCE.promo ? `, or ${FINANCE.promo.label.replace(' APR', '')} (${FINANCE.promo.months} equal payments, on approved credit)` : ''}, through Momnt Financing or Service Financing. For illustration only, not an offer of credit. Subject to credit approval.`}
+                </p>
+                <a className="btn btn-dark" id="rmFinBtn" href={FINANCING_URL || TEL} {...(FINANCING_URL ? { target: '_blank', rel: 'noopener' } : {})}>
+                  Check my financing options
+                </a>
+              </div>
 
-            <p>A ballpark from your answers, not a final quote. Your exact price comes in a written scope after a free roof evaluation on site.</p>
-            <a className="btn btn-dark" href={TEL}>Or call a roofer · {PHONE}</a>
-            <button className="rm-link" type="button" id="rmAgain" onClick={startOver}>Start over with another roof</button>
+              <p>A ballpark from your answers, not a final quote. Your exact price comes in a written scope after a free roof evaluation on site.</p>
+              <a className="btn btn-dark" href={TEL}>Or call a roofer · {PHONE}</a>
+              <button className="rm-link" type="button" id="rmAgain" onClick={startOver}>Start over with another roof</button>
+            </div>
           </section>
         </div>
       </aside>
