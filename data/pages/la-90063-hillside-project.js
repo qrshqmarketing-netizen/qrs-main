@@ -16,6 +16,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const LA_90063_HILLSIDE_PROJECT = {
   path: '/projects/hillside-shingle-roof-replacement-los-angeles-90063/',
   keyword: 'hillside shingle roof replacement in Los Angeles',
+  h1: 'Hillside shingle roof replacement in Los Angeles, from sheathing to shingles',
   title: 'Hillside Shingle Roof Replacement in Los Angeles 90063',
   metaTitle: 'Hillside Shingle Roof Replacement in Los Angeles 90063',
   description:

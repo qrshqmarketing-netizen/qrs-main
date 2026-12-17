@@ -11,6 +11,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const DOWNEY_PROJECT = {
   path: '/projects/shingle-roof-replacement-torch-down-downey-90241/',
   keyword: 'shingle roof replacement in Downey',
+  h1: 'Shingle roof replacement in Downey with a torch-down flat section',
   title: 'Shingle Roof Replacement With a Torch-Down Flat Roof in Downey 90241',
   metaTitle: 'Shingle Roof Replacement in Downey 90241',
   description:

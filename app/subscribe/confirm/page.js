@@ -5,7 +5,7 @@ import '../../search/search.css';
 
 // The page behind the confirmation link in the newsletter sign-up email (lib/newsletter.js). A button confirms it, so a mail scanner opening the
 // link can't subscribe anyone. Noindex.
-export const metadata = { title: 'Confirm your subscription', robots: { index: false, follow: false } };
+export const metadata = { title: 'Confirm your roofing newsletter subscription', robots: { index: false, follow: false } };
 
 export default async function ConfirmSubscriptionPage({ searchParams }) {
   const { t = '', done } = (await searchParams) || {};
@@ -14,7 +14,7 @@ export default async function ConfirmSubscriptionPage({ searchParams }) {
     <main id="top" className="qh srch">
       <section className="qh-hero srch-hero" aria-labelledby="sub-h1">
         <div className="qh-wrap">
-          <h1 id="sub-h1">{done ? 'You’re subscribed' : 'Confirm your subscription'}</h1>
+          <h1 id="sub-h1">{done ? 'You’re signed up for roofing updates' : 'Confirm your roofing newsletter subscription'}</h1>
           {!email ? (
             <p className="srch-count">That link isn’t valid. You can sign up again from the bottom of any page, or call {PHONE}.</p>
           ) : done ? (

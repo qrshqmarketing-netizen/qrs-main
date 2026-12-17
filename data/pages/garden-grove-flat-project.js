@@ -9,6 +9,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const GARDEN_GROVE_FLAT_PROJECT = {
   path: '/projects/single-family-shingle-flat-roof-garden-grove-92840/',
   keyword: 'shingle and flat roof replacement in Garden Grove',
+  h1: 'Shingle and flat roof replacement in Garden Grove on a single-family home',
   title: 'Single-Family Shingle & Flat Roof Replacement in Garden Grove 92840',
   metaTitle: 'Shingle & Flat Roof Replacement in Garden Grove 92840',
   description:

@@ -12,6 +12,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const LADERA_HEIGHTS_PROJECT = {
   path: '/projects/shingle-roof-replacement-ladera-heights-90056/',
   keyword: 'shingle roof replacement in Ladera Heights',
+  h1: 'Light gray shingle roof replacement in Ladera Heights on a two-story home',
   title: 'Shingle Roof Replacement in Ladera Heights 90056',
   metaTitle: 'Shingle Roof Replacement in Ladera Heights 90056',
   description:

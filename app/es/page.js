@@ -56,6 +56,7 @@ export default async function SpanishHomePage() {
             contentBelowVideo
             afterVideo={<ProofBar strip lang={lang} />}
             title={h1}
+            outcome="Vea las fotos de su techo antes de decidir."
             text={text}
             checks={HERO_ANNOTATIONS.home.slice(0, 3).map((p) => t(lang, p))}
             visual={false}

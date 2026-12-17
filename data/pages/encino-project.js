@@ -13,6 +13,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const ENCINO_PROJECT = {
   path: '/projects/shingle-flat-roof-replacement-encino/',
   keyword: 'roof replacement in Encino',
+  h1: 'A solar-ready shingle and flat roof replacement in Encino',
   title: 'Shingle & Flat Roof Replacement in Encino, Ready for Solar',
   metaTitle: 'Shingle & Flat Roof Replacement in Encino',
   description:

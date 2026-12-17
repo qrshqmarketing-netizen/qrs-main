@@ -2,6 +2,7 @@
 export const SAN_PEDRO_FULL_ROOF_PROJECT = {
   path: '/projects/full-roof-replacement-san-pedro-90732/',
   keyword: 'full roof replacement in San Pedro',
+  h1: 'Full roof replacement in San Pedro with tan shingles and a white patio roof',
   title: 'Single-Story Home: Full Roof Replacement in San Pedro 90732',
   description:
     'Full roof replacement in San Pedro 90732: warm tan architectural shingles, a white reflective flat roof over the patio, new vents and flashed brick chimneys.',

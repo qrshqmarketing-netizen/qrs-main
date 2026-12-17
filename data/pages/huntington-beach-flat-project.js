@@ -16,6 +16,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const HUNTINGTON_BEACH_FLAT_PROJECT = {
   path: '/projects/flat-roof-replacement-huntington-beach-92649/',
   keyword: 'white flat roof replacement',
+  h1: 'White flat roof replacement and deck repairs in Huntington Beach',
   title: 'White Flat Roof Replacement Around a Clay Tile Roof, Huntington Beach 92649',
   metaTitle: 'White Flat Roof Replacement, Huntington Beach 92649',
   description:

@@ -10,6 +10,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const LA_90020_PROJECT = {
   path: '/projects/multi-family-shingle-flat-roof-los-angeles-90020/',
   keyword: 'multi-family roof replacement',
+  h1: 'Multi-family roof replacement around a Los Angeles courtyard',
   title: 'Multi-Family Shingle & Flat Roof Replacement in Los Angeles 90020',
   metaTitle: 'Multi-Family Roof Replacement in Los Angeles 90020',
   description:

@@ -17,7 +17,7 @@ export const PRIVACY_POLICY = {
   keyword: 'privacy policy',
   metaTitle: 'Privacy Policy',
   metaDescription: 'Privacy policy for Quality Roofing Specialists: what our website collects, how we use it, who we share it with, and your choices and California privacy rights.',
-  title: 'Privacy Policy',
+  title: 'Privacy Policy for the QRS Website',
   updated: UPDATED,
   intro: 'This privacy policy explains what information Quality Roofing Specialists, Inc. (“QRS,” “we,” “us”) collects through qualityroofingspecialists.com, how we use it and the choices you have. It covers this website and the requests you send us through it.',
   sections: [
@@ -121,7 +121,7 @@ export const TERMS = {
   keyword: 'terms and conditions',
   metaTitle: 'Terms & Conditions',
   metaDescription: 'Terms and conditions for using the Quality Roofing Specialists website, including estimates, the Instant Quote, financing examples and how we contact you.',
-  title: 'Terms & Conditions',
+  title: 'Website Terms and Conditions',
   updated: UPDATED,
   intro: 'These terms and conditions apply to your use of qualityroofingspecialists.com, the website of Quality Roofing Specialists, Inc. (“QRS,” “we,” “us”). By using the site, you agree to them. Roofing work itself is covered by the written scope and agreement you sign with us.',
   sections: [
@@ -183,7 +183,7 @@ export const ACCESSIBILITY = {
   keyword: 'accessibility statement',
   metaTitle: 'Accessibility Statement',
   metaDescription: 'Quality Roofing Specialists is committed to a website that works for everyone. Read our accessibility statement and how to reach us about accessibility.',
-  title: 'Accessibility Statement',
+  title: 'QRS Website Accessibility Statement',
   updated: UPDATED,
   intro: 'This accessibility statement covers qualityroofingspecialists.com. Quality Roofing Specialists, Inc. (“QRS,” “we,” “us”) wants everyone, including people with disabilities, to be able to use qualityroofingspecialists.com.',
   sections: [

@@ -12,6 +12,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const LA_90029_PROJECT = {
   path: '/projects/flat-roof-replacement-los-angeles-90029/',
   keyword: 'commercial flat roof replacement in Los Angeles',
+  h1: 'Commercial flat roof replacement in Los Angeles with a white cap sheet',
   title: 'Commercial Flat Roof Replacement in Los Angeles 90029',
   metaTitle: 'Commercial Flat Roof Replacement in Los Angeles 90029',
   description:

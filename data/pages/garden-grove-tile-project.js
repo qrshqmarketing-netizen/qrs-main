@@ -13,6 +13,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const GARDEN_GROVE_TILE_PROJECT = {
   path: '/projects/tile-lift-and-relay-garden-grove-92841/',
   keyword: 'tile lift and relay in Garden Grove',
+  h1: 'Clay tile lift and relay in Garden Grove with new underlayment',
   title: 'Clay Tile Lift and Relay in Garden Grove 92841',
   metaTitle: 'Clay Tile Lift and Relay in Garden Grove 92841',
   description:

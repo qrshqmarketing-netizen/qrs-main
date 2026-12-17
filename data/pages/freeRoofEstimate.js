@@ -28,7 +28,7 @@ export const QUOTE_PAGE = {
     'Example monthly payments',
     'Exact price in writing after a free roof evaluation',
   ],
-  toolTitle: 'Get Your Free Roof Estimate by Address',
+  toolTitle: 'Enter your address for a free roof estimate',
   toolLead: 'Add your address to measure your roof by satellite and compare replacement costs by material. No tape measure or site visit needed.',
   // The only section under the estimator (owner, December 8 2026): what the numbers are and aren't
   disclaimer: {

@@ -65,7 +65,7 @@ const HOME_HERO = {
 
 // The hero's words as they were on the new home page (November 6 2026)
 const HERO_TEXT =
-  'Roofs built right, from the deck up. As a family-owned roofing contractor, we have a roofer look at your roof first, you get photos and a written price before any work, and installs carry our 10-year workmanship warranty (call for details).';
+  'We’re a family-owned roofing contractor. A roofer inspects your home or commercial building, shows you photos and explains your options. You get a written price before work begins. Our 10-year workmanship warranty covers installations (call for details).';
 
 // The pages the two link sections list (StudioLinks; names and lines come from each page's own card)
 const COMMERCIAL_LINKS = [
@@ -106,7 +106,8 @@ export default async function HomePage() {
             where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
             contentBelowVideo
             afterVideo={<ProofBar strip />}
-            title="Trusted Los Angeles Residential & Commercial Roofing Contractor"
+            title="Your roofing contractor in Los Angeles & Orange County"
+            outcome="See what we see before you decide."
             text={HERO_TEXT}
             checks={HOME_HERO.points}
             visual={false}
@@ -116,7 +117,7 @@ export default async function HomePage() {
         {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
         <TrustLogos />
         <StudioIntro />
-        <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} heading="Roof repair, replacement and inspection for every __home__ and building" />
+        <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} heading="Should you __repair__ or replace your roof?" />
         {/* Commercial and industrial pages, then the repair and replacement pages, as plain links (owner, November 10 2026, from the home page
             search review: the home page named commercial roofing twice, industrial never, and linked to none of these pages) */}
         <StudioLinks

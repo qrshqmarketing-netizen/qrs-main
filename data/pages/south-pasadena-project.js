@@ -12,6 +12,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const SOUTH_PASADENA_PROJECT = {
   path: '/projects/flat-roof-replacement-south-pasadena-91030/',
   keyword: 'flat roof replacement in South Pasadena',
+  h1: 'Flat roof replacement in South Pasadena around a mid-century courtyard',
   title: 'Flat Roof Replacement in South Pasadena 91030',
   metaTitle: 'Flat Roof Replacement in South Pasadena 91030',
   description:

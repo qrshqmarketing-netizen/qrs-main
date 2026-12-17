@@ -88,7 +88,7 @@ export default function ProjectDetail({ page }) {
       <section className="pd-intro">
         <div className="container pd-heading">
           <Breadcrumbs items={crumbs} />
-          <h1>{page.title}</h1>
+          <h1>{page.h1 || page.title}</h1>
           {zip && <ProjectCounter value={zip} label="ZIP code" />}
         </div>
         <div className="container pd-intro-grid">

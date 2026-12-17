@@ -1,6 +1,7 @@
 export const MID_WILSHIRE_PROJECT = {
   path: '/projects/tile-flat-roofing-in-mid-wilshire-90019/',
   keyword: 'multi-family building in Mid-Wilshire',
+  h1: 'Clay tile and flat roofing for a multi-family building in Mid-Wilshire',
   title: 'Tile & Flat Roofing at a Multi-Family Building in Mid-Wilshire 90019',
   metaTitle: 'Tile & Flat Roofing, Multi-Family Building in Mid-Wilshire',
   description:

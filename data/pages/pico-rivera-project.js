@@ -11,6 +11,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const PICO_RIVERA_PROJECT = {
   path: '/projects/shingle-roof-replacement-solar-pico-rivera-90660/',
   keyword: 'roof replacement under solar panels',
+  h1: 'Roof replacement under solar panels in Pico Rivera',
   title: 'Roof Replacement Under Solar Panels in Pico Rivera 90660',
   description:
     'Roof replacement under solar panels in Pico Rivera 90660: the array measured and stored, the deck made solid, flashed mounts and new shingles.',

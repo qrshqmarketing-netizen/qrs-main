@@ -12,6 +12,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const WESTMINSTER_COMMERCIAL_PROJECT = {
   path: '/projects/commercial-flat-roof-replacement-westminster-92683/',
   keyword: 'commercial flat roof replacement',
+  h1: 'Commercial flat roof replacement in Westminster from deck to white cap sheet',
   title: 'Commercial Flat Roof Replacement in Westminster 92683',
   description:
     'Commercial flat roof replacement in Westminster 92683: torn off to the deck, a new base sheet and a white cap sheet flashed at every curb and wall.',

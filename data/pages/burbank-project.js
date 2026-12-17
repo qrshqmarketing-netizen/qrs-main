@@ -12,6 +12,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const BURBANK_PROJECT = {
   path: '/projects/shingle-roof-replacement-burbank-91501/',
   keyword: 'shingle roof replacement in Burbank',
+  h1: 'Shingle roof replacement in Burbank for a hillside home and detached garage',
   title: 'Shingle Roof Replacement on a Hillside Home in Burbank 91501',
   metaTitle: 'Shingle Roof Replacement in Burbank 91501',
   description:

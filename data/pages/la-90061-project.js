@@ -2,6 +2,7 @@
 export const LA_90061_PROJECT = {
   path: '/projects/shingle-roof-replacement-los-angeles-90061/',
   keyword: 'shingle roof replacement in South Los Angeles',
+  h1: 'Shingle roof replacement in South Los Angeles across two buildings',
   title: 'Shingle Roof Replacement in South Los Angeles 90061',
   description:
     "Shingle roof replacement in South Los Angeles 90061: a long single-story home and its rear building re-roofed in new brown shingles and white flat sections.",

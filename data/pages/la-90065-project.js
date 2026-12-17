@@ -18,6 +18,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const LA_90065_PROJECT = {
   path: '/projects/partial-shingle-roof-replacement-los-angeles-90065/',
   keyword: 'partial shingle roof replacement',
+  h1: 'Partial shingle roof replacement to match the surrounding roof in Northeast LA',
   title: 'Partial Shingle Roof Replacement in Northeast Los Angeles 90065',
   metaTitle: 'Partial Shingle Roof Replacement in Northeast LA 90065',
   description:
