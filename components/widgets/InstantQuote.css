@@ -43,7 +43,7 @@ body.rm-lock{overflow:hidden}
 .rm-x:hover{background:rgba(255,255,255,.2)}
 .rm-x svg{width:16px;height:16px}
 
-.rm-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:12px 18px 0;list-style:none;background:var(--paper)}
+.rm-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0;padding:12px 18px 0;list-style:none;background:var(--paper)}
 .rm-steps li{padding-top:9px;border-top:3px solid var(--line);color:var(--muted);font:600 12px/1.2 var(--font-head)}
 .rm-steps li.on{border-color:var(--gold);color:var(--navy)}
 
@@ -241,14 +241,11 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 
 /* The free-roof-estimate page: the card at full width, steps 2 and 4 in two columns on wide screens */
 @media (min-width:1000px){
-  .fre-wide .rm-inline section[data-panel="1"],.fre-wide .rm-inline section[data-panel="3"]{max-width:640px;margin-inline:auto}
-  .fre-wide .rm-inline section[data-panel="2"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:32px;align-items:start}
-  .fre-wide .rm-inline section[data-panel="2"] > *{grid-column:2}
-  .fre-wide .rm-inline section[data-panel="2"] > .rm-mapwrap:not(.is-full){grid-column:1;grid-row:1 / span 30;position:sticky;top:calc(var(--hd-h,68px) + 16px)}
+  .fre-wide .rm-inline section:is([data-panel="1"],[data-panel="2"],[data-panel="3"],[data-panel="4"]){max-width:640px;margin-inline:auto}
+  .fre-wide .rm-inline section[data-panel="5"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:32px;align-items:start}
+  .fre-wide .rm-inline section[data-panel="5"] > *{grid-column:2}
+  .fre-wide .rm-inline section[data-panel="5"] > .rm-mapwrap:not(.is-full){grid-column:1;grid-row:1 / span 60;position:sticky;top:calc(var(--hd-h,68px) + 16px)}
   .fre-wide .rm-inline .rm-mapwrap:not(.is-full) .rm-map{height:min(560px,70svh)}
-  .fre-wide .rm-inline section[data-panel="4"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:32px;align-items:start}
-  .fre-wide .rm-inline section[data-panel="4"] > *{grid-column:1}
-  .fre-wide .rm-inline section[data-panel="4"] > .rr{grid-column:2;grid-row:1 / span 30;margin-top:0}
 }
 
 /* Outline editor (step 2, OutlineEditor.jsx): over the map, also in full screen */
@@ -458,3 +455,16 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 
 /* Under the contact step's button (December 16 2026) */
 .rm-reassure{margin:10px 0 0;color:var(--muted);font-size:13px;text-align:center}
+
+/* One question at a time and the estimate page (December 17 2026) */
+.rm-found{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--gold) 14%,var(--paper));color:var(--ink);font-size:14.5px;line-height:1.5}
+.rm-found i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 13px/1 var(--font-glyph);font-style:normal}
+.rm-choice div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rm-choice label{justify-content:center;min-height:52px;font-size:15px}
+.rm-get{margin:16px 0 18px;padding:18px;border:2px solid var(--gold);border-radius:var(--radius);background:var(--paper)}
+.rm-get-title{display:block;margin:0 0 4px;color:var(--navy);font:700 18px/1.3 var(--font-text),sans-serif}
+.rm-get > form > p:first-of-type{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.5}
+.rm-get-go{width:100%;margin-top:4px}
+.rm-sent b{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}
+.rm-sent p{margin:0;color:var(--ink);font-size:14.5px;line-height:1.55}
+.rm-sent a{color:var(--ink);font-weight:700}

@@ -25,13 +25,14 @@ import OutlineEditor from './OutlineEditor';
 import MapControls from './MapControls';
 import RoofReport from './RoofReport';
 import { printRoofReport } from '@/lib/printRoofReport';
-import { buildingInsights, DEMO, fmt, geocode, money, monthly, myLocation, priceCoating, priceFor, priceMix, styleOf, summarize } from '@/lib/roofQuote';
+import { buildingInsights, DEMO, fmt, geocode, money, monthly, priceCoating, priceFor, priceMix, styleOf, summarize } from '@/lib/roofQuote';
 import './InstantQuote.css';
 
 const SECTION_COLORS = { Flat: '#ffffff', Shingle: '#5b8def', Tile: '#e07a4f' };
 const NO_HOLES = []; // a stable empty list, so the outline memo below doesn't rebuild every render
 
-const STEPS = ['Address', 'Your roof', 'Contact', 'Estimate'];
+const STEPS = ['Address', 'Pitch', 'Stories', 'Roof', 'Estimate'];
+const MAP_STEP = 5; // the estimate page, where the map and the measurements show
 const PITCHES = [
   { value: 'Flat', note: '0–1/12', path: 'M4 11h36M4 16h36' },
   { value: 'Low', note: '2–3/12', path: 'M3 19 22 12l19 7Z' },
@@ -71,8 +72,8 @@ const SHOW_ADJUST = false;
 export default function InstantQuote({ openFrom = null, onReady, inline = false, titleTag = 'h2', lead = '', title = 'Instant Quote', kicker = 'Free roof measurement · 30 seconds', tabTo = null, tabLabel = 'Instant Quote' }) {
   const [open, setOpen] = useState(inline);
   const [step, setStep] = useState(1);
-  // Funnel events for GA4 (December 16 2026): iq_step with the step reached (2 measured, 3 contact, 4 estimate), once each per visit to the
-  // step, and iq_error when measuring fails, so the drop-off between address, measurement, contact and estimate can be seen.
+  // Funnel events for GA4 (December 16 2026): iq_step with the step reached (2 pitch, 3 stories, 4 roof now, 5 estimate; since December 17),
+  // once each per visit to the step, iq_error when measuring fails, then generate_lead when the estimate page's form is sent.
   const seenStep = useRef(1);
   useEffect(() => {
     if (step === seenStep.current) return;
@@ -90,6 +91,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const [stories, setStories] = useState('');
   const [layers, setLayers] = useState(''); // old shingle layers to tear off (owner, December 8 2026)
   const [quote, setQuote] = useState(null);
+  const [sent, setSent] = useState(null); // the estimate page's form went out: { first }
   const [term, setTerm] = useState(FINANCE.defaultTerm);
 
   const rootRef = useRef(null);
@@ -460,7 +462,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   };
 
   useEffect(() => {
-    if (step !== 2 || !roof || flat !== false) return;
+    if (step !== MAP_STEP || !roof || flat !== false) return;
     let cancelled = false;
     const t = setTimeout(() => {
       if (cancelled || !mapEl.current) return;
@@ -473,13 +475,13 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   }, [step, roof, flat]);
 
   useEffect(() => {
-    if (step !== 2 || !roof || flat !== false) return;
+    if (step !== MAP_STEP || !roof || flat !== false) return;
     const t = setTimeout(() => mapEl.current && drawRoof3d(mapEl.current, roof, traced, tracedHoles || [], tracedSections || []).catch(() => {}), 60);
     return () => clearTimeout(t);
   }, [step, roof, flat, traced, tracedHoles, tracedSections]);
 
   useEffect(() => {
-    if (step !== 2 || !roof || flat !== true) return;
+    if (step !== MAP_STEP || !roof || flat !== true) return;
     let cancelled = false;
     const t = setTimeout(async () => {
       const L = await loadLeaflet().catch(() => null);
@@ -554,18 +556,14 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       : `About ${sq(area)} roofing squares`;
   };
 
-  // ----- Step 3 → estimate -----
-  const onContact = (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
+  // ----- Step 4 → the estimate page -----
+  // The estimate is built from the answers (no contact details needed since December 17 2026); the page's form sends it as a lead
+  const buildQuote = () => {
     // The estimate starts with what's on the roof now. "Not sure" is priced as shingle (or flat, if every pitch picked is flat). A tile roof is
     // compared with tile lift & relay too (keeping the tiles and replacing what's under them).
     const current = roofTypes.filter((t) => PRICING[t]).flatMap((t) => (t === 'Tile' && PRICING['Lift & Relay'] ? ['Tile', 'Lift & Relay'] : [t]));
     const flatOnly = pitches.length > 0 && pitches.every((p) => p === 'Flat');
-    const q = {
-      name: f.get('name'),
-      phone: f.get('phone'),
-      email: f.get('email'),
+    return {
       address: roof ? roof.label : address,
       roofTypes,
       sqft: sqft.value,
@@ -578,17 +576,34 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       materials: mix ? [] : current.length ? current : [flatOnly ? 'Flat' : 'Shingle'],
       measured: roof ? { sqft: roof.sqft, pitch: roof.rise + '/12', sections: roof.facets.length } : null,
     };
+  };
+  const showEstimate = () => {
+    setQuote(buildQuote());
+    setSent(null);
+    setStep(5);
+  };
+  // On the estimate page the size slider and the roofs added on the lot change the price at once
+  useEffect(() => {
+    if (step !== 5) return;
+    setQuote((q) => (q ? { ...q, sqft: sqft.value, parapetSqft, mix, materials: mix ? [] : q.materials.length ? q.materials : ['Shingle'] } : q));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, sqft.value, parapetSqft, mix]);
+
+  const onContact = (e) => {
+    e.preventDefault();
+    if (!quote) return;
+    const f = new FormData(e.target);
+    const q = { ...quote, name: f.get('name'), phone: f.get('phone'), email: f.get('email') };
     // Sent to the lead endpoint: one estimate per material, with the example monthly payment
     q.termYears = term;
     q.estimates = estimatesFor(q).map((est) => ({ material: est.material, low: est.low, high: est.high, monthly: Math.round(monthly((est.low + est.high) / 2, term)) }));
-    setQuote(q);
     // The newsletter checkbox (owner, November 12 2026): a confirmation email is requested; it never affects the estimate
     if (news && String(q.email || '').trim()) subscribeNewsletter({ email: q.email, name: q.name, source: 'instant-quote' }, { keepalive: true }).catch(() => {});
-    // The lead goes to the lead endpoint (lib/endpoints.js: email + leads spreadsheet + database) while the visitor sees their estimate
+    // The lead goes to the lead endpoint (lib/endpoints.js: email + leads spreadsheet + database)
     postLead({ ...q, website: f.get('website') || '', source: 'instant-quote', consent: CONSENT_VERSION, page: window.location.pathname, utm: currentAttribution() }, { keepalive: true })
       .then((res) => res.ok && trackLead('instant_quote'))
       .catch(() => {});
-    setStep(4);
+    setSent({ first: String(q.name || '').trim().split(' ')[0] });
   };
 
   const startOver = () => {
@@ -600,7 +615,8 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
       setRoof(null);
       setStep(1);
     });
-    contactRef.current.reset();
+    contactRef.current?.reset();
+    setSent(null);
     addrRef.current.focus();
   };
 
@@ -683,7 +699,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
         </header>
         <ol className="rm-steps" aria-label="Progress">
           {STEPS.map((label, i) => (
-            <li className={i < step ? 'on' : undefined} key={label}>{label}</li>
+            <li aria-current={i + 1 === step ? 'step' : undefined} className={i < step ? 'on' : undefined} key={label}>{label}</li>
           ))}
         </ol>
 
@@ -702,13 +718,6 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 {busy ? <><span className="rm-spin" aria-hidden="true"></span> Measuring…</> : 'Measure my roof'}
               </button>
             </form>
-            <button className="rm-link" type="button" id="rmGeo" onClick={() => measure(myLocation)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-              </svg>
-              I'm at the property now: use my location
-            </button>
             <p className="rm-err" id="rmErr" role="alert" hidden={!error}>
               {error?.msg}
               {error?.canSkip && (
@@ -717,8 +726,106 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             </p>
           </section>
 
-          {/* Step 2: measurements */}
+          {/* Steps 2-4: one question at a time (owner, December 17 2026) */}
           <section data-panel="2" hidden={step !== 2}>
+            {roof && (
+              <p className="rm-found rm-measured">
+                <i aria-hidden="true">✓</i>
+                <span>We found your roof: about <b>{fmt(sqft.value)} sq ft</b>, measured pitch <b>{roof.rise}/12</b>. A few quick questions and your estimate is ready.</span>
+              </p>
+            )}
+            <h3>What&rsquo;s the pitch of your roof?</h3>
+            <p>{roof ? 'We picked the pitch we measured. Change it if part of the roof is different.' : 'Pick all that apply. Not sure? Conventional fits most homes.'}</p>
+            <fieldset className="rm-pitch">
+              <legend>
+                Roof pitch <small id="rmPitchNote">{roof ? `Measured ${roof.rise}/12 · pick all that apply` : 'Pick all that apply'}</small>
+              </legend>
+              <div>
+                {PITCHES.map((p, i) => (
+                  <Fragment key={p.value}>
+                    <input type="checkbox" name="rmPitch" id={`rmP${i + 1}`} value={p.value} checked={pitches.includes(p.value)} onChange={() => setPitches((list) => toggle(list, p.value, PITCH_VALUES))} />
+                    <label htmlFor={`rmP${i + 1}`}>
+                      <svg viewBox="0 0 44 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+                        <path d={p.path} />
+                      </svg>
+                      {p.value}
+                      <small>{p.note}</small>
+                    </label>
+                  </Fragment>
+                ))}
+              </div>
+            </fieldset>
+            <div className="rm-actions">
+              <button className="rm-back" type="button" onClick={() => setStep(1)}>Back</button>
+              <button className="btn btn-gold" type="button" onClick={() => setStep(3)}>Next</button>
+            </div>
+          </section>
+
+          <section data-panel="3" hidden={step !== 3}>
+            <h3>How many stories is the building?</h3>
+            <p>Taller buildings take more work to get materials up and debris down.</p>
+            <fieldset className="rm-types rm-choice">
+              <legend className="sr-only">Number of stories</legend>
+              <div>
+                {STORIES.map((st, i) => (
+                  <Fragment key={st}>
+                    <input type="radio" name="rmStoriesPick" id={`rmS${i + 1}`} value={st} checked={stories === st} onChange={() => { setStories(st); setStep(4); }} />
+                    <label htmlFor={`rmS${i + 1}`}>{st}</label>
+                  </Fragment>
+                ))}
+              </div>
+            </fieldset>
+            <div className="rm-actions">
+              <button className="rm-back" type="button" onClick={() => setStep(2)}>Back</button>
+              <button className="btn btn-gold" type="button" onClick={() => setStep(4)}>{stories ? 'Next' : 'Skip'}</button>
+            </div>
+          </section>
+
+          <section data-panel="4" hidden={step !== 4}>
+            <h3>What&rsquo;s on the roof now?</h3>
+            <p>Pick all that apply. Not sure is fine: we price it as shingle and check on site.</p>
+            <fieldset className="rm-types">
+              <legend className="sr-only">What's on the roof now?</legend>
+              <div>
+                {ROOF_TYPES.map((type, i) => (
+                  <Fragment key={type}>
+                    <input
+                      type="checkbox"
+                      name="rmType"
+                      id={`rmT${i + 1}`}
+                      value={type}
+                      checked={roofTypes.includes(type)}
+                      onChange={() => setRoofTypes((list) => {
+                        const next = toggle(list, type, ROOF_TYPES, 'Not sure');
+                        return next.length ? next : ['Not sure'];
+                      })}
+                    />
+                    <label htmlFor={`rmT${i + 1}`}>{type}</label>
+                  </Fragment>
+                ))}
+              </div>
+            </fieldset>
+            {showLayers && (
+              <div className="field rm-stories">
+                <label htmlFor="rmLayers">Layers of shingles on the roof now</label>
+                <select id="rmLayers" value={layers} onChange={(e) => setLayers(e.target.value)}>
+                  <option value="">Choose…</option>
+                  {SHINGLE_LAYERS.map((s) => <option key={s}>{s}</option>)}
+                </select>
+                <small>Each extra layer is one more to tear off. Not sure? We check at the edge of the roof on site.</small>
+              </div>
+            )}
+            <div className="rm-actions">
+              <button className="rm-back" type="button" onClick={() => setStep(3)}>Back</button>
+              <button className="btn btn-gold" type="button" onClick={showEstimate}>See my estimate</button>
+            </div>
+          </section>
+
+          {/* Step 5: the estimate page: map, size and price, then the form for the exact price (owner, December 17 2026: the estimate shows
+              right after the questions, with the contact form on it) */}
+          <section data-panel="5" hidden={step !== 5} className="rm-quote rm-result">
+            <span className="rm-kicker">✓ Estimate ready</span>
+            <h3 id="rmDoneTitle">Here&rsquo;s your roof estimate</h3>
             <div className={'rm-mapwrap rm-measured' + (full ? ' is-full' : '')} ref={wrapEl}>
               <div className={'rm-map' + (busy ? ' is-busy' : '')} id="rmMap" ref={mapEl} role="img" aria-label={flat ? 'Satellite view of the property with the roof outlined' : '3D view of the property with the roof outlined'} aria-busy={busy}></div>
               <button type="button" className="rm-full" onClick={toggleFull} aria-pressed={full} aria-label={full ? 'Exit full screen' : 'View the map full screen'}>
@@ -766,7 +873,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                   </button>}
                 </details>
               )}
-              <MapControls host={mapEl} wrap={wrapEl} active={step === 2 && flat === false && Boolean(roof) && !editing && !busy} />
+              <MapControls host={mapEl} wrap={wrapEl} active={step === MAP_STEP && flat === false && Boolean(roof) && !editing && !busy} />
               {editing && baseImagery?.picture && (
                 <OutlineEditor picture={baseImagery.picture} start={fixed || baseImagery.picture.outline} startHoles={fixedHoles} startSections={fixedSections} startExtras={fixedExtras} startSolar={fixedSolar} startEdges={fixedEdges} startMeasures={fixedMeasures} facets={roofImagery?.picture?.facets} report={baseImagery.report} edgeCtx={baseImagery.edgeCtx} rise={roof?.rise || 0} startMain={fixedMain || roofTypes.find((t) => t !== 'Not sure' && t !== 'Flat') || (roofTypes.includes('Flat') ? 'Flat' : 'Shingle')} original={baseImagery.picture.outline} edited={Boolean(fixed)} onSave={saveOutline} onCancel={() => setEditing(false)} />
               )}
@@ -851,42 +958,6 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                     : 'Drag to adjust if it looks off.'}
               </small>
             </div>
-            <fieldset className="rm-pitch">
-              <legend>
-                Roof pitch <small id="rmPitchNote">{roof ? `Measured ${roof.rise}/12 · pick all that apply` : 'Pick all that apply'}</small>
-              </legend>
-              <div>
-                {PITCHES.map((p, i) => (
-                  <Fragment key={p.value}>
-                    <input type="checkbox" name="rmPitch" id={`rmP${i + 1}`} value={p.value} checked={pitches.includes(p.value)} onChange={() => setPitches((list) => toggle(list, p.value, PITCH_VALUES))} />
-                    <label htmlFor={`rmP${i + 1}`}>
-                      <svg viewBox="0 0 44 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-                        <path d={p.path} />
-                      </svg>
-                      {p.value}
-                      <small>{p.note}</small>
-                    </label>
-                  </Fragment>
-                ))}
-              </div>
-            </fieldset>
-            <div className="field rm-stories">
-              <label htmlFor="rmStories">Number of stories</label>
-              <select id="rmStories" value={stories} onChange={(e) => setStories(e.target.value)}>
-                <option value="">Choose…</option>
-                {STORIES.map((s) => <option key={s}>{s}</option>)}
-              </select>
-            </div>
-            {showLayers && (
-              <div className="field rm-stories">
-                <label htmlFor="rmLayers">Layers of shingles on the roof now</label>
-                <select id="rmLayers" value={layers} onChange={(e) => setLayers(e.target.value)}>
-                  <option value="">Choose…</option>
-                  {SHINGLE_LAYERS.map((s) => <option key={s}>{s}</option>)}
-                </select>
-                <small>Each extra layer is one more to tear off. Not sure? We check at the edge of the roof on site.</small>
-              </div>
-            )}
             {roof && (
               <details className="rm-facets rm-measured">
                 <summary id="rmFacetSum">See the roof breakdown</summary>
@@ -944,77 +1015,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 <p className="rm-fnote">From Google imagery, so approximate. Small pipes and vents often don&rsquo;t show; a roofer checks on site.</p>
               </details>
             )}
-            <fieldset className="rm-types">
-              <legend>
-                What's on the roof now? <small>Pick all that apply</small>
-              </legend>
-              <div>
-                {ROOF_TYPES.map((type, i) => (
-                  <Fragment key={type}>
-                    <input
-                      type="checkbox"
-                      name="rmType"
-                      id={`rmT${i + 1}`}
-                      value={type}
-                      checked={roofTypes.includes(type)}
-                      onChange={() => setRoofTypes((list) => {
-                        const next = toggle(list, type, ROOF_TYPES, 'Not sure');
-                        return next.length ? next : ['Not sure'];
-                      })}
-                    />
-                    <label htmlFor={`rmT${i + 1}`}>{type}</label>
-                  </Fragment>
-                ))}
-              </div>
-            </fieldset>
             <p id="rmNote">{measuredNote}</p>
-            <div className="rm-actions">
-              <button className="rm-back" type="button" onClick={() => setStep(1)}>Back</button>
-              <button className="btn btn-gold" type="button" onClick={() => setStep(3)}>Looks right: see my price</button>
-            </div>
-          </section>
-
-          {/* Step 3: contact */}
-          <section data-panel="3" hidden={step !== 3}>
-            <h3>Your roof is measured. Where should we send your estimate?</h3>
-            <p>{sqft.value ? `About ${fmt(sqft.value)} sq ft of roof. ` : ''}Your price range and monthly payments show right after this, on the next screen.</p>
-            <form id="rmContact" ref={contactRef} onSubmit={onContact}>
-              <div className="field">
-                <label htmlFor="rmName">Name</label>
-                <input id="rmName" name="name" autoComplete="name" required placeholder="Your name" />
-              </div>
-              <div className="field">
-                <label htmlFor="rmPhone">Phone</label>
-                <input id="rmPhone" name="phone" type="tel" autoComplete="tel" required placeholder="(310) 555-0123" />
-              </div>
-              <div className="field">
-                <label htmlFor="rmEmail">
-                  Email <span className="rm-optional">(optional)</span>
-                </label>
-                <input id="rmEmail" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
-              </div>
-              {/* Spam trap: hidden from people, but bots fill it in (the server then quietly drops the request) */}
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor="rmWebsite">Leave this field empty</label>
-                <input id="rmWebsite" name="website" tabIndex={-1} autoComplete="off" />
-              </div>
-              <div className="rm-actions">
-                <button className="rm-back" type="button" onClick={() => setStep(2)}>Back</button>
-                <button className="btn btn-gold" type="submit">Show my price</button>
-              </div>
-              <p className="rm-reassure">No obligation · We never sell your data</p>
-              <NewsletterCheck id="rmNews" checked={news} onChange={setNews} />
-              <ContactConsent />
-            </form>
-          </section>
-
-          {/* Step 4: cost summary + financing */}
-          <section data-panel="4" hidden={step !== 4} className="rm-quote">
-            <span className="rm-kicker">✓ Estimate ready</span>
-            <h3 id="rmDoneTitle">
-              {quote ? `Thanks, ${String(quote.name).trim().split(' ')[0]}! Here's your estimate` : "Here's your estimate"}
-            </h3>
-
             <div className="rm-price" aria-live="polite">
               <span id="rmPriceLabel">{ests.length === 1 ? ests[0].label : ests.length ? 'Roof replacement: ' + ests.map((e) => e.material).join(', ') : 'Roof replacement'}</span>
               <b id="rmPrice">{ests.length ? money(low) + ' – ' + money(high) : '—'}</b>
@@ -1029,6 +1030,43 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                 </dl>
               )}
               <small id="rmPriceMeta">{priceMeta}</small>
+            </div>
+
+            <div className="rm-get" id="rmGet">
+              {sent ? (
+                <div className="rm-sent" role="status">
+                  <b>Thanks{sent.first ? `, ${sent.first}` : ''}! A roofer will call you.</b>
+                  <p>We&rsquo;ll set up your free roof evaluation and give you a written scope and price before any work. Can&rsquo;t wait? Call us at <a href={TEL}>{PHONE}</a>.</p>
+                </div>
+              ) : (
+                <form id="rmContact" ref={contactRef} onSubmit={onContact}>
+                  <b className="rm-get-title">Get your exact price in writing</b>
+                  <p>This is a ballpark. Leave your name and number and a roofer will call to set up a free roof evaluation and a written price.</p>
+                  <div className="field">
+                    <label htmlFor="rmName">Name</label>
+                    <input id="rmName" name="name" autoComplete="name" required placeholder="Your name" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="rmPhone">Phone</label>
+                    <input id="rmPhone" name="phone" type="tel" autoComplete="tel" required placeholder="(310) 555-0123" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="rmEmail">
+                      Email <span className="rm-optional">(optional)</span>
+                    </label>
+                    <input id="rmEmail" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+                  </div>
+                  {/* Spam trap: hidden from people, but bots fill it in (the server then quietly drops the request) */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="rmWebsite">Leave this field empty</label>
+                    <input id="rmWebsite" name="website" tabIndex={-1} autoComplete="off" />
+                  </div>
+                  <button className="btn btn-gold rm-get-go" type="submit">Get my exact price</button>
+                  <p className="rm-reassure">No obligation · We never sell your data</p>
+                  <NewsletterCheck id="rmNews" checked={news} onChange={setNews} />
+                  <ContactConsent />
+                </form>
+              )}
             </div>
 
             <fieldset className="rm-types">
@@ -1160,7 +1198,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             </div>
 
             <p>A ballpark from your answers, not a final quote. Your exact price comes in a written scope after a free roof evaluation on site.</p>
-            <a className="btn btn-gold" href={TEL}>Book my free roof evaluation · {PHONE}</a>
+            <a className="btn btn-dark" href={TEL}>Or call a roofer · {PHONE}</a>
             <button className="rm-link" type="button" id="rmAgain" onClick={startOver}>Start over with another roof</button>
           </section>
         </div>
