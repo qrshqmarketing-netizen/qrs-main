@@ -88,6 +88,10 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const [sqft, setSqft] = useState({ value: 1800, max: 6000, step: 10 });
   const [pitches, setPitches] = useState([]); // several allowed, e.g. a conventional roof with a flat section
   const [roofTypes, setRoofTypes] = useState(['Not sure']);
+  // The visitor's own answers always win over what Google's imagery suggests (owner, December 17 2026: a shingle roof was priced as a flat
+  // roof with parapets): once they have touched the pitch or "What's on the roof now", the detection no longer changes it
+  const typesTouched = useRef(false);
+  const pitchTouched = useRef(false);
   const [stories, setStories] = useState('');
   const [layers, setLayers] = useState(''); // old shingle layers to tear off (owner, December 8 2026)
   const [quote, setQuote] = useState(null);
@@ -220,6 +224,8 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   // ----- Step 1 → 2 -----
   // Step 2 works two ways: pre-filled from the Solar API, or entered by hand when there's no roof data
   function applyRoof(r) {
+    typesTouched.current = false;
+    pitchTouched.current = false;
     setRoof(r);
     setPitches(r ? [styleOf(r.rise)] : []);
     if (r) {
@@ -373,7 +379,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   const mix = useMemo(() => {
     const m = mixFor(edit?.roof === roof ? edit : null, roof, baseImagery?.picture, extraSizes);
     if (!m) {
-      if (!found || !(roofTypes.includes('Not sure') || found.every((x) => roofTypes.includes(x.material)))) return null;
+      const picked = roofTypes.filter((t) => t !== 'Not sure');
+      const same = picked.length === found?.length && found.every((x) => picked.includes(x.material));
+      if (!found || !(roofTypes.includes('Not sure') || same)) return null;
       return found.map((x) => ({ material: x.material, sqft: Math.round(x.share * sqft.value), auto: true }));
     }
     const total = m.reduce((t, x) => t + x.sqft, 0) || 1;
@@ -384,9 +392,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   useEffect(() => {
     if (!found || foundDone.current === roof) return;
     foundDone.current = roof;
-    setRoofTypes(['Tile', 'Shingle', 'Flat'].filter((m) => found.some((x) => x.material === m)));
+    if (!typesTouched.current) setRoofTypes(['Tile', 'Shingle', 'Flat'].filter((m) => found.some((x) => x.material === m)));
     const styles = found.map((x) => (x.material === 'Flat' ? 'Flat' : styleOf(Math.round(x.rise))));
-    setPitches((list) => PITCH_VALUES.filter((v) => list.includes(v) || styles.includes(v)));
+    if (!pitchTouched.current) setPitches((list) => PITCH_VALUES.filter((v) => list.includes(v) || styles.includes(v)));
   }, [found, roof]);
   useEffect(() => setEditing(false), [roof]);
   // Roofs right next to the house that Google found (lib/roofImagery.js picture.nearby: a detached garage, an ADU, a shed, or a neighbor's
@@ -548,7 +556,9 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
   }, [mix, roof, sqft.value, roofTypes, pitches]);
 
   // Parapet walls' roofing area (inside face and top, where a height is known): added to the squares and the price
-  const parapetSqft = Math.round(roofImagery?.report?.parapet?.wallSqft || 0);
+  // Parapet walls only count where the roof is flat: the visitor said Flat, or said "Not sure" and the roof was found flat
+  const flatRoof = roofTypes.includes('Flat') || (roofTypes.includes('Not sure') && (Boolean(found?.some((x) => x.material === 'Flat')) || pitches.includes('Flat')));
+  const parapetSqft = flatRoof ? Math.round(roofImagery?.report?.parapet?.wallSqft || 0) : 0;
   const squaresLine = (area) => {
     const sq = (n) => Math.max(1, Math.round(n / 100));
     return parapetSqft > 0
@@ -578,6 +588,8 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     };
   };
   const showEstimate = () => {
+    typesTouched.current = true; // the answers stand from here: a late detection can't reprice the estimate
+    pitchTouched.current = true;
     setQuote(buildQuote());
     setSent(null);
     setStep(5);
@@ -743,7 +755,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
               <div>
                 {PITCHES.map((p, i) => (
                   <Fragment key={p.value}>
-                    <input type="checkbox" name="rmPitch" id={`rmP${i + 1}`} value={p.value} checked={pitches.includes(p.value)} onChange={() => setPitches((list) => toggle(list, p.value, PITCH_VALUES))} />
+                    <input type="checkbox" name="rmPitch" id={`rmP${i + 1}`} value={p.value} checked={pitches.includes(p.value)} onChange={() => { pitchTouched.current = true; setPitches((list) => toggle(list, p.value, PITCH_VALUES)); }} />
                     <label htmlFor={`rmP${i + 1}`}>
                       <svg viewBox="0 0 44 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
                         <path d={p.path} />
@@ -757,7 +769,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
             </fieldset>
             <div className="rm-actions">
               <button className="rm-back" type="button" onClick={() => setStep(1)}>Back</button>
-              <button className="btn btn-gold" type="button" onClick={() => setStep(3)}>Next</button>
+              <button className="btn btn-gold" type="button" onClick={() => { pitchTouched.current = true; setStep(3); }}>Next</button>
             </div>
           </section>
 
@@ -795,10 +807,10 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
                       id={`rmT${i + 1}`}
                       value={type}
                       checked={roofTypes.includes(type)}
-                      onChange={() => setRoofTypes((list) => {
+                      onChange={() => (typesTouched.current = true, setRoofTypes((list) => {
                         const next = toggle(list, type, ROOF_TYPES, 'Not sure');
                         return next.length ? next : ['Not sure'];
-                      })}
+                      }))}
                     />
                     <label htmlFor={`rmT${i + 1}`}>{type}</label>
                   </Fragment>
