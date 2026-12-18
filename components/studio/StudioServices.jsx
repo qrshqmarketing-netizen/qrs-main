@@ -16,7 +16,7 @@ const FOLD_AT = 4; // roofing systems shown on phones before "Show all" (compone
 // a row shows its photo beside the list on desktop, and on phones each row is just its name, a line and an arrow.
 // items: [{ title, text, href, image }]. categories: [{ title, text, href, image }].
 // heading: the section's H2 (the English home page passes one that names the work; /es/ keeps the default)
-export default function StudioServices({ categories, items, heading = 'Roofing for every __home__ and building we work on' }) {
+export default function StudioServices({ categories, items, gallery = false, heading = 'Roofing for every __home__ and building we work on' }) {
   const [active, setActive] = useState(0);
   const { tr } = useLang(); // Spanish on /es/; titles with a product name stay as written (Rich)
   return (
@@ -27,6 +27,7 @@ export default function StudioServices({ categories, items, heading = 'Roofing f
           <h2><Mark text={tr(heading)} /></h2>
         </div>
 
+        {gallery ? <RoofGallery categories={categories} items={items} /> : (
         <div className="st-cats">
           {categories.map((c, i) => (
             <SiteLink className="st-cat" href={c.href} key={c.title}>
@@ -39,6 +40,8 @@ export default function StudioServices({ categories, items, heading = 'Roofing f
             </SiteLink>
           ))}
         </div>
+
+        )}
 
         <div className="st-systems" id="roofing-systems">
           <p className="st-label">{tr('Roofing systems')}</p>
@@ -73,5 +76,48 @@ export default function StudioServices({ categories, items, heading = 'Roofing f
         </div>
       </div>
     </section>
+  );
+}
+
+// Use the same photos and destinations as the roofing systems list.
+const serviceChoices = [
+  { href: '/roof-inspection/', title: 'Roof inspection' },
+  { href: '/roof-repair/', title: 'Roof repair' },
+  { href: '/residential-roofing/tile-roofing/lift-and-relay/', title: 'Tile lift & relay' },
+];
+
+function RoofGallery({ categories, items }) {
+  const [byService, setByService] = useState(false);
+  const services = serviceChoices.flatMap(choice => {
+    const item = items.find(entry => entry.href === choice.href);
+    return item ? [{ ...item, ...choice }] : [];
+  });
+  const cards = byService ? services : categories;
+  return (
+    <div className="roof-gallery">
+      <div className="roof-switch" role="group" aria-label="Browse roofing options">
+        {['By property', 'By service'].map((label, index) => (
+          <button key={label} type="button" aria-pressed={byService === Boolean(index)}
+            onClick={() => setByService(Boolean(index))}>{label}</button>
+        ))}
+      </div>
+      <div className="roof-options" aria-live="polite">
+        {cards.map(card => (
+          <article key={card.href}>
+            <SiteLink className="roof-feature" href={card.href}>
+              <span className="roof-frame">
+                <Image src={card.image} alt="" fill sizes="(min-width: 901px) 31vw, 94vw" />
+              </span>
+              <h3>{card.title}</h3>
+            </SiteLink>
+            <p>{card.text}</p>
+            <div className="roof-links">
+              <SiteLink href={card.href} aria-label={'Explore ' + card.title}>Explore <ArrowRight /></SiteLink>
+              <SiteLink href="#roof-check" aria-label={'Free estimate for ' + card.title}>Free estimate</SiteLink>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   );
 }

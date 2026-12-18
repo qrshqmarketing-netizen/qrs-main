@@ -4,7 +4,7 @@
    FORMED_THEME (data/promo.js) is on, and the ad landing pages (main.lp) keep their own design; the holiday decorations are untouched.
    Cinema.css skips body.fm-site. No component's HTML changed: same words, headings, links and forms. What it adapts from the reference:
    - a monochrome page (white, #f0f0f0 and near-black) with QRS gold as the only accent; the dark theme swaps paper and ink;
-   - square corners everywhere (photos, cards, buttons, fields), hairline rules with a moving gold accent;
+   - square corners everywhere (photos, cards, buttons, fields), static hairline rules;
    - small mono labels (Geist Mono, loaded by app/layout.js) numbered [01], [02] ... down the page by a CSS counter;
    - buttons as square blocks in mono capitals with a 6px gold bar at the left that fills the button on hover;
    - photos in grayscale-leaning color that come alive on hover, opening like a curtain from the bottom as they scroll in; link cells, article
@@ -533,22 +533,11 @@ html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .
   position:fixed;inset:0 0 auto;height:3px;z-index:10000;pointer-events:none;opacity:0;transform-origin:left;
   background:linear-gradient(90deg,var(--gold),#fff0b5 75%,var(--gold));
 }
-@property --fm-edge{
-  syntax:"<percentage>";
-  inherits:false;
-  initial-value:8%;
-}
-body.fm-site main:not(.lp)>section:not(.proofbar-strip,.hero,.qh-hero,.pd-hero,.pr,.final){
-  border-image:linear-gradient(90deg,transparent,var(--fm-line) 4%,var(--fm-line) var(--fm-edge),
-    var(--gold) var(--fm-edge),var(--gold) calc(var(--fm-edge) + 48px),var(--fm-line) calc(var(--fm-edge) + 120px),transparent) 1 0 0;
-}
 @media screen and (prefers-reduced-motion:no-preference){
-  body.fm-site main:not(.lp)>section[data-fm-rule]{animation:fmEdge .95s cubic-bezier(.22,.8,.28,1)}
   body.fm-site main.home-page .qh-hero-media .qh-where:before{animation:fmStroke .7s ease-out}
   body.fm-site main:not(.lp) [data-fm-rise]:focus-within{opacity:1;transform:none;transition:none}
   body.fm-site main:not(.lp) [data-fm-img]:focus-within img{clip-path:none;scale:1;transition:none}
 }
-@keyframes fmEdge{from{--fm-edge:78%}to{--fm-edge:8%}}
 @keyframes fmStroke{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 body.fm-site main:not(.lp) :is(.st-cat,.st-links-grid a,.qh-btn,.art-card):focus-visible{
   outline:3px solid var(--gold);outline-offset:3px
@@ -629,4 +618,17 @@ html body.fm-site main.home-page:not(.lp){
   body.fm-site main.home-page .st-cat:hover img,
   body.fm-site main.home-page .st-preview img,
   body.fm-site main.home-page .st-rows>li a:before{transition:none;scale:none;transform:none}
+}
+
+/* Primary and outline actions share a compact, tracked label. */
+html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta) {
+  padding:14px clamp(20px,2.2vw,36px);min-height:50px;
+  font:500 13px/1.45 var(--font-ui),sans-serif!important;letter-spacing:.16em!important;
+}
+html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta):before {content:none}
+html body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun) {background:#101c29;color:white;border-color:#101c29}
+html body.studio-site.fm-site main:not(.lp) :is(.final,.check-card,.st-how,.hero,.pr,.band-navy) .btn-gold,
+:root[data-theme="dark"] body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun) {background:#fff;color:#101c29;border-color:white}
+@media (hover:hover) {
+  html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta):hover {background:var(--gold)!important;color:#101c29!important;border-color:var(--gold)!important}
 }

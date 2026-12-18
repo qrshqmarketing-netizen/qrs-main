@@ -62,17 +62,6 @@ export default function FormedMotion() {
       timers.add(t);
     };
 
-    // Draw each section rule once, even for sections taller than the viewport.
-    const rules = [...main.querySelectorAll(':scope > section:not(.proofbar-strip,.hero,.qh-hero,.pd-hero,.pr,.final)')];
-    const ruleIo = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        ruleIo.unobserve(entry.target);
-        entry.target.setAttribute('data-fm-rule', '');
-      }
-    });
-    rules.filter(below).forEach((section) => ruleIo.observe(section));
-
     // (2) photo curtains
     const curtains = [...main.querySelectorAll(CURTAINS)].filter(below);
     curtains.forEach((el) => el.setAttribute('data-fm-img', ''));
@@ -123,8 +112,6 @@ export default function FormedMotion() {
     groups.forEach(([h]) => riseIo.observe(h));
 
     return () => {
-      ruleIo.disconnect();
-      rules.forEach((section) => section.removeAttribute('data-fm-rule'));
       imgIo.disconnect();
       riseIo.disconnect();
       timers.forEach(clearTimeout);

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Mark from '@/components/ui/Mark';
 import SiteLink from '@/components/ui/SiteLink';
 import { ArrowRight } from '@/components/ui/icons';
@@ -19,8 +20,13 @@ export default function StudioIntro({ lang = 'en' }) {
   return (
     <section className="st-section st-intro">
       <div className="container st-split">
-        <p className="st-label">{T('Who we are')}</p>
+        {lang === 'en' ? (
+          <div className="intro-photo">
+            <Image src="/images/how-we-work-roofer-tablet-report.webp" alt="" fill sizes="(min-width: 960px) 50vw, 100vw" />
+          </div>
+        ) : <p className="st-label">{T('Who we are')}</p>}
         <div>
+          {lang === 'en' && <p className="st-label">Who we are</p>}
           <p className="st-lead"><Mark text={T(LEAD)} /></p>
           {/* Bigger paragraph (owner, October 16 2026). The word-by-word GSAP reveal (WordReveal.jsx, kept in the code) was turned off for speed
               on November 5 2026: it loaded GSAP and ScrollTrigger, whose frame loop ran for as long as the page was open */}
