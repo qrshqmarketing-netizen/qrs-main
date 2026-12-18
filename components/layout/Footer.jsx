@@ -1,4 +1,3 @@
-import FooterPreferences from './FooterPreferences';
 import Image from 'next/image';
 import BbbBadge from '@/components/ui/BbbBadge';
 import PreferredSource from '@/components/ui/PreferredSource';
@@ -91,7 +90,6 @@ export default function Footer() {
           </div>
 
         </HideOnStart>
-        <FooterPreferences />
         <div className="ft-copy">
           <span>
             <T>Copyright</T> &copy; <CopyrightYear builtYear={new Date().getFullYear()} /> {BUSINESS.legalName}, <T>All Rights Reserved</T>

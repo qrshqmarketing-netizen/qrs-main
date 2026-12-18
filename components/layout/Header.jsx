@@ -7,6 +7,7 @@ import SiteLink from '@/components/ui/SiteLink';
 import { PhoneIcon } from '@/components/ui/icons';
 import { HEADER_CTA, HEADER_MENU } from '@/data/navigation';
 import { isFocusPath, isLandingPath } from '@/lib/landing';
+import HeaderPreferences from './HeaderPreferences';
 import HeaderSearch from './HeaderSearch';
 import { PHONE, TEL } from '@/data/site';
 import { LANGS, esHref, langOf, t } from '@/lib/lang';
@@ -21,7 +22,7 @@ export default function Header() {
   // Spanish home page (/es/): the menus in Spanish (data/i18n/es.js); the language switcher shows on the two home pages only (owner, November 3 2026)
   const lang = langOf(pathname || '/');
   const T = (x, v) => t(lang, x, v);
-  const requestPage = isFocusPath(pathname); // /start/ and the ad landing pages: logo, phone only (lib/landing.js)
+  const requestPage = isFocusPath(pathname); // /start/ and the ad landing pages: logo, preferences and phone (lib/landing.js)
   const landing = isLandingPath(pathname);
   const button = useRef(null);
   const [drop, setDrop] = useState(null); // the open dropdown's label in the bar
@@ -157,6 +158,7 @@ export default function Header() {
               {lang === 'es' ? T('Free Estimate (short)') : HEADER_CTA.label}
             </SiteLink>
           )}
+          <HeaderPreferences />
           {!requestPage && <HeaderSearch onOpen={() => setOpen(false)} />}
           {!requestPage && (
             <button

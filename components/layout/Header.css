@@ -447,3 +447,6 @@ html body.fm-site .site-header .hd-drop-link {font:400 15px/1.5 var(--font-text)
   html body.fm-site .site-header:not(.is-lp) :is(.hd-link,.hd-seg-link,.hd-cell:not(.hd-cta)):hover {color:var(--gold)}
   html body.fm-site .site-header:not(.is-lp) .hd-cta:hover {background:var(--gold)}
 }
+
+/* Reserve space for all four mobile controls while keeping the logo proportional. */
+body.fm-site .site-header .hd-brand .brand-img{max-width:calc(100vw - 216px);object-fit:contain}

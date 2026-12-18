@@ -9,7 +9,6 @@ import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { storedConsent } from '@/lib/consent';
 import { COOKIE_OK_EVENT } from '@/lib/events';
 import { getLiveReviews, officeForPath } from '@/lib/liveReviews';
-import { sortReviewsFor } from '@/lib/reviewTopics';
 import { session } from '@/lib/storage';
 import './ReviewToast.css';
 
@@ -17,6 +16,20 @@ export default function ReviewToast() {
   const path = usePathname() || '/';
   if ([START_PATH, QUOTE_PAGE_PATH, '/thank-you/'].includes(path)) return null;
   return <Rotation key={path} path={path} />;
+}
+
+// Shuffle a copy so the reviews section retains its own ordering.
+function shuffleReviews(reviews, previous) {
+  const deck = [...reviews];
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  // Avoid repeating the last toast across rounds or when live reviews arrive.
+  if (previous && deck.length > 1 && deck.at(-1).text === previous.text) {
+    deck.unshift(deck.pop());
+  }
+  return deck;
 }
 
 function Rotation({ path }) {
@@ -27,8 +40,8 @@ function Rotation({ path }) {
 
   useEffect(() => {
     if (session.get('rvToastOff')) return;
-    let stopped = false, timer, observer, reading = false, next = 0;
-    let list = sortReviewsFor(GOOGLE_REVIEWS, path);
+    let stopped = false, timer, observer, reading = false;
+    let pool = GOOGLE_REVIEWS, deck = [], previous = null;
     const section = document.getElementById('reviews');
     if (section && 'IntersectionObserver' in window) {
       observer = new IntersectionObserver(([entry]) => {
@@ -45,8 +58,10 @@ function Rotation({ path }) {
         timer = setTimeout(cycle, 2000);
         return;
       }
-      if (!list.length) return;
-      setReview(list[next++ % list.length]);
+      if (!pool.length) return;
+      if (!deck.length) deck = shuffleReviews(pool, previous);
+      previous = deck.pop();
+      setReview(previous);
       timer = setTimeout(function hide() {
         if (stopped || dismissed.current) return;
         if (box.current?.matches(':hover,:focus-within')) {
@@ -60,7 +75,10 @@ function Rotation({ path }) {
 
     const start = () => {
       getLiveReviews(officeForPath(path)).then((data) => {
-        if (!stopped && data?.reviews.length) list = sortReviewsFor(data.reviews, path);
+        if (!stopped && data?.reviews.length) {
+          pool = data.reviews;
+          deck = [];
+        }
       });
       timer = setTimeout(cycle, 6000);
     };
