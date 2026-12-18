@@ -27,6 +27,10 @@ import { ES_HOME, HOME_LANGUAGES, LANGS, t } from '@/lib/lang';
 import { th } from '@/lib/langHome';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
+import RoofIcon from '@/components/ui/RoofIcon';
+
+// Each card gets its page's icon, drawn here on the server so the icon file stays out of the browser bundle
+const withIcons = (list) => list.map((c) => ({ ...c, icon: <RoofIcon href={c.href} /> }));
 
 // The home page in Spanish (Mexico) (owner, November 3 2026; matched to the studio home page on November 4 2026): the same sections as
 // app/page.js, in the same order. The client sections read the language from the address (components/ui/useLang.js) and the words from
@@ -66,7 +70,7 @@ export default async function SpanishHomePage() {
         </div>
         <TrustLogos lang={lang} />
         <StudioIntro lang={lang} />
-        <StudioServices gallery heading="Explore las opciones para su techo" categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} />
+        <StudioServices gallery heading="Explore las opciones para su techo" categories={withIcons(SERVICE_CATEGORIES)} items={withIcons(HOME_PRODUCTS)} />
         <StudioHowWeWork />
         <ReviewMarquee
           heading={t(lang, 'What people say after the job')}

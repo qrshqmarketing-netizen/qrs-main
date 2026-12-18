@@ -29,6 +29,10 @@ import { homeArticles } from '@/lib/articles';
 import { getHomeFaqs } from '@/lib/contentStore';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
+import RoofIcon from '@/components/ui/RoofIcon';
+
+// Each card gets its page's icon, drawn here on the server so the icon file stays out of the browser bundle
+const withIcons = (list) => list.map((c) => ({ ...c, icon: <RoofIcon href={c.href} /> }));
 
 export const metadata = {
   title: HOME_TITLE,
@@ -118,7 +122,7 @@ export default async function HomePage() {
         {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
         <TrustLogos />
         <StudioIntro />
-        <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} gallery heading="Explore your roofing options" />
+        <StudioServices categories={withIcons(SERVICE_CATEGORIES)} items={withIcons(HOME_PRODUCTS)} gallery heading="Explore your roofing options" />
         {/* Commercial and industrial pages, then the repair and replacement pages, as plain links (owner, November 10 2026, from the home page
             search review: the home page named commercial roofing twice, industrial never, and linked to none of these pages) */}
         <StudioLinks

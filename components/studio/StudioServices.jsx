@@ -110,7 +110,7 @@ function RoofGallery({ categories, items }) {
               <span className="roof-frame">
                 <Image src={card.image} alt="" fill sizes="(min-width: 901px) 31vw, 94vw" />
               </span>
-              <h3>{tr(card.title)}</h3>
+              <h3>{card.icon ? <span className="roof-icon">{card.icon}</span> : null}{tr(card.title)}</h3>
             </SiteLink>
             <p>{tr(card.text)}</p>
             <div className="roof-links">

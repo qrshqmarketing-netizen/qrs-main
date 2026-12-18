@@ -21,6 +21,7 @@ import QhReviewRotator from './QhReviewRotator';
 import { ES_HOME_REVIEWS } from '@/data/i18n/esHome';
 import { th } from '@/lib/langHome';
 import './QrsHome.css';
+import RoofIcon from '@/components/ui/RoofIcon';
 
 // The sections of the owner's homepage file (November 6 2026), shared by the home page (QrsHome.jsx) and the pages built in the same style
 // (the Residential page first). Wrap a page in <main className="qh">; styles in QrsHome.css. Wording on every page follows the site's rules.
@@ -107,6 +108,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
       {afterVideo || <ProofBar strip lang={lang} />}
       <section className={`qh-wrap qh-home-intro${illustration ? ' qh-split-intro' : ''}`} aria-labelledby="qh-h1">
         <div className="qh-intro-copy">
+          {crumbs ? <RoofIcon href={crumbs.at(-1)?.href} className="qh-page-icon" /> : null}
           {crumbs ? (
             <nav className="qh-crumbs" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
               <ol>

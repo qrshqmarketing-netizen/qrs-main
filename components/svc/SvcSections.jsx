@@ -15,6 +15,7 @@ import { BUSINESS, GOOGLE_REVIEWS, HERO_ANNOTATIONS } from '@/data/site';
 import { sortReviewsFor } from '@/lib/reviewTopics';
 import SvcRoofGL from './SvcRoofGL';
 import './Svc.css';
+import RoofIcon from '@/components/ui/RoofIcon';
 
 // The service pages' sections (owner, October 29 2026; the section patterns, gradients and voice of the owner's reference
 // remote.com/global-hr/global-payroll, in QRS's complementary colors: deep navy → brand blue → warm cream, the opposite of the home page's sky).
@@ -353,6 +354,7 @@ export function SvcCardGrid({ id, heading, intro, cards = [], tone = 'white' }) 
               <SiteLink className="sv-tile" href={c.href}>
                 <span className={`sv-tile-img${c.image ? '' : ` art ${c.scene || 'scene-shingle'}`}`}>
                   {c.image && <Image src={c.image} alt="" fill sizes="(min-width: 1100px) 30vw, (min-width: 621px) 46vw, 100vw" quality={60} loading="lazy" />}
+                  <RoofIcon href={c.href} className="sv-tile-icon" />
                 </span>
                 <span className="sv-tile-body">
                   <b>
