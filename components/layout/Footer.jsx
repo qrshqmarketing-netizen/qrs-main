@@ -11,7 +11,8 @@ import { FOOTER } from '@/data/navigation';
 import { BUSINESS, FOOTER_HOURS, OFFICES, PHONE, SOCIAL, TEL } from '@/data/site';
 import CopyrightYear from './CopyrightYear';
 import FooterColumn from './FooterColumn';
-import FooterWord from './FooterWord';
+import FooterReveal from './FooterReveal';
+import { PROJECT_PAGES } from '@/data/pages/projects';
 import HideOnStart from './HideOnStart';
 import './Footer.css';
 
@@ -26,7 +27,10 @@ const links = (list) =>
 // The studio-style footer: solid primary navy (owner, October 28 2026: the neighborhood photo is gone), the phone number large with the three offices beside it, the logo and link
 // columns under a hairline, and the small print last. The request page (/start/) keeps only the small print (HideOnStart).
 export default function Footer() {
+  const p = PROJECT_PAGES[0];
+  const latest = p && { href: p.path, image: p.image, label: p.label || p.title };
   return (
+    <>
     <footer>
       {/* A neighborhood from above, barely there under the navy (owner, December 9 2026); lazy, decorative */}
       <div className="ft-photo" aria-hidden="true">
@@ -106,11 +110,12 @@ export default function Footer() {
             <CookieSettingsLink className="ft-cookie" />
           </span>
         </div>
-        <HideOnStart>
-          {/* The brand word, large, across the bottom: each letter slides up when it scrolls into view */}
-          <FooterWord />
-        </HideOnStart>
       </div>
     </footer>
+    {/* Below the footer: the newest project's photo, uncovered like a drawer as the footer scrolls up, with the electric logo (FooterReveal.jsx) */}
+    <HideOnStart>
+      <FooterReveal project={latest} />
+    </HideOnStart>
+    </>
   );
 }

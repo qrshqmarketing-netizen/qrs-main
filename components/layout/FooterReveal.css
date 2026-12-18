@@ -1,0 +1,21 @@
+/* The drawer below the footer (FooterReveal.jsx). The section is a clipped window (clip-path) onto a frame fixed to the bottom of the screen,
+   so the footer slides up off a picture that stays put; the photo drifts with --p (0 closed, 1 fully open). Dark in both themes. */
+.ft-reveal{--ft-reveal-h:clamp(440px,78svh,760px);position:relative;height:var(--ft-reveal-h);clip-path:inset(0);background:#06111f;color:#fff}
+.ft-reveal-pin{--p:0;position:fixed;left:0;right:0;bottom:0;height:var(--ft-reveal-h);overflow:hidden;visibility:hidden;display:grid;place-items:center}
+.ft-reveal.is-near .ft-reveal-pin{visibility:visible}
+.ft-reveal-photo{position:absolute;inset:-8% 0 0;transform:translate3d(0,calc((1 - var(--p)) * 9%),0) scale(calc(1.14 - var(--p) * .08));will-change:transform}
+.ft-reveal-photo img{object-fit:cover;filter:saturate(.85)}
+.ft-reveal-pin::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(4,12,24,.42),rgba(4,12,24,.74) 100%),linear-gradient(180deg,rgba(4,12,24,.8),rgba(4,12,24,.18) 40%,rgba(4,12,24,.7))}
+.ft-reveal-logo{position:absolute;left:50%;top:50%;z-index:2;width:128vw;aspect-ratio:581 / 164;transform:translate(-50%,-50%) scale(calc(.92 + var(--p) * .08));opacity:calc(.35 + var(--p) * .65);touch-action:pan-y}
+.ft-reveal-still{position:absolute;left:15%;top:15%;width:70%;height:70%;object-fit:contain;opacity:.92;transition:opacity .8s ease}
+.ft-reveal.is-live .ft-reveal-still{opacity:0}
+.ft-reveal-gl{position:absolute;inset:0}
+.ft-reveal-cap{position:absolute;z-index:3;left:max(20px,4.44vw);right:max(20px,4.44vw);bottom:calc(var(--bar-h,0px) + 28px);margin:0;display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:6px 14px;align-items:baseline;font:500 13px/1.4 var(--font-text);letter-spacing:.02em}
+.ft-reveal-cap > span{color:var(--gold,#d4b572);text-transform:uppercase;letter-spacing:.16em;font-size:11px}
+.ft-reveal-cap a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(212,181,114,.6);padding-bottom:2px}
+.ft-reveal-cap a:hover{border-bottom-color:#fff}
+@media (min-width:621px){.ft-reveal-logo{width:min(1200px,94vw)}}
+@media (min-width:901px){.ft-reveal-cap{bottom:36px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.ft-reveal-photo{transform:none;inset:0}.ft-reveal-logo{transform:translate(-50%,-50%);opacity:1}}
+@media print{.ft-reveal{display:none}}

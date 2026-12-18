@@ -361,6 +361,7 @@ export const ES = {
   'View project': 'Ver el proyecto',
   // Featured projects reel (components/home/ProjectReel.jsx)
   'View the project': 'Ver el proyecto',
+  'Latest project': 'Proyecto más reciente',
   photos: 'fotos',
   'Show project': 'Ver proyecto',
   'Previous project': 'Proyecto anterior',

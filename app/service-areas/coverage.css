@@ -9,3 +9,6 @@
 #qrsMap.sa-overview :is(.sa-county,.sa-pin--place) {display:none!important}
 #qrsMap.sa-overview .sa-pin--city i {width:8px;height:8px;border-width:1px}
 #qrsMap.sa-overview .sa-pin--office .sa-pin-in {scale:.78}
+
+/* No overlay on this page's top section (owner, December 18 2026): the site-wide warm film wash (--qrs-film-light, app/globals.css) is left off here */
+main.loc > .area::after{content:none!important;background:none!important}
