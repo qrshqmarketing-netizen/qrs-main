@@ -139,3 +139,14 @@ body.fm-site footer .ft-acc-body a {min-height:44px}
   body.fm-site footer .ft-acc-body a {min-height:0;margin-bottom:10px}
 }
 @media (hover:hover) {body.fm-site footer .ft-acc-body a:hover {color:var(--gold)}}
+
+.ft-preferences{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-top:32px}
+.ft-preferences :is(a,button){
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;
+  padding:0 12px;background:transparent;border:0;color:white;cursor:pointer;text-decoration:none;
+  font:500 12px/1.4 var(--font-ui),sans-serif;letter-spacing:.1em;text-transform:uppercase
+}
+.ft-preferences svg{width:19px;height:19px;color:var(--gold)}
+.ft-preferences :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (hover:hover){.ft-preferences :is(a,button):hover{color:var(--gold)}}
+@media (min-width:901px){.ft-preferences{justify-content:flex-end}}

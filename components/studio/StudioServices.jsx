@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import CircledWord from '@/components/ui/HandCircle';
 import Mark from '@/components/ui/Mark';
+import { esHref } from '@/lib/lang';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
 import { ArrowRight } from '@/components/ui/icons';
@@ -87,6 +88,7 @@ const serviceChoices = [
 ];
 
 function RoofGallery({ categories, items }) {
+  const { lang, tr } = useLang();
   const [byService, setByService] = useState(false);
   const services = serviceChoices.flatMap(choice => {
     const item = items.find(entry => entry.href === choice.href);
@@ -95,25 +97,25 @@ function RoofGallery({ categories, items }) {
   const cards = byService ? services : categories;
   return (
     <div className="roof-gallery">
-      <div className="roof-switch" role="group" aria-label="Browse roofing options">
+      <div className="roof-switch" role="group" aria-label={tr('Browse roofing options')}>
         {['By property', 'By service'].map((label, index) => (
           <button key={label} type="button" aria-pressed={byService === Boolean(index)}
-            onClick={() => setByService(Boolean(index))}>{label}</button>
+            onClick={() => setByService(Boolean(index))}>{tr(label)}</button>
         ))}
       </div>
       <div className="roof-options" aria-live="polite">
         {cards.map(card => (
           <article key={card.href}>
-            <SiteLink className="roof-feature" href={card.href}>
+            <SiteLink className="roof-feature" href={lang === 'es' ? esHref(card.href) : card.href}>
               <span className="roof-frame">
                 <Image src={card.image} alt="" fill sizes="(min-width: 901px) 31vw, 94vw" />
               </span>
-              <h3>{card.title}</h3>
+              <h3>{tr(card.title)}</h3>
             </SiteLink>
-            <p>{card.text}</p>
+            <p>{tr(card.text)}</p>
             <div className="roof-links">
-              <SiteLink href={card.href} aria-label={'Explore ' + card.title}>Explore <ArrowRight /></SiteLink>
-              <SiteLink href="#roof-check" aria-label={'Free estimate for ' + card.title}>Free estimate</SiteLink>
+              <SiteLink href={lang === 'es' ? esHref(card.href) : card.href} aria-label={tr('Explore') + ' ' + tr(card.title)}>{tr('Explore')} <ArrowRight /></SiteLink>
+              <SiteLink href="#roof-check" aria-label={tr('Free Estimate') + ' · ' + tr(card.title)}>{tr('Free Estimate')}</SiteLink>
             </div>
           </article>
         ))}

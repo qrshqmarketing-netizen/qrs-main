@@ -4,12 +4,10 @@
 export const ES_HOME_META = {
   // Meta back to the November 4 wording with the places (owner, November 10 2026), as on the English home page; the hero keeps h1 and text below
   title: 'Contratista de Techos en Los Ángeles y el Condado de Orange',
-  description:
-    'QRS es un contratista de techos familiar en Los Ángeles y el Condado de Orange: reparación y reemplazo de techos, con una evaluación gratuita del techo.',
-  h1: 'Su contratista de techos en Los Ángeles y el condado de Orange', // owner, November 10 2026: as the English "Trusted Los Angeles …"
+  description: 'Contratista de techos en Los Ángeles y el condado de Orange. Solicite una evaluación gratuita de su techo con fotos y una cotización por escrito.',
+  h1: 'Su contratista de techos en Los Ángeles y el condado de Orange',
   heading: 'Techos bien hechos, desde la __base__.',
-  // carries the keyword ("contratista de techos") in the first 100 words, as the English line does
-  text: 'Techos bien hechos, desde la base. Como contratista de techos familiar, un techador revisa su techo primero, usted recibe fotos y un precio por escrito antes de cualquier trabajo, y las instalaciones tienen nuestra garantía de mano de obra de 10 años (llame para más detalles).',
+  text: 'Como contratista de techos, revisamos el techo de su casa o negocio y le mostramos lo que encontramos en fotos. Un techador le explica sus opciones y le da un precio por escrito antes de comenzar. Las instalaciones incluyen una garantía de 10 años en la mano de obra. Llámenos para conocer los detalles.',
   cta: 'Agende una evaluación gratuita',
 };
 

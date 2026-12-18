@@ -4,33 +4,30 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from '@/lib/sitePath';
 import BrandLogo from '@/components/ui/BrandLogo';
 import SiteLink from '@/components/ui/SiteLink';
-import { MoonIcon, PhoneIcon, SunIcon } from '@/components/ui/icons';
+import { PhoneIcon } from '@/components/ui/icons';
 import { HEADER_CTA, HEADER_MENU, HEADER_MORE } from '@/data/navigation';
 import { isFocusPath, isLandingPath } from '@/lib/landing';
 import HeaderSearch from './HeaderSearch';
 import { PHONE, TEL } from '@/data/site';
-import { LANGS, esHref, langOf, langPair, t } from '@/lib/lang';
+import { LANGS, esHref, langOf, t } from '@/lib/lang';
 import './Header.css';
 
 // The header: one solid bar split by hairlines: the logo, the main menu (HEADER_MENU in data/navigation.js: six flat hub links since November 4 2026; formerly Services, Service Areas,
 // Credentials and Roofing 101 open a dropdown on hover, focus or click, Services as a wide panel of every service page), the phone number,
-// the gold "Get Pro Advice" cell, the theme switch and a two-line menu button (below 1280px only since December 1 2026: from 1280px the bar holds
+// the gold "Get Pro Advice" cell, a two-line menu button (below 1280px only since December 1 2026: from 1280px the bar holds
 // Residential | Commercial as a pill switch beside the logo and the other main links centered, and there is no menu button or panel).
 // The menu button drops a small panel from the bar with the rest of the site (HEADER_MORE; below 1240px the main links are at the top of it).
 // It stays in the page flow, above the hero. The proof marquee sits under each hero instead (ProofBar strip; owner, October 28 2026).
-// /start/ shows only the logo, the theme switch and the phone. Escape, the backdrop or a link closes the panel.
+// /start/ shows only the logo, the phone. Escape, the backdrop or a link closes the panel.
 const isCurrent = (pathname, href) => href !== '/' && pathname.startsWith(href);
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState('light');
   const pathname = usePathname();
   // Spanish home page (/es/): the menus in Spanish (data/i18n/es.js); the language switcher shows on the two home pages only (owner, November 3 2026)
   const lang = langOf(pathname || '/');
   const T = (x, v) => t(lang, x, v);
-  const pair = langPair(pathname || '');
-  const showLang = Boolean(pair); // pages with a Spanish (or English) version: the home page and Residential (ES_PAGES in lib/lang.js)
-  const requestPage = isFocusPath(pathname); // /start/ and the ad landing pages: logo, theme switch and phone only (lib/landing.js)
+  const requestPage = isFocusPath(pathname); // /start/ and the ad landing pages: logo, phone only (lib/landing.js)
   const landing = isLandingPath(pathname);
   const button = useRef(null);
   const [drop, setDrop] = useState(null); // the open dropdown's label in the bar
@@ -61,10 +58,6 @@ export default function Header() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
   }, [drop]);
 
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-  }, []);
-
   // Frosted glass once the page has scrolled (owner, October 29 2026): data-scrolled on the header, styled at the end of Header.css
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -85,31 +78,6 @@ export default function Header() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
-
-  // Another open tab switched the theme: follow it, so every tab shows the same one (Chrome Modern Web Guidance: storage event)
-  useEffect(() => {
-    const onStorage = (e) => {
-      if (e.key !== 'qrs-theme') return;
-      const next = e.newValue === 'dark' ? 'dark' : 'light';
-      if (next === 'dark') document.documentElement.dataset.theme = 'dark';
-      else document.documentElement.removeAttribute('data-theme');
-      setTheme(next);
-    };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    if (nextTheme === 'dark') document.documentElement.dataset.theme = 'dark';
-    else document.documentElement.removeAttribute('data-theme');
-    try {
-      window.localStorage.setItem('qrs-theme', nextTheme);
-    } catch {
-      // The current page still changes theme when browser storage is unavailable.
-    }
-    setTheme(nextTheme);
-  };
 
   const close = () => { setOpen(false); setDrop(null); };
   const hoverOpen = (label) => { clearTimeout(leave.current); setDrop(label); };
@@ -195,30 +163,7 @@ export default function Header() {
               {lang === 'es' ? T('Free Estimate (short)') : HEADER_CTA.label}
             </SiteLink>
           )}
-          {showLang && (
-            <SiteLink
-              className="hd-cell hd-lang"
-              href={pair}
-              hrefLang={LANGS[lang === 'es' ? 'en' : 'es'].code}
-              lang={LANGS[lang === 'es' ? 'en' : 'es'].code}
-              aria-label={lang === 'es' ? 'View in English' : 'Ver en español'}
-              title={lang === 'es' ? 'View in English' : 'Ver en español'}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
-              <span>{LANGS[lang === 'es' ? 'en' : 'es'].short}</span>
-            </SiteLink>
-          )}
           {!requestPage && <HeaderSearch onOpen={() => setOpen(false)} />}
-          <button
-            className="hd-cell hd-theme"
-            type="button"
-            aria-label={T(`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`)}
-            aria-pressed={theme === 'dark'}
-            title={T(`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`)}
-            onClick={toggleTheme}
-          >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
           {!requestPage && (
             <button
               className="hd-cell hd-menu"
