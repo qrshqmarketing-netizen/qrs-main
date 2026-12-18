@@ -1,0 +1,53 @@
+/* Keep existing section tokens pointed at the same hosted faces. */
+:root {
+  --font-heading:var(--font-ui);
+  --font-condensed:var(--font-ui);
+  --font-fm-mono:var(--font-ui);
+  --reading-size:clamp(16px,1.16vw,18px);
+}
+
+html body.studio-site.fm-site main#top:not(.showcase) :is(h1,h2,.qh-h2) {
+  font-family:var(--font-ui),Helvetica,Arial,sans-serif!important;
+  font-weight:500!important;
+  line-height:1.32!important;
+  letter-spacing:.075em!important;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+html body.studio-site.fm-site main#top:not(.showcase) h1 {
+  font-size:clamp(24px,3vw,46px)!important;
+}
+html body.studio-site.fm-site main#top:not(.showcase) :is(h2,.qh-h2) {
+  font-size:clamp(23px,2.55vw,38px)!important;
+}
+html body.studio-site.fm-site main#top :is(.post,.legal) h2 {
+  font-size:clamp(22px,2.1vw,32px)!important;
+  letter-spacing:.045em!important;
+}
+html body.studio-site main :is(h3,h4,h5,h6) {
+  font-weight:500!important;
+  letter-spacing:.025em!important;
+  text-wrap:pretty;
+}
+html body.studio-site main .qh-opening .qh-home-intro .qh-h1-outcome {
+  font:400 clamp(17px,1.5vw,22px)/1.45 var(--font-text),sans-serif;
+  letter-spacing:normal;
+  text-transform:none;
+  margin:16px 0 0;
+}
+html body.studio-site.fm-site main:not(.lp) :is(.eyebrow,.st-label,.sv-label,.lc-kicker,.qh-kicker,.qh-home-label,.pd-label,.abr-kicker,.sv-eyebrow) {
+  font:500 12px/1.5 var(--font-ui),sans-serif!important;
+  letter-spacing:.14em!important;
+}
+body.studio-site main :is(p,li,blockquote,td,dd) {
+  font-family:var(--font-text),Helvetica,Arial,sans-serif;
+}
+html body.studio-site main :is(.qh-hero-text,.hero-text,.sv-intro>p,.lc-intro,.area-sub,.faq-sub,.rmq-sub,.section-head>p,.post-intro,.post p:not([class]),.legal p,.faq-item p,.pd-copy p,.sv-copy p,.lc-copy p) {
+  font:400 var(--reading-size)/1.68 var(--font-text),Helvetica,Arial,sans-serif!important;
+  letter-spacing:.012em!important;
+  text-wrap:pretty;
+}
+html body.studio-site main :is(.post,.legal) :is(ul,ol)>li {
+  font-size:var(--reading-size);
+  line-height:1.68;
+}
