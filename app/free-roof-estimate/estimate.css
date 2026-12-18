@@ -235,3 +235,6 @@ html body.studio-site main.fre .rm-head #rmTitle{
 /* Keep the landing content on the address screen only. */
 .fre-hero:has(.rm-inline:not([data-step="1"])) ~ *,
 .fre-hero:has(.rm-inline:not([data-step="1"])) .fre-trust{display:none}
+
+/* No overlay on this page's hero (owner, December 18 2026): the site-wide warm film wash (--qrs-film-light, app/globals.css) is left off here */
+main.fre .fre-hero::after{content:none!important;background:none!important}
