@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { currentConsent, CONSENT_EVENT } from '@/lib/consent';
+import { visitorId } from '@/lib/visitor';
 
 // The OpenAI (ChatGPT ads) Measurement Pixel, on every page (December 4 2026; it was on /thank-you/ only from November 11). A ChatGPT ad click
 // lands with an `oppref` click reference in the address, and the pixel saves it in a first-party `__oppref` cookie (30 days) only on the page it
@@ -13,7 +14,7 @@ import { currentConsent, CONSENT_EVENT } from '@/lib/consent';
 export default function ChatGptPixel({ pixelId }) {
   useEffect(() => {
     let started = false;
-    const start = () => {
+    const start = async () => {
       const allowed = currentConsent().analytics;
       if (started) {
         window.oaiq?.('consent', allowed);
@@ -21,6 +22,15 @@ export default function ChatGptPixel({ pixelId }) {
       }
       if (!allowed) return;
       started = true;
+      // External ID (December 18 2026: Ads Manager warned "External ID coverage 0.0%"): OpenAI asks for "a stable, pseudonymous customer
+      // identifier from your system", SHA-256 hashed (trimmed, case kept), as `external_id_sha256` in the pixel's user object. Ours is the
+      // browser's random visitor id (lib/visitor.js, the one the polls use; not tied to a name or email), so every pageview and lead from
+      // this browser carries the same id. The form sends the same id with the lead, and the server event hashes it too (lib/chatgptConversions.js).
+      let base = { country: 'US' };
+      try {
+        if (window.crypto?.subtle) base = { external_id_sha256: await sha256(visitorId().trim()), country: 'US' };
+      } catch {}
+      window.__qrsOaiUser = base;
       (function (w, d, s, u) {
         if (w.oaiq) return;
         const q = function () { q.q.push(arguments); };
@@ -33,7 +43,7 @@ export default function ChatGptPixel({ pixelId }) {
         f.parentNode.insertBefore(j, f);
       })(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
       window.__qrsOaiPixel = pixelId;
-      window.oaiq('init', { pixelId, debug: false });
+      window.oaiq('init', { pixelId, debug: false, user: base });
       // A lead measured before the pixel started (the thank-you page reports it at once) is sent now
       const waiting = window.__qrsOaiLead;
       if (waiting) {
@@ -58,8 +68,11 @@ function sendLead(eventId) {
   // to an ad when the oppref click reference was missing (another device, cookies cleared, Safari's limits). OpenAI's docs: user data goes
   // in init, hashed, and "if user data becomes available after the first init call ... call init again with the complete user object".
   // The form saved the SHA-256 hashes (never the raw email or phone) in sessionStorage; they are sent once, with this lead, then deleted.
-  const user = takeChatGptUser();
-  if (user) window.oaiq('init', window.__qrsOaiPixel ? { pixelId: window.__qrsOaiPixel, user } : { user });
+  const stored = takeChatGptUser();
+  if (stored) {
+    const user = { ...(window.__qrsOaiUser || {}), ...stored };
+    window.oaiq('init', window.__qrsOaiPixel ? { pixelId: window.__qrsOaiPixel, user } : { user });
+  }
   window.oaiq('measure', 'lead_created', { type: 'customer_action' }, { event_id: eventId });
 }
 
