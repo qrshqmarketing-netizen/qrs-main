@@ -10,6 +10,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const PLACENTIA_PROJECT = {
   path: '/projects/shingle-roof-replacement-placentia-92870/',
   keyword: 'shingle roof replacement in Placentia',
+  h1: 'Gray architectural shingle roof replacement in Placentia',
   title: 'Residential Shingle Roof Replacement in Placentia 92870',
   metaTitle: 'Shingle Roof Replacement in Placentia 92870',
   description:

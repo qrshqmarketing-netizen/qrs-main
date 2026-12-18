@@ -8,7 +8,8 @@ import ServiceArea from '@/components/sections/ServiceArea';
 import { QhHero } from '@/components/home/QrsSections';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
-import ProofBar from '@/components/sections/ProofBar';
+import HomeShortcuts from '@/components/home/HomeShortcuts';
+import '../home.css';
 import TrustLogos from '@/components/sections/TrustLogos';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
@@ -47,15 +48,16 @@ export default async function SpanishHomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
-      <main id="top" className="studio fm home-page" lang={LANGS.es.code}>
+      <main id="top" className="studio fm home-page showcase" lang={LANGS.es.code}>
         {/* The new-theme video hero, as on the English home page (owner, November 10 2026), in Spanish (QhHero lang="es") */}
         <div className="qh-scope">
           <QhHero
             lang={lang}
             where={th(lang, 'Family-owned · Licensed since {year}', { year: new Date(BUSINESS.licenseSince).getUTCFullYear() })}
             contentBelowVideo
-            afterVideo={<ProofBar strip lang={lang} />}
+            afterVideo={<HomeShortcuts lang={lang} />}
             title={h1}
+            outcome="Vea las fotos de su techo antes de decidir."
             text={text}
             checks={HERO_ANNOTATIONS.home.slice(0, 3).map((p) => t(lang, p))}
             visual={false}
@@ -64,13 +66,13 @@ export default async function SpanishHomePage() {
         </div>
         <TrustLogos lang={lang} />
         <StudioIntro lang={lang} />
-        <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} />
+        <StudioServices gallery heading="Explore las opciones para su techo" categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} />
         <StudioHowWeWork />
         <ReviewMarquee
           heading={t(lang, 'What people say after the job')}
           text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })}
         />
-        <ProjectReel lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
+        <ProjectReel heading="Proyectos en Los Ángeles y el condado de Orange" lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
         <ServiceArea allAreasLink premium />
         <PartnerLogos {...partners} heading={t(lang, partners.heading)} intro={t(lang, partners.intro)} />
         <LatestArticles lang={lang} posts={await homeArticles()} heading="Featured Roofing __Articles__" />

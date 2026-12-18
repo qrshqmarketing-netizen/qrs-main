@@ -12,6 +12,8 @@ import Mark from '@/components/ui/Mark';
 import useLang from '@/components/ui/useLang';
 import { countyLabels, OFFICE_CITIES, officePin, officePopup, outsideMask, placePin, placePopup, zipPin } from './saMapParts';
 
+// Regional context only. Coverage polygons and ZIP checks stay independent of the viewport.
+const SOUTHERN_CALIFORNIA = [[32.48, -120.7], [35.8, -114.13]];
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // The ZIP answer's icon, drawn in the glyph font (never the web font)
 const TONE_ICON = { ok: '✓', maybe: '!', out: '×', busy: '…', err: '!' };
@@ -39,6 +41,8 @@ export default function ServiceArea({
   // custom pins (city pages, other places, gold office pins with their own popups), a map key, a counts strip, a styled ZIP answer and
   // a short entrance (outline drawing in, pins dropping in a west-to-east sweep), all off for reduced motion. Styles: .sa-premium in ServiceArea.css.
   premium = false,
+  regionalView = false,
+  mapTitle,
   heading = 'Locations We Proudly __Serve__',
   sub = 'The outlined area is where we work: Los Angeles County, Orange County, and the Inland Empire from Pomona to Riverside, Corona and Temecula. Enter your ZIP code to confirm we cover you.',
 }) {
@@ -141,7 +145,12 @@ export default function ServiceArea({
             style: { color: '#062d57', weight: 3, opacity: 0.9, fillColor: '#d4b572', fillOpacity: 0.22 },
           }).addTo(leafletMap);
         }
-        leafletMap.fitBounds(SERVICE_AREA_BOUNDS, premium ? { padding: [12, 12] } : {});
+        const bounds = regionalView ? SOUTHERN_CALIFORNIA : SERVICE_AREA_BOUNDS;
+        if (regionalView) {
+          const updateDetail = () => mapEl.current?.classList.toggle('sa-overview', leafletMap.getZoom() < 9);
+          leafletMap.on('zoomend', updateDetail);
+        }
+        leafletMap.fitBounds(bounds, premium ? { padding: [12, 12] } : {});
 
         // A pin for every place: its popup names it and links to its page (a place with no page of its own links to its county's page)
         const markers = ALL_PLACES.map((place, i) => {
@@ -167,7 +176,7 @@ export default function ServiceArea({
               .bindPopup(officePopup(office, tr), { className: 'sa-pop sa-pop--office', maxWidth: 270, minWidth: 230, autoPanPadding: [14, 58] });
           });
         }
-        map.current = { L, map: leafletMap, markers, zipPin: null, zipLine: null, active: -1, bounds: SERVICE_AREA_BOUNDS };
+        map.current = { L, map: leafletMap, markers, zipPin: null, zipLine: null, active: -1, bounds };
         // The entrance plays once, when the map itself is on screen (the map loads 400px early)
         const wrap = wrapRef.current;
         if (premium && wrap && !reduceMotion()) {
@@ -213,7 +222,7 @@ export default function ServiceArea({
       map.current?.map.remove();
       map.current = null;
     };
-  }, []);
+  }, [regionalView]);
 
   // ZIP lookup via OpenStreetMap Nominatim, with an LA/OC ZIP-prefix fallback. Three answers: within SERVICE_RADIUS_MI of one of
   // our cities ("in our service area"), inside the outlined counties but farther out (call to confirm), or outside the outline.
@@ -280,8 +289,8 @@ export default function ServiceArea({
   return (
     <section className={'area' + (premium ? ' sa-premium' : '')} id="service-area">
       <div className="container">
-        <h2><Mark text={tr(heading)} /></h2>
-        <p className="area-sub">{tr(sub)}</p>
+        {heading && <h2><Mark text={tr(heading)} /></h2>}
+        {sub && <p className="area-sub">{tr(sub)}</p>}
 
         <div className="sa-wrap" id="locWrap" ref={wrapRef}>
           <div className="loc-search">
@@ -291,7 +300,7 @@ export default function ServiceArea({
                 <path d="M16 7.5a6 6 0 0 0-6 6c0 4.5 6 10.5 6 10.5s6-6 6-10.5a6 6 0 0 0-6-6Z" fill="#d4b572" />
                 <circle cx="16" cy="13.5" r="2.3" fill="#0f2c55" />
               </svg>
-              <span>{tr('Find Your Nearest QRS Service Area')}</span>
+              {mapTitle ? <h1>{mapTitle}</h1> : <span>{tr('Find Your Nearest QRS Service Area')}</span>}
             </div>
             {premium && (
               <ul className="sa-stats" aria-label={tr('The area we serve, in numbers')}>

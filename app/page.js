@@ -1,3 +1,5 @@
+import './home.css';
+import HomeShortcuts from '@/components/home/HomeShortcuts';
 import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FinalCta from '@/components/sections/FinalCta';
@@ -9,7 +11,6 @@ import ServiceArea from '@/components/sections/ServiceArea';
 import { QhHero } from '@/components/home/QrsSections';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
-import ProofBar from '@/components/sections/ProofBar';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
@@ -65,7 +66,7 @@ const HOME_HERO = {
 
 // The hero's words as they were on the new home page (November 6 2026)
 const HERO_TEXT =
-  'Roofs built right, from the deck up. As a family-owned roofing contractor, we have a roofer look at your roof first, you get photos and a written price before any work, and installs carry our 10-year workmanship warranty (call for details).';
+  'We’re a family-owned roofing contractor. A roofer inspects your home or commercial building, shows you photos and explains your options. You get a written price before work begins. Our 10-year workmanship warranty covers installations (call for details).';
 
 // The pages the two link sections list (StudioLinks; names and lines come from each page's own card)
 const COMMERCIAL_LINKS = [
@@ -98,15 +99,16 @@ export default async function HomePage() {
       <JsonLd data={pageJsonLd({ path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION, faqs })} />
       {/* Formed look (owner, December 11 2026, after formed.framer.media; on every page since the same day): components/formed/Formed.css
           and FormedMotion.jsx, switched by FORMED_THEME (data/promo.js). */}
-      <main id="top" className="studio fm home-page">
+      <main id="top" className="studio fm home-page showcase">
         {/* The new-theme hero with the background video (owner, November 10 2026: the studio home's content and meta came back, the hero stayed).
             Its styles are scoped to main.qh or a .qh-scope wrapper (QrsHome.css), so only this hero takes the new theme. */}
         <div className="qh-scope">
           <QhHero
             where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
             contentBelowVideo
-            afterVideo={<ProofBar strip />}
-            title="Trusted Los Angeles Residential & Commercial Roofing Contractor"
+            afterVideo={<HomeShortcuts />}
+            title="Your roofing contractor in Los Angeles & Orange County"
+            outcome="See what we see before you decide."
             text={HERO_TEXT}
             checks={HOME_HERO.points}
             visual={false}
@@ -116,14 +118,14 @@ export default async function HomePage() {
         {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
         <TrustLogos />
         <StudioIntro />
-        <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} heading="Roof repair, replacement and inspection for every __home__ and building" />
+        <StudioServices categories={SERVICE_CATEGORIES} items={HOME_PRODUCTS} gallery heading="Explore your roofing options" />
         {/* Commercial and industrial pages, then the repair and replacement pages, as plain links (owner, November 10 2026, from the home page
             search review: the home page named commercial roofing twice, industrial never, and linked to none of these pages) */}
         <StudioLinks
           id="commercial"
           tinted
           label="Commercial & industrial"
-          heading="Commercial roofing and industrial roofing that keeps your __building__ open"
+          heading="Roofing for commercial and industrial buildings"
           text="As commercial roofing contractors in Los Angeles and Orange County, our commercial roofers start with a roof survey led by a roofer, photos and a written scope and price your owners can approve. Then we plan the work around your tenants and operations, from [commercial roof repair](/commercial-roofing/repair/) to [industrial roofing](/commercial-roofing/industrial/)."
           more={{ href: '/commercial-roofing/', label: 'All commercial roofing' }}
           links={COMMERCIAL_LINKS}
@@ -131,7 +133,7 @@ export default async function HomePage() {
         <StudioLinks
           id="repair-replacement"
           label="Repair & replacement"
-          heading="Roof repair and roof replacement for shingle, tile and __flat__ roofs"
+          heading="Repair and replacement by roof type"
           text="Looking for roofers in LA or Orange County for a roof repair or a roof replacement? As a family-owned roofing company, our licensed roofers look at the roof first and tell you whether it needs a repair or a replacement. See [roof repair](/roof-repair/) and [roof replacement](/roof-replacement/), get a ballpark with our [free online roof estimate](/free-roof-estimate/), or go straight to your roof type."
           links={REPAIR_REPLACEMENT_LINKS}
         />
@@ -139,8 +141,8 @@ export default async function HomePage() {
             (four principles, pinned while it scrolls; it replaces "Why QRS", the process steps and the credentials strip), the reviews and the projects.
             The shingle colors moved to the shingle roofing page; "Giving back" (on the About page) and the careers band were taken off. */}
         <StudioHowWeWork />
-        <ReviewMarquee heading="Roofing reviews from the people we work for" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
-        <ProjectReel heading="Roofing projects we have finished in __Los Angeles__ & Orange County" projects={LATEST_PROJECTS.slice(0, 8)} />
+        <ReviewMarquee heading="What our customers say" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
+        <ProjectReel heading="Projects in Los Angeles & Orange County" projects={LATEST_PROJECTS.slice(0, 8)} />
         {!promo.active && <PromoSection />}
         <ServiceArea allAreasLink premium />
         <PartnerLogos {...ROOF_FINANCING.partners} />

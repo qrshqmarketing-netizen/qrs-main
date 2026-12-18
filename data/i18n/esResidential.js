@@ -16,7 +16,7 @@ export const ES_RESIDENTIAL = {
   ],
   hero: {
     heading: 'Techos residenciales',
-    outcome: 'Una casa que se mantiene seca, cómoda y protegida.',
+    outcome: 'Sepa qué se puede reparar y qué conviene cambiar.',
     intro:
       'Techos residenciales de tejas asfálticas, teja y techos planos. La mayoría de las goteras y del desgaste empieza en un detalle que no se ve desde el suelo: un tapajuntas, un valle, una unión. Un techador lo encuentra primero, lo fotografía y pone la solución por escrito antes de cualquier trabajo. Cada trabajo empieza con una evaluación gratuita del techo, no con una venta.',
     highlights: ['Techos de tejas asfálticas, teja y planos', 'Alcance y precio por escrito antes del trabajo', 'Garantía de mano de obra de 10 años (llame para detalles)'],

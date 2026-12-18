@@ -14,7 +14,7 @@ export default async function UnsubscribePage({ searchParams }) {
     <main id="top" className="qh srch">
       <section className="qh-hero srch-hero" aria-labelledby="un-h1">
         <div className="qh-wrap">
-          <h1 id="un-h1">{done ? 'You’re unsubscribed' : 'Unsubscribe'}</h1>
+          <h1 id="un-h1">{done ? 'You’re off the roofing newsletter list' : 'Unsubscribe from roofing updates'}</h1>
           {!email ? (
             <p className="srch-count">That link isn’t valid. To stop our emails, reply to any of them with “unsubscribe”, or call {PHONE}.</p>
           ) : done ? (

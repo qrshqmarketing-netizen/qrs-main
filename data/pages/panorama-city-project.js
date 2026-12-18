@@ -2,6 +2,7 @@
 export const PANORAMA_CITY_PROJECT = {
   path: '/projects/shingle-roof-replacement-panorama-city-91402/',
   keyword: 'shingle roof replacement in Panorama City',
+  h1: 'Apartment shingle roof replacement in Panorama City',
   title: 'Apartment Building Shingle Roof Replacement in Panorama City 91402',
   metaTitle: 'Apartment Shingle Roof Replacement in Panorama City 91402',
   description:

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Mark from '@/components/ui/Mark';
 import SiteLink from '@/components/ui/SiteLink';
 import { ArrowRight } from '@/components/ui/icons';
@@ -19,14 +20,21 @@ export default function StudioIntro({ lang = 'en' }) {
   return (
     <section className="st-section st-intro">
       <div className="container st-split">
-        <p className="st-label">{T('Who we are')}</p>
+          <div className="intro-photo">
+            <Image src="/images/how-we-work-roofer-tablet-report.webp" alt="" fill sizes="(min-width: 960px) 50vw, 100vw" />
+          </div>
         <div>
+          <p className="st-label">{T('Who we are')}</p>
           <p className="st-lead"><Mark text={T(LEAD)} /></p>
           {/* Bigger paragraph (owner, October 16 2026). The word-by-word GSAP reveal (WordReveal.jsx, kept in the code) was turned off for speed
               on November 5 2026: it loaded GSAP and ScrollTrigger, whose frame loop ran for as long as the page was open */}
           {/* A plain answer-first summary for search and AI answers (owner, December 7 2026): who we are, where, since when and the proof, said once in
               one paragraph that can be quoted as is. English home page only; every fact comes from data/site.js. */}
-          {lang === 'en' && (
+          {lang === 'es' ? (
+            <p className="st-facts">
+              Somos una empresa familiar con sede en Los Ángeles. Desde nuestras {OFFICES.length} oficinas atendemos a propietarios de viviendas y negocios en los condados de Los Ángeles, Orange, Riverside, San Bernardino y Santa Clara. Contamos con licencia desde {BUSINESS.licenseSince.slice(0, 4)} (CSLB n.º {BUSINESS.license}).
+            </p>
+          ) : (
             <p className="st-facts">
               {BUSINESS.legalName} is a family-owned roofing company based in Los Angeles, serving Los Angeles, Orange, Riverside, San
               Bernardino and Santa Clara Counties from {OFFICES.length} offices. Licensed since {BUSINESS.licenseSince.slice(0, 4)} (CSLB #{BUSINESS.license}), with {GOOGLE_REVIEWS.count} Google

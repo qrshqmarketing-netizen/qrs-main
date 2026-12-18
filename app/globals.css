@@ -447,14 +447,31 @@ html.page-arrive :is(main .hero-title,.pd-hero h1,.promo-home .promo-title){anim
 :is(input,select,textarea):user-invalid{border-color:#b3261e!important;box-shadow:inset 3px 0 0 #b3261e}
 input:autofill,select:autofill,textarea:autofill{box-shadow:inset 4px 0 0 var(--gold),inset 0 0 0 100px var(--paper)!important;-webkit-text-fill-color:var(--ink)}
 
-/* A soft edge vignette and a warm highlight leave the center of the footage clear.
-   The overlay sits inside the media layer, below the snow and any foreground UI. */
+/* Warm film wash and soft corners. Landing pages reuse this in --hero-cinema. */
 :root{
   --qrs-film-light:
-    radial-gradient(ellipse 80% 84% at 50% 44%,transparent 42%,rgba(3,16,32,.21) 100%),
-    linear-gradient(160deg,rgba(255,221,165,.08),transparent 42%),
-    linear-gradient(0deg,rgba(4,21,39,.17),transparent 46%);
+    radial-gradient(ellipse 74% 86% at 50% 44%,transparent 38%,rgba(36,17,12,.36) 100%),
+    linear-gradient(145deg,rgba(255,204,136,.20),rgba(244,185,123,.045) 52%,transparent 80%),
+    linear-gradient(0deg,rgba(24,29,37,.22),transparent 54%);
 }
-main :is(.qh-home-film .qh-hero-bg,.qh-project-cover,.pd-hero)::after{
+:where(.fre-hero,.ty-hero,.sv-hero,.abr-hero-wrap,.lc-hero-wrap,.lc-hub-hero-wrap,.srch-hero,main.loc > .area){
+  position:relative;
+}
+main :is(.qh-home-film .qh-hero-bg,.qh-project-cover,.pd-hero,.hero-background,
+  .st-hero-bg,.hh-shade,.fre-hero,.ty-hero,.sv-hero,.abr-hero-wrap,.lc-hero-wrap,
+  .lc-hub-hero-wrap,.srch-hero,.loc > .area:nth-child(1 of :not(script,style,link)))::after{
   content:"";position:absolute;inset:0;pointer-events:none;background:var(--qrs-film-light);
+}
+main .hg-hero::before{background-image:var(--qrs-film-light)}
+
+@keyframes qrsHeroFade{
+  from{opacity:.12}
+  to{opacity:1}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  main :is(.qh-home-film,.qh-project-cover,.qh-home-intro,.pd-hero,.hero,.home-hero,
+    .lp-hero,.st-hero,.hg-hero,.fre-hero,.ty-hero,.sv-hero,.abr-hero-wrap,
+    .lc-hero-wrap,.lc-hub-hero-wrap,.srch-hero,.loc > .area:nth-child(1 of :not(script,style,link))){
+    animation:qrsHeroFade 950ms cubic-bezier(.22,.61,.36,1);
+  }
 }

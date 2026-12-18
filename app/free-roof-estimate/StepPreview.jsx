@@ -61,7 +61,7 @@ function Range() {
   );
 }
 
-const screens = [Address, Roof, Range, Contact]; // the order of the estimator since December 17 2026: the price shows before the contact form
+const screens = [Address, Roof, Contact, Range];
 
 export default function StepPreview({ index }) {
   const Screen = screens[index];

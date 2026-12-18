@@ -68,7 +68,7 @@ export default async function SearchPage({ searchParams }) {
               </li>
             </ol>
           </nav>
-          <h1 id="srch-h1">{q ? <>Results for “{q}”</> : 'Search the site'}</h1>
+          <h1 id="srch-h1">{q ? <>Roofing results for “{q}”</> : 'Search roofing services, projects and guides'}</h1>
           {limited && <p className="srch-count">That’s a lot of searches in a short time. Please wait a minute and try again.</p>}
           {spam && !limited && <p className="srch-count">Please search with plain words, like “tile roof repair” or your city.</p>}
           <form className="srch-form" action="/search/" method="get" role="search">

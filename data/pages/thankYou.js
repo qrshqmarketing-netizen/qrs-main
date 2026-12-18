@@ -8,7 +8,7 @@ export const THANK_YOU_PAGE = {
   metaDescription: 'Thank you for contacting Quality Roofing Specialists. Your roof request is in, and our team will reach out to follow up by phone or email.',
   hero: {
     eyebrow: 'Request received',
-    heading: 'Thank you. Your request is __in__.',
+    heading: 'We received your __roofing__ request.',
     intro: 'Thank you for contacting Quality Roofing Specialists. Our team will reach out to follow up by phone or email.',
     image: '/images/contractors-hero-roofer-tablet.webp',
     imageAlt: 'A smiling roofer on a shingle roof holding a tablet',

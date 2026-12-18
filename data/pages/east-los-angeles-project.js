@@ -13,6 +13,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const EAST_LOS_ANGELES_PROJECT = {
   path: '/projects/shingle-roof-replacement-east-los-angeles-90063/',
   keyword: 'shingle roof replacement in East Los Angeles',
+  h1: 'Charcoal shingle roof replacement in East Los Angeles on a hillside home',
   title: 'Shingle Roof Replacement in East Los Angeles 90063',
   metaTitle: 'Shingle Roof Replacement in East Los Angeles 90063',
   description:

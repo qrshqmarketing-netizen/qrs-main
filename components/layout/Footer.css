@@ -114,3 +114,28 @@ html[data-js] .ft-acc:not(.is-open) .ft-acc-body{display:none}
   html[data-js] .ft-acc:not(.is-open) .ft-acc-body,.ft-acc-body{display:flex;flex-direction:column;align-items:flex-start;padding:0}
   .ft-acc-body a{min-height:0;font-size:16px}
 }
+
+/* Compact directory, with larger tap targets in the mobile accordions. */
+body.fm-site footer {background:#0a1929;padding-top:clamp(48px,5vw,84px)}
+body.fm-site footer .ft-photo {display:none}
+body.fm-site footer .container {max-width:1320px}
+body.fm-site footer :is(.ft-label,.ft-col h3,.ft-acc-btn,.ft-offices b) {
+  font:500 12px/1.55 var(--font-ui),sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase;color:white;
+}
+body.fm-site footer .ft-label:before {display:none}
+body.fm-site footer .ft-phone {font:400 clamp(27px,2.5vw,38px)/1.2 var(--font-ui),sans-serif;letter-spacing:.02em}
+body.fm-site footer .ft-call .ft-email {display:block;overflow-wrap:anywhere;font-size:14px}
+body.fm-site footer :is(.ft-hours,.ft-offices address,.ft-acc-body a) {
+  font:400 14px/1.65 var(--font-text),sans-serif;letter-spacing:.018em;color:#d4dae1;
+}
+body.fm-site footer .ft-offices b {margin-bottom:10px}
+body.fm-site footer .ft-copy {font-size:12px;color:#c6ced8;letter-spacing:.025em}
+body.fm-site footer .ft-copy :is(a,button) {text-transform:uppercase;font:500 11px/1.6 var(--font-ui),sans-serif;letter-spacing:.1em}
+body.fm-site footer .ft-acc-body a {min-height:44px}
+@media (min-width:901px) {
+  body.fm-site footer .ft-top {grid-template-columns:minmax(280px,1fr) 2fr;align-items:start;gap:6vw;padding-bottom:44px}
+  body.fm-site footer .ft-offices {gap:32px 6vw}
+  body.fm-site footer .ft-grid {padding-top:44px;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));column-gap:3vw}
+  body.fm-site footer .ft-acc-body a {min-height:0;margin-bottom:10px}
+}
+@media (hover:hover) {body.fm-site footer .ft-acc-body a:hover {color:var(--gold)}}

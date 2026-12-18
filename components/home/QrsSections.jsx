@@ -76,8 +76,10 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
   );
   const heading = (
     <>
-      <h1 id="qh-h1">{typeof title === 'string' ? <Rich text={title} registeredMark /> : title}</h1>
-      {outcome && <p className="qh-outcome">{outcome.replace(/__/g, '')}</p>}
+      <h1 id="qh-h1">
+        {typeof title === 'string' ? <Rich text={title} registeredMark /> : title}
+        {outcome && <span className="qh-h1-outcome"> {outcome.replace(/__/g, '')}</span>}
+      </h1>
       <p className="qh-hero-text"><Rich text={text} /></p>
     </>
   );

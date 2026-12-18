@@ -28,7 +28,7 @@ export const QUOTE_PAGE = {
     'Example monthly payments',
     'Exact price in writing after a free roof evaluation',
   ],
-  toolTitle: 'Get Your Free Roof Estimate by Address',
+  toolTitle: 'Enter your address for a free roof estimate',
   toolLead: 'Add your address to measure your roof by satellite and compare replacement costs by material. No tape measure or site visit needed.',
   // The only section under the estimator (owner, December 8 2026): what the numbers are and aren't
   disclaimer: {
@@ -47,8 +47,8 @@ export const QUOTE_PAGE = {
     items: [
       { title: 'Enter the address', text: 'Type the property address. The estimator finds the building on Google satellite imagery and measures the roof’s area and pitch.' },
       { title: 'Answer three quick questions', text: 'The roof pitch (the one we measured is picked already), the number of stories, and what’s on the roof now. One question at a time.' },
-      { title: 'See your estimate', text: 'Your roof on the map with its size, and a replacement price range for each material, with an example monthly payment over 5, 10 or 15 years. No contact details needed to see it.' },
-      { title: 'Get your exact price', text: 'Leave your name and number on the estimate and a roofer calls to set up a free roof evaluation and a written price.' },
+      { title: 'Enter your contact details', text: 'Add your name and phone number, then select “Show my estimate.” Email is optional.' },
+      { title: 'See your estimate', text: 'Review your roof measurements, replacement price range and example monthly payments.' },
     ],
   },
 

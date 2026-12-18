@@ -5,6 +5,7 @@ import { mediaUrl } from '@/lib/media';
 export const HACIENDA_HEIGHTS_PROJECT = {
   path: '/projects/shingle-roof-replacement-hacienda-heights-91745/',
   keyword: 'shingle roof replacement in Hacienda Heights',
+  h1: 'Light gray shingle roof replacement in Hacienda Heights',
   title: 'Shingle Roof Replacement in Hacienda Heights 91745',
   description:
     "Shingle roof replacement in Hacienda Heights 91745: a large single-story home re-roofed in new light gray shingles, with the hips and valleys finished clean.",

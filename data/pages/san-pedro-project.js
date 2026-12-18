@@ -5,6 +5,7 @@
 export const SAN_PEDRO_PROJECT = {
   path: '/projects/shingle-roof-replacements-90731/',
   keyword: 'shingle roof replacement in San Pedro 90731',
+  h1: 'Multi-family shingle roof replacement in San Pedro 90731',
   title: 'Multi-Family Shingle Roof Replacement in San Pedro 90731',
   description:
     'Shingle roof replacement in San Pedro 90731 on a two-story multi-family building: torn off to the deck, the deck repaired, new charcoal shingles on every hip.',

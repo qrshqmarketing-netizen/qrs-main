@@ -33,12 +33,14 @@ export default function HolidayEffects() {
     // placed, so nothing ever shows at the top of the screen by the header (owner, December 11 2026: "a flicker ... by the header menu").
     const positionAll = () => {
       const footer = document.querySelector('footer');
-      // The canvas is fixed. Clip it to the visible cover, ending exactly at the marquee.
+      // Clip the fixed canvas to the visible hero on both axes.
       const cover = heroTargets[0]?.getBoundingClientRect();
       const top = Math.max(0, cover?.top ?? 0);
       const bottom = Math.min(canvas.clientHeight, cover?.bottom ?? 0);
-      const visible = bottom > top;
-      canvas.style.clipPath = visible ? `inset(${top}px 0 ${canvas.clientHeight - bottom}px)` : 'inset(100% 0 0)';
+      const left = Math.max(0, cover?.left ?? 0);
+      const right = Math.min(canvas.clientWidth, cover?.right ?? 0);
+      const visible = bottom > top && right > left;
+      canvas.style.clipPath = visible ? `inset(${top}px ${canvas.clientWidth - right}px ${canvas.clientHeight - bottom}px ${left}px)` : 'inset(100% 0 0)';
       stage?.setVisible(visible);
       const targets = [...sectionTargets, ...(footer ? [footer] : [])];
       garlandItems.forEach((item, index) => {
@@ -73,7 +75,9 @@ export default function HolidayEffects() {
         return;
       }
       lastTargets = all;
+      heroTargets[0]?.removeAttribute('data-snow-hero');
       heroTargets = heroes;
+      heroTargets[0]?.setAttribute('data-snow-hero', '');
       sectionTargets = picked;
       garlandItems = [...picked, ...(footer ? [footer] : [])].map(() => {
         const item = document.createElement('div');
@@ -104,7 +108,6 @@ export default function HolidayEffects() {
           onBuild: (amount) => {
             const snowDepth = 14 + amount * 18;
             document.documentElement.style.setProperty('--hero-snow-height', `${snowDepth.toFixed(2)}px`);
-            document.documentElement.style.setProperty('--footer-snow-height', `${(amount * 24).toFixed(2)}px`);
           },
         });
         positionAll();
@@ -158,8 +161,8 @@ export default function HolidayEffects() {
       resizeObserver?.disconnect();
       mutationObserver?.disconnect();
       stage?.destroy();
+      heroTargets[0]?.removeAttribute('data-snow-hero');
       document.documentElement.style.removeProperty('--hero-snow-height');
-      document.documentElement.style.removeProperty('--footer-snow-height');
       trimLayer.replaceChildren();
       document.documentElement.classList.remove('holiday-on');
     };

@@ -3,6 +3,7 @@
 export const VENICE_PROJECT = {
   path: '/projects/shingle-roof-replacement-venice-90291/',
   keyword: 'shingle roof replacement in Venice',
+  h1: 'Canal-side shingle roof replacement in Venice',
   title: 'Shingle Roof Replacement in Venice 90291',
   description:
     'Shingle roof replacement in Venice 90291: a canal-side home re-roofed from tear-off to finish in charcoal shingles, with new flashing and a rebuilt flat roof.',

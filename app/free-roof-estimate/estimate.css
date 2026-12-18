@@ -231,3 +231,7 @@ html body.studio-site main.fre .rm-head #rmTitle{
 :root[data-theme="dark"] .fre #rmAddr::placeholder{color:#50637a;opacity:1}
 :root[data-theme="dark"] .fre #rmGeo{color:#fff}
 :root[data-theme="dark"] .fre #rmErr button{color:inherit}
+
+/* Keep the landing content on the address screen only. */
+.fre-hero:has(.rm-inline:not([data-step="1"])) ~ *,
+.fre-hero:has(.rm-inline:not([data-step="1"])) .fre-trust{display:none}

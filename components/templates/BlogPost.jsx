@@ -171,6 +171,14 @@ function relatedArticles(post, posts = [], limit = 3) {
   return [...listed, ...byTopic].slice(0, limit);
 }
 
+// Keep the dashboard title intact, including punctuation and capitalization.
+function ArticleHeadline({ title, keyword }) {
+  const start = keyword ? title.toLowerCase().indexOf(keyword.toLowerCase()) : -1;
+  if (start < 0) return title;
+  const end = start + keyword.length;
+  return <>{title.slice(0, start)}<strong className="post-keyword">{title.slice(start, end)}</strong>{title.slice(end)}</>;
+}
+
 export default function BlogPost({ post, posts }) {
   const related = relatedArticles(post, posts);
   const shown = new Set(related.map((p) => blogPath(p.slug)));
@@ -203,7 +211,7 @@ export default function BlogPost({ post, posts }) {
               {category.label}
             </SiteLink>
           </div>
-          <h1>{post.title}</h1>
+          <h1><ArticleHeadline title={post.title} keyword={post.keyword} /></h1>
           <p className="post-meta">
             By{' '}
             <SiteLink className="post-author" href={author.href} rel="author">

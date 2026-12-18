@@ -43,8 +43,8 @@ body.rm-lock{overflow:hidden}
 .rm-x:hover{background:rgba(255,255,255,.2)}
 .rm-x svg{width:16px;height:16px}
 
-.rm-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0;padding:12px 18px 0;list-style:none;background:var(--paper)}
-.rm-steps li{padding-top:9px;border-top:3px solid var(--line);color:var(--muted);font:600 12px/1.2 var(--font-head)}
+.rm-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:0;padding:12px 10px 0;list-style:none;background:var(--paper)}
+.rm-steps li{padding-top:9px;border-top:3px solid var(--line);color:var(--muted);font:600 clamp(9px,2.6vw,12px)/1.2 var(--font-head)}
 .rm-steps li.on{border-color:var(--gold);color:var(--navy)}
 
 .rm-body{flex:1;overflow-y:auto;padding:22px 18px;padding-bottom:calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
@@ -239,12 +239,14 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .rr-items{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px;color:var(--ink)}
 .rr-items b{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:#f2b632;color:#031c38;font-size:11.5px}
 
-/* The free-roof-estimate page: the card at full width, steps 2 and 4 in two columns on wide screens */
+/* Keep questions compact and stack the results across the entire card. */
+.rm-result:not([hidden]),.rm-result-top,.rm-result-more{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:20px;
+}
 @media (min-width:1000px){
-  .fre-wide .rm-inline section:is([data-panel="1"],[data-panel="2"],[data-panel="3"],[data-panel="4"]){max-width:640px;margin-inline:auto}
-  .fre-wide .rm-inline section[data-panel="5"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:32px;align-items:start}
-  .fre-wide .rm-inline section[data-panel="5"] > *{grid-column:2}
-  .fre-wide .rm-inline section[data-panel="5"] > .rm-mapwrap:not(.is-full){grid-column:1;grid-row:1 / span 60;position:sticky;top:calc(var(--hd-h,68px) + 16px)}
+  .fre-wide .rm-inline .rm-body > section:not(.rm-result){max-width:640px;margin-inline:auto}
   .fre-wide .rm-inline .rm-mapwrap:not(.is-full) .rm-map{height:min(560px,70svh)}
 }
 

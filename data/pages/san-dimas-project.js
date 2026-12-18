@@ -12,6 +12,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const SAN_DIMAS_PROJECT = {
   path: '/projects/shingle-roof-replacement-san-dimas-91773/',
   keyword: 'shingle roof replacement in San Dimas',
+  h1: 'Shingle roof replacement in San Dimas across the main house and side wing',
   title: 'Shingle Roof Replacement in San Dimas 91773',
   metaTitle: 'Shingle Roof Replacement in San Dimas 91773',
   description:

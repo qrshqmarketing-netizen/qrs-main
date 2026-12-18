@@ -15,7 +15,7 @@ export const ES_COMMERCIAL = {
   ],
   hero: {
     heading: 'Techos comerciales',
-    outcome: 'Proteja su edificio. Mantenga su negocio funcionando.',
+    outcome: 'Planificamos la obra según el horario de su negocio.',
     intro:
       'Techos comerciales, planeados según cómo funciona su edificio. QRS es un contratista de techos comerciales en Los Ángeles y el Condado de Orange: reparaciones, reemplazo y mantenimiento programado para edificios de oficinas, comercios, iglesias, bodegas, centros comerciales y más. Cada proyecto empieza con una revisión del techo hecha por un techador y un alcance por escrito.',
     highlights: ['Revisiones del techo hechas por un techador', 'Trabajo planeado según sus operaciones', 'Fotos de cierre para sus archivos'],

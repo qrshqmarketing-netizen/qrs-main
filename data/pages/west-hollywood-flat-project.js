@@ -16,6 +16,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const WEST_HOLLYWOOD_FLAT_PROJECT = {
   path: '/projects/townhome-flat-roof-replacement-west-hollywood-90046/',
   keyword: 'townhome flat roof replacement',
+  h1: 'Townhome flat roof replacement across a row of West Hollywood homes',
   title: 'Townhome Flat Roof Replacement in West Hollywood 90046',
   metaTitle: 'Townhome Flat Roof Replacement in West Hollywood 90046',
   description:

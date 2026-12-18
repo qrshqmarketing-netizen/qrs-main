@@ -420,3 +420,33 @@ html body .site-header :is(.hd-link,.hd-cta,.hd-phone,.hd-seg-link,.hd-row,.hd-l
     background:color-mix(in srgb,#041830 66%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important
   }
 }
+
+/* Continuous dark navigation bar with an inset estimate action. */
+html body.fm-site .site-header:not(.is-lp) .hd-bar {
+  --hd-ink:#fff;--hd-line:transparent;
+  background:#0a1929!important;color:white;border-bottom:1px solid #ffffff24;
+}
+html body.fm-site .site-header:not(.is-lp) .hd-bar:before {display:none!important}
+html body.fm-site .site-header:not(.is-lp) .hd-brand .brand-img-light {display:none!important}
+html body.fm-site .site-header:not(.is-lp) .hd-brand .brand-img-dark {display:block!important}
+html body.fm-site .site-header:not(.is-lp) .hd-seg {border:0;padding:0}
+html body.fm-site .site-header:not(.is-lp) :is(.hd-link,.hd-seg-link,.hd-lang,.hd-phone,.hd-theme,.hd-menu,.hd-search) {
+  color:white;border:0;background:transparent;font-weight:500!important;
+}
+html body.fm-site .site-header:not(.is-lp) :is(.hd-link,.hd-seg-link) {
+  font-size:clamp(10.5px,.79vw,13px)!important;letter-spacing:.09em!important;padding-inline:clamp(6px,.58vw,12px)!important;
+}
+html body.fm-site .site-header:not(.is-lp) .hd-seg-link.on {color:var(--gold)}
+html body.fm-site .site-header:not(.is-lp) .hd-cta {
+  align-self:center;height:42px;background:white;color:#101923;border:0;
+  letter-spacing:.12em!important;font-weight:500!important;
+}
+html body.fm-site .site-header .hd-panel .hd-row {font:500 14px/1.45 var(--font-ui),sans-serif!important;letter-spacing:.09em!important}
+html body.fm-site .site-header .hd-drop-link {font:400 15px/1.5 var(--font-text),sans-serif}
+@media (hover:hover) {
+  html body.fm-site .site-header:not(.is-lp) :is(.hd-link,.hd-seg-link,.hd-cell:not(.hd-cta)):hover {color:var(--gold)}
+  html body.fm-site .site-header:not(.is-lp) .hd-cta:hover {background:var(--gold)}
+}
+
+/* Reserve space for all four mobile controls while keeping the logo proportional. */
+body.fm-site .site-header .hd-brand .brand-img{max-width:calc(100vw - 216px);object-fit:contain}

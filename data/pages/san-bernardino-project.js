@@ -14,6 +14,7 @@ const photo = (n, alt) => ({ src: mediaUrl(`${DIR}${String(n).padStart(2, '0')}.
 export const SAN_BERNARDINO_PROJECT = {
   path: '/projects/shingle-roof-replacement-san-bernardino-92346/',
   keyword: 'shingle roof replacement in San Bernardino',
+  h1: 'Brown shingle roof replacement in San Bernardino on a single-story home',
   title: 'Shingle Roof Replacement in North San Bernardino 92346',
   metaTitle: 'Shingle Roof Replacement in San Bernardino 92346',
   description:

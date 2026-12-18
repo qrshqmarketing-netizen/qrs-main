@@ -5,6 +5,7 @@ import { mediaUrl } from '@/lib/media';
 export const GRANADA_HILLS_PROJECT = {
   path: '/projects/shingle-roof-replacement-granada-hills-91344/',
   keyword: 'shingle roof replacement in Granada Hills',
+  h1: 'Shingle roof replacement in Granada Hills on a many-sided hip roof',
   title: 'Shingle Roof Replacement in Granada Hills 91344',
   description:
     "Shingle roof replacement in Granada Hills 91344: a single-story home with a many-sided hip roof re-roofed in new gray shingles, fully flashed.",

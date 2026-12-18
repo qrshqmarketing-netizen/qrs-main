@@ -2,6 +2,7 @@
 export const WHITE_FLAT_PROJECT = {
   path: '/projects/white-flat-roof-los-angeles-90049/',
   keyword: 'white flat roof in Los Angeles',
+  h1: 'A reflective white flat roof in Los Angeles around mid-century skylights',
   title: 'White Flat Roof in Los Angeles 90049',
   description:
     'White flat roof in Los Angeles 90049: a bright, reflective flat roof on a mid-century home, with every skylight, vent and the chimney detailed.',
