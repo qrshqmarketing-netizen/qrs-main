@@ -30,6 +30,8 @@ export const REGION_PAGES = {
       { title: 'Wind and fire season', text: 'Santa Ana winds loosen tiles and lift shingle edges, and homes near the hills benefit from ember-resistant details.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roofers Torrance, roofing Torrance CA, roof repair Glendale (CA), roofing Beverly Hills, roofing Culver City
+      { q: 'Do you work in Glendale, Torrance, Beverly Hills and Culver City?', a: 'Yes. These cities don’t have pages of their own, but our roofers work in all of them: roof repair in Glendale, roof replacement in Torrance, and roofing in Beverly Hills and Culver City, on shingle, tile and flat roofs. Every job starts with a roofer on your roof and a written scope and price before any work. Enter your ZIP code in the map on our [service areas](/service-areas/) page to check your address.' },
       { q: 'Which Los Angeles County cities do you serve?', a: 'Our city pages cover Los Angeles, West Hollywood, Santa Monica, Pasadena, Burbank, Woodland Hills, Long Beach and Vernon, and we also work in Glendale, Torrance and many nearby communities. Enter your ZIP code on the map to check your address.' },
       { q: 'Where are your Los Angeles County offices?', a: 'We have three: our West Hollywood office at 1444 N Poinsettia Pl, Unit 308, our Valley office at 22900 Ventura Blvd, Suite 124, in Woodland Hills, and our Vernon office at 2850 E 46th St, Unit B. All answer at (310) 340-1643.' },
       { q: 'Do you work on commercial buildings in LA County?', a: 'Yes. We roof offices, retail, warehouses, churches and other buildings across the county, and we plan the work so the building stays open. See our [commercial roofing](/commercial-roofing/) services.' },
@@ -64,6 +66,8 @@ export const REGION_PAGES = {
       { title: 'HOA communities', text: 'Shared roofs and similar homes call for board-ready reports, phased schedules and clear communication with residents.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roofing companies (in) Orange County CA, roofing contractors Orange County CA, roofing Anaheim
+      { q: 'Are you one of the roofing companies in Orange County, CA?', a: 'Yes. We’re licensed roofing contractors working across Orange County, CA, on homes, HOAs and commercial buildings, from roofing in Anaheim, Irvine and Santa Ana to [Huntington Beach](/service-areas/orange-county/huntington-beach/) and [Newport Beach](/service-areas/orange-county/newport-beach/). Homes start with a free roof evaluation and commercial buildings with a roofer-led roof survey, and the written scope and price come before any work.' },
       { q: 'Which Orange County cities do you serve?', a: 'Our city pages cover Huntington Beach and Newport Beach, and we also work in Irvine, Anaheim, Santa Ana and many nearby communities. Check your address with the ZIP code map on this page.' },
       { q: 'Do you work with Orange County HOAs?', a: 'Yes. Boards get photo-documented findings, written scopes they can review together and one point of contact from the first survey to the final walkthrough.' },
       { q: 'Do you roof commercial buildings in Orange County?', a: 'Yes. From retail centers to offices and warehouses, we plan commercial projects around the people who use the building, so it stays open while we work.' },

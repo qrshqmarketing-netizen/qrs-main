@@ -130,7 +130,7 @@ export default async function HomePage() {
           tinted
           label="Commercial & industrial"
           heading="Roofing for commercial and industrial buildings"
-          text="As commercial roofing contractors in Los Angeles and Orange County, our commercial roofers start with a roof survey led by a roofer, photos and a written scope and price your owners can approve. Then we plan the work around your tenants and operations, from [commercial roof repair](/commercial-roofing/repair/) to [industrial roofing](/commercial-roofing/industrial/)."
+          text="Looking for commercial roofing contractors near you? As commercial roofing contractors in Los Angeles and Orange County, our commercial roofers start with a roof survey led by a roofer, photos and a written scope and price your owners can approve. Then we plan the work around your tenants and operations, from [commercial roof repair](/commercial-roofing/repair/) to [industrial roofing](/commercial-roofing/industrial/)."
           more={{ href: '/commercial-roofing/', label: 'All commercial roofing' }}
           links={COMMERCIAL_LINKS}
         />
@@ -138,7 +138,7 @@ export default async function HomePage() {
           id="repair-replacement"
           label="Repair & replacement"
           heading="Repair and replacement by roof type"
-          text="Looking for roofers in LA or Orange County for a roof repair or a roof replacement? As a family-owned roofing company, our licensed roofers look at the roof first and tell you whether it needs a repair or a replacement. See [roof repair](/roof-repair/) and [roof replacement](/roof-replacement/), get a ballpark with our [free online roof estimate](/free-roof-estimate/), or go straight to your roof type."
+          text="Looking for roofers in LA, or a roof repair company near you in Orange County, for a roof repair or a roof replacement? As a family-owned local roofing company, our licensed roofers look at the roof first and tell you whether it needs a repair or a replacement. See [roof repair](/roof-repair/) and [roof replacement](/roof-replacement/), get a ballpark with our [free online roof estimate](/free-roof-estimate/), or go straight to your roof type."
           links={REPAIR_REPLACEMENT_LINKS}
         />
         {/* The home page's story (owner, October 15 2026, after maben.com.au): the belief statement (StudioIntro), the services, then "How we work"

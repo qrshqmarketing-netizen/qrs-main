@@ -102,6 +102,11 @@ export const RESIDENTIAL_PAGE = {
     ],
   },
   faqs: [
+    // DataForSEO keywords for site (owner, December 18 2026): residential roofers near me, residential roofing companies, residential roofing contractors
+    {
+      q: 'Are you residential roofing contractors near me?',
+      a: 'If your home is in Los Angeles, Orange, Riverside, San Bernardino or Santa Clara County, most likely yes. We’re residential roofers with offices in [West Hollywood](/service-areas/la-county/west-hollywood/), [Woodland Hills](/service-areas/la-county/woodland-hills/), [Vernon](/service-areas/la-county/vernon/) and [San Jose](/service-areas/santa-clara-county/san-jose/), working on shingle, tile and flat roofs on single-family homes, townhomes, condos, ADUs and garages. When you compare residential roofing companies, look for a roofer, not a salesperson, on your roof first, and a written scope and price before any work. That’s how every one of our jobs starts, with a free roof evaluation.',
+    },
     {
       q: 'What kinds of homes do you work on?',
       a: 'Single-family homes, townhomes, ADUs and garages, plus HOA and multi-family properties across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. We work on [shingle](/residential-roofing/shingle-roofing/), [tile](/residential-roofing/tile-roofing/) and [flat](/residential-roofing/flat-roofing/) roofs.',

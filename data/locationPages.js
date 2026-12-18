@@ -35,6 +35,8 @@ export const LOCATION_PAGES = {
       { title: 'Mixed roofs on one house', text: 'Many LA homes pair a tile or shingle main roof with flat sections over additions, garages or patios, and each needs its own details.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roofing companies in Los Angeles CA, LA roofing contractors, roofers LA, local roofing companies
+      { q: 'Are you one of the local roofing companies in Los Angeles, CA?', a: 'Yes. QRS is a family-owned roofing company based in Los Angeles, with offices in [West Hollywood](/service-areas/la-county/west-hollywood/), [Woodland Hills](/service-areas/la-county/woodland-hills/) and [Vernon](/service-areas/la-county/vernon/). When you look for LA roofing contractors, you deal with our own team from the first call, not a lead service that passes your request along. Our roofers in LA handle roof repair, [roof replacement](/roof-replacement/) and [commercial roofing](/commercial-roofing/) across the city, and every job starts with a roofer on your roof and a written scope and price before any work.' },
       { q: 'How do I choose the best roofing contractor in Los Angeles?', a: 'Check the CSLB license, ask for a roofer-led inspection with photos, get a written scope and price before any work starts, read the workmanship warranty and look at reviews from homeowners near you. Our [license and credentials](/credentials/) and our [Google reviews](/reviews/) are a click away.' },
       { q: 'Are you local roofers in LA, or a referral service?', a: 'We are a local, licensed roofing company with offices in [West Hollywood](/service-areas/la-county/west-hollywood/), [Woodland Hills](/service-areas/la-county/woodland-hills/) and [Vernon](/service-areas/la-county/vernon/), not a lead service that sends your request to several roofing companies in Los Angeles. A roofer from our team looks at your roof, and you get the photos and the written scope and price from us. Our CSLB license is on our [credentials](/credentials/) page.' },
       { q: 'How do I compare Los Angeles roofing contractors?', a: 'Ask each roofing company for the same things: a license you can check on the CSLB website, a roofer-led inspection with photos, a written scope that names the tear-off, underlayment, flashings and permit, and the workmanship warranty in writing. Then compare the quotes line by line, not just by the total. Our [guide to finding the best roofer in LA](/blog/best-roofer-los-angeles/) has the questions to ask.' },
@@ -77,6 +79,8 @@ export const LOCATION_PAGES = {
       { title: 'Older homes, newer additions', text: 'Where an addition meets the original house, roof lines and materials change, and those transitions are a common place for leaks to start.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roof repair Santa Monica
+      { q: 'Do you do roof repair in Santa Monica?', a: 'Yes. Roof repair in Santa Monica often comes down to coastal wear: flashings, fasteners and roof edges that salt air and wind work loose, and flat roofs that hold water. A roofer traces the leak to its source, photographs it and puts the repair and the price in writing before any work, and we’ll tell you plainly when a repair is no longer enough.' },
       { q: 'Do you work in every Santa Monica neighborhood?', a: 'Yes. We serve homes across Santa Monica, including Ocean Park, Sunset Park, Pico, Mid-City, Wilshire Montana and North of Montana. If you’re just outside the city, check your ZIP code on the map on this page.' },
       { q: 'How does coastal air affect my roof?', a: 'Salt and moisture speed up corrosion on metal flashings, vents and fasteners, and shaded slopes can hold onto dampness. A roofer-led inspection shows you where your roof is wearing, with photos.' },
       { q: 'Can you repair a flat roof with a roof deck on it?', a: 'In many cases, yes. We look at how the deck, drains and wall flashings tie into the roof, then give you a written scope that explains the repair or replacement options.' },
@@ -112,6 +116,8 @@ export const LOCATION_PAGES = {
       { title: 'Mature trees and falling debris', text: 'Pasadena’s tall trees shade roofs and fill valleys and gutters with leaves that hold water against the roof.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roof repair Pasadena (CA), roofers Pasadena, roofing Pasadena, roof replacement Pasadena
+      { q: 'Do you do roof repair in Pasadena?', a: 'Yes. Our roofers in Pasadena repair tile, shingle and flat roofs on Craftsman, Spanish Revival and mid-century homes, tracing each leak to where the water gets in, photographing it and putting the repair and the price in writing first. When a roof is worn out as a whole, we’ll say so and show you why, and a roof replacement in Pasadena starts with the same [free roof evaluation](#roof-check).' },
       { q: 'Do you work on Craftsman homes in Pasadena?', a: 'Yes. We work on Craftsman bungalows across Pasadena and pay close attention to the exposed rafter tails, trim and eave details that give these homes their look.' },
       { q: 'Can you match the clay tile on an older Spanish Revival home?', a: 'We reuse sound tiles wherever we can and find the closest available match for broken ones. A roof evaluation tells you how much of your original tile can stay.' },
       { q: 'Which Pasadena neighborhoods do you serve?', a: 'All of them, including Old Pasadena, Bungalow Heaven, Madison Heights, Oak Knoll, San Rafael, Linda Vista and Hastings Ranch.' },
@@ -148,6 +154,8 @@ export const LOCATION_PAGES = {
       { title: 'Wind near the hills', text: 'Homes near the Verdugo Mountains can see strong, dry winds that lift loose shingles and push debris into valleys.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roof repair Burbank, roofing Burbank CA, roofing company Burbank, roof repair specialist Burbank
+      { q: 'Do you do roof repair in Burbank?', a: 'Yes. As a roofing company working across Burbank, CA, we repair and replace shingle, tile and flat roofs. A roof repair specialist traces the leak to where the water gets in, photographs it and puts the repair and the price in writing before any work. You can see a recent Burbank job on our [Burbank roof replacement project](/projects/shingle-roof-replacement-burbank-91501/) page.' },
       { q: 'Why does attic ventilation matter for my Burbank roof?', a: 'Heat that builds up in the attic cooks shingles from below. Balanced intake and exhaust ventilation helps shingles last, and it’s one of the things we look at during a [shingle roof inspection](/roof-inspection/#shingle-roofs).' },
       { q: 'Do you work on mid-century homes with flat sections?', a: 'Yes. We handle the low-slope additions and patio covers common on Burbank homes, and we plan them around drainage so water actually leaves the roof.' },
       { q: 'Which parts of Burbank do you serve?', a: 'All of Burbank, including Magnolia Park, the Media District, Downtown Burbank, the Rancho Equestrian District and the Burbank Hills.' },
@@ -188,6 +196,8 @@ export const LOCATION_PAGES = {
       { title: 'HOA rules in gated communities', text: 'Many homes in Calabasas, Hidden Hills and the hills nearby sit in HOA communities, where a new roof color or material usually needs the association’s approval first.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roof repair Sherman Oaks (Sherman Oaks has no page of its own; served from the Valley office)
+      { q: 'Do you do roof repair in Sherman Oaks?', a: 'Yes. Sherman Oaks is served from our Valley office in Woodland Hills. We repair and replace shingle, tile and flat roofs there, from a single leak to a full tear-off, and every job starts with a roofer on your roof, photos of what we find and a written scope and price before any work. Call (818) 918-3184 to book a free roof evaluation.' },
       { q: 'Where is your Woodland Hills office?', a: 'Our Valley office is at 22900 Ventura Blvd, Suite 124, Woodland Hills, CA 91364. Call (818) 918-3184 to book a free roof evaluation or ask a question.' },
       { q: 'Which parts of the Valley do you serve from Woodland Hills?', a: 'All of Woodland Hills, including Warner Center, Walnut Acres and the hills south of Ventura Boulevard, plus nearby Tarzana, Encino, Canoga Park, West Hills and Calabasas. Check your ZIP code on the map on this page.' },
       { q: 'How does Valley heat affect my roof?', a: 'Heat breaks down underlayment, sealants and shingles faster, and a hot attic makes it worse. A [shingle roof inspection](/roof-inspection/#shingle-roofs) shows how your roof is holding up, with photos.' },
@@ -227,6 +237,8 @@ export const LOCATION_PAGES = {
       { title: 'Tight lots and close neighbors', text: 'Narrow lots in neighborhoods like Belmont Heights and Naples mean careful staging so debris stays out of neighbors’ yards.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roofing companies Long Beach, Long Beach roofing company, roofing contractors Long Beach
+      { q: 'Are you a roofing company in Long Beach?', a: 'Yes. We’re a licensed roofing company working across Long Beach on roof repair, roof inspections and roof replacement for homes, HOAs and commercial buildings. Like all of our work, it starts with a roofer on your roof, photos of what we find and a written scope and price before any work, so you can compare roofing contractors in Long Beach on the details.' },
       { q: 'Which Long Beach neighborhoods do you serve?', a: 'All of Long Beach, including Belmont Shore, Naples, Belmont Heights, Alamitos Beach, Bixby Knolls, California Heights, Wrigley, Los Altos and Park Estates.' },
       { q: 'Do you work on older and historic homes?', a: 'Yes. On older homes we plan around original details like decorative tile, trim and eaves, and we photo-document the roof before and during the work so nothing is a surprise.' },
       { q: 'Can you replace a flat roof on a beach cottage?', a: 'Yes. Many coastal cottages and additions have low-slope roofs, and a [flat roof replacement](/residential-roofing/flat-roofing/replacement/) starts with a close look at drainage and at the edges, where salt air does the most damage.' },
@@ -744,6 +756,8 @@ export const LOCATION_PAGES = {
       { title: 'Sun on south-facing slopes', text: 'Long, dry summers wear on shingles, sealants and flat roof surfaces, especially on slopes that face the sun all day.' },
     ],
     faqs: [
+      // DataForSEO keywords for site (owner, December 18 2026): roof repair San Jose (CA), roofers in San Jose CA
+      { q: 'Do you do roof repair in San Jose?', a: 'Yes. Our roofers in San Jose, CA work from our office on Forrestal Ave and repair shingle, tile and flat roofs across the city and the rest of Santa Clara County. A roofer traces the leak to where the water gets in, photographs it and puts the repair and the price in writing before any work.' },
       { q: 'Where is your San Jose office?', a: 'Our San Jose office is at 1423 Forrestal Ave, San Jose, CA 95110. Call (408) 317-2095 to book a free roof evaluation or ask a question.' },
       { q: 'What are your San Jose office hours?', a: 'Monday to Thursday 8:00 AM to 6:00 PM, Friday 8:00 AM to 5:00 PM and Sunday 10:00 AM to 3:00 PM. The office is closed on Saturday.' },
       { q: 'What roofing work do you do in San Jose?', a: 'Roof repair, roof replacement and inspections for [shingle](/residential-roofing/shingle-roofing/), [tile](/residential-roofing/tile-roofing/) and [flat](/residential-roofing/flat-roofing/) roofs, plus [HOA and multi-family](/residential-roofing/hoa-multi-family/) and [commercial](/commercial-roofing/) buildings.' },

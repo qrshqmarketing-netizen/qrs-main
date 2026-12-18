@@ -40,7 +40,8 @@ export default function StudioIntro({ lang = 'en' }) {
               Bernardino and Santa Clara Counties from {OFFICES.length} offices. Licensed since {BUSINESS.licenseSince.slice(0, 4)} (CSLB #{BUSINESS.license}), with {GOOGLE_REVIEWS.count} Google
               reviews and an {BBB.rating} BBB rating, we do roof repair, roof replacement and inspections for homes and commercial buildings. Homes start
               with a free roof evaluation, and you deal with our own team from the first call, not a lead service that passes your request to
-              several roofing companies.
+              several roofing companies. Searching for roofing companies near me or roofing contractors near me? If you’re in one of those
+              counties, check your ZIP code on our <a href="#service-area">service area map</a>.
             </p>
           )}
           <div className="st-cols st-intro-reveal">

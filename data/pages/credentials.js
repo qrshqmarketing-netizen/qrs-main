@@ -58,7 +58,7 @@ export const CREDENTIALS_PAGE = {
   },
   faqs: [
     { q: 'Is Quality Roofing Specialists licensed?', a: `Yes. We are a licensed California contractor, CSLB license #${BUSINESS.license}, licensed since ${formatDate(BUSINESS.licenseSince)}. You can verify it on the Contractors State License Board website.` },
-    { q: 'Are you bonded and insured?', a: 'Yes. We are licensed, bonded and insured as a California contractor.' },
+    { q: 'Are you bonded and insured?', a: 'Yes. We are licensed, bonded and insured as a California contractor. When you compare licensed roofing contractors, ask each one for proof: insured roofers can show you a certificate of insurance, and the Contractors State License Board website shows a contractor’s license and bond.' },
     { q: 'Are you BBB accredited?', a: `Yes. Quality Roofing Specialists is a BBB Accredited Business since ${formatDate(BBB.accreditedSince)}, with an ${BBB.rating} rating. You can [see our BBB business profile](${BBB.url}).` },
     { q: 'Which roofing manufacturers are you certified with?', a: 'Owens Corning, IKO, GAF, CertainTeed (Master Craftsman) and Polyglass (Premio Pro).' },
     { q: 'Is QRS a GAF certified roofing contractor?', a: 'QRS is certified with GAF, and with Owens Corning, IKO, CertainTeed (Master Craftsman) and Polyglass (Premio Pro). Ask us which manufacturer’s system fits your roof during your roof evaluation.' },

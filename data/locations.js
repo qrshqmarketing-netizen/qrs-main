@@ -59,7 +59,7 @@ export const OTHER_PLACES = [
   { city: 'East Los Angeles', slug: 'east-los-angeles', county: 'Los Angeles County', region: 'la-county', lat: 34.0239, lng: -118.172 },
   { city: 'Beverly Hills', slug: 'beverly-hills', county: 'Los Angeles County', region: 'la-county', lat: 34.0736, lng: -118.4004 },
   { city: 'Culver City', slug: 'culver-city', county: 'Los Angeles County', region: 'la-county', lat: 34.0211, lng: -118.3965 },
-  { city: 'Sherman Oaks', slug: 'sherman-oaks', county: 'Los Angeles County', region: 'la-county', lat: 34.1511, lng: -118.4492 },
+  { city: 'Sherman Oaks', slug: 'sherman-oaks', county: 'Los Angeles County', region: 'la-county', lat: 34.1511, lng: -118.4492, servedBy: 'woodland-hills' },
   { city: 'Encino', slug: 'encino', county: 'Los Angeles County', region: 'la-county', lat: 34.1592, lng: -118.5019 },
   { city: 'Van Nuys', slug: 'van-nuys', county: 'Los Angeles County', region: 'la-county', lat: 34.1899, lng: -118.4514 },
   // West Valley and Calabasas area (owner, December 1 2026): no pages of their own yet; their pins lead to the Woodland Hills page (our Valley office)
