@@ -5,20 +5,14 @@ import { usePathname } from '@/lib/sitePath';
 import BrandLogo from '@/components/ui/BrandLogo';
 import SiteLink from '@/components/ui/SiteLink';
 import { PhoneIcon } from '@/components/ui/icons';
-import { HEADER_CTA, HEADER_MENU, HEADER_MORE } from '@/data/navigation';
+import { HEADER_CTA, HEADER_MENU } from '@/data/navigation';
 import { isFocusPath, isLandingPath } from '@/lib/landing';
 import HeaderSearch from './HeaderSearch';
 import { PHONE, TEL } from '@/data/site';
 import { LANGS, esHref, langOf, t } from '@/lib/lang';
 import './Header.css';
 
-// The header: one solid bar split by hairlines: the logo, the main menu (HEADER_MENU in data/navigation.js: six flat hub links since November 4 2026; formerly Services, Service Areas,
-// Credentials and Roofing 101 open a dropdown on hover, focus or click, Services as a wide panel of every service page), the phone number,
-// the gold "Get Pro Advice" cell, a two-line menu button (below 1280px only since December 1 2026: from 1280px the bar holds
-// Residential | Commercial as a pill switch beside the logo and the other main links centered, and there is no menu button or panel).
-// The menu button drops a small panel from the bar with the rest of the site (HEADER_MORE; below 1240px the main links are at the top of it).
-// It stays in the page flow, above the hero. The proof marquee sits under each hero instead (ProofBar strip; owner, October 28 2026).
-// /start/ shows only the logo, the phone. Escape, the backdrop or a link closes the panel.
+// The mobile panel mirrors the top-level desktop links.
 const isCurrent = (pathname, href) => href !== '/' && pathname.startsWith(href);
 
 export default function Header() {
@@ -186,38 +180,11 @@ export default function Header() {
             <ul className="hd-primary">
               {HEADER_MENU.map((item, i) => (
                 <li key={item.label} style={{ '--n': i }}>
-                  {item.groups ? (
-                    <details className="hd-acc">
-                      <summary className="hd-row hd-row-big">{T(item.label)}</summary>
-                      {item.groups.map((g) => (
-                        <div className="hd-acc-group" key={g.title}>
-                          <p className="hd-drop-title">{T(g.title)}</p>
-                          <ul>
-                            {g.links.map((l) => (
-                              <li key={l.href + l.label}>{link(l, 'hd-acc-link')}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </details>
-                  ) : (
-                    link(item, 'hd-row hd-row-big')
-                  )}
+                  {link(item, 'hd-row hd-row-big')}
                 </li>
               ))}
             </ul>
-            <ul className="hd-more">
-              {HEADER_MORE.map((l, i) => (
-                <li key={l.href} style={{ '--n': i }}>{link(l, 'hd-row')}</li>
-              ))}
-            </ul>
           </nav>
-          <div className="hd-panel-foot">
-            <a href={TEL}>{PHONE}</a>
-            <SiteLink className="btn btn-gold" href={HEADER_CTA.href} onClick={close}>
-              {T(HEADER_CTA.label)} <span className="arrow">→</span>
-            </SiteLink>
-          </div>
         </div>
       )}
       </header>
