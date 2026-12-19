@@ -38,7 +38,6 @@ export const VISUALS = {
   '/residential-roofing/attic-ventilation/': (page, links) => <QhAtticFlow caption={unmark(page.story.lead)} links={links} />,
   '/commercial-roofing/repair/': (page, links) => <QhCommercialFix caption={unmark(page.story.lead)} links={links} />,
   '/residential-roofing/cool-roofing/': (page, links) => <QhCoolRoof colors={ROOF_COLORS} caption={unmark(page.story.lead)} links={links} />,
-  '/commercial-roofing/tpo-roofing/': (page, links) => <QhTpoWeld caption={unmark(page.story.lead)} links={links} />,
   '/commercial-roofing/replacement/': (page, links) => <QhPhasedReroof caption="Replaced one section at a time, while the building stays open." links={links} />,
   '/residential-roofing/flat-roofing/torch-down/': (page, links) => <QhTorchDown caption={unmark(page.story.lead)} links={links} />,
   '/residential-roofing/tile-roofing/concrete/': (page, links) => <QhConcreteStack caption={unmark(page.story.lead)} links={links} />,

@@ -7,7 +7,7 @@ export const GLOSSARY_PAGE = {
   keyword: 'roofing terms',
   metaTitle: 'Roofing Terms Glossary | Quality Roofing Specialists',
   metaDescription:
-    'Roofing terms explained in plain English: flashing, underlayment, pitch, squares, valleys, torch-down, TPO, lift and relay and more, from working roofers.',
+    'Roofing terms explained in plain English: flashing, underlayment, pitch, squares, valleys, torch-down, lift and relay and more, from working roofers.',
   hero: {
     heading: 'Roofing Terms Glossary',
     intro:
@@ -71,7 +71,6 @@ export const GLOSSARY_PAGE = {
         { term: 'Modified bitumen', def: 'An asphalt roofing membrane strengthened with polymers, laid in rolls on flat roofs. APP and SBS are the two main types.', href: '/blog/torch-down-roofing-app-vs-sbs/' },
         { term: 'Torch-down roofing', def: 'Modified bitumen sheets bonded to the roof by heating them with a torch, so the layers fuse into one waterproof surface.', href: '/blog/torch-down-roofing-app-vs-sbs/' },
         { term: 'Base sheet and cap sheet', def: 'The two layers of a modified bitumen roof: the base sheet goes down first, the cap sheet is the finished, often granulated, top layer.' },
-        { term: 'TPO', def: 'Thermoplastic polyolefin: a single-ply membrane, usually white, whose seams are welded with hot air. Common on commercial flat roofs.', href: '/blog/tpo-vs-epdm-vs-modified-bitumen/' },
         { term: 'Built-up roof (BUR)', def: 'An older flat roof made of alternating layers of asphalt and felt, often finished with gravel.' },
         { term: 'Cool roof', def: 'A roof surface that reflects more sunlight and gives off heat more easily than a standard roof, which keeps the roof and the rooms below cooler.', href: '/residential-roofing/shingle-roofing/' },
         { term: 'Class A fire rating', def: 'The highest fire rating a roof covering can get in standard fire tests. Clay and concrete tile and most asphalt shingles can reach it.', href: '/blog/wooden-roof-pros-and-cons/' },

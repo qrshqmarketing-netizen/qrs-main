@@ -92,7 +92,6 @@ export const HOME_SERVICE_TABS = [
     links: [
       { label: 'Commercial roof repair', href: '/commercial-roofing/repair/' },
       { label: 'Commercial roof replacement', href: '/commercial-roofing/replacement/' },
-      { label: 'TPO roofing', href: '/commercial-roofing/tpo-roofing/' },
       { label: 'Inspection & maintenance', href: '/commercial-roofing/maintenance/' },
     ],
   },

@@ -99,7 +99,6 @@ export const COMMERCIAL_MENU = {
     links: [
       { label: 'Roof Repair', href: '/commercial-roofing/repair/' },
       { label: 'Roof Replacement', href: '/commercial-roofing/replacement/' },
-      { label: 'TPO Roofing', href: '/commercial-roofing/tpo-roofing/' },
       { label: 'Roof Inspection', href: '/commercial-roofing/inspection/' },
       { label: 'Inspection & Maintenance', href: '/commercial-roofing/maintenance/' },
       { label: 'Emergency Roof Repair', href: '/roof-repair/emergency/', urgent: true },
@@ -221,7 +220,6 @@ export const HEADER_DROPDOWNS = [
         { label: 'All Commercial Roofing', href: C },
         { label: 'Commercial Roof Repair', href: `${C}repair/` },
         { label: 'Commercial Roof Replacement', href: `${C}replacement/` },
-        { label: 'TPO Roofing', href: `${C}tpo-roofing/` },
         { label: 'Commercial Roof Maintenance', href: `${C}maintenance/` },
         { label: 'Offices', href: `${C}office-buildings/` },
         { label: 'Retail Stores', href: `${C}retail/` },

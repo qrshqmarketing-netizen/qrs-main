@@ -260,7 +260,7 @@ export const COOL_ROOFING = {
     { q: 'Do I need a cool roof for a tile lift & relay?', a: 'In Los Angeles, the building department lists lifting the tiles, putting down new underlayment and resetting the same tiles as a job with no cool roof requirement. See [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/).' },
     { q: 'Can you turn my existing roof into a cool roof?', a: 'QRS does not apply roof coatings. We install cool-rated materials when a roof is replaced, or when a flat roof is redone with a white reflective cap sheet.' },
     { q: 'Will a cool roof lower my energy bill?', a: 'It keeps the roof and the space under it cooler on sunny days, which can reduce how hard the air conditioning works. How much depends on the home, its insulation and ventilation and how it is cooled, so we don’t promise a number.' },
-    { q: 'Do you install cool roofs on commercial buildings?', a: 'Yes. On commercial flat roofs a white membrane such as [TPO](/commercial-roofing/tpo-roofing/) or a reflective cap sheet is common. See [commercial roofing](/commercial-roofing/).' },
+    { q: 'Do you install cool roofs on commercial buildings?', a: 'Yes. On commercial flat roofs a white, reflective cap sheet is common. See [commercial roofing](/commercial-roofing/).' },
   ],
   related: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/flat-roofing/torch-down/', '/residential-roofing/attic-ventilation/'],
 };

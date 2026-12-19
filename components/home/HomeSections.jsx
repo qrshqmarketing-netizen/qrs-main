@@ -329,7 +329,6 @@ export function HomeCommercial({ lang = 'en' }) {
               <li>{T('Roofer-led roof surveys')}</li>
               <li>{T('Written scope and price')}</li>
               <li>{T('Work planned around your hours')}</li>
-              <li>{T('TPO and modified bitumen')}</li>
               <li>{T('Closeout photos')}</li>
             </ul>
           </div>

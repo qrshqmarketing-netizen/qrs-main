@@ -213,7 +213,6 @@ export const FLAT_CONTENT = {
         { q: 'Can the cap sheet be white?', a: 'Yes. A white reflective cap sheet reflects more of the sun’s heat, as on this [round flat roof in Hollywood Hills West](/projects/flat-roof-replacement-hollywood-hills-west-90046/). See [cool roofing](/residential-roofing/cool-roofing/) for when a reflective roof is required.' },
         { q: 'Is a torch down roof safe to install on my house?', a: 'It uses an open flame, so it needs trained roofers who work carefully around anything that can burn. Where a flame is the wrong tool, a self-adhered SBS sheet can be used instead, and your written scope says which.' },
         { q: 'Can a torch down roof be repaired?', a: 'Yes. Open seams, blisters and failed flashing can usually be repaired with matching membrane. See [flat roof repair](/residential-roofing/flat-roofing/repair/).' },
-        { q: 'Torch down or TPO?', a: 'TPO is a single-ply membrane, usually white, whose seams are welded with hot air rather than a torch; it is common on larger commercial roofs, and we install [TPO roofing](/commercial-roofing/tpo-roofing/) on commercial buildings. Torch-down is a thicker, multi-layer asphalt system that stands up well to foot traffic and is common on homes and smaller buildings.' },
       ],
       related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/flat-roofing/repair/', '/residential-roofing/cool-roofing/'],
     },

@@ -73,7 +73,6 @@ export const DIAGRAM_PAGES = {
   '/commercial-roofing/': COMMERCIAL,
   '/commercial-roofing/repair/': COMMERCIAL,
   '/commercial-roofing/maintenance/': COMMERCIAL,
-  '/commercial-roofing/tpo-roofing/': COMMERCIAL,
   '/residential-roofing/flat-roofing/': FLAT,
   '/residential-roofing/flat-roofing/repair/': FLAT,
   '/residential-roofing/tile-roofing/': TILE,

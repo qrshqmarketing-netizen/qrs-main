@@ -77,7 +77,6 @@ const COMMERCIAL_LINKS = [
   '/commercial-roofing/repair/',
   '/commercial-roofing/replacement/',
   '/commercial-roofing/maintenance/',
-  '/commercial-roofing/tpo-roofing/',
   '/commercial-roofing/industrial/',
   '/commercial-roofing/warehouses/',
   '/commercial-roofing/property-managers/',

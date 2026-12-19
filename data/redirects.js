@@ -55,14 +55,15 @@ export const RETIRED_POSTS = {
   'roof-warranty-explained': '/blog/roof-replacement-guide/',
   'stop-a-roof-leak': '/blog/how-to-stop-a-leaking-roof-now/', // also cannibalized: the stronger article holds "stop roof leak"
   'tile-roof-guide-southern-california': '/blog/spanish-tile-roof-los-angeles/',
-  'most-in-demand-commercial-roofing': '/blog/tpo-vs-epdm-vs-modified-bitumen/',
+  'most-in-demand-commercial-roofing': '/commercial-roofing/replacement/',
   'how-to-pay-for-a-new-roof': '/roof-financing/',
   'cool-roof-southern-california': '/residential-roofing/shingle-roofing/',
   'wildfire-resistant-roof-los-angeles': '/blog/wooden-roof-pros-and-cons/',
   'how-to-choose-a-commercial-roofing-contractor': '/commercial-roofing/',
   'commercial-roof-leak-repair': '/commercial-roofing/repair/', // cannibalization: outranked the Commercial Roof Repair page for "commercial roof leak repair"
   'commercial-roof-replacement-planning': '/commercial-roofing/',
-  'tpo-roofing-pros-and-cons': '/blog/tpo-vs-epdm-vs-modified-bitumen/',
+  'tpo-roofing-pros-and-cons': '/commercial-roofing/replacement/',
+  'tpo-vs-epdm-vs-modified-bitumen': '/commercial-roofing/replacement/', // TPO content removed (owner, December 18 2026)
   'commercial-roof-inspection-checklist': '/commercial-roofing/inspection/',
   'roof-maintenance-checklist': '/roof-maintenance-plans/',
   'roof-storm-damage-signs': '/roof-repair/storm-damage/',
@@ -93,6 +94,7 @@ export const REDIRECTS = [
   ['/project/tile-flat-roofing-in-mid-wilshire-90019/', '/projects/tile-flat-roofing-in-mid-wilshire-90019/'],
   ['/projects/shingle-roof-replacement-north-san-bernardino/', '/projects/shingle-roof-replacement-san-bernardino-92346/'], // the ZIP added (November 17 2026)
   ['/commercial-roofing/roof-replacement/', '/commercial-roofing/replacement/'],
+  ['/commercial-roofing/tpo-roofing/', '/commercial-roofing/replacement/'], // TPO roofing removed (owner, December 18 2026)
   ['/residential-roofing/roof-inspection/', '/roof-inspection/'],
   // Service pages
   ['/residential-roofing-services/', '/residential-roofing/'],

@@ -68,7 +68,7 @@ export const AUDIENCES = [
     links: [
       { label: 'Commercial Roof Repair', href: '/commercial-roofing/repair/', text: 'The detail that failed, repaired properly, from flashings to drains.' },
       { label: 'Commercial Roof Replacement', href: '/commercial-roofing/replacement/', text: 'Phased by section so only one part of the roof is open at a time.' },
-      { label: 'TPO Roofing', href: '/commercial-roofing/tpo-roofing/', text: 'White single-ply roofs with seams welded by hot air.' },
+      { label: 'Commercial Roof Maintenance', href: '/commercial-roofing/maintenance/', text: 'Scheduled visits that catch problems while they are small, with a photo report each time.' },
       { label: 'Industrial Roofing', href: '/commercial-roofing/industrial/', text: 'Every stack, curb and support flashed, with work planned around production.' },
     ],
     serve: 'Offices, retail centers, warehouses, industrial facilities, churches and shops.',

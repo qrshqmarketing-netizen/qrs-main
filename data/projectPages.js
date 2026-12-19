@@ -109,7 +109,6 @@ const covers = {
   '/commercial-roofing/maintenance/': [warehouse, 18],
   '/commercial-roofing/repair/': [commercial, 8],
   '/commercial-roofing/replacement/': [warehouse, 8],
-  '/commercial-roofing/tpo-roofing/': [warehouse, 1],
   '/commercial-roofing/industrial/': [warehouse, 19],
   '/commercial-roofing/industrial-roof-repair/': [warehouse, 13],
   '/commercial-roofing/warehouses/': [warehouse, 7],

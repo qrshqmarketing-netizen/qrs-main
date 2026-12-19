@@ -33,9 +33,10 @@ export const BLOG_POSTS = [
   // bitumen; Title 24 worded as the systems article does). No prices, no lifespans, no coating performance figures. Westminster project linked.
   {
     slug: 'commercial-roof-repair-restore-or-replace',
+    revision: 1, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy
     title: 'Commercial Roof: Repair, Restore or Replace? How to Decide for Your Building',
     keyword: 'repair, restore or replace',
-    topics: ['commercial', 'repair', 'replacement', 'restoration', 'flat', 'tpo', 'maintenance'],
+    topics: ['commercial', 'repair', 'replacement', 'restoration', 'flat', 'maintenance'],
     metaTitle: 'Commercial Roof: Repair, Restore or Replace?',
     metaDescription:
       'Should you repair, restore or replace your commercial roof? What each option fixes, what a coating can’t, and how a roof survey decides it for your building.',
@@ -124,7 +125,7 @@ export const BLOG_POSTS = [
             ],
           },
           { img: '/images/blog/commercial-roof-repair-restore-or-replace-phased-replacement.webp', alt: 'Drone view of a phased commercial roof replacement: a finished white section, a section torn off to the metal deck with roofers and stacked insulation, and the old roof still in place', caption: 'A phased replacement: one section open at a time while the building stays in use.' },
-          'A replacement doesn’t have to shut the building down. We phase a [commercial roof replacement](/commercial-roofing/replacement/) by section, so only one part of the roof is open at a time and the building stays open. The new system is chosen for the building, often [TPO](/commercial-roofing/tpo-roofing/) or modified bitumen; our comparison of [TPO, EPDM and modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/) explains the difference. California’s Title 24 energy code includes cool roof requirements for many low-slope commercial roofs, and the product and its rating are named in the written scope.',
+          'A replacement doesn’t have to shut the building down. We phase a [commercial roof replacement](/commercial-roofing/replacement/) by section, so only one part of the roof is open at a time and the building stays open. The new system is chosen for the building, often a modified bitumen roof with a white cap sheet. California’s Title 24 energy code includes cool roof requirements for many low-slope commercial roofs, and the product and its rating are named in the written scope.',
           'Our [commercial roof replacement in Westminster](/projects/commercial-flat-roof-replacement-westminster-92683/) shows a full tear-off and a new roof on a working building.',
         ],
       },
@@ -231,7 +232,7 @@ export const BLOG_POSTS = [
         'Request a [roof survey](#roof-check). A roofer photographs the roof, tells you in plain English whether it needs a repair, maintenance or a replacement, and gives you a written scope and price before any work. Water coming in now? Call [(310) 340-1643](tel:+13103401643).',
       ],
     },
-    related: ['/commercial-roofing/repair/', '/commercial-roofing/replacement/', '/commercial-roofing/maintenance/', '/commercial-roofing/tpo-roofing/'],
+    related: ['/commercial-roofing/repair/', '/commercial-roofing/replacement/', '/commercial-roofing/maintenance/', '/commercial-roofing/inspection/'],
   },
   // Roof patch match (owner, November 30 2026, brief "Will a patch match the rest of your roof? / Before/after / Comparative / Honest talk
   // on partial repairs"): keyword "roof patch". Honest talk: a new patch rarely matches perfectly at first (sun-faded shingles, discontinued
@@ -1366,9 +1367,10 @@ export const BLOG_POSTS = [
   // boxes. cardImage is a stand-in until the owner's thumbnail arrives.
   {
     slug: 'what-voids-a-commercial-roof-warranty',
+    revision: 1, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy
     title: 'What Voids a Commercial Roof Warranty? What Could Cancel Yours',
     keyword: 'commercial roof warranty',
-    topics: ['commercial', 'flat', 'tpo', 'maintenance', 'repair', 'replacement'],
+    topics: ['commercial', 'flat', 'maintenance', 'repair', 'replacement'],
     metaTitle: 'What Voids a Commercial Roof Warranty? Common Pitfalls',
     metaDescription:
       'What can void a commercial roof warranty: unapproved repairs, other trades cutting in, missed maintenance and late leak reports, and how to keep it valid.',
@@ -1454,7 +1456,7 @@ export const BLOG_POSTS = [
               '**Maintenance:** a roofer, on a schedule, with a written record of every visit.',
             ],
           },
-          { img: '/images/blog/what-voids-a-commercial-roof-warranty-roofer-flashes-penetration.webp', alt: 'A roofer heat-welding a membrane boot around a new pipe on a white TPO roof while an HVAC technician works in the background', caption: 'The trade installs the equipment; a roofer flashes it into the roof.' },
+          { img: '/images/blog/what-voids-a-commercial-roof-warranty-roofer-flashes-penetration.webp', alt: 'A roofer heat-welding a membrane boot around a new pipe on a white flat roof while an HVAC technician works in the background', caption: 'The trade installs the equipment; a roofer flashes it into the roof.' },
           { pov: 'Most warranty problems we see start with a well-meaning trade, not a careless owner. A one-line rule for everyone who goes on the roof prevents most of them.' },
         ],
       },
@@ -1945,18 +1947,19 @@ export const BLOG_POSTS = [
   // boxes. cardImage is a stand-in until the owner's thumbnail arrives.
   {
     slug: 'flat-roof-seams-opening-up',
+    revision: 1, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy
     title: 'Splitting Seams on a Flat Roof Membrane: Why Are My Roof Seams Opening Up?',
     keyword: 'roof seams opening up',
-    topics: ['commercial', 'flat', 'tpo', 'leak', 'repair', 'maintenance'],
+    topics: ['commercial', 'flat', 'leak', 'repair', 'maintenance'],
     metaTitle: 'Why Are My Roof Seams Opening Up? Flat Roof Seam Splits',
     metaDescription:
-      'Why are your flat roof seams opening up? How TPO, EPDM and modified bitumen seams fail, the signs, how serious a split seam is and how to get it fixed right.',
+      'Why are your flat roof seams opening up? How single-ply and modified bitumen seams fail, the signs, how serious a split seam is and how to get it fixed right.',
     datePublished: '2026-11-25',
     dateModified: '2026-11-25',
     image: '/images/blog/flat-roof-seams-opening-up.webp',
     imageAlt: 'A split seam on a commercial flat roof membrane with its edge lifted inside a puddle of standing water, a rooftop unit behind',
     excerpt:
-      'A flat roof is only as watertight as its seams. Why roof seams open up on TPO, EPDM and modified bitumen roofs, the signs to look for, how serious a split seam is and what a lasting repair looks like.',
+      'A flat roof is only as watertight as its seams. Why roof seams open up on single-ply and modified bitumen roofs, the signs to look for, how serious a split seam is and what a lasting repair looks like.',
     intro: [
       'Roof seams opening up on a flat roof mean the roof is losing the one thing a flat roof can’t do without. A flat roof is made of sheets, and every place two sheets meet is a seam that has to stay closed for the life of the roof. When one starts to split, water that sits on the roof finds it, gets under the membrane and travels, often showing up inside well away from the opening.',
       'This guide is for building owners, property managers and building engineers: how the seams on the common flat roof systems are made, why they open up, the signs to look for, how serious it is, and what a lasting seam repair looks like.',
@@ -1965,19 +1968,16 @@ export const BLOG_POSTS = [
       {
         heading: 'How a Flat Roof Seam Is Supposed to Hold',
         blocks: [
-          { img: '/images/blog/flat-roof-seams-opening-up-tpo-seam-weld.webp', alt: 'Gloved hands running a hot-air welder along the overlap of two white TPO membrane sheets, with a roller pressing the seam behind it', caption: 'A TPO seam being welded with hot air and rolled, so the two sheets fuse into one.' },
           {
             table: {
               head: ['System', 'How the seams are made', 'How they usually fail', 'What you see'],
               rows: [
-                ['TPO', 'Overlapping sheets welded together with hot air, so the seam becomes part of the membrane', 'A weld that was never fully fused, or a seam stressed by movement or traffic', 'An edge you can lift, a gap at the lap, a seam that peels back'],
                 ['EPDM', 'Overlapping sheets joined with seam tape or adhesive', 'The tape or adhesive lets go with age, sun and movement', 'Seam edges curling up, a gap opening along the lap'],
                 ['Modified bitumen', 'Overlapping layers fused with heat or self-adhered', 'Laps that weren’t fully bonded, or that open as the cap sheet ages', 'Lifted lap edges, dark lines where the bond has let go, cracks along the lap'],
               ],
             },
           },
           { img: '/images/blog/flat-roof-seams-opening-up-epdm-seam-peeling.webp', alt: 'A black EPDM rubber roof membrane with a seam edge lifting and the old seam tape peeling away underneath', caption: 'An EPDM seam letting go: the edge lifts and the old seam tape peels away beneath it.' },
-          'Our guide to [TPO vs. EPDM vs. modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/) explains how the three systems differ.',
           { img: '/images/blog/flat-roof-seams-opening-up-cap-sheet-lap-open.webp', alt: 'A white granulated cap sheet on a flat roof with a lap lifted and cracked open, exposing the dark layer beneath', caption: 'A modified bitumen lap that has opened, showing the dark layer underneath the white cap sheet.' },
           { pov: 'Most open seams we find weren’t ruined by one storm. They were never fully bonded, or they have been working loose for years where water sits on them or people walk across them.' },
         ],
@@ -2079,7 +2079,7 @@ export const BLOG_POSTS = [
             ],
           },
           { img: '/images/blog/flat-roof-seams-opening-up-cover-strip-repair.webp', alt: 'A clean, fully bonded white cover strip of matching membrane welded over an old seam on a white flat roof', caption: 'A seam rebuilt with a cover strip of matching membrane, fully bonded along both edges.' },
-          'When the open seams are in one area, a [commercial roof repair](/commercial-roofing/repair/) rebuilds them with matching material, while the building stays open. On a white TPO roof, the welded seams are the heart of the system; our [TPO roofing](/commercial-roofing/tpo-roofing/) page explains them. When seams are failing across the roof, a [commercial roof replacement](/commercial-roofing/replacement/) is phased section by section, and scheduled [commercial roof maintenance](/commercial-roofing/maintenance/) keeps an eye on the seams with a photo report every visit.',
+          'When the open seams are in one area, a [commercial roof repair](/commercial-roofing/repair/) rebuilds them with matching material, while the building stays open. When seams are failing across the roof, a [commercial roof replacement](/commercial-roofing/replacement/) is phased section by section, and scheduled [commercial roof maintenance](/commercial-roofing/maintenance/) keeps an eye on the seams with a photo report every visit.',
           'Our guide to [finding a flat roof leak](/blog/find-a-leak-on-a-commercial-flat-roof/) explains why the water inside can show up so far from the open seam.',
           { pov: 'A seam repair should match the roof it goes on. Patching a welded seam with tape or cement buys a season; rebuilding it properly is what makes it the end of the problem.' },
         ],
@@ -2118,7 +2118,7 @@ export const BLOG_POSTS = [
         'For a flat roof on a home, see [flat roof repair](/residential-roofing/flat-roofing/repair/).',
       ],
     },
-    related: ['/commercial-roofing/repair/', '/commercial-roofing/tpo-roofing/', '/commercial-roofing/maintenance/', '/commercial-roofing/replacement/'],
+    related: ['/commercial-roofing/repair/', '/commercial-roofing/inspection/', '/commercial-roofing/maintenance/', '/commercial-roofing/replacement/'],
   },
   // Keeping critters out of the roofline (owner, November 25 2026, brief "How to keep critters out of your roofline / Quick demo /
   // Educational / Soffit and fascia repair"): keyword "critters out of your roofline". Soffit and fascia repair is NOT a confirmed QRS
@@ -3070,9 +3070,10 @@ export const BLOG_POSTS = [
   // boxes. cardImage is a stand-in until the owner's thumbnail arrives.
   {
     slug: 'commercial-cool-roof-cooling-costs',
+    revision: 1, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy
     title: 'Commercial Cool Roofs and Cooling Costs: Can a Reflective Roof Cut Your Building’s Energy Bill?',
     keyword: 'commercial cool roof',
-    topics: ['commercial', 'flat', 'tpo', 'replacement', 'maintenance'],
+    topics: ['commercial', 'flat', 'replacement', 'maintenance'],
     metaTitle: 'Commercial Cool Roofs: Can One Cut Your Cooling Costs?',
     metaDescription:
       'A commercial cool roof reflects sunlight and sheds heat. Which buildings are most likely to see lower cooling costs, what decides it and what to ask first.',
@@ -3147,14 +3148,12 @@ export const BLOG_POSTS = [
             table: {
               head: ['Option', 'How it reflects', 'What to know'],
               rows: [
-                ['White TPO', 'A white single-ply membrane with hot-air welded seams', 'Reflective from the day it goes on; common on large, open roofs'],
                 ['Modified bitumen with a white cap sheet', 'White granules on the top layer of a multi-layer roof', 'Stands up well to foot traffic and many details; torch-applied or self-adhered'],
                 ['Reflective coating', 'A light-colored liquid applied over the existing roof', 'Only as good as the roof underneath; we don’t apply coatings'],
               ],
             },
           },
-          { img: '/images/blog/commercial-cool-roof-cooling-costs-tpo-and-cap-sheet.webp', alt: 'A smooth white TPO membrane with a welded seam next to a white granulated cap sheet with overlapping laps', caption: 'White TPO with a welded seam on the left, a white granulated cap sheet on the right.' },
-          'Our guides to [TPO vs. EPDM vs. modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/) and [whether a roof coating is worth it](/blog/roof-coating-worth-it/) go further into each option. For homes, see our guide to [cool roofs](/blog/cool-roof-southern-california/).',
+          'Our guide to [whether a roof coating is worth it](/blog/roof-coating-worth-it/) goes further into coatings. For homes, see [cool roofing](/residential-roofing/cool-roofing/).',
         ],
       },
       {
@@ -3207,14 +3206,14 @@ export const BLOG_POSTS = [
             steps: [
               '**Survey the roof first.** A roofer-led roof survey photographs the surface, the seams, the flashings, the drains and any soft or wet areas.',
               '**Make sure the roof underneath is sound.** Wet insulation and damaged deck come out before anything new goes on.',
-              '**Choose the system for the building.** A white TPO membrane or a modified bitumen roof with a white cap sheet, picked for the roof’s drainage, equipment and foot traffic.',
+              '**Choose the system for the building.** Usually a modified bitumen roof with a white cap sheet, torch-applied or self-adhered, picked for the roof’s drainage, equipment and foot traffic.',
               '**Name it in writing.** The written scope names the product, and its cool rating where the permit calls for one, with the price, before any work.',
               '**Phase the work.** A [commercial roof replacement](/commercial-roofing/replacement/) goes section by section, so the building stays open.',
               '**Keep it working.** [Scheduled maintenance](/commercial-roofing/maintenance/) keeps the drains and the surface clear, with a photo report every visit.',
             ],
           },
           { img: '/images/blog/commercial-cool-roof-cooling-costs-phased-white-roof.webp', alt: 'A commercial roof replacement from above: one section finished in white, the next torn off to the deck, the rest still the old dark roof', caption: 'One section at a time: finished, torn off, then the old roof still to come, while the building stays open.' },
-          'On a [commercial building in Los Angeles](/projects/flat-roof-replacement-los-angeles-90029/), a new white cap sheet went over the whole roof and up the parapet walls. Our [TPO roofing](/commercial-roofing/tpo-roofing/) page explains the white membrane option.',
+          'On a [commercial building in Los Angeles](/projects/flat-roof-replacement-los-angeles-90029/), a new white cap sheet went over the whole roof and up the parapet walls.',
           { pov: 'We would rather put a reflective roof on a sound building than sell a reflective surface on a roof that is failing. Get the roof right, and the cool surface keeps doing its job for you.' },
         ],
       },
@@ -3230,7 +3229,7 @@ export const BLOG_POSTS = [
       },
       {
         q: 'Does a commercial cool roof have to be white?',
-        a: 'White is the most reflective and the most common on commercial flat roofs, as a white TPO membrane or a white granulated cap sheet. Other light colors can be cool-rated too; the CRRC rating tells you how a product performs.',
+        a: 'White is the most reflective and the most common on commercial flat roofs, most often as a white granulated cap sheet. Other light colors can be cool-rated too; the CRRC rating tells you how a product performs.',
       },
       {
         q: 'Is a cool roof required on a commercial reroof in California?',
@@ -3242,7 +3241,7 @@ export const BLOG_POSTS = [
       },
       {
         q: 'Can you make our existing roof a cool roof?',
-        a: 'We don’t apply roof coatings. When a commercial roof is replaced, we install a white TPO membrane or a modified bitumen roof with a white cap sheet, after a roofer-led roof survey shows what the roof needs.',
+        a: 'We don’t apply roof coatings. When a commercial roof is replaced, we install a modified bitumen roof with a white cap sheet, after a roofer-led roof survey shows what the roof needs.',
       },
     ],
     closing: {
@@ -3251,7 +3250,7 @@ export const BLOG_POSTS = [
         'Start with the roof you have. Request a [roof survey](#roof-check): a roofer photographs the roof, tells you in plain English what it needs and whether a reflective system fits, and gives you a written scope and price before any work. Or call [(310) 340-1643](tel:+13103401643).',
       ],
     },
-    related: ['/commercial-roofing/tpo-roofing/', '/commercial-roofing/replacement/', '/commercial-roofing/maintenance/', '/commercial-roofing/'],
+    related: ['/commercial-roofing/inspection/', '/commercial-roofing/replacement/', '/commercial-roofing/maintenance/', '/commercial-roofing/'],
   },
   // How long commercial roofs last, by system (owner, November 24 2026, brief "How long commercial roofs last, by system / How many years
   // does my commercial roof have left?"): keyword "commercial roof lifespan", for owners, property managers and boards. Per the site's rule
@@ -3263,12 +3262,13 @@ export const BLOG_POSTS = [
   // Our voice, three "Our point of view" boxes. Thumbnail and eight pictures in the text are the owner's images.
   {
     slug: 'commercial-roof-lifespan',
+    revision: 1, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy
     title: 'Commercial Roof Lifespan by System: How Many Years Does Your Roof Have Left?',
     keyword: 'commercial roof lifespan',
-    topics: ['commercial', 'flat', 'tpo', 'replacement', 'maintenance', 'inspection'],
+    topics: ['commercial', 'flat', 'replacement', 'maintenance', 'inspection'],
     metaTitle: 'Commercial Roof Lifespan by System: How Much Life Is Left?',
     metaDescription:
-      'Commercial roof lifespan depends on more than the system. What decides it, how TPO, EPDM and modified bitumen age, and how to tell how much life is left.',
+      'Commercial roof lifespan depends on more than the system. What decides it, how single-ply and modified bitumen roofs age, and how to tell how much life is left.',
     datePublished: '2026-11-24',
     dateModified: '2026-11-24',
     image: '/images/blog/commercial-roof-lifespan.webp',
@@ -3277,7 +3277,7 @@ export const BLOG_POSTS = [
       'Owners want a number of years. The honest answer comes from the roof itself. What decides how long a commercial roof lasts, how each system shows its age, and how to tell how much life yours has left.',
     intro: [
       'Commercial roof lifespan is the first question most owners and boards ask, usually as a number: how many years does it have left? Charts online give a range for each system, and two buildings with the same system can still be years apart.',
-      'We won’t promise a number of years, and here is why: how a roof was installed, how it drains, how it is used and how it has been maintained decide its life far more than the name of the system. What follows is what decides commercial roof lifespan, how TPO, EPDM and modified bitumen each show their age, the signs a roof is near the end, and how to find out where yours stands.',
+      'We won’t promise a number of years, and here is why: how a roof was installed, how it drains, how it is used and how it has been maintained decide its life far more than the name of the system. What follows is what decides commercial roof lifespan, how single-ply, modified bitumen and coated roofs each show their age, the signs a roof is near the end, and how to find out where yours stands.',
     ],
     sections: [
       {
@@ -3313,16 +3313,13 @@ export const BLOG_POSTS = [
             table: {
               head: ['System', 'How it shows its age', 'Where to look first'],
               rows: [
-                ['TPO', 'The membrane weathers and wears thinner; seams and flashings loosen; punctures appear along service paths', 'Welded seams, curb and wall flashings, around rooftop units'],
                 ['EPDM', 'The black rubber weathers; taped or glued seams start to open; the membrane can pull at its edges and flashings', 'Seams, perimeter edges, flashings at walls and penetrations'],
                 ['Modified bitumen', 'The cap sheet loses its granules, then cracks and blisters; laps start to open', 'Laps, low spots, flashings at parapets, curbs and drains'],
                 ['A coated roof', 'The coating chalks, thins, peels or lifts, often first where water ponds', 'Ponding areas, seams and flashings under the coating'],
               ],
             },
           },
-          { img: '/images/blog/commercial-roof-lifespan-aging-tpo.webp', alt: 'An aging white single-ply membrane with a lifted seam and a puncture beside a walk pad', caption: 'An aging single-ply membrane: a seam lifting and a puncture beside the service path.' },
           { img: '/images/blog/commercial-roof-lifespan-aging-modified-bitumen.webp', alt: 'An aging modified bitumen cap sheet with granules worn away, cracked patches and an open lap', caption: 'An aging modified bitumen roof: granules gone, the surface cracking and a lap opening.' },
-          'Our guide to [TPO vs. EPDM vs. modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/) explains how the three systems differ when they are new.',
         ],
       },
       {
@@ -3599,6 +3596,7 @@ export const BLOG_POSTS = [
   // pictures in the text are the owner's images.
   {
     slug: 'roof-coating-worth-it',
+    revision: 1, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy
     title: 'Roof Coating: When It Works, When It Doesn’t, and Is It Worth It for Your Building?',
     keyword: 'roof coating',
     topics: ['commercial', 'flat', 'restoration', 'repair', 'replacement', 'maintenance'],
@@ -3708,7 +3706,7 @@ export const BLOG_POSTS = [
               '**A roofer-led roof survey** photographs the surface, the seams, the flashings, the drains and the low spots, so you know what you are working with before anyone sells you anything.',
               '**[Commercial roof repair](/commercial-roofing/repair/)** fixes the details that leak, while the building stays open.',
               '**[Commercial roof maintenance](/commercial-roofing/maintenance/)** keeps drains clear and flashings sound, with a photo report every visit.',
-              '**[Commercial roof replacement](/commercial-roofing/replacement/)** puts on a new roof, phased section by section, and a white cap sheet or a [TPO roof](/commercial-roofing/tpo-roofing/) gives you a reflective surface from day one.',
+              '**[Commercial roof replacement](/commercial-roofing/replacement/)** puts on a new roof, phased section by section, and a white cap sheet gives you a reflective surface from day one.',
             ],
           },
           { img: '/images/blog/roof-coating-worth-it-phased-replacement.webp', alt: 'Drone view of a commercial roof being replaced in phases: a finished white section, a section torn off to the metal deck with roofers at work, and the old roof beyond', caption: 'A phased replacement: one section finished in a white roof, the next torn off to the deck, the rest still in use.' },
@@ -3749,7 +3747,7 @@ export const BLOG_POSTS = [
         'Get an honest look at the roof first. Request a [roof survey](#roof-check): a roofer photographs the roof, tells you in plain English whether it needs a repair, maintenance or a replacement, and gives you a written scope and price before any work. Or call [(310) 340-1643](tel:+13103401643).',
       ],
     },
-    related: ['/commercial-roofing/repair/', '/commercial-roofing/replacement/', '/commercial-roofing/maintenance/', '/commercial-roofing/tpo-roofing/'],
+    related: ['/commercial-roofing/repair/', '/commercial-roofing/replacement/', '/commercial-roofing/maintenance/', '/commercial-roofing/inspection/'],
   },
   // Keeping commercial roof drains and scuppers clear (owner, November 24 2026): keyword "roof drains and scuppers", for property managers,
   // building engineers and maintenance staff. Why they matter, the parts of each outlet (`list: 'facts-numbered'`), what clogs them, how often
@@ -8031,7 +8029,7 @@ export const BLOG_POSTS = [
   // only to OSHA. Picture: the owner's image.
   {
     slug: 'how-to-stop-a-leaking-roof-now',
-    revision: 2, // new thumbnail (owner, November 23 2026): a plain photo, so the title is written over it; revisionImage copies it to the live copy
+    revision: 3, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy // // new thumbnail (owner, November 23 2026): a plain photo, so the title is written over it; revisionImage copies it to the live copy
     revisionImage: true,
     title: 'How to Stop a Leaking Roof Now: Roofer-Led Emergency Steps and Temporary Fixes',
     keyword: 'stop a leaking roof',
@@ -8107,7 +8105,7 @@ export const BLOG_POSTS = [
           'Many tile roof leaks have nothing to do with broken tiles. The tiles look fine from the street, but the underlayment beneath them has worn out and no longer sheds water. Signs: leaks in heavy or wind-driven rain with no visible tile damage, leaks that come back in the same place after tiles are swapped, a musty attic, and brittle or crumbling felt when a tile is lifted.',
           'When the tiles are sound, our *SecondLife* [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/) keeps them: we lift them, replace the underlayment, battens and flashings, and relay your tiles, for less than a new tile roof. For single cracked tiles, see [tile roof repair](/residential-roofing/tile-roofing/repair/).',
           { h3: 'Flat roofs and membrane patches' },
-          'The damaged area is cleaned and dried, primed with a product made for the membrane, and patched with a piece that reaches at least two inches past the damage on every side, with rounded corners so it doesn’t peel. The patch is pressed from the center out and rolled to push out air, and its edges are sealed with a compatible lap sealant; TPO and PVC membranes are heat-welded instead. The most common mistake on a flat roof is coating over standing water or wet insulation, which traps the moisture and speeds up the failure. See [flat roof repair](/residential-roofing/flat-roofing/repair/).',
+          'The damaged area is cleaned and dried, primed with a product made for the membrane, and patched with a piece that reaches at least two inches past the damage on every side, with rounded corners so it doesn’t peel. The patch is pressed from the center out and rolled to push out air, and its edges are sealed with a compatible lap sealant. The most common mistake on a flat roof is coating over standing water or wet insulation, which traps the moisture and speeds up the failure. See [flat roof repair](/residential-roofing/flat-roofing/repair/).',
         ],
       },
       {
@@ -10505,7 +10503,7 @@ export const BLOG_POSTS = [
   // laborers", and North County cities (outside the service area). Our voice with three "Our point of view" boxes.
   {
     slug: 'best-roofer-los-angeles',
-    revision: 3, // 3: meta title from Search Console (November 20 2026) // metal roofing taken out while it is hidden (owner, November 2 2026); POST /api/posts/sync/ after the deploy
+    revision: 4, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy // // 3: meta title from Search Console (November 20 2026) // metal roofing taken out while it is hidden (owner, November 2 2026); POST /api/posts/sync/ after the deploy
     title: 'Best Roofer in LA: A Licensed & Insured Roofing Contractor Serving All of LA County',
     keyword: 'best roofer in la',
     topics: ['replacement', 'repair', 'inspection', 'storm', 'insurance'],
@@ -10565,7 +10563,7 @@ export const BLOG_POSTS = [
               '**[Roof repair](/roof-repair/):** leaks, cracked or slipped tiles, missing shingles, failed flashing and damaged vents.',
               '**[Roof inspections](/roof-inspection/):** a free roofer-led drone roof evaluation with photos and a clear next step.',
               '**[Storm and wind damage repair](/roof-repair/emergency/):** tarps when they’re needed and documented repairs after Santa Ana winds and winter storms.',
-              '**[Flat and low-slope roofing](/residential-roofing/flat-roofing/):** modified bitumen for homes, and [TPO](/commercial-roofing/tpo-roofing/) on commercial buildings.',
+              '**[Flat and low-slope roofing](/residential-roofing/flat-roofing/):** modified bitumen on homes and commercial buildings.',
               '**[Tile lift and relay](/residential-roofing/tile-roofing/lift-and-relay/):** lifting your existing tile and resetting it over new underlayment, usually for less than a new tile roof.',
               '**[Attic ventilation](/residential-roofing/attic-ventilation/):** the right intake and exhaust vents, so the roof isn’t baked from below.',
             ],
@@ -11651,13 +11649,13 @@ export const BLOG_POSTS = [
   },
   {
     slug: 'flat-roofs-los-angeles-guide',
-    revision: 1, // rewritten from our point of view (owner, October 29 2026); POST /api/posts/sync/ after the deploy copies it to the live copy
+    revision: 2, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy // // rewritten from our point of view (owner, October 29 2026); POST /api/posts/sync/ after the deploy copies it to the live copy
     title: 'Flat Roofs in Los Angeles: Systems, Drainage and Lifespan',
     keyword: 'flat roofs in los angeles',
     topics: ['flat', 'repair', 'replacement', 'maintenance'],
     metaTitle: 'Flat Roofs in Los Angeles: Systems, Drainage, Lifespan',
     metaDescription:
-      'Flat roofs in Los Angeles: why they are so common, torch-down, cap sheet and TPO, ponding water, parapets, scuppers and drains, and what shortens their life.',
+      'Flat roofs in Los Angeles: why they are so common, torch-down and cap sheets, ponding water, parapets, scuppers and drains, and what shortens their life.',
     datePublished: '2026-10-28',
     dateModified: '2026-10-29',
     excerpt:
@@ -11686,12 +11684,11 @@ export const BLOG_POSTS = [
                 ['Torch-down (modified bitumen)', 'A base sheet and a cap sheet bonded with a torch, the laps sealed as they go', 'Very common on Los Angeles homes and buildings'],
                 ['Cap sheet', 'The top, granulated layer of a modified bitumen roof; white and light ones reflect much of the sun', 'The surface you see on most torch-down roofs'],
                 ['Self-adhered sheets', 'Modified bitumen that sticks without a flame', 'Against wood siding and tight details where a flame is the wrong tool'],
-                ['TPO', 'A single-ply sheet with seams welded by hot air', 'Mostly commercial buildings; QRS installs it on commercial roofs'],
                 ['Coatings', 'A liquid layer brushed or sprayed over an existing roof', 'Offered by some roofers; QRS does not apply roof coatings'],
               ],
             },
           },
-          'Our guides to [torch-down roofing](/blog/torch-down-roofing-app-vs-sbs/), [TPO roofing](/blog/tpo-roofing-pros-and-cons/) and [cool roofs](/blog/cool-roof-southern-california/) go deeper on each.',
+          'Our [torch-down roofing guide](/blog/torch-down-roofing-app-vs-sbs/) and our [cool roofing](/residential-roofing/cool-roofing/) page go deeper.',
           { pov: 'We don’t coat roofs. When a flat roof is worn, we would rather fix what is actually wrong, the laps, the flashings or the drainage, or tear it off and start again from the deck, than cover it with another layer.' },
         ],
       },
@@ -11774,7 +11771,7 @@ export const BLOG_POSTS = [
     ],
     faqs: [
       { q: 'Are flat roofs really flat?', a: 'No. A flat roof has a gentle slope that carries water to a drain, a scupper or a gutter. When that slope is missing or an outlet is blocked, water ponds and wears the roof faster.' },
-      { q: 'Is torch-down or TPO better for a home?', a: 'Most flat roofs on Los Angeles homes are modified bitumen, usually torch-down with a cap sheet, and TPO is more common on commercial buildings. The right system depends on the roof, how it drains and what is around it; a roof evaluation sorts that out.' },
+      { q: 'Is torch-down or self-adhered better for a home?', a: 'Most flat roofs on Los Angeles homes are torch-down modified bitumen with a cap sheet. A self-adhered sheet is the better choice against wood siding and in tight details where a flame is the wrong tool. The right system depends on the roof, how it drains and what is around it; a roof evaluation sorts that out.' },
       { q: 'Do you apply roof coatings?', a: 'No. QRS does not apply roof coatings. We repair flat roofs and replace them with a full tear-off, often with a white reflective cap sheet.' },
       { q: 'Why does water pond on my flat roof?', a: 'Usually because of a low spot in the deck, a missing slope or a blocked drain or scupper. Clearing the outlets helps; fixing the slope is usually done during a replacement.' },
       { q: 'Can a new flat roof go over the old one?', a: 'We tear off down to the deck on every flat roof replacement, so moisture trapped in old layers goes with them and the deck can be checked and repaired.' },
@@ -13252,21 +13249,21 @@ export const BLOG_POSTS = [
   {
     slug: 'torch-down-roofing-app-vs-sbs',
     // Search Console FAQ additions (owner, October 26 2026); `revision` copies this text over the live copy once
-    revision: 4, // 3: meta title from Search Console (November 20 2026)
+    revision: 5, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy // // 3: meta title from Search Console (November 20 2026)
     title: 'Torch-Down Roofing: APP vs. SBS Modified Bitumen for Flat Roofs',
     keyword: 'torch-down roofing',
     topics: ['flat', 'replacement', 'repair', 'commercial'],
     metaTitle: 'What Is Torch-Down Roofing? APP vs. SBS Explained',
     metaDescription:
-      'Torch-down roofing explained: how APP and SBS modified bitumen differ, how a two-layer flat roof is built, signs it needs repair and how it compares with TPO.',
+      'Torch-down roofing explained: how APP and SBS modified bitumen differ, how a two-layer flat roof is built, signs it needs repair and how it compares with self-adhered sheets.',
     datePublished: '2026-10-13',
     dateModified: '2026-11-30',
     excerpt:
-      'Torch-down is the flat roof you see across Los Angeles. Here is how APP and SBS modified bitumen differ, how a torch-down roof is built layer by layer, the signs it needs work and how it compares with TPO.',
+      'Torch-down is the flat roof you see across Los Angeles. Here is how APP and SBS modified bitumen differ, how a torch-down roof is built layer by layer, the signs it needs work and how it compares with self-adhered sheets.',
     cardImage: '/images/flat-roof-torch-down-drone-view-services.webp',
     intro: [
       'Torch-down roofing is one of the most common flat roofs in Los Angeles, on homes and on commercial buildings. It is built from rolls of modified bitumen, an asphalt sheet strengthened with polymers, that are heated with a torch so each layer fuses to the one below.',
-      'This guide explains the two main types, APP and SBS, how a torch-down roof is put together, what wears out first and how it compares with TPO.',
+      'This guide explains the two main types, APP and SBS, how a torch-down roof is put together, what wears out first and how it compares with self-adhered sheets.',
     ],
     sections: [
       {
@@ -13332,9 +13329,9 @@ export const BLOG_POSTS = [
         ],
       },
       {
-        heading: 'Torch-Down vs. TPO',
+        heading: 'Torch-Down vs. Self-Adhered',
         blocks: [
-          'TPO is a single-ply membrane, usually white, whose seams are welded with hot air rather than a torch. It is common on larger commercial roofs. Torch-down is a thicker, multi-layer asphalt system that stands up well to foot traffic and is common on homes and smaller buildings. Our guide to [TPO roofing pros and cons](/blog/tpo-roofing-pros-and-cons/) covers TPO in detail, and QRS installs [TPO roofing](/commercial-roofing/tpo-roofing/) on commercial buildings.',
+          'Self-adhered modified bitumen bonds without a flame. Torch-down, with its heat-fused layers, is the most common flat roof on homes and smaller buildings here and stands up well to foot traffic; a self-adhered sheet is the better choice against wood siding and in tight details where a flame is the wrong tool. We choose between them roof by roof, and our [torch down roof installation](/residential-roofing/flat-roofing/torch-down/) page explains how we install it.',
         ],
       },
     ],
@@ -13367,7 +13364,7 @@ export const BLOG_POSTS = [
         'Part of our guide to [flat roofs in Los Angeles](/blog/flat-roofs-los-angeles-guide/): systems, drainage and what shortens a flat roof’s life.',
       ],
     },
-    related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/flat-roofing/repair/', '/commercial-roofing/tpo-roofing/'],
+    related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/flat-roofing/repair/', '/residential-roofing/flat-roofing/torch-down/'],
   },
   {
     slug: 'cool-roof-southern-california',

@@ -101,7 +101,7 @@ export const LANDING_PAGES = {
       needs: [
         { label: 'Leak or repair', service: 'Commercial or HOA roofing', tags: ['repair'] },
         { label: 'Roof replacement', service: 'Commercial or HOA roofing', tags: ['replacement'] },
-        { label: 'Flat / TPO roof', service: 'Commercial or HOA roofing', tags: ['flat'] },
+        { label: 'Flat roof', service: 'Commercial or HOA roofing', tags: ['flat'] },
         { label: 'Roof survey or maintenance', service: 'Commercial or HOA roofing', tags: ['survey', 'hoa'] },
       ],
       second: 'property',
@@ -110,7 +110,7 @@ export const LANDING_PAGES = {
     variants: [
       { match: /leak|repair|fix|damage|storm|emergency/, heading: 'Commercial roof leak? Find it and fix it at the source.', sub: 'A roofer traces the leak, documents it with photos and gives you a written scope and price, so your property manager or building engineer knows exactly what’s being fixed.', tag: 'repair', offer: 'Commercial Leak? *Written Repair Price*' },
       { match: /replac|re.?roof|new.?roof|install|tear.?off/, heading: 'Commercial roof replacement, planned around your building.', sub: 'A roofer-led roof survey, a written scope and price, permits pulled and the work scheduled around your tenants and operations.', tag: 'replacement', offer: 'Commercial Re-Roof, *Priced in Writing*' },
-      { match: /tpo|single.?ply|membrane|flat|torch|built.?up/, heading: 'Flat and TPO roofing for commercial buildings.', sub: 'A roofer surveys the membrane, seams, drains and flashing, documents it with photos and gives you a written scope and price.', tag: 'flat', offer: 'Flat & TPO Roofs, *Priced in Writing*' },
+      { match: /tpo|single.?ply|membrane|flat|torch|built.?up/, heading: 'Flat roofing for commercial buildings.', sub: 'A roofer surveys the membrane, seams, drains and flashing, documents it with photos and gives you a written scope and price.', tag: 'flat', offer: 'Flat Roofs, *Priced in Writing*' },
       { match: /hoa|multi.?family|apartment|condo|property.?manag|association/, heading: 'Roofing for HOAs and multi-family buildings.', sub: 'Roof inspections, clear written scopes and planning support for community boards, with photo-documented reports boards and managers can review.', tag: 'hoa', offer: 'HOA Roofing, *Written Scope & Price*' },
       { match: /maint|inspect|survey|check/, heading: 'Know the condition of your commercial roof.', sub: 'A roofer-led roof survey with photos and a written scope, so you can plan repairs and budgets with the facts in front of you.', tag: 'survey', offer: 'Commercial *Roof Survey*' },
     ],
@@ -120,7 +120,6 @@ export const LANDING_PAGES = {
     services: [
       { title: 'Commercial roof repair', text: 'A roofer traces the leak to its source; you get a written scope and price, and photos of the problem and the finished repair.' },
       { title: 'Commercial roof replacement', text: 'A survey of the whole roof first, a system matched to the building, and the work done section by section so your doors stay open.' },
-      { title: 'TPO roofing', text: 'A white single-ply membrane with hot-air welded seams, recommended only when it fits the roof.' },
       { title: 'Flat & low-slope roofing', text: 'Flat roof systems planned around drainage, seams and rooftop equipment.' },
       { title: 'Maintenance & inspections', text: 'A photo-documented baseline, visits that catch problems while they’re small, and a photo report every visit.' },
       { title: 'HOA & multi-family roofing', text: 'Roof inspections, clear written scopes and planning support for community boards and managers.' },

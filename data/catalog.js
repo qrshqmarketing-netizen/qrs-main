@@ -142,7 +142,7 @@ export const SERVICE_HUBS = {
     scenes: ['scene-replace'],
     image: '/images/shingle-roof-replacement-tear-off-drone-view.webp',
     imageAlt: 'Aerial view of a shingle roof replacement in progress',
-    cards: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/tile-roofing/replacement/', '/residential-roofing/flat-roofing/replacement/', '/residential-roofing/tile-roofing/lift-and-relay/', '/commercial-roofing/replacement/', '/commercial-roofing/tpo-roofing/'],
+    cards: ['/residential-roofing/shingle-roofing/replacement/', '/residential-roofing/tile-roofing/replacement/', '/residential-roofing/flat-roofing/replacement/', '/residential-roofing/tile-roofing/lift-and-relay/', '/commercial-roofing/replacement/'],
   },
 };
 

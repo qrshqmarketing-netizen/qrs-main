@@ -90,7 +90,7 @@ export const COMMERCIAL_SERVICES = [
       heading: 'How we replace a commercial roof',
       principles: [
         { title: 'Survey the whole roof first.', text: 'A roofer walks the entire roof, photographs it area by area and notes how water drains, where equipment sits and how the roof has held up.', bullets: ['Seams, surfacing and past patches', 'Soft or wet areas underfoot', 'Drains, curbs and parapet details'] },
-        { title: 'A system matched to the building.', text: 'Drainage, rooftop equipment and foot traffic shape what we recommend, from [modified bitumen and other low-slope systems](/residential-roofing/flat-roofing/) to [TPO roofing](/commercial-roofing/tpo-roofing/), for commercial roof installation in Los Angeles, CA. The scope, price and phasing plan are in writing before work starts.' },
+        { title: 'A system matched to the building.', text: 'Drainage, rooftop equipment and foot traffic shape what we recommend, from [modified bitumen and other low-slope systems](/residential-roofing/flat-roofing/), for commercial roof installation in Los Angeles, CA. The scope, price and phasing plan are in writing before work starts.' },
         { title: 'Section by section, so your doors stay open.', text: 'Whether your commercial roof is replaced in Los Angeles or elsewhere in Southern California, our crews, from a local Los Angeles roofing company, take one section at a time down to the deck, photograph the deck while it’s exposed and install the new system with new flashings at curbs, drains and edges before moving on. Staging, hoisting and debris removal are planned around your hours, deliveries, entrances and customer paths.' },
         { title: 'A clean site and closeout photos.', text: 'Tarps protect landscaping and nail sweeps keep walkways and parking clear. When the last section is done, we walk the roof with your team, hand over closeout photos and go over our 10-year workmanship warranty (call for details).' },
       ],
@@ -108,75 +108,6 @@ export const COMMERCIAL_SERVICES = [
       { q: 'Does a commercial roof replacement come with a long-term warranty?', a: 'Yes. A new commercial roof we install carries our 10-year workmanship warranty (call for details), and the roofing system carries its manufacturer’s warranty. Both are named in the written scope, and at closeout you get photos of the finished roof. Scheduled [maintenance](/commercial-roofing/maintenance/), and making sure other trades’ rooftop work is flashed properly, helps keep the manufacturer’s warranty valid.' },
     ],
     related: ['/commercial-roofing/repair/', '/commercial-roofing/maintenance/', '/residential-roofing/flat-roofing/replacement/'],
-  },
-
-  {
-    slug: 'tpo-roofing',
-    keyword: 'tpo roofing',
-    title: 'TPO Roofing',
-    h1: 'TPO Roofing in Los Angeles & Orange County',
-    navLabel: 'TPO Roofing',
-    card: 'A white, heat-welded single-ply membrane for flat and low-slope commercial roofs, installed over a roof surface prepared for it.',
-    metaTitle: 'TPO Roofing in Los Angeles & Orange County',
-    metaDescription: 'TPO roofing in Los Angeles & Orange County: a reflective single-ply membrane for commercial flat roofs, seams welded, work phased so you stay open. Roof survey.',
-    image: '/images/home-services-commercial-flat-roof-drone-view.webp',
-    cardImage: '/images/commercial-low-slope-roof-install-crew-drone-view.webp', // owner, November 10 2026: the card's photo on /roof-replacement/ (and the commercial hub); the page keeps its own hero
-    imageAlt: 'Aerial view of a white low-slope commercial roof',
-    // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
-    about: {
-      heading: 'Choosing a TPO Roofing Contractor',
-      paragraphs: [
-        'A TPO roof is only as good as the TPO roofing contractor who installs it. Before you hire one, ask whether TPO actually fits your building or whether modified bitumen would serve it better, how the seams are welded, how the walls, curbs and drains are detailed, and which product and cool roof rating are named in the written scope.',
-        'As TPO roofers for Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties, we install and repair TPO on offices, retail, [industrial facilities](/commercial-roofing/industrial/) and [warehouses](/commercial-roofing/warehouses/), phased so the building stays open. Our guides cover [TPO vs. EPDM vs. modified bitumen](/blog/tpo-vs-epdm-vs-modified-bitumen/), [commercial cool roofs](/blog/commercial-cool-roof-cooling-costs/) and why [flat roof seams open up](/blog/flat-roof-seams-opening-up/). Every job starts with a roofer-led roof survey and a written scope and price before any work.',
-      ],
-    },
-    hero: {
-      intro:
-        'TPO roofing: a white, reflective single-ply membrane for flat and low-slope commercial roofs. A roofer surveys and photographs the roof first and recommends TPO only if it suits the building. A written scope and price before any work. Planned in phases, so your building stays open, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
-      highlights: ['White membrane that reflects sunlight', 'Seams welded with hot air', 'Planned in phases so the building stays open'],
-    },
-    // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
-    story: {
-      label: 'TPO roofing',
-      lead: 'A TPO roof is only as good as its __seams__ and its details.',
-      text: 'TPO (thermoplastic polyolefin) is a white single-ply membrane laid in wide rolls and joined with hot air, so the seams fuse into one continuous surface. In Southern California the appeal is the sun: a white membrane reflects much of its energy instead of absorbing it, which can keep the roof surface cooler.',
-      heading: 'How we install a TPO roof',
-      image: '/images/recent-work-commercial-flat-roof-drone-view.webp',
-      imageAlt: 'Aerial view of a large white commercial flat roof with its rooftop units, above a parking lot',
-      principles: [
-        { title: 'Recommended only when it fits.', text: 'A roofer surveys and photographs the roof section by section and checks the deck, insulation, drainage and what sits on the roof now. TPO is recommended when it suits the building, and we tell you plainly when another system would serve it better.', bullets: ['Slope, drains and scuppers', 'Rooftop units, curbs and penetrations', 'Parapets and wall flashing', 'Deck and insulation where they can be seen'] },
-        { title: 'Title 24, checked in your scope.', text: 'California’s Title 24 energy code includes cool roof requirements for many low-slope commercial roofs, and a reflective membrane is one way to meet them. The exact requirement depends on the building and the product, so the written scope covers it, along with the membrane, how it’s attached, any insulation or cover board, the flashings, phasing, schedule and price.' },
-        { title: 'Opened and dried in the same day.', text: 'Where the scope calls for it, the old roofing comes off section by section, the deck is repaired as needed and the surface prepared, so each section is dried in the day it’s opened and your building stays open. We photograph it before the membrane goes on.' },
-        { title: 'Welded seams, detailed edges.', text: 'The membrane is attached as specified and every seam is welded with hot air. Walls, curbs, penetrations and drains are flashed and detailed, because that’s where most flat roof leaks begin. Closeout photos and our 10-year workmanship warranty (call for details) finish the job; the membrane carries the manufacturer’s warranty, which depends on the product.' },
-      ],
-    },
-    faqs: [
-      {
-        q: 'What is TPO roofing?',
-        a: 'TPO is a single-ply roofing membrane made of thermoplastic polyolefin. It is usually white, comes in wide rolls and is joined at the seams with hot air. It is widely used on flat and low-slope commercial roofs.',
-      },
-      {
-        q: 'Is TPO a good choice for Southern California?',
-        a: 'It often is, because a white membrane reflects sunlight and can keep the roof surface cooler, and California’s Title 24 energy code has cool roof requirements for many low-slope commercial roofs. Whether it fits your building depends on the roof, so a roofer should survey it first.',
-      },
-      {
-        q: 'How long does a TPO roof last?',
-        a: 'We won’t promise a number of years. How long a TPO roof lasts depends on the membrane, the installation, the details at walls and penetrations, and how the roof is maintained. We focus on the part we control: the installation, backed by our 10-year workmanship warranty (call for details).',
-      },
-      {
-        q: 'How is TPO different from modified bitumen?',
-        a: 'TPO is a single-ply membrane with welded seams. Modified bitumen is a layered, asphalt-based system. The right choice depends on your roof, so we compare them with you from the survey.',
-      },
-      {
-        q: 'Can TPO go over my existing roof?',
-        a: 'Sometimes, if the existing roof is dry and sound and the code allows it. Often a tear-off is the better route, so you start from a clean, solid deck. The survey tells us which applies to your building.',
-      },
-      {
-        q: 'Do you repair TPO roofs?',
-        a: 'Yes. A leak on a TPO roof usually traces to a seam, a flashing or a penetration. See our [commercial roof repair](/commercial-roofing/repair/) page for how we find and fix the source.',
-      },
-    ],
-    related: ['/commercial-roofing/replacement/', '/commercial-roofing/repair/', '/commercial-roofing/maintenance/', '/commercial-roofing/warehouses/'],
   },
 
   {
@@ -291,7 +222,7 @@ export const COMMERCIAL_SERVICES = [
       heading: 'How we repair an industrial roof',
       principles: [
         { title: 'Traced from the inside out.', text: 'We start where the water shows, with your facility team, then work upslope on the roof to the opening. Every stack, curb and support near the leak is photographed, so you see the source, not a guess. Our guide to [finding a leak on a commercial flat roof](/blog/find-a-leak-on-a-commercial-flat-roof/) explains the method.', bullets: ['Stacks, vents and ductwork', 'Equipment supports and curbs', 'Walk paths, drains and ponding areas'] },
-        { title: 'Flashing rebuilt, not smeared with sealant.', text: 'Stacks, curbs and supports get flashing built to suit the roof system, whether that is modified bitumen or [TPO](/commercial-roofing/tpo-roofing/). Near air intakes or occupied space, where a flame is wrong, a self-adhered system that needs no torch is often the better choice.' },
+        { title: 'Flashing rebuilt, not smeared with sealant.', text: 'Stacks, curbs and supports get flashing built to suit the roof system, such as modified bitumen. Near air intakes or occupied space, where a flame is wrong, a self-adhered system that needs no torch is often the better choice.' },
         { title: 'Planned around production and safety.', text: 'Before anyone goes up, we go over shift schedules, restricted or hazardous areas, what sits beneath the work area and where crews can safely get on and off the roof. Crews stay within the agreed areas.' },
         { title: 'Repair or replace, shown in photos.', text: 'When the damage is contained, a repair fixes it. When wear runs across the roof, the photos show it, and you can plan a phased reroof on our [industrial roofing](/commercial-roofing/industrial/) page instead of paying for repairs that won’t last. Every repair ends with closeout photos for your facility files.' },
       ],
@@ -330,7 +261,7 @@ export const COMMERCIAL_SERVICES = [
       principles: [
         { title: 'A roofer-led survey first.', text: 'A roofer walks the roof and photographs the drains, seams, flashings, parapets and rooftop units, and gives each area a next step: repair, monitor, maintain or replace. See [commercial roof inspection](/commercial-roofing/inspection/).' },
         { title: 'Repairs where a repair fixes it.', text: 'Many commercial leaks trace back to one failed flashing, a clogged drain or a worn seam, and a targeted [commercial roof repair](/commercial-roofing/repair/) is the right fix.' },
-        { title: 'Phased replacement when the roof is done.', text: 'A [commercial roof replacement](/commercial-roofing/replacement/) is torn off to the deck and done one section at a time, with temporary cover when needed. In Westminster, that was a Polyglass base sheet and a white granulated cap sheet; [TPO](/commercial-roofing/tpo-roofing/) is the other common choice.', bullets: ['Access, noise and staging agreed with you', 'Entrances and walkways kept clear', 'Daily cleanup and magnetic nail sweeps'] },
+        { title: 'Phased replacement when the roof is done.', text: 'A [commercial roof replacement](/commercial-roofing/replacement/) is torn off to the deck and done one section at a time, with temporary cover when needed. In Westminster, that was a Polyglass base sheet and a white granulated cap sheet.', bullets: ['Access, noise and staging agreed with you', 'Entrances and walkways kept clear', 'Daily cleanup and magnetic nail sweeps'] },
         { title: 'Maintenance with photo reports.', text: 'Scheduled [commercial roof maintenance](/commercial-roofing/maintenance/) keeps drains clear and flashings sealed, with a photo report after every visit for owners, [property managers](/commercial-roofing/property-managers/) and boards.' },
       ],
     },
