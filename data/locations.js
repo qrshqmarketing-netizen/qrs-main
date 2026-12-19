@@ -70,6 +70,14 @@ export const OTHER_PLACES = [
   { city: 'Inglewood', slug: 'inglewood', county: 'Los Angeles County', region: 'la-county', lat: 33.9617, lng: -118.3531 },
   { city: 'Alhambra', slug: 'alhambra', county: 'Los Angeles County', region: 'la-county', lat: 34.0953, lng: -118.127 },
   { city: 'South Pasadena', slug: 'south-pasadena', county: 'Los Angeles County', region: 'la-county', lat: 34.1161, lng: -118.1503, servedBy: 'pasadena' },
+  // Google Trends, roofing searches December 11-18 2026 (owner, December 18 2026): LA County places with interest but no entry yet.
+  // Altadena (next to Pasadena, the fire-rebuild area) and Signal Hill (inside Long Beach) lead to those city pages; the rest to the county page.
+  { city: 'Altadena', slug: 'altadena', county: 'Los Angeles County', region: 'la-county', lat: 34.1897, lng: -118.1312, servedBy: 'pasadena' },
+  { city: 'Glendora', slug: 'glendora', county: 'Los Angeles County', region: 'la-county', lat: 34.1361, lng: -117.8653 },
+  { city: 'Covina', slug: 'covina', county: 'Los Angeles County', region: 'la-county', lat: 34.09, lng: -117.8903 },
+  { city: 'Carson', slug: 'carson', county: 'Los Angeles County', region: 'la-county', lat: 33.8317, lng: -118.2817 },
+  { city: 'Signal Hill', slug: 'signal-hill', county: 'Los Angeles County', region: 'la-county', lat: 33.8044, lng: -118.1678, servedBy: 'long-beach' },
+  { city: 'El Segundo', slug: 'el-segundo', county: 'Los Angeles County', region: 'la-county', lat: 33.9192, lng: -118.4165 },
   { city: 'Arcadia', slug: 'arcadia', county: 'Los Angeles County', region: 'la-county', lat: 34.1397, lng: -118.0353 },
   { city: 'Pomona', slug: 'pomona', county: 'Los Angeles County', region: 'la-county', lat: 34.0551, lng: -117.75 },
   { city: 'San Dimas', slug: 'san-dimas', county: 'Los Angeles County', region: 'la-county', lat: 34.1067, lng: -117.8067 },
