@@ -41,8 +41,8 @@ export const STUDIO_THEME = true;
 // switched by the fm-site class on <body>). false brings back the cinema look (components/cinema/Cinema.css).
 export const FORMED_THEME = true;
 // Holiday decorations: falling snow, garlands between sections, snow along the hero and footer edges, the proof strip's garland trim
-// (components/studio/HolidayEffects.*, ProofBar.jsx). Disabled sitewide December 17, 2026.
-export const HOLIDAY_DECOR = false;
+// (components/studio/HolidayEffects.*, ProofBar.jsx). Disabled sitewide December 17, 2026; back on December 18, 2026 (owner).
+export const HOLIDAY_DECOR = true;
 
 // The three scroll effects of components/studio/StudioMotion.jsx (each can be switched off on its own; none runs for visitors who ask for reduced motion):
 // headings (and the home page's big statement) slide up word by word out of a mask, photos drift a little inside their frames, and the mouse wheel and trackpad glide.
