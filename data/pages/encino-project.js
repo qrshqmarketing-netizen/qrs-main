@@ -17,7 +17,7 @@ export const ENCINO_PROJECT = {
   title: 'Shingle & Flat Roof Replacement in Encino, Ready for Solar',
   metaTitle: 'Shingle & Flat Roof Replacement in Encino',
   description:
-    'Roof replacement in Encino: a single-family home re-roofed in architectural shingles, white cap-sheet flat roofs on the additions and patio cover, and flashed solar mounts.',
+    'Roof replacement in Encino: a home re-roofed in architectural shingles, with white cap-sheet flat roofs on the additions and flashed solar mounts.',
   image: mediaUrl(`${DIR}01.webp`), // the house from above the front yard, with the flat roofs behind it; also the first photo in `photos`
   imageAlt: 'Aerial view of a single-family home in Encino with a new architectural shingle roof and white flat roofs on the additions behind it',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)

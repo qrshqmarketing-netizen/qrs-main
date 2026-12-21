@@ -119,6 +119,8 @@ const ROOF_REPLACEMENT = '/roof-replacement/';
 const INSPECTION = '/roof-inspection/';
 const EMERGENCY = '/roof-repair/emergency/';
 const STORM = '/roof-repair/storm-damage/'; // split from the emergency page, December 14 2026
+const FLASHING = '/roof-repair/flashing/'; // flashing and fire damage pages, December 21 2026
+const FIRE = '/roof-repair/fire-damage/';
 const SHINGLE_REPLACE = '/residential-roofing/shingle-roofing/replacement/';
 const FLAT_REPAIR = '/residential-roofing/flat-roofing/repair/';
 const COMMERCIAL = '/commercial-roofing/';
@@ -134,9 +136,12 @@ const SERVICE_LINKS = {
   'types-of-asphalt-shingles': [SHINGLE_REPLACE],
   'architectural-vs-3-tab-shingles': [SHINGLE_REPLACE],
   'best-roofer-los-angeles': [INSPECTION, ROOF_REPAIR, ROOF_REPLACEMENT, COMMERCIAL],
-  'failing-chimney-flashing': [ROOF_REPAIR, INSPECTION],
+  'failing-chimney-flashing': [FLASHING, ROOF_REPAIR, INSPECTION],
+  'leaking-skylight-reseal-or-replace': [FLASHING],
+  'roof-drip-edge-flashing': [FLASHING],
+  'wildfire-resistant-roof-los-angeles': [FIRE],
   'how-to-trace-a-roof-leak-in-the-attic': [ROOF_REPAIR, TILE_REPAIR],
-  'roof-insurance-claims-california': [STORM, INSPECTION, EMERGENCY, ROOF_REPAIR],
+  'roof-insurance-claims-california': [STORM, FIRE, INSPECTION, EMERGENCY, ROOF_REPAIR],
   'hail-damage-vs-normal-wear': [STORM, INSPECTION],
   'tree-branches-over-your-roof': [STORM, ROOF_REPAIR],
   'how-to-check-your-roof-from-the-ground': [STORM, INSPECTION],

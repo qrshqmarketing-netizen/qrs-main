@@ -13,11 +13,12 @@ const time = (t) => {
 
 export default function OfficeMap({ office, city }) {
   const a = office.address;
+  const titleId = `office-map-${city.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`; // a county page shows several offices
   return (
-    <section className="section office-map" aria-labelledby="officeMapTitle">
+    <section className="section office-map" aria-labelledby={titleId}>
       <div className="container office-map-inner">
         <div className="office-map-copy">
-          <h2 id="officeMapTitle">Find our {city} office</h2>
+          <h2 id={titleId}>Find our {city} office</h2>
           <p className="office-map-address">
             <b>Quality Roofing Specialists, {office.name}</b>
             <br />

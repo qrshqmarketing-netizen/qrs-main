@@ -16,7 +16,7 @@ const TRUST = ['CSLB licensed, bonded & insured', '10-year workmanship warranty 
 // 'plum' for a "call now" button — the separate call button is then left out). trust={false} hides the trust row.
 export default function FinalCta({
   heading = 'Detail-First __Roofing__',
-  text = 'At QRS, there’s no pressure, no mystery scope and no surprises — ever. Start with a roofer-led roof check today!',
+  text = 'No pressure and no mystery scope. A roofer looks at your roof, shows you photos and gives you a written price before any work begins.',
   cta = { label: 'Free Estimate', href: '#roof-check' },
   trust = true,
   certs = true, // the manufacturer logos at the top of the band (owner, December 11 2026: moved here from the heroes); false on /credentials/, which shows them itself

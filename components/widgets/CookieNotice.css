@@ -48,3 +48,11 @@
   .cookie-inner{padding:22px 22px 20px}
 }
 @media print{.cookie{display:none}}
+
+/* Phones: a slimmer card, so the page's own buttons stay in view. Same words and the same three choices; the title is kept for screen readers and shows again under Customize */
+@media (max-width:620px){
+  .cookie:not(.is-settings) .cookie-inner{padding:12px 14px}
+  .cookie:not(.is-settings) .cookie-title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cookie:not(.is-settings) .cookie-bar{gap:10px}
+  .cookie:not(.is-settings) .cookie-bar p{font-size:12.5px;line-height:1.45}
+}

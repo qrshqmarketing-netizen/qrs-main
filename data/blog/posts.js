@@ -8579,6 +8579,7 @@ export const BLOG_POSTS = [
   // coatings, no prices, no response times, no lifespans.
   {
     slug: 'prepare-your-roof-for-el-nino',
+    revision: 1, // El Niño is here, no longer a forecast (December 21 2026); POST /api/posts/sync/ after the deploy
     title: 'How to Prepare Your Roof for El Niño: A Homeowner’s Checklist for Los Angeles',
     keyword: 'prepare your roof for el niño',
     topics: ['storm', 'maintenance', 'inspection', 'leak'],
@@ -8588,10 +8589,10 @@ export const BLOG_POSTS = [
     datePublished: '2026-11-06',
     dateModified: '2026-11-06',
     excerpt:
-      'Forecasters expect a very strong El Niño this winter. Here is how we tell Los Angeles homeowners to prepare their roof before the storms, what to do if water gets in, and what to check after.',
+      'El Niño is here. This is how we tell Los Angeles homeowners to prepare their roof before the storms, what to do if water gets in, and what to check after.',
     cardImage: '/images/home-services-residential-shingle-drone-view.webp',
     intro: [
-      'This is how we tell Los Angeles homeowners to prepare your roof for El Niño. Forecasters expect a very strong El Niño this winter ([NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/)), and that usually means more rain and heavier storms than a Southern California roof sees in a normal year.',
+      'This is how we tell Los Angeles homeowners to prepare your roof for El Niño. It is here this winter ([NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/)), and that usually means more rain and heavier storms than a Southern California roof sees in a normal year.',
       'Most roofs we are called to in the first big storm were not fine one day and broken the next. A pipe boot had been cracking for a while, a flashing had pulled loose, or a valley had filled with leaves over the dry months. Rain finds those spots first. The good news is that most of them are small, and they are far easier to fix before the storms than during one.',
     ],
     sections: [
@@ -10503,13 +10504,13 @@ export const BLOG_POSTS = [
   // laborers", and North County cities (outside the service area). Our voice with three "Our point of view" boxes.
   {
     slug: 'best-roofer-los-angeles',
-    revision: 4, // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy // // 3: meta title from Search Console (November 20 2026) // metal roofing taken out while it is hidden (owner, November 2 2026); POST /api/posts/sync/ after the deploy
+    revision: 5, // 5: review count and San Jose office (December 21 2026) // TPO taken out (owner, December 18 2026); POST /api/posts/sync/ after the deploy // // 3: meta title from Search Console (November 20 2026) // metal roofing taken out while it is hidden (owner, November 2 2026); POST /api/posts/sync/ after the deploy
     title: 'Best Roofer in LA: A Licensed & Insured Roofing Contractor Serving All of LA County',
     keyword: 'best roofer in la',
     topics: ['replacement', 'repair', 'inspection', 'storm', 'insurance'],
     metaTitle: 'Best Roofer in LA: How to Find a Top-Rated Roofing Company',
     metaDescription:
-      'Looking for the best roofer in LA? Check the license, insurance, warranty and reviews. QRS is licensed, bonded and insured with 281 Google reviews.',
+      'Looking for the best roofer in LA? Check the license, insurance, warranty and reviews. QRS is licensed, bonded and insured with more than 280 Google reviews.',
     datePublished: '2026-11-02',
     dateModified: '2026-11-03',
     excerpt:
@@ -10518,7 +10519,7 @@ export const BLOG_POSTS = [
     imageAlt: 'Best Roofer in LA: licensed, insured and warranty-backed, over an aerial view of a gray-roofed home with palm trees in Los Angeles',
     intro: [
       'The best roofer in LA is one you can verify: an active California contractor license, proof of insurance, a written warranty, real local work and consistently strong reviews. Quality Roofing Specialists is a licensed, bonded and insured California contractor, and we would rather show you the paperwork than ask you to take our word for it.',
-      'We have held our license since 2020 and roof homes and businesses across Los Angeles County, Orange County and the Inland Empire from our West Hollywood, Woodland Hills and Vernon offices. Here is what we think makes a roofer trustworthy, where we stand on each point, and how to check any roofer yourself.',
+      'We have held our license since 2020 and roof homes and businesses across Los Angeles County, Orange County, the Inland Empire and Santa Clara County from our West Hollywood, Woodland Hills, Vernon and San Jose offices. Here is what we think makes a roofer trustworthy, where we stand on each point, and how to check any roofer yourself.',
     ],
     sections: [
       {
@@ -10548,7 +10549,7 @@ export const BLOG_POSTS = [
           { h3: 'Years on LA roofs' },
           'We have roofed in Los Angeles since 2020: Santa Ana wind seasons, heat waves and winter storms, on shingle, tile and flat roofs. We are family-owned, and the [projects we document](/projects/) show the work from tear-off to finished roof.',
           { h3: 'Proven by our reviews' },
-          'Homeowners have left 281 reviews for us on Google. The same things come up again and again: crews that show up on time, clean job sites and honest estimates. You can [read them here](/reviews/).',
+          'Homeowners have left more than 280 reviews for us on Google. The same things come up again and again: crews that show up on time, clean job sites and honest estimates. You can [read them here](/reviews/).',
           { note: '“I was looking to replace my shingles roof in Encino and contacted a few roofing companies in the neighborhood. Out of four roofers, Quality Roofing Specialist was the only one that worked with my budget as well as my schedule.” Jose, Encino (Google review)' },
           { pov: 'Don’t take our word for any of this, and don’t take any roofer’s. A license number, an insurance certificate and a warranty in writing take minutes to check, and a roofer who is proud of them will hand them over before you ask.' },
         ],
@@ -10640,7 +10641,7 @@ export const BLOG_POSTS = [
     faqs: [
       {
         q: 'Who is the best roofer in LA?',
-        a: 'The best roofer for your home is one with an active CSLB license, liability and workers’ comp insurance, a written warranty and a strong record of recent local reviews. Quality Roofing Specialists has been licensed since 2020 (CSLB #1061942), is licensed, bonded and insured, and has 281 Google reviews.',
+        a: 'The best roofer for your home is one with an active CSLB license, liability and workers’ comp insurance, a written warranty and a strong record of recent local reviews. Quality Roofing Specialists has been licensed since 2020 (CSLB #1061942), is licensed, bonded and insured, and has more than 280 Google reviews.',
       },
       {
         q: 'How do I check if a roofer is licensed in California?',

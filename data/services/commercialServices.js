@@ -77,7 +77,7 @@ export const COMMERCIAL_SERVICES = [
         `QRS is a Los Angeles commercial roofing company with ${GOOGLE_REVIEWS.count} Google reviews from the people we roof for. Our commercial roofing contractors handle replacement, installation and [commercial roofing repair](/commercial-roofing/repair/) in Los Angeles, CA, from small retail buildings to [warehouses](/commercial-roofing/warehouses/) and other large flat roofs, with [roof maintenance](/commercial-roofing/maintenance/) once the work is done. If you’re comparing commercial roofers in Los Angeles, start with a roofer-led roof survey and a written price.`,
       ],
     },
-    reviewsHeading: 'What people in Los Angeles say after the __job__',
+    reviewsHeading: 'What people in Los Angeles say after the job',
     hero: {
       intro: 'Commercial roof replacement in phases, so your doors stay open. Section by section, the worn roof comes off and a new low-slope system chosen for your building goes on. It starts with a roofer-led survey that shows whether replacement is due now or can wait, across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties.',
       highlights: ['Survey before any recommendation', 'System chosen for drainage and use', 'Phased so your building stays open'],

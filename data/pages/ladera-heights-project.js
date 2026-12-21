@@ -16,7 +16,7 @@ export const LADERA_HEIGHTS_PROJECT = {
   title: 'Shingle Roof Replacement in Ladera Heights 90056',
   metaTitle: 'Shingle Roof Replacement in Ladera Heights 90056',
   description:
-    'Shingle roof replacement in Ladera Heights 90056: a two-story home re-roofed in light gray architectural shingles, with a white cricket behind the chimney and every vent flashed.',
+    'Shingle roof replacement in Ladera Heights 90056: a two-story home re-roofed in light gray architectural shingles, every vent flashed.',
   image: mediaUrl(`${DIR}01.webp`), // the house from above the back yard, with the chimney and its white cricket; also the first photo in `photos`
   imageAlt: 'Aerial view of a two-story home in Ladera Heights with a new light gray architectural shingle roof and a white cricket behind the chimney',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)

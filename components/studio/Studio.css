@@ -183,7 +183,7 @@ main.studio .section,main.studio .faq,main.studio .latest-articles{background-im
 .st-how-tab{display:grid;grid-template-columns:2.4em 1fr;align-items:baseline;width:100%;padding:12px 0 10px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
 .st-how-n{color:var(--gold-ink);font:600 12px/1 var(--font-text),sans-serif;letter-spacing:.08em;opacity:.55;transition:opacity .35s ease}
 .st-how-list h3{margin:0;color:var(--ink);font:400 clamp(19px,4.8vw,24px)/1.2 var(--font-text),sans-serif;letter-spacing:-.02em;text-align:left;text-wrap:balance}
-.st-how-t{opacity:.38;transition:opacity .35s ease}
+.st-how-t{opacity:.66;transition:opacity .35s ease}
 .st-how-list li.on :is(.st-how-t,.st-how-n){opacity:1}
 @media (hover:hover){.st-how-tab:hover :is(.st-how-t,.st-how-n){opacity:.8}}
 .st-how-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:var(--radius-sm)}

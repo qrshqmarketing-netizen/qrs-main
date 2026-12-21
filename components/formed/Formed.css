@@ -263,8 +263,8 @@ body.fm-site main:not(.lp) .final-trust li{font:400 12px/1.4 var(--fm-mono);lett
   body.fm-site main:not(.lp) [data-fm-img]{overflow:clip}
   body.fm-site main:not(.lp) [data-fm-img] img{clip-path:inset(100% 0 0 0);scale:1.08;transition:clip-path .82s var(--fm-spring),scale 1s var(--fm-spring),filter .8s var(--fm-spring)}
   body.fm-site main:not(.lp) [data-fm-img="in"] img{clip-path:inset(0);scale:1}
-  body.fm-site main:not(.lp) [data-fm-rise]{opacity:0;transform:translateY(22px);transition:opacity .45s ease,transform .68s var(--fm-spring);transition-delay:var(--fm-d,0ms)}
-  body.fm-site main:not(.lp) [data-fm-rise="in"]{opacity:1;transform:none}
+  body.fm-site main:not(.lp) [data-fm-rise]{transform:translateY(22px);transition:transform .68s var(--fm-spring);transition-delay:var(--fm-d,0ms)}
+  body.fm-site main:not(.lp) [data-fm-rise="in"]{transform:none}
 }
 @media print{
   body.fm-site main:not(.lp):before{display:none}
@@ -483,12 +483,14 @@ html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,d
   --fm-paper:#0a3969;--fm-wash:#0b3463;
   --ink:#fff;--navy:#fff;--muted:rgba(255,255,255,.64);--line:rgba(255,255,255,.14);--gold-ink:var(--gold);--paper:#0a3969;--wash:#0b3463;
   --sv-cream:#0b3463;--sv-cream-2:#0b3463;--lc-ink:#fff;--abr-ink:#fff;
+  --lc-dark:#0a3969;--lc-dark-ink:#fff;--abr-g1:#0a3969;--abr-g2:#0a3969;--abr-g3:#0b3463; /* open FAQ rows and the About band: dark with the light text */
+  --fm-cta:#fff;--fm-cta-ink:#101c29; /* the main button turns white here, as on the other navy bands */
 }
  :root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)){
   background:var(--fm-blue-deep)!important;
 }
 /* headings, paragraphs and links inside a dark section follow its light text */
-html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(h2,h3,h4,p,li,b,strong,.st-lead,.sv-statement,summary,a:not(.btn)){
+html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(h2,h3,h4,p,li,b,strong,.st-lead,.sv-statement,summary,a:not(.btn,.qh-btn)){
   color:inherit!important;
 }
 html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(p,li,.faq-sub){color:rgba(255,255,255,.78)!important}
@@ -626,9 +628,26 @@ html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta) {
   font:500 13px/1.45 var(--font-ui),sans-serif!important;letter-spacing:.16em!important;
 }
 html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta):before {content:none}
-html body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun) {background:#101c29;color:white;border-color:#101c29}
+html body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun) {background:var(--fm-cta,#101c29);color:var(--fm-cta-ink,#fff);border-color:var(--fm-cta,#101c29)}
 html body.studio-site.fm-site main:not(.lp) :is(.final,.check-card,.st-how,.hero,.pr,.band-navy) .btn-gold,
 :root[data-theme="dark"] body.studio-site.fm-site main:not(.lp) :is(.btn-gold,.qh-btn-sun) {background:#fff;color:#101c29;border-color:white}
 @media (hover:hover) {
   html body.studio-site.fm-site main:not(.lp) :is(.btn,.qh-btn,.pr-cta):hover {background:var(--gold)!important;color:#101c29!important;border-color:var(--gold)!important}
+}
+
+/* 9. Readable everywhere (December 21 2026, design review). The navy feature bands (Roof Inspection's tile band, the plans' member benefits)
+      had lost their fill to the .tile-pattern rule above, which left white text on white. */
+html body.fm-site main:not(.lp) .band-navy.tile-pattern{background-color:var(--fm-blue)!important}
+:root[data-theme="dark"] body.fm-site main:not(.lp) .band-navy.tile-pattern{background-color:var(--fm-blue-deep)!important}
+html body.studio-site.fm-site main:not(.lp) .band-navy.tile-pattern :is(h2,h2 u){color:#fff!important}
+html body.studio-site.fm-site main:not(.lp) .band-navy.tile-pattern .eyebrow{color:rgba(255,255,255,.72)!important}
+/* About: the chosen value's chip on phones was white on white */
+@media (max-width:900px){
+  body.fm-site main:not(.lp) .abr-vtab-list button.is-on{background:var(--gold);border-color:var(--gold);color:#10243a}
+  body.fm-site main:not(.lp) .abr-vtab-list button.is-on .abr-vnum{color:#10243a}
+}
+/* Hero check points on phones: one left edge for the checks, sentence case so the warranty line fits */
+@media (max-width:900px){
+  html body.fm-site main .qh-scope.qh-opening .qh-home-intro .qh-checks{display:grid;justify-content:center;justify-items:start}
+  html body.fm-site main .qh-scope.qh-opening .qh-home-intro .qh-checks li{font-size:13px;letter-spacing:0;text-transform:none;text-align:left}
 }

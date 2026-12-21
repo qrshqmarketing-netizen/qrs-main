@@ -17,7 +17,7 @@ export const EAST_LOS_ANGELES_PROJECT = {
   title: 'Shingle Roof Replacement in East Los Angeles 90063',
   metaTitle: 'Shingle Roof Replacement in East Los Angeles 90063',
   description:
-    'Shingle roof replacement in East Los Angeles 90063: a hillside home with a many-hipped roof re-roofed in charcoal architectural shingles, its porch roof and vents flashed.',
+    'Shingle roof replacement in East Los Angeles 90063: a hillside home with a many-hipped roof in charcoal architectural shingles.',
   image: mediaUrl(`${DIR}01.webp`), // the whole roof from above the back, with the flat roof beside it and the street; also the first photo
   imageAlt: 'Aerial view of a hillside home in East Los Angeles with a new charcoal architectural shingle roof of many hips',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)

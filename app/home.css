@@ -126,3 +126,48 @@ main#top.showcase {
   .roof-frame img {transition:transform .65s ease}
   .roof-feature:hover img {transform:scale(1.045)}
 }
+
+/* How we work sits on a light band here, so its main button is the dark one and the call button the outline, as in the hero */
+:root:not([data-theme="dark"]) #top.showcase .st-how .btn-gold {background:#101c29;color:#fff;border-color:#101c29}
+#top.showcase .st-how .btn-dark {background:transparent;color:var(--fm-ink);border-color:currentColor}
+
+/* First screen: a tall film (owner, December 21 2026) over a slim shortcut row */
+@media (max-width:719px) {
+  #top.showcase .home-shortcuts {grid-template-columns:repeat(4,1fr);padding:4px 6px}
+  #top.showcase .home-shortcuts a {justify-content:flex-start;gap:8px;padding:12px 2px;font-size:12px;line-height:1.3;letter-spacing:.03em}
+  #top.showcase .home-shortcuts svg {width:26px;height:26px}
+  #top.showcase .qh-opening .qh-home-intro {padding-top:24px}
+}
+@media (min-width:901px) {
+  #top.showcase .qh-hero.qh-home-film {height:clamp(430px,68svh,880px)}
+  #top.showcase .home-shortcuts {padding-block:8px}
+  #top.showcase .home-shortcuts a {flex-direction:row;gap:14px;min-height:56px;padding-block:8px;letter-spacing:.12em}
+  #top.showcase .home-shortcuts svg {flex:none;width:26px;height:26px}
+}
+
+/* Service cards: the icon and title are centred over their centred text on phones too */
+@media (max-width:900px) {
+  #top.showcase .roof-options h3 {justify-content:center}
+}
+
+/* No reading text under 12px on the home page */
+#top.showcase :is(.roof-links a,.pr-place,.pr-spine span,.hw-kicker,.hw-tag) {font-size:12px}
+#top.showcase #service-area.sa-premium :is(.sa-stats span,.sa-legend li,.sa-count,.sa-go,.loc-search-title) {font-size:12px}
+#top.showcase #service-area.sa-premium .sa-region h3 {font-size:12px!important}
+#top.showcase .form-card label {font-size:13px!important}
+
+/* Phones: the two main buttons share a row above the cookie notice, and the link cards (commercial, repair & replacement) are compact rows */
+@media (max-width:719px) {
+  #top.showcase .qh-hero.qh-home-film {height:clamp(280px,44svh,480px)}
+  #top.showcase .qh-opening .qh-home-intro {padding-top:18px}
+  #top.showcase .qh-home-intro .qh-h1-outcome {margin-top:8px}
+  #top.showcase .qh-home-intro .qh-actions {display:flex;flex-flow:row wrap;gap:8px;margin-top:0}
+  #top.showcase .qh-home-intro .qh-actions > * {flex:1 1 auto;width:auto;min-width:0;min-height:48px;padding:10px 8px;font-size:13px;letter-spacing:.03em;white-space:nowrap}
+  #top.showcase .st-links .st-links-grid a {padding:16px 48px 16px 16px}
+  #top.showcase .st-links .st-links-grid a::before {display:none}
+  #top.showcase .st-links .st-links-grid a>span {margin-top:4px;font-size:15px!important;line-height:1.5!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
+/* Room at the right for the Instant Quote tab, which sits over this row on phones */
+@media (max-width:620px) {
+  #top.showcase .home-shortcuts {padding-inline:4px 38px}
+}

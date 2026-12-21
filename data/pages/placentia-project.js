@@ -14,7 +14,7 @@ export const PLACENTIA_PROJECT = {
   title: 'Residential Shingle Roof Replacement in Placentia 92870',
   metaTitle: 'Shingle Roof Replacement in Placentia 92870',
   description:
-    'Residential shingle roof replacement in Placentia 92870: a single-family home re-roofed in gray architectural shingles with new valley metal, vents, pipe flashings and chimney flashing.',
+    'Shingle roof replacement in Placentia 92870: a home re-roofed in gray architectural shingles with new valley metal, vents and chimney flashing.',
   image: mediaUrl(`${DIR}01.webp`), // the whole roof from above at an angle, with the chimney and the patio cover; also the first photo in `photos`
   imageAlt: 'Angled aerial view of a single-family home in Placentia with a new gray architectural shingle roof, a brick chimney and a patio cover beside it',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)

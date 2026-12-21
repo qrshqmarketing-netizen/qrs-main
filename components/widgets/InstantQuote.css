@@ -470,3 +470,6 @@ html body.studio-site main .rr h4,.rm-drawer .rr h4{margin:0 0 12px;color:var(--
 .rm-sent b{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}
 .rm-sent p{margin:0;color:var(--ink);font-size:14.5px;line-height:1.55}
 .rm-sent a{color:var(--ink);font-weight:700}
+
+/* Phones: while the cookie notice is up the chat bubble rises above it (--cookie-h, CookieNotice.jsx), so the tab moves up by half as much and the two never overlap */
+@media (max-width:620px){.rm-tab{top:calc(50% - var(--cookie-h,0px)/2)}}

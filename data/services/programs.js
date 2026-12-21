@@ -75,6 +75,181 @@ export const STORM_DAMAGE_ROOF_REPAIR = {
   related: ['/roof-repair/emergency/', '/roof-repair/', '/roof-inspection/'],
 };
 
+// Roof flashing repair (owner, December 21 2026, from a competitor review of roofrepairsca.com, whose flashing page and 37 "roof flashing
+// in <city>" pages carry its repair traffic): our repair pages and the chimney flashing, skylight and drip edge articles already say how we
+// fix flashing, but no page targeted the search. Facts only as those pages and articles state them; no prices, response times or lifespans.
+// Skylight units themselves aren't a confirmed service (we flash around them); gutters aren't offered.
+export const ROOF_FLASHING_REPAIR = {
+  slug: 'roof-flashing-repair',
+  keyword: 'roof flashing repair',
+  title: 'Roof Flashing Repair',
+  h1: 'Roof Flashing Repair in Los Angeles & Orange County',
+  navLabel: 'Flashing',
+  card: 'Chimneys, skylights, walls, valleys, vents and roof edges: failed flashing traced, reset or rebuilt, not buried under more sealant, with photos of the repair.',
+  metaTitle: 'Roof Flashing Repair in Los Angeles & Orange County',
+  metaDescription:
+    'Roof flashing repair in LA & Orange County: chimney, skylight, wall, valley and vent flashing reset or rebuilt, not just caulked. Book a free roof evaluation.',
+  image: '/images/roofscan-360-roofer-tablet-chimney-flashing-v2.webp',
+  imageAlt: 'Roof flashing repair: a roofer with a tablet pointing at worn flashing around a chimney',
+  hero: {
+    intro:
+      'Roof flashing repair across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Flashing is the metal that seals the joints of a roof: around chimneys, skylights and vents, where a roof meets a wall, in the valleys and along the edges. It’s where most leaks start. A roofer finds the piece that failed, and we reset or rebuild it in the right order instead of covering it with another layer of sealant. You get a written scope and price first, and photos of the problem and the finished repair.',
+    highlights: ['Leaks traced to the flashing that failed', 'Reset or rebuilt, not just caulked', 'Photos of the problem and the repair'],
+  },
+  story: {
+    label: 'Roof flashing repair',
+    lead: 'Most roof leaks start at a __joint__, not in the middle of the roof.',
+    text: 'Shingles, tiles and membranes shed water well across open roof. The weak spots are where something interrupts them: a chimney, a skylight, a plumbing vent, a wall, a valley or the roof edge. Flashing bridges each of those joints, and it only works when every piece laps over the next so water runs over it, never behind it. When sealant dries out, metal rusts or bends, or a piece was never installed in the right order, water gets in there, and the stain usually shows up somewhere else.',
+    heading: 'How we repair roof flashing',
+    image: '/images/blog/failing-chimney-flashing-new-step-flashing.webp',
+    imageAlt: 'New step flashing woven in with the shingles up the side of a chimney',
+    principles: [
+      {
+        title: 'Every joint, checked from the roof.',
+        text: 'A roofer looks at every piece of flashing on the roof, not only the one above the stain, with *RoofScan 360* drone footage and photos, including the uphill side of a chimney you can’t see from the street.',
+        bullets: ['Chimney base, step and counter-flashing', 'Skylight and curb flashing', 'Wall and step flashing', 'Valleys', 'Pipe boots and roof vents', 'Drip edge and roof edges'],
+      },
+      {
+        title: 'Rebuilt in the right order, not caulked over.',
+        text: 'Caulk and roof cement dry out and crack in the sun. A lasting repair opens the area, takes out the rusted, bent or missing pieces and old cement, and installs new flashing so each piece laps over the next: base flashing first, step flashing woven in with the shingles, a back pan or cricket on the uphill side, and counter-flashing set into the brick. Our [guide to failing chimney flashing](/blog/failing-chimney-flashing/) shows each step.',
+      },
+      {
+        title: 'Matched to your roof.',
+        text: 'On a [shingle roof](/residential-roofing/shingle-roofing/repair/) the shingles around the joint are lifted carefully and sealed back down. On a [tile roof](/residential-roofing/tile-roofing/repair/) we check the underlayment and valley metal under the tiles. On a [flat roof](/residential-roofing/flat-roofing/repair/), parapet walls, curbs, vents and skylights are flashed to direct water away, not just given a bead of sealant.',
+      },
+      {
+        title: 'A small repair, or part of a bigger job.',
+        text: 'Most flashing repairs cover a few feet of roof, and when a repair will fix it, that’s what we recommend through our *LeakRescue* repair service. If the roof around the flashing is worn out too, new flashing on an old roof is a short-term answer, and the photos show why. Then the flashing is rebuilt as part of a [roof replacement](/roof-replacement/).',
+      },
+    ],
+  },
+  faqs: [
+    {
+      q: 'What is roof flashing?',
+      a: 'Flashing is the metal, and on some roofs membrane, that seals the joints of a roof: around chimneys, skylights, vents and plumbing pipes, where a roof meets a wall, in the valleys where two slopes meet and along the edges. It works by overlapping, so water always runs over the next piece down and never behind it.',
+    },
+    {
+      q: 'How do I know if my roof flashing is failing?',
+      a: 'From the ground, look for cracked or missing sealant, metal that is rusted, bent or pulled away from a chimney or wall, and gaps around vents and skylights. Inside, look for stains on the ceiling or wall near a chimney, skylight or vent after rain. Don’t climb up to look. Our guides on [checking your roof from the ground](/blog/how-to-check-your-roof-from-the-ground/) and [failing chimney flashing](/blog/failing-chimney-flashing/) show what each sign looks like.',
+    },
+    {
+      q: 'Can you just re-caulk the flashing?',
+      a: 'Sealant is part of a flashing repair, but it isn’t the repair. Caulk and roof cement dry out and crack in the sun, so a joint sealed only with caulk tends to leak again. We reset or replace the flashing itself so each piece laps over the next, and use sealant only where the detail calls for it.',
+    },
+    {
+      q: 'Is the leak coming from the flashing or from the chimney?',
+      a: 'Not every chimney leak is the flashing. Water can also come through a cracked crown or cap at the top of the chimney, or through the brick and mortar. A roofer checks the flashing and the roof around it and tells you which it is. Flashing is our work; a crown, cap or brickwork problem is a job for a mason or chimney sweep, and we’ll say so.',
+    },
+    {
+      q: 'Do you repair skylight flashing?',
+      a: 'Yes. We repair the flashing around a skylight, resetting or rebuilding it rather than covering it with more sealant, on shingle, tile and flat roofs. If the skylight unit itself has failed, such as a cracked lens or a broken seal, we’ll tell you. Our guide to a [leaking skylight](/blog/leaking-skylight-reseal-or-replace/) explains the difference.',
+    },
+    {
+      q: 'Do you repair flashing on tile and flat roofs?',
+      a: 'Yes. On tile roofs, the underlayment, flashings and valleys under the tile are often what wears out first, and our [tile roof repair](/residential-roofing/tile-roofing/repair/) checks them. On flat roofs, parapet walls, curbs, drains, vents and skylights each need flashing detailed to direct water away; see [flat roof repair](/residential-roofing/flat-roofing/repair/). For commercial buildings, see [commercial roof repair](/commercial-roofing/repair/).',
+    },
+    {
+      q: 'Is roof flashing repair a big job?',
+      a: 'Usually not. Flashing covers a small area, so the repair is usually limited to the joint and the roofing around it. You get a written scope and price before any work starts, and photos of the problem and the finished repair. For homes, the [roof evaluation](/roof-inspection/) is free.',
+    },
+    {
+      q: 'When is new flashing not enough?',
+      a: 'When the roof around it is worn out. If the shingles near the joint are curling, cracking or losing their granules across the whole roof, new flashing on an old roof doesn’t last long. Then the flashing is rebuilt as part of a [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/), where every flashing on the roof is new.',
+    },
+    {
+      q: 'Do you do roof flashing repair in my area?',
+      a: 'We repair roof flashing across Los Angeles, Orange, Riverside and San Bernardino Counties and around our San Jose office. Our [service area](/service-areas/) page lets you check your ZIP code, or call [(310) 340-1643](tel:+13103401643).',
+    },
+  ],
+  related: ['/roof-repair/', '/residential-roofing/shingle-roofing/repair/', '/roof-inspection/'],
+};
+
+// Fire damage roof repair (owner, December 21 2026, from a competitor review of roofrepairsca.com, which has a fire damage service page and
+// ten "fire damage roof repair in <city>" pages around Altadena, La Canada Flintridge, Glendale and Calabasas). Facts only as the roof insurance
+// claim article's fire-area section, the wildfire-resistant roof article and the replacement pages state them. What we claim is the roof:
+// inspection, documentation, temporary cover, deck and roof repair or replacement. Smoke and interior cleanup, framing and the insurer's
+// decisions are left to others, as the site says elsewhere. Owner to confirm before ads point here.
+export const FIRE_DAMAGE_ROOF_REPAIR = {
+  slug: 'fire-damage-roof-repair',
+  keyword: 'fire damage roof repair',
+  title: 'Fire Damage Roof Repair',
+  h1: 'Fire Damage Roof Repair in Los Angeles & Orange County',
+  navLabel: 'Fire Damage',
+  card: 'Heat, embers and ash can damage a roof without flames on the house. A roofer documents what the fire did, covers it if needed and repairs or rebuilds it.',
+  metaTitle: 'Fire Damage Roof Repair in Los Angeles & Orange County',
+  metaDescription:
+    'Fire damage roof repair in LA & Orange County: heat, ember and ash damage documented, covered and repaired or rebuilt, with a written scope for your insurer.',
+  image: '/images/shingle-roof-replacement-tear-off-crew-drone-view.webp',
+  imageAlt: 'Fire damage roof repair: a crew tearing a damaged roof down to the deck',
+  hero: {
+    intro:
+      'Fire damage roof repair across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. After a wildfire or a house fire, a roof can be damaged even when there were no flames on it: heat cracks tiles and melts underlayment, embers get in at vents and eaves, and ash packs into valleys. A roofer inspects and photographs the whole roof, covers it when the repair has to wait, and repairs or rebuilds it, priced in writing first, with photos you can share with your insurance company.',
+    highlights: ['Heat, ember and ash damage documented', 'Covered now if it can’t wait', 'Rebuilt with a Class A roof when it’s replaced'],
+  },
+  story: {
+    label: 'Fire damage roof repair',
+    lead: 'A roof can be damaged by a fire it never __touched__.',
+    text: 'Radiant heat, embers and smoke reach roofs well beyond the flames. Clay and concrete tiles crack, metal flashing, vents and gutters warp or discolor, and the underlayment under the roofing can turn brittle or melt, often near ridges and vents. Embers find gaps at vents, eaves and under tile rows, and ash settles in the valleys and gutters. Most of that can’t be seen from the ground, which is why a fire-area roof gets a full inspection before the rain.',
+    heading: 'How we repair fire-damaged roofs',
+    image: '/images/blog/roof-insurance-claims-california-photo-documentation.webp',
+    imageAlt: 'A roofer photographing roof damage for an insurance claim',
+    principles: [
+      {
+        title: 'The whole roof, documented first.',
+        text: 'A roofer inspects and photographs the roof before anything is cleaned or moved, including the parts you can’t see from the street, so you have a record of what the fire did.',
+        bullets: ['Cracked or heat-stressed tiles', 'Warped or discolored flashing, vents and gutters', 'Brittle or melted underlayment', 'Ember entry points at vents, eaves and under tile rows', 'Ash and debris packed into valleys and gutters', 'Scorched or soft roof deck'],
+      },
+      {
+        title: 'Covered now, if it can’t wait.',
+        text: 'If the roof is open or water can get in before the repair, we cover the damaged area, for example with a tarp, to limit further damage. A tarp isn’t a repair, so the permanent work follows.',
+      },
+      {
+        title: 'Photos and a written scope for your insurer.',
+        text: 'Before the permanent work starts, you get the photos and a written scope and price to share with your insurance company. Your insurer and your policy decide what is covered; we document what the fire did to the roof. Our [roof insurance claim guide](/blog/roof-insurance-claims-california/) has a section for Altadena and other fire-area homeowners.',
+      },
+      {
+        title: 'Repaired, or rebuilt with fire in mind.',
+        text: 'When the damage is limited, we repair it with the closest match: [shingle](/residential-roofing/shingle-roofing/repair/), [tile](/residential-roofing/tile-roofing/repair/) or [flat roof repair](/residential-roofing/flat-roofing/repair/). When the roof has to come off, we tear it down to the deck, replace damaged decking and build a complete new roof with a Class A covering and the vents your permit calls for.',
+      },
+    ],
+  },
+  faqs: [
+    {
+      q: 'Can a roof be damaged by a fire that didn’t reach the house?',
+      a: 'Yes. Radiant heat, embers and smoke can crack tiles, warp flashing and vents, and make the underlayment brittle, even with no flames on the house. Embers also get in at vents, eaves and gaps under tiles. Much of it can’t be seen from the ground, so have a roofer inspect a roof near a fire before the next rain.',
+    },
+    {
+      q: 'What should I do before a roofer arrives?',
+      a: 'Stay off the roof, and keep away from any part of the house that looks unsafe. Photograph the roof, the yard and any ceiling stains from the ground and inside. Don’t power-wash ash off the roof yourself: ash from burned structures can contain hazardous materials, and cleaning it away before it’s documented can remove evidence of damage. Let your insurer know before cleanup.',
+    },
+    {
+      q: 'Will my insurance pay for fire damage to my roof?',
+      a: 'That’s up to your insurer and your policy, not the roofer. What we can do is document it: photos of the damage and of the rest of the roof, the likely cause in plain English, and a written scope your adjuster can read. Our [guide to filing a roof insurance claim in California](/blog/roof-insurance-claims-california/) walks through the steps and the deadlines insurers must meet.',
+    },
+    {
+      q: 'Can a fire-damaged roof be repaired, or does it need replacing?',
+      a: 'It depends on what the heat reached. Cracked tiles, damaged flashing or a few damaged areas can often be repaired. When the underlayment has melted or turned brittle across the roof, or the deck is scorched or soft, the roof comes off and is rebuilt from the deck up. The photos show which it is, and we explain your options before any work starts.',
+    },
+    {
+      q: 'What roofing should I use when rebuilding after a fire?',
+      a: 'A Class A covering, the highest fire rating: clay and concrete tile are Class A, and most fiberglass asphalt shingles are too. In California’s fire hazard severity zones, the building code (Chapter 7A) also sets rules for roofs and vents, and attic and soffit vents have to be fire-rated and listed by the State Fire Marshal. The permit for the job confirms which rules apply to your address.',
+    },
+    {
+      q: 'Do you repair the framing or clean up smoke damage inside?',
+      a: 'We repair and replace the roof and the roof deck. If the rafters or trusses were damaged, a structural engineer and a framing contractor come first, and we’ll tell you if the photos point that way. Smoke, soot and interior cleanup are a job for a fire and water restoration company.',
+    },
+    {
+      q: 'Do you work in Altadena and other fire areas?',
+      a: 'Yes. We work in Altadena, which our [Pasadena](/service-areas/la-county/pasadena/) page covers, and across Los Angeles, Orange, Riverside and San Bernardino Counties. Our [service area](/service-areas/) page lets you check your ZIP code, or call [(310) 340-1643](tel:+13103401643).',
+    },
+    {
+      q: 'Is the roof evaluation free?',
+      a: 'For homes, yes: the [roof evaluation](/roof-inspection/) is free, with a written scope and price before any work. For a commercial building, it starts with a roofer-led roof survey.',
+    },
+  ],
+  related: ['/roof-repair/storm-damage/', '/roof-repair/emergency/', '/roof-replacement/'],
+};
+
 export const EMERGENCY_ROOF_REPAIR = {
   slug: 'emergency-roof-repair',
   keyword: 'emergency roof repair',
@@ -207,7 +382,7 @@ export const ROOF_INSPECTION = {
   overview: {
     paragraphs: [
       'A roof inspection from QRS is a free, professional roof inspection service for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. As a local roof inspection company, we send a roofer, not a salesperson, so the visit is a roofing consultation backed by real roofing expertise. Every roof type has its own weak points, so the roofer adapts the inspection to what’s on your house; the sections below show what we check on shingle, tile and flat roofs. Every roof also gets a close look at the flashings where it meets walls, chimneys, skylights and vents, and at the edges and any gutters that carry water away. We photograph each finding, which lets you judge the roof’s condition with your own eyes.',
-      'It’s worth booking one when you’re **buying or selling a home**, after a storm, strong Santa Ana winds or a noticeable earthquake, when an older roof leaves you unsure of its condition, or before choosing between a [roof repair](/roof-repair/) and a [roof replacement](/roof-replacement/). The visit ends with one recommendation: repair, monitor, maintain or replace, and because we handle roof inspection and repair, the roofer who found the problem can explain the fix. Sometimes the honest answer is that your roof is fine for now, and we’ll say so. There’s no deposit, you pay after the visit, and you’re under no obligation to hire us for any work.',
+      'It’s worth booking one when you’re **buying or selling a home**, after a storm, strong Santa Ana winds or a noticeable earthquake, when an older roof leaves you unsure of its condition, or before choosing between a [roof repair](/roof-repair/) and a [roof replacement](/roof-replacement/). The visit ends with one recommendation: repair, monitor, maintain or replace, and because we handle roof inspection and repair, the roofer who found the problem can explain the fix. Sometimes the honest answer is that your roof is fine for now, and we’ll say so. The evaluation is free, and you’re under no obligation to hire us for any work.',
     ],
   },
   sectionsHeading: 'What we check on each __roof__ type', // the heading over the three roof-type cards (BandCards)

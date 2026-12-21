@@ -20,7 +20,7 @@ export const WEST_HOLLYWOOD_FLAT_PROJECT = {
   title: 'Townhome Flat Roof Replacement in West Hollywood 90046',
   metaTitle: 'Townhome Flat Roof Replacement in West Hollywood 90046',
   description:
-    'Townhome flat roof replacement in West Hollywood 90046: a row of attached townhomes re-roofed with a Polyglass base sheet and a white cap sheet, every AC curb, skylight and vent flashed.',
+    'Townhome flat roof replacement in West Hollywood 90046: attached townhomes re-roofed with a Polyglass base sheet and a white cap sheet.',
   image: mediaUrl(`${DIR}37.webp`), // the finished row at an angle (July 2 2026)
   imageAlt: 'Aerial view of a row of townhomes in West Hollywood with new white flat roofs, rooftop AC units, skylights and slatted terraces',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)

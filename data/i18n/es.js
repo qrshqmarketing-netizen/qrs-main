@@ -219,8 +219,8 @@ export const ES = {
 
   // ---------- Closing call to action ----------
   'Detail-First __Roofing__': 'Techos con __detalle__',
-  'At QRS, there’s no pressure, no mystery scope and no surprises — ever. Start with a roofer-led roof check today!':
-    'En QRS no hay presión, ni trabajos misteriosos, ni sorpresas, nunca. ¡Empiece hoy con una revisión del techo hecha por un techador!',
+  'No pressure and no mystery scope. A roofer looks at your roof, shows you photos and gives you a written price before any work begins.': 'Sin presión y sin sorpresas en el alcance. Un techador revisa su techo, le muestra fotos y le da un precio por escrito antes de empezar cualquier trabajo.',
+  'Request a Roof Survey': 'Pedir revisión del techo',
   'CSLB licensed, bonded & insured': 'Con licencia CSLB, fianza y seguro',
   '10-year workmanship warranty (call for details)': 'Garantía de mano de obra de 10 años (llame para más detalles)',
   'Google customer reviews': 'Reseñas de clientes en Google',

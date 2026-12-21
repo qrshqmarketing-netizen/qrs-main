@@ -16,7 +16,7 @@ export const BURBANK_PROJECT = {
   title: 'Shingle Roof Replacement on a Hillside Home in Burbank 91501',
   metaTitle: 'Shingle Roof Replacement in Burbank 91501',
   description:
-    'Shingle roof replacement in Burbank 91501: a hillside home and its detached garage re-roofed in brown-blend architectural shingles, with the chimney, vents and pipes flashed.',
+    'Shingle roof replacement in Burbank 91501: a hillside home and its detached garage re-roofed in brown-blend architectural shingles.',
   image: mediaUrl(`${DIR}01.webp`), // the whole property from above the hillside; also the first photo in `photos`
   imageAlt: 'Aerial view of a hillside home in Burbank with a new brown shingle roof on the house and the detached garage, beside a pool',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)

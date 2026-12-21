@@ -44,5 +44,5 @@
 .check-steps{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .check-steps a{color:var(--gold-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .form-card textarea{min-height:96px}
-.field label small{font-weight:400;color:var(--muted)}
+.field label small{font-size:12px;font-weight:400;color:var(--muted)}
 #estimate,#roof-check{scroll-margin-top:84px}

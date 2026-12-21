@@ -18,7 +18,7 @@ export const SAN_BERNARDINO_PROJECT = {
   title: 'Shingle Roof Replacement in North San Bernardino 92346',
   metaTitle: 'Shingle Roof Replacement in San Bernardino 92346',
   description:
-    'Shingle roof replacement in north San Bernardino 92346: a single-story home re-roofed in brown architectural shingles, with metal valleys, chimney flashing and the rooftop AC unit flashed in.',
+    'Shingle roof replacement in San Bernardino 92346: a single-story home in brown architectural shingles with metal valleys and new chimney flashing.',
   image: mediaUrl(`${DIR}01.webp`), // the front of the house from above the lawn; also the first photo in `photos`
   imageAlt: 'Aerial view of a single-story home in north San Bernardino with a new brown architectural shingle roof, a brick chimney and a rooftop AC unit',
   // Short name for the "Recent projects" links on the pages this project is listed under (`related`)
@@ -63,7 +63,7 @@ export const SAN_BERNARDINO_PROJECT = {
     photo(18, 'The new shingles finishing cleanly against the white flat roof along the back of the house'),
   ],
   paragraphs: [
-    'This shingle roof replacement in north San Bernardino 92346 covered a long single-story home with a front wing, a garage at one end and a hip at each end. Our roofers re-roofed it in new brown-blend architectural shingles, from the porch to the garage.',
+    'This shingle roof replacement in San Bernardino 92346, on the north side of the city, covered a long single-story home with a front wing, a garage at one end and a hip at each end. Our roofers re-roofed it in new brown-blend architectural shingles, from the porch to the garage.',
     'The roof is one long ranch roof with a wing crossing it at the front. Every slope is laid in even courses from the eave up, and the ridge and all the hips are capped in matching shingles, so the roof reads as one piece from the street.',
     'Where two slopes meet, the water from both runs down one valley. Each valley here is lined with metal, and the shingles are cut cleanly along it. The brick chimney sits next to one of those valleys, and it has new metal flashing at its base, set into the new shingles.',
     'A rooftop air conditioner is one of the hardest things on a roof to keep dry, because it sits on a curb and has lines and drains running from it. Here the unit sits on its curb with metal flashing around its base, and the vents, vent caps and plumbing pipes each have their own flashing. Read more about [attic ventilation](/residential-roofing/attic-ventilation/).',

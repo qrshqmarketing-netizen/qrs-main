@@ -3,7 +3,7 @@ import FinalCta from '@/components/sections/FinalCta';
 import PartnerLogos from '@/components/sections/PartnerLogos';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import TrustLogos from '@/components/sections/TrustLogos';
-import { QhDroneScan, QhShingleInstall, QhCommunityPlan, QhCenterPhases, QhPortfolio, QhRoofCare, QhAtticFlow, QhCommercialFix, QhCoolRoof, QhTpoWeld, QhPhasedReroof, QhTorchDown, QhConcreteStack, QhSlateRoof, QhTileRelay, QhTileFix, QhTileReroof, QhFlatInstall, QhFlatFix, QhFlatReroof, QhShingleFix, QhShingleCourses, QhChurchCampus, QhFinancePath, QhHero, QhStormTarp, QhSteps, QhIndustrialRoof, QhShopPatches, QhWarehouseSections, QhOfficeLeak, QhStorefront, QhPoints, QhPosts, QhProjects, QhReviews, QhStart, QhStory } from '@/components/home/QrsSections';
+import { QhDroneScan, QhShingleInstall, QhCommunityPlan, QhCenterPhases, QhPortfolio, QhRoofCare, QhAtticFlow, QhCommercialFix, QhCoolRoof, QhTpoWeld, QhPhasedReroof, QhTorchDown, QhConcreteStack, QhSlateRoof, QhTileRelay, QhTileFix, QhTileReroof, QhFlatInstall, QhFlatFix, QhFlatReroof, QhShingleFix, QhShingleCourses, QhChurchCampus, QhFinancePath, QhHero, QhStormTarp, QhLeakTrace, QhReroof, QhSteps, QhIndustrialRoof, QhShopPatches, QhWarehouseSections, QhOfficeLeak, QhStorefront, QhPoints, QhPosts, QhProjects, QhReviews, QhStart, QhStory } from '@/components/home/QrsSections';
 import SiteLink from '@/components/ui/SiteLink';
 import JsonLd from '@/components/ui/JsonLd';
 import { RESIDENTIAL_TYPES, ROOF_REPAIR_LINK } from '@/data/catalog';
@@ -59,6 +59,8 @@ export const VISUALS = {
   '/roof-repair/storm-damage/': (page) => (
     <QhStormTarp labels={['Wind, hail and branch damage', 'Every damaged spot photographed', 'Written scope for your insurer']} caption={unmark(page.story.lead)} />
   ),
+  '/roof-repair/flashing/': (page, links) => <QhLeakTrace links={links} />,
+  '/roof-repair/fire-damage/': (page, links) => <QhReroof links={links} />,
   '/commercial-roofing/industrial-roof-repair/': (page, links) => (
     <QhIndustrialRoof labels={['Stacks, vents and ductwork', 'Equipment supports and curbs', 'Walk paths and drains']} caption={unmark(page.story.lead)} links={links} />
   ),

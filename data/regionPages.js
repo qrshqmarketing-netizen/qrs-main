@@ -89,7 +89,7 @@ export const REGION_PAGES = {
       heading: 'Roofing Across the Inland Empire',
       paragraphs: [
         'Western Riverside County is hot and sunny for much of the year, and that heat is hard on a roof. It dries out underlayment, bakes sealants and ages shingles from above and from below, especially on south- and west-facing slopes. In Riverside, Corona, Menifee and Temecula, a roof that still looks fine from the street can be wearing out where you can’t see it.',
-        'We start with photos and a plain-English explanation of what we find, then give you a written scope and price before any work begins. That might mean a [roof repair](/roof-repair/), a [tile](/residential-roofing/tile-roofing/) or [shingle](/residential-roofing/shingle-roofing/) replacement, or a plan for an [HOA](/residential-roofing/hoa-multi-family/) community. Our Southern California offices are in Los Angeles, Woodland Hills and Vernon, and one number reaches all of them.',
+        'We start with photos and a plain-English explanation of what we find, then give you a written scope and price before any work begins. That might mean a [roof repair](/roof-repair/), a [tile](/residential-roofing/tile-roofing/) or [shingle](/residential-roofing/shingle-roofing/) replacement, or a plan for an [HOA](/residential-roofing/hoa-multi-family/) community. Our Southern California offices are in West Hollywood, Woodland Hills and Vernon, and our main line is (310) 340-1643.',
       ],
     },
     considerations: [
@@ -119,7 +119,7 @@ export const REGION_PAGES = {
       heading: 'Roofing in the Southwest Corner of the County',
       paragraphs: [
         'The part of San Bernardino County we serve sits between Pomona and Riverside: Chino, Ontario, Upland, Rancho Cucamonga, Fontana and the cities around them. Summers are hot and dry, and the Santa Ana winds can be strong, so roofs here deal with a lot of sun and wear.',
-        'We start with photos and a plain-English explanation of what we find, then give you a written scope and price before any work begins. Whether you need a [roof repair](/roof-repair/), a [roof replacement](/roof-replacement/) or a plan for an [HOA](/residential-roofing/hoa-multi-family/) community, you get one clear next step. Our Southern California offices are in Los Angeles, Woodland Hills and Vernon, and one number reaches all of them.',
+        'We start with photos and a plain-English explanation of what we find, then give you a written scope and price before any work begins. Whether you need a [roof repair](/roof-repair/), a [roof replacement](/roof-replacement/) or a plan for an [HOA](/residential-roofing/hoa-multi-family/) community, you get one clear next step. Our Southern California offices are in West Hollywood, Woodland Hills and Vernon, and our main line is (310) 340-1643.',
       ],
     },
     considerations: [

@@ -12,6 +12,7 @@ import useLang from '@/components/ui/useLang';
 import MobileFold from '@/components/ui/MobileFold';
 
 const FOLD_AT = 4; // roofing systems shown on phones before "Show all" (components/ui/MobileFold.jsx; owner, December 16 2026)
+const askFor = (href) => (/commercial|hoa/.test(href) ? 'Request a Roof Survey' : 'Free Estimate');
 
 // Services in two parts. First the main kinds of work as large photo cards; then the roofing systems as a long, light list: hovering (or focusing)
 // a row shows its photo beside the list on desktop, and on phones each row is just its name, a line and an arrow.
@@ -115,7 +116,8 @@ function RoofGallery({ categories, items }) {
             <p>{tr(card.text)}</p>
             <div className="roof-links">
               <SiteLink href={lang === 'es' ? esHref(card.href) : card.href} aria-label={tr('Explore') + ' ' + tr(card.title)}>{tr('Explore')} <ArrowRight /></SiteLink>
-              <SiteLink href="#roof-check" aria-label={tr('Free Estimate') + ' · ' + tr(card.title)}>{tr('Free Estimate')}</SiteLink>
+              {/* commercial and HOA work starts with a roof survey, which is never called free */}
+              <SiteLink href="#roof-check" aria-label={tr(askFor(card.href)) + ' · ' + tr(card.title)}>{tr(askFor(card.href))}</SiteLink>
             </div>
           </article>
         ))}

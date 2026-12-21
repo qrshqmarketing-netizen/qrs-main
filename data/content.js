@@ -61,7 +61,7 @@ import { COMMERCIAL_CONTENT } from './services/commercial';
 import { COMMERCIAL_SERVICES } from './services/commercialServices';
 import { FLAT_CONTENT } from './services/flat';
 import { METAL_CONTENT } from './services/metal';
-import { EMERGENCY_ROOF_REPAIR, ROOF_FINANCING, ROOF_INSPECTION, ROOF_MAINTENANCE_PLANS, STORM_DAMAGE_ROOF_REPAIR } from './services/programs';
+import { EMERGENCY_ROOF_REPAIR, FIRE_DAMAGE_ROOF_REPAIR, ROOF_FINANCING, ROOF_FLASHING_REPAIR, ROOF_INSPECTION, ROOF_MAINTENANCE_PLANS, STORM_DAMAGE_ROOF_REPAIR } from './services/programs';
 import { ROOF_REPAIR_HUB, ROOF_REPLACEMENT_HUB } from './services/serviceHubs';
 import { SHINGLE_CONTENT } from './services/shingle';
 import { ATTIC_VENTILATION, COOL_ROOFING, HOA_MULTI_FAMILY, RAIN_GUTTERS } from './services/specialty';
@@ -88,11 +88,13 @@ export const VENTILATION = { ...SINGLES.ventilation, page: ATTIC_VENTILATION };
 export const COOL = { ...SINGLES.cool, page: COOL_ROOFING };
 export const EMERGENCY = { ...PROGRAMS.emergency, page: EMERGENCY_ROOF_REPAIR };
 export const STORM = { ...PROGRAMS.storm, page: STORM_DAMAGE_ROOF_REPAIR };
+export const FLASHING = { ...PROGRAMS.flashing, page: ROOF_FLASHING_REPAIR };
+export const FIRE = { ...PROGRAMS.fire, page: FIRE_DAMAGE_ROOF_REPAIR };
 export const INSPECTION = { ...PROGRAMS.inspection, page: ROOF_INSPECTION };
 export const MAINTENANCE_PLANS = { ...PROGRAMS.plans, page: ROOF_MAINTENANCE_PLANS };
 export const FINANCING = { ...PROGRAMS.financing, page: ROOF_FINANCING };
 // GUTTERS is left out while Rain Gutters is hidden (app/residential-roofing/rain-gutters/page.js redirects)
-export const SINGLE_PAGES = [HOA, VENTILATION, COOL, EMERGENCY, STORM, INSPECTION, MAINTENANCE_PLANS, FINANCING];
+export const SINGLE_PAGES = [HOA, VENTILATION, COOL, EMERGENCY, STORM, FLASHING, FIRE, INSPECTION, MAINTENANCE_PLANS, FINANCING];
 
 // Service-first hubs: { ...structure, hub }
 export const REPAIR_HUB = { ...SERVICE_HUBS.repair, hub: ROOF_REPAIR_HUB };

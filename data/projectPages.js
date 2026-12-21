@@ -154,6 +154,12 @@ export function projectCover(href, isCommercial = false) {
       position: '50% 39%',
     };
   }
+  if (path === '/roof-repair/flashing/') {
+    return { src: '/images/roofscan-360-roofer-tablet-chimney-flashing-v2.webp', alt: 'A roofer with a tablet pointing at worn flashing around a chimney' };
+  }
+  if (path === '/roof-repair/fire-damage/') {
+    return { src: '/images/shingle-roof-replacement-tear-off-crew-drone-view.webp', alt: 'A crew tearing a damaged roof down to the deck' };
+  }
   if (path === '/roof-repair/emergency/') {
     return {
       src: '/images/emergency-roof-repair-hero.webp',
