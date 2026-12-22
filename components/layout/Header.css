@@ -450,8 +450,8 @@ html body.fm-site .site-header .hd-drop-link {font:400 15px/1.5 var(--font-text)
 
 /* Reserve space for all four mobile controls while keeping the logo proportional. */
 body.fm-site .site-header .hd-brand .brand-img{max-width:calc(100vw - 216px);object-fit:contain}
-/* The menu bar (owner, December 22 2026): solid white in light mode, solid dark blue in dark mode, above the hero and never over it: it scrolls away
-   with the page (not sticky). No line or shadow under it. Text, logo and buttons follow the theme. */
+/* The menu bar (owner, December 22 2026): solid white in light mode, solid dark blue in dark mode, above the hero when the
+   page loads; once the page scrolls it follows as frosted glass in the same color. No line or shadow under it. Text, logo and buttons follow the theme. */
 html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar {--hd-ink:#062d57;background:#fff!important;color:#062d57;border-bottom:0!important;box-shadow:none!important}
 html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar:before {display:none!important}
 html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-brand .brand-img-light {display:block!important}
@@ -464,5 +464,13 @@ html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-
   html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-cta:hover {background:var(--gold);color:#0b1a2b}
 }
 html:root[data-theme="dark"] body.fm-site .site-header:not(#x,.is-lp) .hd-bar {--hd-ink:#fff;background:#062d57!important;color:#fff}
-html:root body.fm-site .site-header:not(#x,.is-lp) {position:relative!important;top:auto!important}
+/* the frosted glass, on :before so the menu and search panels keep their own positioning; solid without backdrop-filter and while the menu is open */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+  html:root body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open) .hd-bar {background:transparent!important}
+  html:root body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open) .hd-bar:before {
+    display:block!important;background:rgba(255,255,255,.7)!important;box-shadow:none!important;
+    -webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;
+  }
+  html:root[data-theme="dark"] body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open) .hd-bar:before {background:rgba(6,45,87,.72)!important}
+}
 html:root body.fm-site .site-header:not(#x,.is-lp) .hd-cta {border-radius:999px!important}
