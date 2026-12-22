@@ -16,6 +16,7 @@ import { HOME, PROJECTS_LINK } from '@/data/catalog';
 import { relatedLinks } from '@/data/content';
 import { PROJECT_PAGES } from '@/data/pages/projects';
 import { pageMetadata } from '@/lib/pages';
+import { sentenceCase } from '@/lib/headings';
 import { pageJsonLd } from '@/lib/structuredData';
 import './ProjectDetail.css';
 import RoofCheck from '@/components/sections/RoofCheck';
@@ -75,7 +76,7 @@ export default function ProjectDetail({ page }) {
   const chapters = chaptersOf(page, [page.image, reveal?.before.src, reveal?.after.src]);
   const at = PROJECT_PAGES.findIndex((p) => p.path === page.path);
   const next = PROJECT_PAGES.length > 1 ? PROJECT_PAGES[(at + 1) % PROJECT_PAGES.length] : null;
-  const words = (page.h1 || page.title).split(' '); // a project page can set its own h1
+  const words = sentenceCase(page.h1 || page.title).split(' '); // a project page can set its own h1; sentence case like every hero heading
   const cut = Math.ceil(words.length / 2);
 
   return (

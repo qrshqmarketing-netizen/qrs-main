@@ -459,7 +459,8 @@ input:autofill,select:autofill,textarea:autofill{box-shadow:inset 4px 0 0 var(--
 }
 main :is(.qh-home-film .qh-hero-bg,.qh-project-cover,.pd-hero,.hero-background,
   .st-hero-bg,.hh-shade,.fre-hero,.ty-hero,.sv-hero,.abr-hero-wrap,.lc-hero-wrap,
-  .lc-hub-hero-wrap,.srch-hero,.loc > .area:nth-child(1 of :not(script,style,link)))::after{
+  .lc-hub-hero-wrap,.srch-hero,.loc > .area:nth-child(1 of :not(script,style,link))):not([data-snow-hero])::after{
+  /* not where the holiday snow uses the same ::after: its 16px height turned this wash into a dark band under the menu bar */
   content:"";position:absolute;inset:0;pointer-events:none;background:var(--qrs-film-light);
 }
 main .hg-hero::before{background-image:var(--qrs-film-light)}

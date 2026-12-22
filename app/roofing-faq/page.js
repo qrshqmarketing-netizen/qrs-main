@@ -115,7 +115,7 @@ export default async function RoofingFaqPage() {
               </div>
               {g.path !== '/' && (
                 <SiteLink className="gl-more gl-group-more" href={g.path} prefetch={false}>
-                  More on {g.label.toLowerCase()} <ArrowRight />
+                  More on {g.label.replace(/\s*·.*$/, '').toLowerCase()} <ArrowRight />
                 </SiteLink>
               )}
             </section>

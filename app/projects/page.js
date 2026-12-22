@@ -32,13 +32,8 @@ export default function ProjectsPage() {
       <JsonLd data={schema} />
       <QhHero
         crumbs={CRUMBS}
-        title={
-          <>
-            {noPlace(page.hero.heading)}
-            <span className="sr-only"> — </span>
-            <span className="qh-h1-outcome">{heroOutcome('/projects/')}</span>
-          </>
-        }
+        title={noPlace(page.hero.heading)}
+        outcome={heroOutcome('/projects/')}
         text={page.hero.intro}
         visual={<QhProjectWall projects={PROJECT_PAGES} />}
       />

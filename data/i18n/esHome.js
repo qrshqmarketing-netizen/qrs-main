@@ -12,6 +12,11 @@ export const ES_HOME_META = {
 };
 
 export const ES_HOME = {
+  // The hero's proof pill (HeroFilm.jsx)
+  '{n} Google reviews': '{n} reseñas de Google',
+  'BBB accredited, {rating} rating': 'Acreditados por BBB, calificación {rating}',
+  'Free roof evaluation for homes': 'Evaluación gratis del techo para casas',
+  'Roofer-led roof survey': 'Revisión del techo hecha por un techador',
   // ---------- Hero ----------
   'Roofing Specialists': 'Roofing Specialists',
   'FREE': 'GRATIS',

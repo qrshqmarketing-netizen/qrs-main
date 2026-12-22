@@ -8,16 +8,16 @@ import PromoSection from '@/components/sections/PromoSection';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
 import ServiceArea from '@/components/sections/ServiceArea';
-import { QhHero } from '@/components/home/QrsSections';
+import HeroFilm from '@/components/home/HeroFilm';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
-import { EstimateBand, NotSure, ProjectShow, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
+import { EstimateBand, ProjectShow, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
 import JsonLd from '@/components/ui/JsonLd';
-import { BUSINESS, GOOGLE_REVIEWS, HERO_ANNOTATIONS, HOME_DESCRIPTION, HOME_TITLE } from '@/data/site';
+import { BUSINESS, GOOGLE_REVIEWS, HOME_DESCRIPTION, HOME_TITLE } from '@/data/site';
 import { HOME_LANGUAGES } from '@/lib/lang';
 import { LATEST_PROJECTS } from '@/data/projectPages';
 import { ROOF_FINANCING } from '@/data/services/programs';
@@ -51,19 +51,6 @@ export const metadata = {
 // a tear-off, roofers laying shingles, two finished roofs and an orbit over a new roof), 21 seconds, looping without a jump, upscaled to 1280x720.
 // WebM first, H.264 MP4 for Safari and older browsers; its first frame (HERO_POSTER) is the first paint and the fallback (PromoCard `video` and
 // `photo`, HeroVideo.jsx). The truck reel (home-hero-brand.*) and the final clip (home-hero-background-final.*) stay in public/videos.
-// The words over the truck video (owner, October 14 2026: no El Niño wording or effects in the home hero). The keyword line above the headline is
-// the page's H1 (HOME_H1); the button jumps to the estimate form at the bottom of the page.
-const HOME_HERO = {
-  heading: 'Roofs built right, from the __deck__ up.',
-  text: 'A family-owned roofing contractor: roofer-led inspections, a written scope and price before any work, and careful roofers on every tile, shingle and flat roof across Los Angeles and Orange County.', // carries the keyword ("roofing contractor") in the first 100 words
-  cta: 'Free Estimate',
-  points: HERO_ANNOTATIONS.home.slice(0, 3),
-};
-
-// The hero's words as they were on the new home page (November 6 2026)
-const HERO_TEXT =
-  'We’re a family-owned roofing contractor. A roofer inspects your home or commercial building, shows you photos and explains your options. You get a written price before work begins. Our 10-year workmanship warranty covers installations (call for details).';
-
 export default async function HomePage() {
   const faqs = await getHomeFaqs(); // from the dashboard (lib/contentStore.js), else data/faqs.js
   return (
@@ -72,23 +59,17 @@ export default async function HomePage() {
       {/* Formed look (owner, December 11 2026, after formed.framer.media; on every page since the same day): components/formed/Formed.css
           and FormedMotion.jsx, switched by FORMED_THEME (data/promo.js). */}
       <main id="top" className="studio fm home-page showcase no-rhythm">
-        {/* The new-theme hero with the background video (owner, November 10 2026: the studio home's content and meta came back, the hero stayed).
-            Its styles are scoped to main.qh or a .qh-scope wrapper (QrsHome.css), so only this hero takes the new theme. */}
-        <div className="qh-scope">
-          <QhHero
-            where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
-            contentBelowVideo
-            contentOnFilm
-            afterVideo={<><NotSure /><HomeShortcuts /></>}
-            title="Your roofing contractor in Los Angeles & Orange County"
-            outcome="See what we see before you decide."
-            text={HERO_TEXT}
-            checks={HOME_HERO.points}
-            visual={false}
-            background={HERO_BACKGROUND}
-          />
-        </div>
-        {/* The page in mazdausa.com's manner (owner, December 22 2026): one offer bar and four tiles under the hero, who we are, the service lineup
+        {/* The hero after bricxlabs.com (owner, December 22 2026): components/home/HeroFilm.jsx. The line under it carries the page's keyword
+            ("roofing contractor") in the first 100 words. */}
+        <HeroFilm
+          full
+          title={'Your roofing contractor in Los\u00a0Angeles & Orange County'} // no line break inside the city name
+          background={HERO_BACKGROUND}
+          base={['Family-owned roofing contractor', `Licensed since ${BUSINESS.licenseSince.slice(0, 4)}`]}
+        >
+          <HomeShortcuts />
+        </HeroFilm>
+        {/* The page in mazdausa.com's manner (owner, December 22 2026): four tiles under the hero, who we are, the service lineup
             as tall photo cards on the page's one gray band, how we work, one project at a time, worn roof, service area, online estimate,
             financing, quick facts, articles, reviews, FAQ. `no-rhythm` turns off the alternating section backgrounds (Formed.css). */}
         <TrustLogos />

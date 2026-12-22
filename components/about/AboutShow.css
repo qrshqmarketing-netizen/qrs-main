@@ -1,0 +1,77 @@
+/* The About page in the home page's manner (owner, December 22 2026): AboutShow.jsx. Tokens, headings, buttons and links: app/home.css, HomeApproach.css. */
+#top.showcase>.as{padding-block:clamp(44px,5.2vw,84px)}
+#top.showcase .as h3{margin:0;font:500 clamp(17px,1.35vw,19px)/1.4 var(--display-face)!important;letter-spacing:.09em!important;text-transform:uppercase;color:var(--fm-ink)}
+#top.showcase .as h2+p{margin-top:16px}
+.as p a:not(.hs-link){color:inherit;text-decoration:underline;text-underline-offset:4px}
+.as ul,.as ol{list-style:none;margin:0;padding:0}
+.as li{margin:0}
+.as-photo,.as-trio>div{position:relative;overflow:hidden;background:var(--hs-gray)}
+.as-photo{aspect-ratio:1.3}
+.as :is(.as-photo,.as-trio) img{object-fit:cover}
+.as-split{display:grid;gap:28px}
+
+.as a[href^="tel:"]{white-space:nowrap}
+
+/* the hero: components/home/HeroFilm.jsx, styles beside it; here the heading breaks after "Quality" */
+@media (min-width:901px){html:root body.studio-site main#top.about-show .hf-film.hf-film.hf-full #qh-h1{max-width:10.5em}}
+
+/* who we are */
+#top.showcase .as-lead{max-width:80ch}
+.as-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);margin-top:clamp(26px,3vw,44px)}
+.as-trio>div{aspect-ratio:.86}
+.as-cols{display:grid;gap:16px 56px;margin-top:28px}
+
+/* numbers */
+#top.showcase .as-numbers h2{text-align:center!important;margin-inline:auto!important}
+.as-numbers dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin:clamp(26px,3vw,44px) 0 0}
+.as-numbers dl>div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.as-numbers dt{color:var(--fm-ink);font:500 clamp(32px,3.4vw,46px)/1.1 var(--display-face);letter-spacing:.04em}
+.as-numbers dt small{font-size:.42em;letter-spacing:.1em;text-transform:uppercase}
+.as-numbers dd{margin:0;max-width:24ch;color:var(--fm-ink);font-size:15px;line-height:1.5}
+
+/* mission: the photo says it, the words at the left */
+#top.showcase .as-mission .st-label{color:#fff!important}
+
+/* values: the page's gray band */
+#top.showcase>.as-values{background:var(--hs-gray)!important}
+#top.showcase .as-values h2{text-align:center!important;margin-inline:auto!important}
+.abr-vtab-list{display:flex;width:fit-content;max-width:100%;margin:26px auto 0;overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px var(--fm-mute)}
+.abr-vtab-list::-webkit-scrollbar{display:none}
+.abr-vtab-list button{flex:none;min-height:46px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--fm-ink);font:600 13px/1 var(--font-ui),sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.abr-vtab-list button[aria-selected="true"]{border-color:currentColor}
+html:root body.fm-site main#top.showcase .abr-vtab-list button{background:none!important;color:var(--fm-ink)!important}
+.abr-vtab-list button:focus-visible{outline:3px solid var(--fm-gold-ink);outline-offset:-3px}
+.abr-vnum{display:none}
+.abr-vtab-panel{max-width:760px;min-height:104px;margin:30px auto 0;text-align:center}
+.abr-vtab-panel[hidden]{display:none}
+#top.showcase .abr-vtab-panel h3,#top.showcase .abr-vtab-panel p{text-align:center!important}
+#top.showcase .abr-vtab-panel p{margin:12px 0 0;font-size:clamp(17px,1.35vw,20px)}
+
+/* process and join: photo, title, text */
+.as-cards{display:grid;gap:36px clamp(16px,1.6vw,24px);margin-top:clamp(26px,3vw,44px)!important}
+#top.showcase .as-cards h3{margin:20px 0 10px}
+.as-cards h3 span{color:var(--fm-gold-ink);margin-right:6px}
+#top.showcase .as-cards p:not(.st-label){font-size:16px}
+#top.showcase .as-cards .st-label{margin:20px 0 0}
+#top.showcase .as-cards .st-label+h3{margin-top:4px}
+.as-cards .hs-link{margin-top:10px}
+
+/* offices */
+#top.showcase .as-offices :is(h2,.as-sub){text-align:center!important;margin-inline:auto!important}
+.as-offices ul{display:grid;gap:14px;margin-top:clamp(26px,3vw,40px)!important}
+.as-offices li{display:flex;flex-direction:column;align-items:flex-start;padding:26px 24px 16px;background:var(--hs-gray)}
+.as-offices address{margin:12px 0;color:var(--fm-ink);font-size:16px;font-style:normal;line-height:1.6}
+.as-offices .as-tel{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;color:var(--fm-ink);font-size:17px;font-weight:600;text-decoration:none}
+
+@media (min-width:621px){
+  .as-numbers dl{grid-template-columns:repeat(3,1fr)}
+  .as-cards,.as-offices ul{grid-template-columns:1fr 1fr}
+}
+@media (min-width:901px){
+  .as-cols{grid-template-columns:1fr 1fr}
+  .as-split{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
+}
+@media (min-width:1101px){
+  .as-numbers dl{grid-template-columns:repeat(6,1fr)}
+  .as-cards.four,.as-offices ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

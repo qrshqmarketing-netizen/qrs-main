@@ -18,6 +18,8 @@ import { articleDate } from '@/lib/articles';
 import { sortReviewsFor } from '@/lib/reviewTopics';
 import QrsHomeServices from './QrsHomeServices';
 import QhReviewRotator from './QhReviewRotator';
+import HeroFilm from './HeroFilm';
+import { sentenceCase } from '@/lib/headings';
 import { ES_HOME_REVIEWS } from '@/data/i18n/esHome';
 import { th } from '@/lib/langHome';
 import './QrsHome.css';
@@ -38,12 +40,12 @@ const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 // Shared opening: media, marquee, centered copy and optional supporting illustration.
 // background: { poster, alt, sources } puts a photo with a muted looping video over it (HeroVideo: on every screen size, after load; the photo is the
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
-export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, contentBelowVideo = false, afterVideo, commercial = false, hideControls = false, contentOnFilm = false, background, backdrop = null, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, contentBelowVideo = false, afterVideo, commercial = false, hideControls = false, background, backdrop = null, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
   const controls = (
     <>
-      {!contentOnFilm && <div className="qh-actions">
+      <div className="qh-actions">
         {actions ? (
           actions.map((a) =>
             a.drawer ? (
@@ -58,15 +60,15 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
             <a className="qh-btn qh-btn-ghost" href={TEL}>{T('Call {phone}', { phone: PHONE })}</a>
           </>
         )}
-      </div>}
-      <ul className="qh-checks">
+      </div>
+      {checks.length > 0 && <ul className="qh-checks">
         {checks.map((p) => (
           <li key={p}>
             <Check />
             {p}
           </li>
         ))}
-      </ul>
+      </ul>}
     </>
   );
   const media = background && (
@@ -96,27 +98,46 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
       <span className="qh-stack-cap">{T('Every QRS roof, built from the deck up')}</span>
     </div>
   );
-  return (
-    <div className="qh-scope qh-opening">
-      {cover ? (
-        <div className="qh-project-cover">
-          <Image src={cover.src} alt={cover.alt || ''} fill sizes="100vw" quality={75} preload style={cover.position ? { objectPosition: cover.position } : undefined} />
-        </div>
-      ) : (
-        <div className="qh-hero qh-hero-media qh-home-film">
-          {media}
-          {/* The home page's opening words on the film itself, with no button (owner, December 22 2026) */}
-          {contentOnFilm && (
-            <div className="qh-film-copy">
-              {where && <p className="qh-home-label">{where}</p>}
-              {heading}
-              {controls}
+  // Every sub page (owner, December 22 2026): the home page's hero (HeroFilm) over the page's project photo, then the page's animation in a section
+  // of its own with its one-line promise, introduction and check points.
+  if (cover) {
+    return (
+      <HeroFilm
+        lang={lang}
+        commercial={commercial || /^(\/es)?\/(commercial-roofing|contractors)\//.test(crumbs?.at(-1)?.href || '')}
+        title={typeof title === 'string' ? <Rich text={lang === 'en' ? sentenceCase(title) : title} registeredMark /> : title}
+        background={{ poster: cover.src, alt: cover.alt, position: cover.position }}
+        actions={hideControls ? [] : actions || [{ label: cta, href: '#roof-check' }, { label: T('Call {phone}', { phone: PHONE }), href: TEL }]}
+        base={[
+          <nav aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'} key="trail">
+            {(crumbs || []).map((c, i) => (i < crumbs.length - 1 ? <span key={c.href}><Link href={c.href}>{c.label}</Link> / </span> : <span aria-current="page" key={c.href}>{c.label}</span>))}
+          </nav>,
+          T('Family-owned · Licensed since {year}', { year: BUSINESS.licenseSince.slice(0, 4) }),
+        ]}
+      >
+        <ProofBar strip lang={lang} />
+        <section className={`qh-wrap hf-scene${illustration ? ' has-scene' : ''}`}>
+          <div className="hf-scene-copy">
+            {crumbs && <RoofIcon href={crumbs.at(-1)?.href} className="qh-page-icon" />}
+            {outcome && <h2>{outcome.replace(/__/g, '')}</h2>}
+            <p className="hf-text"><Rich text={text} /></p>
+            {!hideControls && checks.length > 0 && <ul className="qh-checks">{checks.map((p) => <li key={p}><Check />{p}</li>)}</ul>}
+          </div>
+          {illustration && (
+            <div className="qh-hero qh-illustration">
+              {backdrop}
+              <div className="qh-illustration-inner">{illustration}</div>
             </div>
           )}
-        </div>
-      )}
+        </section>
+      </HeroFilm>
+    );
+  }
+  return (
+    <div className="qh-scope qh-opening">
+      <div className="qh-hero qh-hero-media qh-home-film">{media}</div>
       {afterVideo || <ProofBar strip lang={lang} />}
-      {!contentOnFilm && <section className={`qh-wrap qh-home-intro${illustration ? ' qh-split-intro' : ''}`} aria-labelledby="qh-h1">
+      <section className={`qh-wrap qh-home-intro${illustration ? ' qh-split-intro' : ''}`} aria-labelledby="qh-h1">
         <div className="qh-intro-copy">
           {crumbs ? <RoofIcon href={crumbs.at(-1)?.href} className="qh-page-icon" /> : null}
           {crumbs ? (
@@ -139,7 +160,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
             <div className="qh-illustration-inner">{illustration}</div>
           </div>
         )}
-      </section>}
+      </section>
     </div>
   );
 }

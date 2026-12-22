@@ -1,3 +1,4 @@
+import { sentenceCase } from '@/lib/headings';
 import './coverage.css';
 import ServiceArea from '@/components/sections/ServiceArea';
 import JsonLd from '@/components/ui/JsonLd';
@@ -24,7 +25,7 @@ export default function LocationsPage() {
   return (
     <main id="top" className="loc">
       <JsonLd data={schema} />
-      <ServiceArea premium regionalView heading={null} sub={null} mapTitle={page.hero.heading} />
+      <ServiceArea premium regionalView heading={null} sub={null} mapTitle={sentenceCase(page.hero.heading)} />
     </main>
   );
 }

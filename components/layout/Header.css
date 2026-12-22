@@ -450,3 +450,19 @@ html body.fm-site .site-header .hd-drop-link {font:400 15px/1.5 var(--font-text)
 
 /* Reserve space for all four mobile controls while keeping the logo proportional. */
 body.fm-site .site-header .hd-brand .brand-img{max-width:calc(100vw - 216px);object-fit:contain}
+/* The menu bar (owner, December 22 2026): solid white in light mode, solid dark blue in dark mode, above the hero and never over it: it scrolls away
+   with the page (not sticky). No line or shadow under it. Text, logo and buttons follow the theme. */
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar {--hd-ink:#062d57;background:#fff!important;color:#062d57;border-bottom:0!important;box-shadow:none!important}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar:before {display:none!important}
+html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-brand .brand-img-light {display:block!important}
+html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-brand .brand-img-dark {display:none!important}
+html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar :is(.hd-link,.hd-seg-link,.hd-lang,.hd-phone,.hd-theme,.hd-menu,.hd-search) {color:#062d57}
+html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-seg-link.on {color:var(--gold-ink)}
+html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-cta {background:#062d57;color:#fff}
+@media (hover:hover) {
+  html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar :is(.hd-link,.hd-seg-link,.hd-cell:not(.hd-cta)):hover {color:var(--gold-ink)}
+  html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-cta:hover {background:var(--gold);color:#0b1a2b}
+}
+html:root[data-theme="dark"] body.fm-site .site-header:not(#x,.is-lp) .hd-bar {--hd-ink:#fff;background:#062d57!important;color:#fff}
+html:root body.fm-site .site-header:not(#x,.is-lp) {position:relative!important;top:auto!important}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-cta {border-radius:999px!important}

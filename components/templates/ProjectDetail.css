@@ -29,7 +29,7 @@
 .pd-hero h1{margin:0;max-width:22ch;text-align:left;font:500 clamp(30px,6.8vw,76px)/1.06 var(--font-text),sans-serif;letter-spacing:-.035em;color:#fff}
 .pd-hero h1 span{display:block}
 @media (min-width:901px){
-  .pd-hero{min-height:max(640px,100svh)}
+  .pd-hero{min-height:max(560px,calc(100svh - 68px))} /* the menu bar and the cover together fill the screen */
   .pd-hero-inner{padding-top:140px;padding-bottom:56px}
   .pd-hero-bottom{grid-template-columns:1fr auto;gap:40px}
   .pd-counter{flex-direction:column;align-items:flex-end;gap:6px}
@@ -116,3 +116,8 @@
 .pd-next-text span{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font-text),sans-serif;color:var(--gold-ink)}
 .pd-next-text svg{width:15px;height:15px}
 @media (min-width:901px){.pd-next{padding-bottom:120px}.pd-next-card{grid-template-columns:1.2fr 1fr}.pd-next-text{padding:40px}}
+
+/* While the cover carries the holiday snow edge, that edge isn't blended like the film grain it replaces */
+main .pd-hero[data-snow-hero]:after{opacity:1;mix-blend-mode:normal;animation:none}
+/* The cover's heading in the home hero's font and case (owner, December 22 2026) */
+html:root body.studio-site main#top .pd-hero.pd-hero h1{max-width:26ch;font:500 clamp(33px,3.8vw,72px)/1.12 var(--font-ui),Helvetica,sans-serif!important;letter-spacing:-.035em!important;text-transform:none!important}

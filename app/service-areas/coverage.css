@@ -2,8 +2,8 @@
 #top.loc > #service-area .sa-wrap {margin-top:0}
 #top.loc > #service-area .loc-search-title h1 {
   margin:0;color:white;text-wrap:balance;
-  font:500 clamp(15px,1.35vw,22px)/1.4 var(--font-ui),sans-serif!important;
-  letter-spacing:.08em!important;text-transform:uppercase;
+  font:500 clamp(21px,2vw,32px)/1.25 var(--font-ui),sans-serif!important;
+  letter-spacing:-.03em!important;text-transform:none!important;
 }
 /* Keep city dots and offices visible at regional scale. Zoom for neighborhood pins. */
 #qrsMap.sa-overview :is(.sa-county,.sa-pin--place) {display:none!important}

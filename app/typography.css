@@ -51,3 +51,12 @@ html body.studio-site main :is(.post,.legal) :is(ul,ol)>li {
   font-size:var(--reading-size);
   line-height:1.68;
 }
+
+/* The page's main heading in the home hero's font and case on the pages without a photo hero too: articles, legal pages, search, the estimate
+   and thank-you pages (owner, December 22 2026). Section headings keep their style. */
+html:root body.studio-site.fm-site main#top:not(.showcase,.lp) h1 {
+  font-size:clamp(29px,3.4vw,56px)!important;
+  line-height:1.15!important;
+  letter-spacing:-.03em!important;
+  text-transform:none!important;
+}
