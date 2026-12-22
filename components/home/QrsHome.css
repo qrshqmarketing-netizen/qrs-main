@@ -1513,11 +1513,9 @@ main.qh.abr{--abr-inset:0px !important}
   :is(main.qh,main .qh-scope) .qh-hero-media:before{background:linear-gradient(90deg,rgba(4,22,44,.9) 0%,rgba(4,22,44,.7) 45%,rgba(4,22,44,.25) 100%),linear-gradient(180deg,rgba(4,22,44,.38) 0%,transparent 30%,transparent 75%,rgba(4,22,44,.48) 100%)}
 }
 :is(main.qh,main .qh-scope) .qh-hero:not(.qh-hero-media){background:
-  radial-gradient(circle at 80% 42%,rgba(212,181,114,.18) 0%,rgba(212,181,114,.06) 22%,transparent 48%),
   radial-gradient(ellipse 70% 85% at 82% 44%,rgba(10,57,105,.58) 0%,rgba(6,45,87,.26) 45%,transparent 72%),
   linear-gradient(115deg,#031830 0%,#062d57 52%,#0a3969 100%)}
 :root[data-theme="dark"] :is(main.qh,main .qh-scope) .qh-hero:not(.qh-hero-media){background:
-  radial-gradient(circle at 80% 42%,rgba(212,181,114,.16) 0%,rgba(212,181,114,.05) 22%,transparent 48%),
   radial-gradient(ellipse 70% 85% at 82% 44%,rgba(10,57,105,.48) 0%,rgba(6,45,87,.22) 45%,transparent 72%),
   linear-gradient(115deg,#021224 0%,#041e3c 52%,#062d57 100%)}
 

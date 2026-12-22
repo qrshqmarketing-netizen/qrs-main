@@ -185,7 +185,6 @@
 :is(#service-area,#project-map).sa-premium .loc-search{
   position:relative;overflow:hidden;color:#fff;border-bottom:1px solid rgba(212,181,114,.28);padding:22px 18px 20px;
   background:
-    radial-gradient(120% 140% at 100% 0%,rgba(212,181,114,.16),transparent 55%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23ffffff' stroke-opacity='.06'%3E%3Cpath d='M-20 60c40-30 80 20 120-6s70-40 160 0'/%3E%3Cpath d='M-20 110c50-26 90 26 130-4s70-30 150 6'/%3E%3Cpath d='M-20 160c40-24 100 22 140-2s60-34 140 2'/%3E%3Cpath d='M-20 210c46-22 84 24 124 0s76-36 156 4'/%3E%3C/svg%3E"),
     linear-gradient(135deg,var(--sa-blue) 0%,var(--sa-blue-2) 100%);
 }

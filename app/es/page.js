@@ -73,6 +73,7 @@ export default async function SpanishHomePage() {
         <StudioServices gallery heading="Explore las opciones para su techo" categories={withIcons(SERVICE_CATEGORIES)} items={withIcons(HOME_PRODUCTS)} />
         <StudioHowWeWork />
         <ReviewMarquee
+          singleRow
           heading={t(lang, 'What people say after the job')}
           text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })}
         />

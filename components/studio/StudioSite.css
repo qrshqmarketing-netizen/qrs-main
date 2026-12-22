@@ -392,7 +392,6 @@ body.studio-site .hero.hero.hero:not(:has(.hero-has-aside)) .hero-notes{flex-dir
 /* Sub-page hero: cinematic navy depth with restrained gold and plum light from the brand palette. */
 body.studio-site .hero.hero.hero .hero-roof-texture:after{
   background:
-    radial-gradient(58% 78% at 84% 18%,rgba(212,181,114,.18) 0%,rgba(212,181,114,.06) 38%,transparent 74%),
     radial-gradient(55% 76% at 10% 78%,rgba(107,37,69,.2) 0%,rgba(6,45,87,.07) 48%,transparent 80%),
     linear-gradient(180deg,rgba(3,18,35,.2) 0%,rgba(3,18,35,.14) 28%,rgba(3,18,35,.52) 64%,rgba(3,18,35,.9) 100%);
 }

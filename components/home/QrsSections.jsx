@@ -38,12 +38,12 @@ const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 // Shared opening: media, marquee, centered copy and optional supporting illustration.
 // background: { poster, alt, sources } puts a photo with a muted looping video over it (HeroVideo: on every screen size, after load; the photo is the
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
-export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, contentBelowVideo = false, afterVideo, commercial = false, hideControls = false, background, backdrop = null, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, contentBelowVideo = false, afterVideo, commercial = false, hideControls = false, contentOnFilm = false, background, backdrop = null, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
   const controls = (
     <>
-      <div className="qh-actions">
+      {!contentOnFilm && <div className="qh-actions">
         {actions ? (
           actions.map((a) =>
             a.drawer ? (
@@ -58,7 +58,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
             <a className="qh-btn qh-btn-ghost" href={TEL}>{T('Call {phone}', { phone: PHONE })}</a>
           </>
         )}
-      </div>
+      </div>}
       <ul className="qh-checks">
         {checks.map((p) => (
           <li key={p}>
@@ -103,10 +103,20 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
           <Image src={cover.src} alt={cover.alt || ''} fill sizes="100vw" quality={75} preload style={cover.position ? { objectPosition: cover.position } : undefined} />
         </div>
       ) : (
-        <div className="qh-hero qh-hero-media qh-home-film">{media}</div>
+        <div className="qh-hero qh-hero-media qh-home-film">
+          {media}
+          {/* The home page's opening words on the film itself, with no button (owner, December 22 2026) */}
+          {contentOnFilm && (
+            <div className="qh-film-copy">
+              {where && <p className="qh-home-label">{where}</p>}
+              {heading}
+              {controls}
+            </div>
+          )}
+        </div>
       )}
       {afterVideo || <ProofBar strip lang={lang} />}
-      <section className={`qh-wrap qh-home-intro${illustration ? ' qh-split-intro' : ''}`} aria-labelledby="qh-h1">
+      {!contentOnFilm && <section className={`qh-wrap qh-home-intro${illustration ? ' qh-split-intro' : ''}`} aria-labelledby="qh-h1">
         <div className="qh-intro-copy">
           {crumbs ? <RoofIcon href={crumbs.at(-1)?.href} className="qh-page-icon" /> : null}
           {crumbs ? (
@@ -129,7 +139,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
             <div className="qh-illustration-inner">{illustration}</div>
           </div>
         )}
-      </section>
+      </section>}
     </div>
   );
 }

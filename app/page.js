@@ -16,11 +16,8 @@ import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import ProjectReel from '@/components/home/ProjectReel';
-import StudioServices from '@/components/studio/StudioServices';
-import StudioLinks from '@/components/studio/StudioLinks';
+import { EstimateBand, NotSure, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
 import JsonLd from '@/components/ui/JsonLd';
-import { SERVICE_CATEGORIES } from '@/data/serviceCategories';
-import { HOME_PRODUCTS } from '@/data/homeProducts';
 import { BUSINESS, GOOGLE_REVIEWS, HERO_ANNOTATIONS, HOME_DESCRIPTION, HOME_TITLE } from '@/data/site';
 import { HOME_LANGUAGES } from '@/lib/lang';
 import { LATEST_PROJECTS } from '@/data/projectPages';
@@ -29,10 +26,6 @@ import { homeArticles } from '@/lib/articles';
 import { getHomeFaqs } from '@/lib/contentStore';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
-import RoofIcon from '@/components/ui/RoofIcon';
-
-// Each card gets its page's icon, drawn here on the server so the icon file stays out of the browser bundle
-const withIcons = (list) => list.map((c) => ({ ...c, icon: <RoofIcon href={c.href} /> }));
 
 export const metadata = {
   title: HOME_TITLE,
@@ -72,29 +65,6 @@ const HOME_HERO = {
 const HERO_TEXT =
   'We’re a family-owned roofing contractor. A roofer inspects your home or commercial building, shows you photos and explains your options. You get a written price before work begins. Our 10-year workmanship warranty covers installations (call for details).';
 
-// The pages the two link sections list (StudioLinks; names and lines come from each page's own card)
-const COMMERCIAL_LINKS = [
-  '/commercial-roofing/repair/',
-  '/commercial-roofing/replacement/',
-  '/commercial-roofing/maintenance/',
-  '/commercial-roofing/industrial/',
-  '/commercial-roofing/warehouses/',
-  '/commercial-roofing/property-managers/',
-  '/commercial-roofing/office-buildings/',
-  '/commercial-roofing/retail/',
-];
-const REPAIR_REPLACEMENT_LINKS = [
-  '/residential-roofing/shingle-roofing/repair/',
-  '/residential-roofing/tile-roofing/repair/',
-  '/residential-roofing/flat-roofing/repair/',
-  '/roof-repair/emergency/',
-  '/residential-roofing/shingle-roofing/replacement/',
-  '/residential-roofing/tile-roofing/replacement/',
-  '/residential-roofing/flat-roofing/replacement/',
-  '/residential-roofing/flat-roofing/torch-down/',
-  '/residential-roofing/cool-roofing/',
-];
-
 export default async function HomePage() {
   const faqs = await getHomeFaqs(); // from the dashboard (lib/contentStore.js), else data/faqs.js
   return (
@@ -109,6 +79,7 @@ export default async function HomePage() {
           <QhHero
             where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
             contentBelowVideo
+            contentOnFilm
             afterVideo={<HomeShortcuts />}
             title="Your roofing contractor in Los Angeles & Orange County"
             outcome="See what we see before you decide."
@@ -118,39 +89,24 @@ export default async function HomePage() {
             background={HERO_BACKGROUND}
           />
         </div>
-        {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
+        {/* The order of roofreplacementca.com's home page (owner, December 22 2026; the hero is the film with the opening words on it, no button, no form):
+            who we are, one list of services, "not sure?", how we work, recent jobs, worn roof, service area,
+            online estimate, financing, quick facts, articles, reviews, FAQ. The new sections are in components/home/HomeApproach.jsx. */}
         <TrustLogos />
         <StudioIntro />
-        <StudioServices categories={withIcons(SERVICE_CATEGORIES)} items={withIcons(HOME_PRODUCTS)} gallery heading="Explore your roofing options" />
-        {/* Commercial and industrial pages, then the repair and replacement pages, as plain links (owner, November 10 2026, from the home page
-            search review: the home page named commercial roofing twice, industrial never, and linked to none of these pages) */}
-        <StudioLinks
-          id="commercial"
-          tinted
-          label="Commercial & industrial"
-          heading="Roofing for commercial and industrial buildings"
-          text="Looking for commercial roofing contractors near you? As commercial roofing contractors in Los Angeles and Orange County, our commercial roofers start with a roof survey led by a roofer, photos and a written scope and price your owners can approve. Then we plan the work around your tenants and operations, from [commercial roof repair](/commercial-roofing/repair/) to [industrial roofing](/commercial-roofing/industrial/)."
-          more={{ href: '/commercial-roofing/', label: 'All commercial roofing' }}
-          links={COMMERCIAL_LINKS}
-        />
-        <StudioLinks
-          id="repair-replacement"
-          label="Repair & replacement"
-          heading="Repair and replacement by roof type"
-          text="Looking for roofers in LA, or a roof repair company near you in Orange County, for a roof repair or a roof replacement? As a family-owned local roofing company, our licensed roofers look at the roof first and tell you whether it needs a repair or a replacement. See [roof repair](/roof-repair/) and [roof replacement](/roof-replacement/), get a ballpark with our [free online roof estimate](/free-roof-estimate/), or go straight to your roof type."
-          links={REPAIR_REPLACEMENT_LINKS}
-        />
-        {/* The home page's story (owner, October 15 2026, after maben.com.au): the belief statement (StudioIntro), the services, then "How we work"
-            (four principles, pinned while it scrolls; it replaces "Why QRS", the process steps and the credentials strip), the reviews and the projects.
-            The shingle colors moved to the shingle roofing page; "Giving back" (on the About page) and the careers band were taken off. */}
+        <ServiceList />
+        <NotSure />
         <StudioHowWeWork />
-        <ReviewMarquee heading="What our customers say" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
         <ProjectReel heading="Projects in Los Angeles & Orange County" projects={LATEST_PROJECTS.slice(0, 8)} />
-        {!promo.active && <PromoSection />}
+        <WornRoof />
         <ServiceArea allAreasLink premium />
+        {!promo.active && <PromoSection />}
+        <EstimateBand />
         <PartnerLogos {...ROOF_FINANCING.partners} />
+        <QuickFacts />
         {/* the articles given a spot 1 to 3 in the dashboard (/admin/articles/), then the newest for any spot left empty */}
         <LatestArticles posts={await homeArticles()} heading="Featured Roofing __Articles__" />
+        <ReviewMarquee singleRow heading="What our customers say" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
         <Faq cta={false} faqs={faqs} heading="Roofing contractor __questions__, answered" />
         <RoofCheck />
         <FinalCta />

@@ -9,7 +9,6 @@
   border-bottom:1px solid rgba(212,181,114,.16);
   background:
     radial-gradient(60% 50% at 85% 0%,rgba(10,57,105,.52),transparent 70%),
-    radial-gradient(50% 45% at 0% 100%,rgba(212,181,114,.16),transparent 70%),
     linear-gradient(180deg,#041c38 0%,#062d57 54%,#041c38 100%);
 }
 /* Film grain over the whole band */

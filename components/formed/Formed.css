@@ -34,8 +34,8 @@ body.fm-site main:not(.lp){
   --fm-blue:#062d57;--fm-blue-deep:#041c38; /* the primary blue for every dark section (owner, December 11 2026) */
 }
 :root[data-theme="dark"] body.fm-site main:not(.lp){
-  --fm-ink:#f2f2ef;--fm-ink-2:#d9d9d4;--fm-paper:#0b0b0c;--fm-wash:#151516;--fm-line:rgba(255,255,255,.12);--fm-mute:#a2a2a6;
-  --fm-gold-ink:var(--gold);--surface-navy:#000;--surface-navy-2:#1a1a1c;
+  --fm-ink:#f2f2ef;--fm-ink-2:#d9d9d4;--fm-paper:#021838;--fm-wash:#041a35;--fm-line:rgba(255,255,255,.14);--fm-mute:#a9bacd; /* dark blue, not black (owner, December 22 2026) */
+  --fm-gold-ink:var(--gold);--surface-navy:#021838;--surface-navy-2:#0a2a4d;--fm-blue:#021838;--fm-blue-deep:#041a35; /* cards and bands are deeper than the page (#05203f) */
 }
 /* the black bands (projects reel, proof strip, offer card, closing call to action) read light on dark in both themes */
 body.fm-site main:not(.lp) :is(.pr,.proofbar-strip,.check-card,.final){
@@ -294,12 +294,13 @@ body.fm-site main:not(.lp){
 }
 :root[data-theme="dark"] body.fm-site main:not(.lp){
   --lc-dark:#f2f2ef!important;--lc-dark-ink:#0b0b0c!important;
-  --lc-g1:#101011!important;--lc-g2:#141415!important;--lc-g3:#18181a!important;--lc-g4:#1c1c1e!important;--lc-g5:#212123!important;
-  --abr-g1:#101011!important;--abr-g2:#151516!important;--abr-g3:#1b1b1d!important;
+  --lc-g1:#021838!important;--lc-g2:#031b3a!important;--lc-g3:#041a35!important;--lc-g4:#051d3a!important;--lc-g5:#06213f!important;
+  --sv-blue:#0a2a4d!important;--sv-deep:#011230!important;--qh-soft:#0a2a4d!important;
+  --abr-g1:#021838!important;--abr-g2:#041a35!important;--abr-g3:#051d3a!important;
 }
 
 /* Heroes: black instead of the navy-to-blue gradient, with a faint diagonal grid; the photo heroes keep their photo under a black shade */
-body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media){background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),var(--fm-blue)!important}
+body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media){background:var(--fm-blue)!important}
 body.fm-site main:not(.lp) .qh-hero:not(.qh-hero-media):before{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px!important}
 body.fm-site main:not(.lp) :is(.hero-roof-texture,.pd-hero-shade):after{background:linear-gradient(0deg,rgba(3,22,40,.85) 0%,rgba(3,22,40,.35) 55%,rgba(3,22,40,.55) 100%)!important}
 /* breadcrumbs and the counties line in mono */
@@ -364,7 +365,7 @@ html body.studio-site.fm-site main:not(.lp) .lc-cols>li>:first-child{margin-left
 html body.studio-site.fm-site main:not(.lp) .lc-cta{background:var(--fm-wash)!important;border:1px solid var(--fm-line)}
 /* leftover navy fills: the projects reel's panels while their photo loads, the photo-less hero (blog index) */
 body.fm-site main:not(.lp) .pr-panel{background-color:var(--fm-blue)!important}
-body.fm-site main:not(.lp) .hero-background-fallback{background:radial-gradient(ellipse 55% 60% at 78% 45%,rgba(212,181,114,.08) 0%,rgba(0,0,0,0) 70%),var(--fm-blue)!important}
+body.fm-site main:not(.lp) .hero-background-fallback{background:var(--fm-blue)!important}
 /* the About page's giving-back band reads left like every other section */
 html body.studio-site.fm-site main:not(.lp) .abr-band :is(p,h2){text-align:left!important;margin-left:0!important}
 html body.studio-site.fm-site main:not(.lp) .abr-band{text-align:left!important}
@@ -446,7 +447,7 @@ body.fm-site main.home-page .qh-hero-media .qh-where:before{
       see-through (white ones clear, gray ones 72% gray), so the mark shows behind them as before; the black bands, heroes, cards and
       form fields keep their solid fills. */
 body.studio-site.fm-site{background:#fff}
-:root[data-theme="dark"] body.studio-site.fm-site{background:#0b0b0c}
+:root[data-theme="dark"] body.studio-site.fm-site{background:#05203f}
 body.fm-site main:not(.lp){background:transparent!important}
 body.fm-site main:not(.lp)>:is(section,div,article):not(.qh-scope):not(.pr):not(.proofbar-strip):not(.final):not(.band-navy):not(.hero):not(.pd-hero):not(.qh-hero):not(.promo):not(.promo-home),
 body.fm-site main:not(.lp) :is(.sv-bg-cream-white,.sv-bg-white-cream,.sv-bg-white,.qrs-way,.sv-diagram,.sv-faq-wrap,.tile-pattern,.lc-section,.lc-keep>section,.abr-keep>section,.overview,.offices,.st-section,.legal,.post){
@@ -465,19 +466,19 @@ body.fm-site main:not(.lp) :is(.lc-bg-wash,.value-grid-wash){background-color:co
       Counting uses :nth-child(… of S), so the rhythm runs over the plain sections only. Dark mode: open and white are the dark page,
       gold is a dim warm gold, dark is a step darker. */
 html body.fm-site main:not(.lp){
-  --fm-gold-wash:linear-gradient(180deg,#f3e2b0 0%,#f8ecc9 38%,#fdf8ea 100%);
+  --fm-gold-wash:#f4f5f6; /* a plain light gray: no gold gradients (owner, December 22 2026) */
 }
 :root[data-theme="dark"] body.fm-site main:not(.lp){
-  --fm-gold-wash:linear-gradient(180deg,#3a2d12 0%,#231c0e 45%,#121110 100%);
+  --fm-gold-wash:#041a35;
 }
-html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+2 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)){
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+2 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,.own-band,script)){
   background:var(--fm-gold-wash)!important;
 }
-html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+3 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)),
-html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)){
-  background:var(--fm-paper)!important;
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+3 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,.own-band,script)),
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,.own-band,script)){
+  background:transparent!important; /* the page color */
 }
-html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)){
+html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,.own-band,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)){
   background:var(--fm-blue)!important;color:#fff;
   --fm-ink:#fff;--fm-ink-2:#e8e8e4;--fm-mute:rgba(255,255,255,.64);--fm-line:rgba(255,255,255,.14);--fm-gold-ink:var(--gold);
   --fm-paper:#0a3969;--fm-wash:#0b3463;
@@ -486,14 +487,15 @@ html body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,d
   --lc-dark:#0a3969;--lc-dark-ink:#fff;--abr-g1:#0a3969;--abr-g2:#0a3969;--abr-g3:#0b3463; /* open FAQ rows and the About band: dark with the light text */
   --fm-cta:#fff;--fm-cta-ink:#101c29; /* the main button turns white here, as on the other navy bands */
 }
- :root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)){
+ :root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,.own-band,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)){
   background:var(--fm-blue-deep)!important;
+  --fm-paper:#011230;--fm-wash:#011230;--paper:#011230;--wash:#011230;--sv-cream:#011230;--sv-cream-2:#011230;--lc-dark:#011230;--abr-g1:#011230;--abr-g2:#011230;--abr-g3:#011230;
 }
 /* headings, paragraphs and links inside a dark section follow its light text */
-html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(h2,h3,h4,p,li,b,strong,.st-lead,.sv-statement,summary,a:not(.btn,.qh-btn)){
+html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,.own-band,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(h2,h3,h4,p,li,b,strong,.st-lead,.sv-statement,summary,a:not(.btn,.qh-btn)){
   color:inherit!important;
 }
-html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(p,li,.faq-sub){color:rgba(255,255,255,.78)!important}
+html body.studio-site.fm-site main:not(.lp):not(#fm-rhythm)>:nth-child(4n+4 of :is(section,div,article):not(.qh-scope,.pr,.proofbar-strip,.final,.band-navy,.hero,.pd-hero,.qh-hero,.promo,.promo-home,.own-band,script)):not(:has(form,input,.leaflet-container,.sv-diagram,.sv-diagram-art,iframe,.area,.post,.legal,.offices)) :is(p,li,.faq-sub){color:rgba(255,255,255,.78)!important}
 
 /* 7. Hero overlay (owner, December 11 2026): every hero gets one black shade, solid at the bottom and fading to transparent at the top. Home:
       over the video; sub pages: over the blue panel (no photo) or the photo (studio heroes, project covers). Tune the stops in --fm-hero-fade. */
@@ -508,7 +510,7 @@ body.fm-site main:not(.lp) .pd-hero-shade{background:var(--fm-hero-fade)!importa
       section rhythm's gold gradient for it: the pinned stage (one screen high, so the gradient stays put while the chapters slide) carries
       --fm-gold-wash (pale gold to cream in light mode, a dim warm gold in dark mode), with dark text in light mode and light text in dark mode.
       The selectors carry html:root and a doubled class because the rhythm rules out-score a plain one. */
-html:root body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:#fdf8ea!important;color:#0b0b0c}
+html:root body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:#f4f5f6!important;color:#0b0b0c}
 html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-stage{background:var(--fm-gold-wash)}
 html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label{color:#4a4436!important}
 html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label:before{color:#7d6330!important}
@@ -519,7 +521,7 @@ html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-num small{col
 html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text h2{color:#0b0b0c!important}
 html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text p{color:#3a372f}
 html:root body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-text a{color:#7d6330}
-html:root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:#121110!important;color:#fff}
+html:root[data-theme="dark"] body.fm-site main:not(.lp):not(#fm-rhythm)>.pd-chapters.is-pinned.is-pinned{background:#041a35!important;color:#fff}
 html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label{color:rgba(255,255,255,.78)!important}
 html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-label:before{color:var(--gold-2,#f0d58f)!important}
 html:root[data-theme="dark"] body.fm-site main:not(.lp) .pd-chapters.is-pinned .pd-ch-bar{background:rgba(255,255,255,.18)}
@@ -553,10 +555,10 @@ body.fm-site main:not(.lp) .st-cat img{filter:saturate(.86) contrast(1.04)}
 
 /* Home material palette. The two layers keep the gold wash light behind long copy. */
 html body.fm-site main.home-page:not(.lp){
-  --fm-gold-wash:radial-gradient(ellipse at 6% 0%,#ffd36e52,transparent 62%),linear-gradient(125deg,#faf3e3,#fffcf6);
+  --fm-gold-wash:#f4f5f6;
 }
 :root[data-theme="dark"] body.fm-site main.home-page:not(.lp){
-  --fm-gold-wash:radial-gradient(ellipse at 6% 0%,#dba74324,transparent 62%),linear-gradient(125deg,#201f1c,#101113);
+  --fm-gold-wash:#041a35;
 }
 .fm-site .home-page .st-head h2{max-width:26ch;text-wrap:balance}
 .fm-site .home-page .st-intro .st-lead{text-wrap:balance}

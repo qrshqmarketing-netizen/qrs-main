@@ -20,7 +20,7 @@ const CARD_PX = 360; // a card and its gap, for working out how many copies fill
 // reviews first, the live 5-star reviews swapped in when they arrive (with Google's credits and links), closest to the page's topic first
 // (`places`: the area's names, so reviews naming them lead). Never shows how many reviews there are. Reduced motion: the rows stand still and
 // scroll sideways by hand. The copies that make the loop seamless are hidden from screen readers and the keyboard (`inert`).
-export default function ReviewMarquee({ office = '', places = [], label = 'Client stories', heading = 'In their own words', text = 'Reviews from the people we roof for, on Google.' }) {
+export default function ReviewMarquee({ office = '', places = [], label = 'Client stories', heading = 'In their own words', text = 'Reviews from the people we roof for, on Google.', singleRow = false }) {
   const { tr } = useLang(); // Spanish labels on /es/ (the reviews themselves stay as written on Google)
   const [live, setLive] = useState(null);
   const [opened, setOpened] = useState(null); // the review shown in full
@@ -32,7 +32,8 @@ export default function ReviewMarquee({ office = '', places = [], label = 'Clien
     () => sortReviewsFor(live ? live.reviews : GOOGLE_REVIEWS, pathname, placeKey ? placeKey.split('|') : []),
     [live, pathname, placeKey]
   );
-  const rows = reviews.length >= 6 ? [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)] : [reviews];
+  // singleRow (the home pages, owner December 22 2026): every review in one row
+  const rows = !singleRow && reviews.length >= 6 ? [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)] : [reviews];
 
   // Live reviews: asked for once, when the section is about to come into view
   useEffect(() => {

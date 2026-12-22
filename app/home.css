@@ -5,7 +5,7 @@ main#top.showcase {
   --fm-gold-wash:linear-gradient(#f5f5f3,#f5f5f3);
   --home-space:clamp(56px,7vw,112px);
 }
-[data-theme="dark"] main#top.showcase {--fm-gold-wash:linear-gradient(#181b20,#181b20)}
+[data-theme="dark"] main#top.showcase {--fm-gold-wash:linear-gradient(#041a35,#041a35)}
 #top.showcase .qh-hero.qh-home-film {height:clamp(320px,54svh,620px);min-height:0}
 #top.showcase .qh-opening .qh-home-intro {border:0;padding-block:clamp(32px,4vw,64px)}
 #top.showcase .qh-home-intro #qh-h1,
@@ -171,3 +171,19 @@ main#top.showcase {
 @media (max-width:620px) {
   #top.showcase .home-shortcuts {padding-inline:4px 38px}
 }
+
+/* The opening words on the film (owner, December 22 2026: moved up from the section under it, no button, no form). The film grows with the
+   words when they need more room (phones). */
+#top.showcase .qh-hero.qh-home-film:has(.qh-film-copy) {display:grid;place-items:center;height:auto;min-height:max(560px,72svh)}
+/* On the video layer, since the holiday snow edge uses the film's own :after. No fade-in: the headline must be readable at first paint. */
+#top.showcase .qh-home-film:has(.qh-film-copy) .qh-hero-bg:after {content:"";position:absolute;inset:0;background:rgba(4,18,32,.48);pointer-events:none}
+html:root body #top.showcase .qh-hero.qh-home-film:has(.qh-film-copy) {animation:none!important;opacity:1}
+#top.showcase .qh-film-copy {position:relative;z-index:2;width:100%;max-width:1040px;padding:56px 20px 64px;text-align:center;color:#fff;text-shadow:0 1px 14px rgba(2,12,26,.65)}
+#top.showcase .qh-film-copy .qh-home-label {margin:0 auto 16px;max-width:none;color:#f0dfb2!important;font:600 13px/1.5 var(--font-ui),sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#top.showcase .qh-film-copy h1 {margin:0 auto;max-width:none;color:#fff;font:500 clamp(28px,3.5vw,52px)/1.28 var(--display-face);letter-spacing:.05em;text-align:center;text-wrap:balance}
+#top.showcase .qh-film-copy .qh-h1-outcome {display:block;margin-top:14px;color:#f0dfb2;font:400 clamp(18px,1.6vw,23px)/1.45 var(--font-text),sans-serif;letter-spacing:0;text-transform:none}
+#top.showcase .qh-film-copy .qh-hero-text {margin:18px auto 0;max-width:64ch;color:#fff;font-size:clamp(16px,1.2vw,18px);line-height:1.7;text-align:center;text-wrap:balance}
+#top.showcase .qh-film-copy .qh-checks {display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:26px 0 0;padding:0;list-style:none}
+#top.showcase .qh-film-copy .qh-checks li {display:flex;align-items:center;gap:9px;color:#fff;font-size:14.5px;line-height:1.4;text-align:left}
+#top.showcase .qh-film-copy .qh-checks svg {flex:none;color:var(--gold)}
+@media (max-width:620px) {#top.showcase .qh-film-copy .qh-checks {flex-direction:column;align-items:flex-start;width:fit-content;margin-inline:auto}}
