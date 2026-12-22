@@ -1,29 +1,24 @@
-import LandingHero from '@/components/landing/LandingHero';
+import Image from 'next/image';
+import Link from 'next/link';
 import { SEASON_PROMO, promoLandingHref } from '@/data/promo';
-import { LANDING_PAGES, pickVariant } from '@/data/pages/landing';
-import HeadScript from '@/components/ui/HeadScript';
-import ElNinoAdShell from './ElNinoAdShell';
 import './ElNinoAd.css';
 
-// The El Niño page's hero as an advertisement above the menu bar on the English home page (owner, December 22 2026): open every time
-// the home page loads (owner); Close folds it to a slim strip that opens it again. Off with SEASON_PROMO.active (data/promo.js). The words, photo and
-// form are the landing page's own ('el-nino' in data/pages/landing.js). Phones show the message and the buttons, not the form, so the ad never
-// takes over the whole screen. Its leads say "Ad landing page: el-nino-home-ad."
-//
-// OPEN runs while the page is being read, before the ad is painted, so nothing jumps: it adds en-ad-open to <html>. Search
-// crawlers and speed tests always get the folded strip, and so does a link with a # target. Preview: /?ad
-const OPEN =
-  "window.__qrsAd=1;try{var d=document.documentElement,p=/[?&]ad(=|&|$)/.test(location.search);if(p||(!location.hash&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|pagespeed|headless|preview/i.test(navigator.userAgent)))d.classList.add('en-ad-open')}catch(e){}";
-
+// The El Niño banner above the menu bar on the English home page (owner, December 22 2026, after duda.co's banner; it replaced the full-height ad of
+// the same day): one slim strip that is a single link to the El Niño page, tagged utm_medium=home-banner. No form, nothing to close, it scrolls
+// away with the page. Off with SEASON_PROMO.active (data/promo.js).
 export default function ElNinoAd() {
   if (!SEASON_PROMO.active) return null;
-  const page = LANDING_PAGES['el-nino'];
   return (
-    <>
-      <HeadScript code={OPEN} />
-      <ElNinoAdShell more={promoLandingHref('home-ad')}>
-        <LandingHero ad page={{ ...page, name: 'el-nino-home-ad', path: '/' }} variant={pickVariant(page)} />
-      </ElNinoAdShell>
-    </>
+    <aside className="en-ad" aria-label="El Niño roof evaluation">
+      <Link href={promoLandingHref('home-banner')} prefetch={false}>
+        <Image src="/images/el-nino-storm-hero-homeowner-los-angeles.webp" alt="" fill sizes="100vw" quality={60} loading="eager" />
+        <span className="en-ad-word" aria-hidden="true">El Niño</span>
+        <span className="en-ad-text">
+          <small>El Niño is here</small>
+          <b>Is your roof ready for the next storm?</b>
+        </span>
+        <span className="en-ad-btn">Free roof evaluation</span>
+      </Link>
+    </aside>
   );
 }

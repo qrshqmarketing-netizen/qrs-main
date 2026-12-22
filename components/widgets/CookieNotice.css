@@ -56,3 +56,6 @@
   .cookie:not(.is-settings) .cookie-bar{gap:10px}
   .cookie:not(.is-settings) .cookie-bar p{font-size:12.5px;line-height:1.45}
 }
+
+/* The Spanish button names are longer: they wrap inside the button instead of being cut off */
+.cookie .cookie-actions > *{min-width:0;padding-inline:6px;white-space:normal;text-align:center}

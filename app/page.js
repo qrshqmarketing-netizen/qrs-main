@@ -59,7 +59,7 @@ export default async function HomePage() {
       <JsonLd data={pageJsonLd({ path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION, faqs })} />
       {/* Formed look (owner, December 11 2026, after formed.framer.media; on every page since the same day): components/formed/Formed.css
           and FormedMotion.jsx, switched by FORMED_THEME (data/promo.js). */}
-      <ElNinoAd /> {/* above the menu bar, open on every load */}
+      <ElNinoAd /> {/* the banner above the menu bar */}
       <main id="top" className="studio fm home-page showcase no-rhythm">
         {/* The hero after bricxlabs.com (owner, December 22 2026): components/home/HeroFilm.jsx. The line under it carries the page's keyword
             ("roofing contractor") in the first 100 words. */}

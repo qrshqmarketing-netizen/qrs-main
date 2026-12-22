@@ -1,53 +1,33 @@
-/* The El Niño ad above the menu bar on the home page (ElNinoAd.jsx). The page renders it with the page's own content, after the menu bar in the
-   HTML; `order` puts it on top. The hero inside keeps the landing page's styles (Landing.css, `.lp`). */
+/* The El Niño banner above the menu bar on the home page (ElNinoAd.jsx). The page renders it with its own content, after the menu bar in the
+   HTML; `order` puts it on top. */
+:root{--en-ad-h:76px}
+@media (min-width:901px){:root{--en-ad-h:96px}}
 body:has(> .en-ad){display:flex;flex-direction:column}
 body:has(> .en-ad) > *{flex:none;min-width:0}
-.en-ad{order:-1;--ad-strip:44px;position:relative;background:#071a2f}
-
-/* Folded: a slim strip */
-.en-ad-strip{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:var(--ad-strip);padding:0 16px;border:0;background:#071a2f;color:#fff;font:500 14px/1.2 var(--font-text),sans-serif;white-space:nowrap;cursor:pointer}
-.en-ad-strip i{flex:none;width:8px;height:8px;border-radius:50%;background:#ff4d3d}
-.en-ad-strip b{color:var(--gold-2);font-weight:700}
-.en-ad-strip:hover{background:#0b2646}
-.en-ad-long{display:none}
-@media (min-width:621px){.en-ad-long{display:inline}.en-ad-short{display:none}}
-.en-ad-panel{display:none;position:relative}
-
-/* Open */
-html.en-ad-open .en-ad-strip{display:none}
-html.en-ad-open .en-ad-panel{display:block}
-.en-ad-close{position:absolute;z-index:3;top:14px;right:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(4,14,26,.6);color:#fff;font:600 14px/1 var(--font-text),sans-serif;cursor:pointer}
-.en-ad-close:hover{background:#fff;color:#062d57}
-.en-ad :is(.en-ad-strip,.en-ad-close):focus-visible{outline:2px solid var(--gold-2);outline-offset:-4px}
-
-/* The hero's title is a paragraph here (the page has its own H1), so it gets the landing H1's look by class */
-html body .en-ad .lp-hero .lp-title{order:2;margin:0;max-width:20ch;color:#fff;font:500 clamp(28px,7.6vw,38px)/1.12 var(--font-ui),sans-serif;letter-spacing:-.01em;text-align:left;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.en-ad .lp-title u.lp-hl{position:relative;display:inline-block;color:var(--gold-2);text-decoration:none;white-space:nowrap}
-.en-ad .lp-title u.lp-hl .hand-line{position:absolute;left:-2%;right:-2%;bottom:-.16em;width:104%;height:.26em;color:var(--gold)}
-html body .en-ad .lp-hero{--hero-cinema:var(--qrs-film-light),linear-gradient(180deg,rgba(4,18,32,.45) 0%,rgba(4,18,32,.12) 35%,rgba(4,18,32,.05) 70%,rgba(2,8,16,.35) 100%)}
-.en-ad .lp-storm .lp-hero-photo{object-position:50% 78%;transform-origin:50% 78%;filter:brightness(1.12)}
-
-/* Phones and tablets: the message and two buttons, no form */
-@media (max-width:900px){
-  .en-ad :is(.lp-hero-form,.lp-social,.lp-quote){display:none}
-  .en-ad .lp-hero-inner{gap:14px;padding:72px 20px 96px}
-  html body .en-ad .lp-hero .lp-call-btn{justify-content:space-between;gap:10px;padding:7px 7px 7px 18px;font-size:clamp(14.5px,4.2vw,17px)}
-  html body .en-ad .lp-hero .lp-call-btn .lp-call-ico{width:40px;height:40px;flex:none}
-  .en-ad .en-ad-more{position:absolute;z-index:2;right:20px;bottom:28px;left:20px;justify-content:center}
-}
+.en-ad{order:-1;height:var(--en-ad-h);background:#0b2440}
+.en-ad a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;height:100%;padding:0 max(20px,4.44vw);color:#fff;text-decoration:none}
+.en-ad img{z-index:-2;object-fit:cover;object-position:50% 46%;transition:transform 1.2s cubic-bezier(.17,.84,.44,1)}
+.en-ad a:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,45,87,.88) 0%,rgba(6,45,87,.72) 55%,rgba(6,45,87,.42) 100%)}
+.en-ad-text{display:grid;gap:3px;min-width:0;margin-right:auto}
+.en-ad-text small{color:var(--gold-2);font:600 12px/1.2 var(--font-ui),sans-serif}
+.en-ad-text b{font:500 clamp(15px,4.2vw,18px)/1.22 var(--font-ui),sans-serif;text-wrap:balance}
+.en-ad-btn{flex:none;padding:12px 16px;border-radius:999px;background:#fff;color:#062d57;font:600 13px/1.1 var(--font-ui),sans-serif;text-align:center;transition:background .2s ease}
+.en-ad-word{display:none}
+.en-ad a:focus-visible{outline:3px solid var(--gold-2);outline-offset:-3px}
+@media (hover:hover){.en-ad a:hover .en-ad-btn{background:var(--gold-2)}.en-ad a:hover img{transform:scale(1.03)}}
+@media (max-width:620px){.en-ad-btn{max-width:112px}}
 @media (min-width:901px){
-  .en-ad .en-ad-more{display:none} /* the form is right there */
-  html body .en-ad .lp-hero .lp-title{max-width:18ch;font-size:clamp(36px,3.3vw,54px)}
-  html body .en-ad .lp-hero-copy > *{order:0!important}
-  /* the menu bar shows under the ad, clear of the chat bubble */
-  .en-ad .lp-hero-inner{min-height:max(560px,calc(100svh - 188px));padding-top:64px;padding-bottom:48px}
+  .en-ad a{gap:36px}
+  .en-ad-word{display:block;align-self:flex-start;flex:none;margin-top:8px;color:rgba(255,255,255,.26);font:500 104px/1 var(--font-ui),sans-serif;letter-spacing:-.05em;white-space:nowrap}
+  .en-ad-text small{font-size:13px}
+  .en-ad-text b{font-size:clamp(20px,1.75vw,27px)}
+  .en-ad-btn{padding:15px 24px;font-size:14px}
 }
 
-/* Phones: the Instant Quote tab waits below the ad's buttons while the ad is open */
-@media (max-width:620px){html.en-ad-open body .rm-tab.rm-tab{top:auto;bottom:112px;transform:none;translate:none}}
-
-/* The strip, the menu bar and the home hero together fill the screen */
-html body:has(> .en-ad) main#top .hf-film.hf-film.hf-full{min-height:max(560px,calc(100svh - 104px))}
-@media (min-width:901px){html body:has(> .en-ad) main#top .hf-film.hf-film.hf-full{min-height:max(560px,calc(100svh - 112px))}}
-:root[data-theme="dark"] .en-ad .lps-error{color:#ffc2b8}
+/* The banner, the menu bar and the home hero together fill the screen */
+html body:has(> .en-ad) main#top .hf-film.hf-film.hf-full{min-height:max(560px,calc(100svh - 60px - var(--en-ad-h)))}
+@media (min-width:901px){html body:has(> .en-ad) main#top .hf-film.hf-film.hf-full{min-height:max(560px,calc(100svh - 68px - var(--en-ad-h)))}}
+/* The phone menu hangs under the menu bar, which starts below the banner: keep its last links on the screen */
+html body:has(> .en-ad) .site-header .hd-panel{max-height:calc(100dvh - var(--hd-h) - var(--en-ad-h))}
+@media (prefers-reduced-motion:reduce){.en-ad img{transition:none}}
 @media print{.en-ad{display:none}}

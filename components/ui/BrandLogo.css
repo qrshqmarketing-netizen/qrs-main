@@ -6,3 +6,7 @@
 :root[data-theme="dark"] .brand-adaptive .brand-img-light{display:none}
 :root[data-theme="dark"] .brand-adaptive .brand-img-dark{display:block}
 @media (min-width:621px){.brand{font-size:24px}}
+/* Holiday santa hat on the chimney at the far left of the logo (owner); its size and place follow the logo's width */
+.brand{position:relative}
+.brand-hat{position:absolute;z-index:1;top:-7.5%;left:.2%;width:20.65%;height:auto;pointer-events:none}
+@media print{.brand-hat{display:none}}
