@@ -1,5 +1,5 @@
 /* The home page in mazdausa.com's manner (owner, December 22 2026): white page, one gray band, quiet wide-set capitals, small squared buttons,
-   photos that carry the section. Navy where that site uses black. English home only. */
+   photos that carry the section. Navy where that site uses black. Also the Spanish home page (/es/). */
 #top.showcase{--hs-gray:#f4f4f4;--hs-navy:#062d57;--hs-solid:#062d57;--hs-solid-ink:#fff}
 :root[data-theme="dark"] #top.showcase{--hs-gray:#041a35;--hs-navy:#021838;--hs-solid:#fff;--hs-solid-ink:#062d57}
 #top.showcase .ha{color:var(--fm-ink)}

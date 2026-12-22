@@ -1,0 +1,53 @@
+/* The El Niño ad above the menu bar on the home page (ElNinoAd.jsx). The page renders it with the page's own content, after the menu bar in the
+   HTML; `order` puts it on top. The hero inside keeps the landing page's styles (Landing.css, `.lp`). */
+body:has(> .en-ad){display:flex;flex-direction:column}
+body:has(> .en-ad) > *{flex:none;min-width:0}
+.en-ad{order:-1;--ad-strip:44px;position:relative;background:#071a2f}
+
+/* Folded: a slim strip */
+.en-ad-strip{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:var(--ad-strip);padding:0 16px;border:0;background:#071a2f;color:#fff;font:500 14px/1.2 var(--font-text),sans-serif;white-space:nowrap;cursor:pointer}
+.en-ad-strip i{flex:none;width:8px;height:8px;border-radius:50%;background:#ff4d3d}
+.en-ad-strip b{color:var(--gold-2);font-weight:700}
+.en-ad-strip:hover{background:#0b2646}
+.en-ad-long{display:none}
+@media (min-width:621px){.en-ad-long{display:inline}.en-ad-short{display:none}}
+.en-ad-panel{display:none;position:relative}
+
+/* Open */
+html.en-ad-open .en-ad-strip{display:none}
+html.en-ad-open .en-ad-panel{display:block}
+.en-ad-close{position:absolute;z-index:3;top:14px;right:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(4,14,26,.6);color:#fff;font:600 14px/1 var(--font-text),sans-serif;cursor:pointer}
+.en-ad-close:hover{background:#fff;color:#062d57}
+.en-ad :is(.en-ad-strip,.en-ad-close):focus-visible{outline:2px solid var(--gold-2);outline-offset:-4px}
+
+/* The hero's title is a paragraph here (the page has its own H1), so it gets the landing H1's look by class */
+html body .en-ad .lp-hero .lp-title{order:2;margin:0;max-width:20ch;color:#fff;font:500 clamp(28px,7.6vw,38px)/1.12 var(--font-ui),sans-serif;letter-spacing:-.01em;text-align:left;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.en-ad .lp-title u.lp-hl{position:relative;display:inline-block;color:var(--gold-2);text-decoration:none;white-space:nowrap}
+.en-ad .lp-title u.lp-hl .hand-line{position:absolute;left:-2%;right:-2%;bottom:-.16em;width:104%;height:.26em;color:var(--gold)}
+html body .en-ad .lp-hero{--hero-cinema:var(--qrs-film-light),linear-gradient(180deg,rgba(4,18,32,.45) 0%,rgba(4,18,32,.12) 35%,rgba(4,18,32,.05) 70%,rgba(2,8,16,.35) 100%)}
+.en-ad .lp-storm .lp-hero-photo{object-position:50% 78%;transform-origin:50% 78%;filter:brightness(1.12)}
+
+/* Phones and tablets: the message and two buttons, no form */
+@media (max-width:900px){
+  .en-ad :is(.lp-hero-form,.lp-social,.lp-quote){display:none}
+  .en-ad .lp-hero-inner{gap:14px;padding:72px 20px 96px}
+  html body .en-ad .lp-hero .lp-call-btn{justify-content:space-between;gap:10px;padding:7px 7px 7px 18px;font-size:clamp(14.5px,4.2vw,17px)}
+  html body .en-ad .lp-hero .lp-call-btn .lp-call-ico{width:40px;height:40px;flex:none}
+  .en-ad .en-ad-more{position:absolute;z-index:2;right:20px;bottom:28px;left:20px;justify-content:center}
+}
+@media (min-width:901px){
+  .en-ad .en-ad-more{display:none} /* the form is right there */
+  html body .en-ad .lp-hero .lp-title{max-width:18ch;font-size:clamp(36px,3.3vw,54px)}
+  html body .en-ad .lp-hero-copy > *{order:0!important}
+  /* the menu bar shows under the ad, clear of the chat bubble */
+  .en-ad .lp-hero-inner{min-height:max(560px,calc(100svh - 188px));padding-top:64px;padding-bottom:48px}
+}
+
+/* Phones: the Instant Quote tab waits below the ad's buttons while the ad is open */
+@media (max-width:620px){html.en-ad-open body .rm-tab.rm-tab{top:auto;bottom:112px;transform:none;translate:none}}
+
+/* The strip, the menu bar and the home hero together fill the screen */
+html body:has(> .en-ad) main#top .hf-film.hf-film.hf-full{min-height:max(560px,calc(100svh - 104px))}
+@media (min-width:901px){html body:has(> .en-ad) main#top .hf-film.hf-film.hf-full{min-height:max(560px,calc(100svh - 112px))}}
+:root[data-theme="dark"] .en-ad .lps-error{color:#ffc2b8}
+@media print{.en-ad{display:none}}

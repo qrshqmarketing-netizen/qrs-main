@@ -2,6 +2,7 @@ import Image from 'next/image';
 import SiteLink from '@/components/ui/SiteLink';
 import HeroVideo from '@/components/widgets/HeroVideo';
 import { BBB, GOOGLE_REVIEWS } from '@/data/site';
+import { t } from '@/lib/lang';
 import { th } from '@/lib/langHome';
 import HeroProof from './HeroProof';
 import './HeroFilm.css';
@@ -41,7 +42,7 @@ export default function HeroFilm({ title, background, base, actions = ACTIONS, f
                 return a.drawer ? (
                   <button type="button" className={cls} data-rm-open="" key={a.label}>{a.label}</button>
                 ) : (
-                  <SiteLink className={cls} href={a.href} key={a.label}>{a.label}</SiteLink>
+                  <SiteLink className={cls} href={a.href} key={a.label}>{t(lang, a.label)}</SiteLink>
                 );
               })}
             </div>

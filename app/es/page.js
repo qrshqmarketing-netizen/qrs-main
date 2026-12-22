@@ -5,39 +5,30 @@ import PartnerLogos from '@/components/sections/PartnerLogos';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
 import ServiceArea from '@/components/sections/ServiceArea';
-import { QhHero } from '@/components/home/QrsSections';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
+import HeroFilm from '@/components/home/HeroFilm';
+import { EstimateBand, ProjectShow, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
 import HomeShortcuts from '@/components/home/HomeShortcuts';
 import '../home.css';
 import TrustLogos from '@/components/sections/TrustLogos';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
-import ProjectReel from '@/components/home/ProjectReel';
-import StudioServices from '@/components/studio/StudioServices';
 import JsonLd from '@/components/ui/JsonLd';
 import { ES_HOME_FAQS, ES_HOME_META } from '@/data/i18n/esHome';
-import { HOME_PRODUCTS } from '@/data/homeProducts';
 import { LATEST_PROJECTS } from '@/data/projectPages';
-import { SERVICE_CATEGORIES } from '@/data/serviceCategories';
 import { ROOF_FINANCING } from '@/data/services/programs';
-import { BUSINESS, GOOGLE_REVIEWS, HERO_ANNOTATIONS } from '@/data/site';
+import { BUSINESS, GOOGLE_REVIEWS } from '@/data/site';
 import { homeArticles } from '@/lib/articles';
 import { ES_HOME, HOME_LANGUAGES, LANGS, t } from '@/lib/lang';
-import { th } from '@/lib/langHome';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
-import RoofIcon from '@/components/ui/RoofIcon';
 
-// Each card gets its page's icon, drawn here on the server so the icon file stays out of the browser bundle
-const withIcons = (list) => list.map((c) => ({ ...c, icon: <RoofIcon href={c.href} /> }));
-
-// The home page in Spanish (Mexico) (owner, November 3 2026; matched to the studio home page on November 4 2026): the same sections as
-// app/page.js, in the same order. The client sections read the language from the address (components/ui/useLang.js) and the words from
-// data/i18n/es.js; the server ones take `lang` (StudioIntro reads data/i18n/esHome.js). Project names, article titles and Google reviews stay
-// as written in English, and every link leads to the English pages. Back on this layout November 10 2026 (owner), with the new video hero on top. Keyword: "contratista de techos" (title, description, H1 and the hero line).
+// The home page in Spanish (Mexico) (owner, December 22 2026: matched to the new English home page): the same sections as app/page.js, in the same
+// order; change one and change the other. Client sections read the language from the address and the words from data/i18n/es.js; server ones take
+// `lang` (data/i18n/esHome.js). Project names, article titles and Google reviews stay as written in English. Keyword: "contratista de techos".
 const lang = 'es';
-const { title, description, h1, text } = ES_HOME_META;
+const { title, description, h1 } = ES_HOME_META;
 
 export const metadata = {
   title: { absolute: title },
@@ -52,36 +43,29 @@ export default async function SpanishHomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
-      <main id="top" className="studio fm home-page showcase" lang={LANGS.es.code}>
-        {/* The new-theme video hero, as on the English home page (owner, November 10 2026), in Spanish (QhHero lang="es") */}
-        <div className="qh-scope">
-          <QhHero
-            lang={lang}
-            where={th(lang, 'Family-owned · Licensed since {year}', { year: new Date(BUSINESS.licenseSince).getUTCFullYear() })}
-            contentBelowVideo
-            afterVideo={<HomeShortcuts lang={lang} />}
-            title={h1}
-            outcome="Vea las fotos de su techo antes de decidir."
-            text={text}
-            checks={HERO_ANNOTATIONS.home.slice(0, 3).map((p) => t(lang, p))}
-            visual={false}
-            background={HERO_BACKGROUND}
-          />
-        </div>
+      <main id="top" className="studio fm home-page showcase no-rhythm" lang={LANGS.es.code}>
+        <HeroFilm
+          full
+          lang={lang}
+          title={h1.replace('Los Ángeles', 'Los\u00a0Ángeles')} // no line break inside the city name
+          background={HERO_BACKGROUND}
+          base={['Contratista de techos familiar', `Con licencia desde ${BUSINESS.licenseSince.slice(0, 4)}`]}
+        >
+          <HomeShortcuts lang={lang} />
+        </HeroFilm>
         <TrustLogos lang={lang} />
         <StudioIntro lang={lang} />
-        <StudioServices gallery heading="Explore las opciones para su techo" categories={withIcons(SERVICE_CATEGORIES)} items={withIcons(HOME_PRODUCTS)} />
+        <ServiceList lang={lang} />
         <StudioHowWeWork />
-        <ReviewMarquee
-          singleRow
-          heading={t(lang, 'What people say after the job')}
-          text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })}
-        />
-        <ProjectReel heading="Proyectos en Los Ángeles y el condado de Orange" lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
+        <ProjectShow lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
+        <WornRoof lang={lang} />
         <ServiceArea allAreasLink premium />
+        <EstimateBand lang={lang} />
         <PartnerLogos {...partners} heading={t(lang, partners.heading)} intro={t(lang, partners.intro)} />
+        <QuickFacts lang={lang} />
         <LatestArticles lang={lang} posts={await homeArticles()} heading="Featured Roofing __Articles__" />
-        <Faq cta={false} faqs={ES_HOME_FAQS} heading={t(lang, 'Frequently Asked __Questions__')} sub={t(lang, 'Straight answers to the questions homeowners ask us most.')} />
+        <ReviewMarquee singleRow heading="Lo que dicen nuestros clientes" text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })} />
+        <Faq cta={false} faqs={ES_HOME_FAQS} heading="__Preguntas__ sobre techos, con respuesta" />
         <RoofCheck lang={lang} />
         <FinalCta lang={lang} />
       </main>

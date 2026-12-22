@@ -10,7 +10,7 @@ const Arrow = ({ back }) => (
 
 // A sideways row on the browser's own scroll-snap (swipe, trackpad and keyboard all work without this file) with previous / next buttons.
 // single: one slide at a time with an "1 / 8" counter. reset: a value that sends the row back to its start when it changes (the card filters).
-export default function Rail({ children, label, single = false, total = 0, reset, className = '' }) {
+export default function Rail({ children, label, single = false, total = 0, reset, className = '', lang = 'en' }) {
   const track = useRef(null);
   const [at, setAt] = useState({ i: 0, start: true, end: false });
 
@@ -46,8 +46,8 @@ export default function Rail({ children, label, single = false, total = 0, reset
       {single && <p className="hs-count" aria-live="polite">{at.i + 1} / {total}</p>}
       <ul className="hs-track" ref={track} onScroll={measure} tabIndex={0} aria-label={label}>{children}</ul>
       <div className="hs-arrows" hidden={at.start && at.end}>
-        <button type="button" onClick={() => move(-1)} disabled={at.start} aria-label="Previous"><Arrow back /></button>
-        <button type="button" onClick={() => move(1)} disabled={at.end} aria-label="Next"><Arrow /></button>
+        <button type="button" onClick={() => move(-1)} disabled={at.start} aria-label={lang === 'es' ? 'Anterior' : 'Previous'}><Arrow back /></button>
+        <button type="button" onClick={() => move(1)} disabled={at.end} aria-label={lang === 'es' ? 'Siguiente' : 'Next'}><Arrow /></button>
       </div>
     </div>
   );

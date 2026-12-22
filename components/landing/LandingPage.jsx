@@ -5,20 +5,16 @@ import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
-import HandUnderline from '@/components/ui/HandUnderline';
-import { GoogleLogo, PhoneIcon } from '@/components/ui/icons';
-import PromoRain from '@/components/widgets/PromoRain';
+import { PhoneIcon } from '@/components/ui/icons';
 import { FAQS } from '@/data/faqs';
 import { CREDENTIALS_PAGE, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
 import { PROJECT_PAGES } from '@/data/pages/projects';
 import { projectsInRegion } from '@/data/projects';
-import { GOOGLE_REVIEWS as REVIEWS } from '@/data/reviews';
-import { BBB, GOOGLE_REVIEWS, PHONE, TEL } from '@/data/site';
+import { PHONE, TEL } from '@/data/site';
 import { PAGE_INDEX } from '@/lib/pageIndex';
 import { pageJsonLd } from '@/lib/structuredData';
-import LandingAvatars from './LandingAvatars';
+import LandingHero from './LandingHero';
 import LandingMotion from './LandingMotion';
-import LandingStepper from './LandingStepper';
 import LandingTracker from './LandingTracker';
 import './Landing.css';
 
@@ -31,40 +27,6 @@ import './Landing.css';
 //     with a button back up to the form and the phone number.
 // No menu, chat, quote tab or pop-up here (lib/landing.js). The page is noindex.
 const plain = (text) => String(text).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // FAQ answers without links, so nothing leads off the page
-
-// "*Free* Roof Estimate": the words between stars in gold
-function Offer({ text }) {
-  return String(text)
-    .split(/(\*[^*]+\*)/)
-    .filter(Boolean)
-    .map((part, i) => (part.startsWith('*') ? <em key={i}>{part.slice(1, -1)}</em> : part));
-}
-
-// "Rain outside. *Dry* inside.": the word between stars in gold with a hand-drawn underline that draws itself after load
-function Dream({ text }) {
-  const parts = String(text).split(/(\*[^*]+\*)/).filter(Boolean);
-  const out = [];
-  for (let i = 0; i < parts.length; i++) {
-    const part = parts[i];
-    if (!part.startsWith('*')) {
-      out.push(part);
-      continue;
-    }
-    // Punctuation right after the highlighted word stays on its line ("OPEN," never leaves the comma behind)
-    const tail = /^[,.!?;:’']+/.exec(parts[i + 1] || '')?.[0] || '';
-    if (tail) parts[i + 1] = parts[i + 1].slice(tail.length);
-    out.push(
-      <span key={i} className="lp-hl-wrap">
-        <u className="lp-hl">
-          {part.slice(1, -1)}
-          <HandUnderline variant={1} animate />
-        </u>
-        {tail}
-      </span>
-    );
-  }
-  return out;
-}
 
 // Recent work as a bento gallery (December 3 2026): six project photos, never links (nothing leads away from the form). Projects that match the
 // ad come first (tile, flat or shingle ads; commercial buildings on the commercial page), then the newest (PROJECT_PAGES is newest first).
@@ -114,7 +76,6 @@ export default function LandingPage({ page, variant }) {
   const faqs = faqsFor(page.faqs);
   const badges = CREDENTIALS_PAGE.manufacturers.items.filter((m) => m.logo);
   const work = workFor(page, variant);
-  const avatars = REVIEWS.slice(0, 4);
 
   return (
     <main id="top" className={`lp lp-${page.name}`} data-lp-name={page.name} data-lp-variant={variant.tag}>
@@ -122,61 +83,7 @@ export default function LandingPage({ page, variant }) {
       <LandingTracker page={page.name} variant={variant.tag} />
       <LandingMotion />
 
-      <section className={'lp-hero' + (page.storm ? ' lp-storm' : '')} aria-labelledby="lp-title">
-        <Image className="lp-hero-photo" src={page.image} alt="" fill sizes="100vw" preload fetchPriority="high" />
-        {/* El Niño: the pop-up's rain over the storm photo (PromoRain: fetched after load, skipped for reduced motion, Data Saver and low-end devices) */}
-        <span className="lp-grain" aria-hidden="true"></span>
-        {page.storm && <PromoRain rich />}
-        <div className="lp-hero-inner">
-          <div className="lp-hero-copy">
-            {/* The offer as a pill above the headline (owner, December 3 2026); the H1 is the visitor’s problem as a question, answered (data/pages/landing.js HEROES) */}
-            <p className={'lp-eyebrow lp-offer' + (page.alert ? ' lp-alert' : '')}>
-              <Offer text={variant.offer} />
-            </p>
-            <h1 id="lp-title">
-              <Dream text={variant.dream} />
-            </h1>
-            {/* The hero, problem first (owner, December 4 2026): the question headline, one short paragraph, the big call button and one proof
-                line under it (data/pages/landing.js HEROES). "Tap to" shows only on touch screens. */}
-            <p className="lp-sub">{variant.text}</p>
-            <a className="btn btn-plum lp-call-btn" href={TEL}>
-              <span>
-                <span className="lp-call-tap">Tap to </span>Call Now: {PHONE}
-              </span>
-              <i className="lp-call-ico" aria-hidden="true">
-                <PhoneIcon />
-              </i>
-            </a>
-            <p className="lp-call-note">{page.callNote || `Licensed, bonded & insured · ${page.points[page.points.length - 1]}`}</p>
-            {/* Social proof: four Google reviewers (live profile photos once loaded, LandingAvatars; initials before that), the Google review count (no star rating), BBB A+ */}
-            <div className="lp-social">
-              <LandingAvatars fallback={avatars.map((r) => ({ name: r.name, color: r.color }))} />
-              <span className="lp-social-text">
-                <b>
-                  <GoogleLogo aria-hidden="true" /> {GOOGLE_REVIEWS.count} Google reviews
-                </b>
-                <small>BBB Accredited, {BBB.rating} rating · Family-owned</small>
-              </span>
-            </div>
-            {page.quote && (
-              <figure className="lp-quote">
-                <blockquote>“{page.quote.text}”</blockquote>
-                <figcaption>
-                  {page.quote.name}, Google review
-                </figcaption>
-              </figure>
-            )}
-          </div>
-          <div className="lp-hero-form" id="estimate">
-            {/* Plain data only (the variants' RegExps can't go to a client component) */}
-            <LandingStepper
-              page={{ name: page.name, path: page.path, stepper: page.stepper, form: page.form }}
-              variant={{ tag: variant.tag, service: variant.service, form: variant.form }}
-              free={/\bfree\b/i.test(variant.offer)}
-            />
-          </div>
-        </div>
-      </section>
+      <LandingHero page={page} variant={variant} />
 
       {/* The scrolling proof marquee and the Google, BBB and Yelp logos under the hero, as on the site's other pages (owner, November 5 2026;
           they replace the static check-point strip) */}

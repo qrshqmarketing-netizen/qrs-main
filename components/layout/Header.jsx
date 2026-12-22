@@ -56,7 +56,8 @@ export default function Header() {
   // Frosted glass once the page has scrolled (owner, October 29 2026): data-scrolled on the header, styled at the end of Header.css
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
+    // On the home page the El Niño ad sits above the bar: glass only once the bar itself has reached the top of the screen
+    const onScroll = () => setScrolled(window.scrollY > 4 && (document.querySelector('.site-header')?.getBoundingClientRect().top ?? 0) < 1);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
