@@ -15,8 +15,7 @@ import TrustLogos from '@/components/sections/TrustLogos';
 import { SEASON_PROMO as promo } from '@/data/promo';
 import StudioIntro from '@/components/studio/StudioIntro';
 import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
-import ProjectReel from '@/components/home/ProjectReel';
-import { EstimateBand, NotSure, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
+import { EstimateBand, NotSure, ProjectShow, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
 import JsonLd from '@/components/ui/JsonLd';
 import { BUSINESS, GOOGLE_REVIEWS, HERO_ANNOTATIONS, HOME_DESCRIPTION, HOME_TITLE } from '@/data/site';
 import { HOME_LANGUAGES } from '@/lib/lang';
@@ -72,7 +71,7 @@ export default async function HomePage() {
       <JsonLd data={pageJsonLd({ path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION, faqs })} />
       {/* Formed look (owner, December 11 2026, after formed.framer.media; on every page since the same day): components/formed/Formed.css
           and FormedMotion.jsx, switched by FORMED_THEME (data/promo.js). */}
-      <main id="top" className="studio fm home-page showcase">
+      <main id="top" className="studio fm home-page showcase no-rhythm">
         {/* The new-theme hero with the background video (owner, November 10 2026: the studio home's content and meta came back, the hero stayed).
             Its styles are scoped to main.qh or a .qh-scope wrapper (QrsHome.css), so only this hero takes the new theme. */}
         <div className="qh-scope">
@@ -80,7 +79,7 @@ export default async function HomePage() {
             where={`Family-owned · Licensed since ${new Date(BUSINESS.licenseSince).getUTCFullYear()}`}
             contentBelowVideo
             contentOnFilm
-            afterVideo={<HomeShortcuts />}
+            afterVideo={<><NotSure /><HomeShortcuts /></>}
             title="Your roofing contractor in Los Angeles & Orange County"
             outcome="See what we see before you decide."
             text={HERO_TEXT}
@@ -89,15 +88,14 @@ export default async function HomePage() {
             background={HERO_BACKGROUND}
           />
         </div>
-        {/* The order of roofreplacementca.com's home page (owner, December 22 2026; the hero is the film with the opening words on it, no button, no form):
-            who we are, one list of services, "not sure?", how we work, recent jobs, worn roof, service area,
-            online estimate, financing, quick facts, articles, reviews, FAQ. The new sections are in components/home/HomeApproach.jsx. */}
+        {/* The page in mazdausa.com's manner (owner, December 22 2026): one offer bar and four tiles under the hero, who we are, the service lineup
+            as tall photo cards on the page's one gray band, how we work, one project at a time, worn roof, service area, online estimate,
+            financing, quick facts, articles, reviews, FAQ. `no-rhythm` turns off the alternating section backgrounds (Formed.css). */}
         <TrustLogos />
         <StudioIntro />
         <ServiceList />
-        <NotSure />
         <StudioHowWeWork />
-        <ProjectReel heading="Projects in Los Angeles & Orange County" projects={LATEST_PROJECTS.slice(0, 8)} />
+        <ProjectShow projects={LATEST_PROJECTS.slice(0, 8)} />
         <WornRoof />
         <ServiceArea allAreasLink premium />
         {!promo.active && <PromoSection />}

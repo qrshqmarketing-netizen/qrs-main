@@ -172,18 +172,67 @@ main#top.showcase {
   #top.showcase .home-shortcuts {padding-inline:4px 38px}
 }
 
-/* The opening words on the film (owner, December 22 2026: moved up from the section under it, no button, no form). The film grows with the
-   words when they need more room (phones). */
-#top.showcase .qh-hero.qh-home-film:has(.qh-film-copy) {display:grid;place-items:center;height:auto;min-height:max(560px,72svh)}
+/* From here on: the English home page only (its <main> has no-rhythm); /es/ shares this file and keeps its own layout. */
+/* The hero in mazdausa.com's manner (owner, December 22 2026): the film runs up behind a see-through header; the headline is centred near the
+   top, the middle stays open for the footage, and the line and check points sit at the bottom. No button, no form. The film grows with the words
+   when they need more room (phones). */
+#top.showcase.no-rhythm {margin-top:calc(var(--hd-bar-h,68px)*-1);--hd-bar-h:60px}
+#top.showcase.no-rhythm .qh-hero.qh-home-film:has(.qh-film-copy) {display:grid;place-items:stretch;height:auto;min-height:max(620px,88svh)}
 /* On the video layer, since the holiday snow edge uses the film's own :after. No fade-in: the headline must be readable at first paint. */
-#top.showcase .qh-home-film:has(.qh-film-copy) .qh-hero-bg:after {content:"";position:absolute;inset:0;background:rgba(4,18,32,.48);pointer-events:none}
-html:root body #top.showcase .qh-hero.qh-home-film:has(.qh-film-copy) {animation:none!important;opacity:1}
-#top.showcase .qh-film-copy {position:relative;z-index:2;width:100%;max-width:1040px;padding:56px 20px 64px;text-align:center;color:#fff;text-shadow:0 1px 14px rgba(2,12,26,.65)}
-#top.showcase .qh-film-copy .qh-home-label {margin:0 auto 16px;max-width:none;color:#f0dfb2!important;font:600 13px/1.5 var(--font-ui),sans-serif;letter-spacing:.14em;text-transform:uppercase}
-#top.showcase .qh-film-copy h1 {margin:0 auto;max-width:none;color:#fff;font:500 clamp(28px,3.5vw,52px)/1.28 var(--display-face);letter-spacing:.05em;text-align:center;text-wrap:balance}
-#top.showcase .qh-film-copy .qh-h1-outcome {display:block;margin-top:14px;color:#f0dfb2;font:400 clamp(18px,1.6vw,23px)/1.45 var(--font-text),sans-serif;letter-spacing:0;text-transform:none}
-#top.showcase .qh-film-copy .qh-hero-text {margin:18px auto 0;max-width:64ch;color:#fff;font-size:clamp(16px,1.2vw,18px);line-height:1.7;text-align:center;text-wrap:balance}
-#top.showcase .qh-film-copy .qh-checks {display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:26px 0 0;padding:0;list-style:none}
-#top.showcase .qh-film-copy .qh-checks li {display:flex;align-items:center;gap:9px;color:#fff;font-size:14.5px;line-height:1.4;text-align:left}
-#top.showcase .qh-film-copy .qh-checks svg {flex:none;color:var(--gold)}
-@media (max-width:620px) {#top.showcase .qh-film-copy .qh-checks {flex-direction:column;align-items:flex-start;width:fit-content;margin-inline:auto}}
+#top.showcase.no-rhythm .qh-home-film:has(.qh-film-copy) .qh-hero-bg:after {content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,18,32,.78),rgba(4,18,32,.56) 34%,rgba(4,18,32,.12) 54%,rgba(4,18,32,.6) 72%,rgba(4,18,32,.82));pointer-events:none}
+html:root body #top.showcase.no-rhythm .qh-hero.qh-home-film:has(.qh-film-copy) {animation:none!important;opacity:1}
+#top.showcase.no-rhythm .qh-film-copy {position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:none;padding:calc(var(--hd-bar-h) + 28px) 20px 52px;text-align:center;color:#fff;text-shadow:0 1px 14px rgba(2,12,26,.6)}
+#top.showcase.no-rhythm .qh-film-copy .qh-home-label {margin:0 0 12px;max-width:none;color:#fff!important;font:600 13px/1.5 var(--font-ui),sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#top.showcase.no-rhythm .qh-film-copy h1 {margin:0;max-width:36ch;color:#fff;font:500 clamp(24px,2.85vw,42px)/1.3 var(--display-face);letter-spacing:.1em;text-align:center;text-wrap:balance}
+#top.showcase.no-rhythm .qh-film-copy .qh-h1-outcome {display:block;margin-top:12px;color:#fff;font:400 clamp(17px,1.35vw,20px)/1.45 var(--font-text),sans-serif;letter-spacing:.02em;text-transform:none}
+#top.showcase.no-rhythm .qh-film-copy .qh-hero-text {margin:auto 0 0;padding-top:120px;max-width:128ch;color:#fff;font-size:16px;line-height:1.65;text-align:center;text-wrap:balance}
+#top.showcase.no-rhythm .qh-film-copy .qh-checks {display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:18px 0 0;padding:0;list-style:none}
+#top.showcase.no-rhythm .qh-film-copy .qh-checks li {display:flex;align-items:center;gap:9px;color:#fff;font-size:14.5px;line-height:1.4;text-align:left}
+#top.showcase.no-rhythm .qh-film-copy .qh-checks svg {flex:none;color:var(--gold)}
+@media (max-width:620px) {#top.showcase.no-rhythm .qh-film-copy .qh-checks {flex-direction:column;align-items:flex-start}}
+@media (min-width:901px) {
+  #top.showcase.no-rhythm {--hd-bar-h:68px}
+  #top.showcase.no-rhythm .qh-film-copy {padding-inline:40px;padding-top:calc(var(--hd-bar-h) + 40px)}
+}
+/* the bar is see-through over the film until the page scrolls or the menu opens */
+html:root body.fm-site:has(#top.showcase.no-rhythm) .site-header:not(.is-lp,[data-scrolled],.is-open) {background:transparent!important}
+html:root body.fm-site:has(#top.showcase.no-rhythm) .site-header:not(.is-lp,[data-scrolled],.is-open) .hd-bar {background:linear-gradient(rgba(4,18,32,.55),rgba(4,18,32,.2))!important;border-bottom-color:transparent}
+
+/* The page in mazdausa.com's manner (owner, December 22 2026; the sections are in components/home/HomeApproach.css): one quiet heading style,
+   left-aligned under a small label, a 1170px column and small squared buttons on every section. */
+#top.showcase.no-rhythm :is(h2,.st-intro p.st-lead) {font:500 clamp(22px,2.43vw,35px)/1.34 var(--display-face)!important;letter-spacing:.1em!important;max-width:36ch}
+#top.showcase.no-rhythm :is(.st-label,.rmq-label,.eyebrow) {font:600 13px/1.5 var(--display-face)!important;letter-spacing:.12em!important;color:var(--fm-ink)!important;margin-bottom:8px}
+@media (min-width:1251px) {#top.showcase.no-rhythm > section:not(.ha-services) > .container {max-width:none;width:1170px;padding-inline:0}}
+html:root body.studio-site.fm-site main#top.showcase.no-rhythm :is(.btn,button[type="submit"]) {border-radius:3px!important}
+
+/* four separate tiles */
+#top.showcase.no-rhythm .home-shortcuts {gap:10px;padding:16px;border:0;background:transparent}
+#top.showcase.no-rhythm .home-shortcuts a {flex-direction:column;justify-content:center;gap:12px;min-height:104px;padding:16px 8px;border:0;background:var(--hs-gray)}
+@media (max-width:719px) {#top.showcase.no-rhythm .home-shortcuts {grid-template-columns:1fr 1fr}}
+@media (min-width:901px) {
+  #top.showcase.no-rhythm .home-shortcuts {gap:32px;padding:32px max(32px,calc((100% - 1312px)/2)) 24px}
+  #top.showcase.no-rhythm .home-shortcuts a {min-height:132px;font-size:14px;letter-spacing:.16em}
+  #top.showcase.no-rhythm .home-shortcuts svg {width:34px;height:34px}
+}
+@media (hover:hover) {#top.showcase.no-rhythm .home-shortcuts a:hover {background:var(--hs-navy);color:#fff}#top.showcase.no-rhythm .home-shortcuts a:hover svg {color:var(--gold)}}
+
+/* who we are: the statement across the top, then photo and words side by side */
+#top.showcase.no-rhythm > .st-intro {padding-block:var(--home-space)}
+#top.showcase.no-rhythm .st-intro .st-split {width:min(1170px,100% - 40px);margin-inline:auto;grid-template-columns:minmax(0,1fr)}
+#top.showcase.no-rhythm .st-intro .st-split>div:last-child {display:contents}
+#top.showcase.no-rhythm .st-intro .st-label {order:-3}
+#top.showcase.no-rhythm .st-intro p.st-lead {order:-2;margin:0 0 clamp(26px,3vw,44px);text-align:left}
+#top.showcase.no-rhythm .st-intro .st-link {justify-self:start}
+#top.showcase.no-rhythm .st-intro .intro-photo {min-height:0;aspect-ratio:1.3;margin-bottom:24px}
+@media (min-width:960px) {
+  #top.showcase.no-rhythm .st-intro .st-split {grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:56px}
+  #top.showcase.no-rhythm .st-intro :is(.st-label,p.st-lead) {grid-column:1/-1}
+  #top.showcase.no-rhythm .st-intro .intro-photo {grid-column:1;grid-row:3/6;margin:0;align-self:start}
+  #top.showcase.no-rhythm .st-intro :is(.st-facts,.st-cols,.st-link) {grid-column:2}
+  #top.showcase.no-rhythm .st-intro .st-facts {margin-top:0}
+}
+
+/* Centered headings (owner, December 22 2026): financing partners, locations, articles, reviews and the FAQ, each with its label and line */
+html:root body.studio-site.fm-site main#top.showcase.no-rhythm > :is(.partner-logos,#service-area,.articles,.rmq,.faq) :is(h2,.rmq-label,.rmq-sub,.area-sub,.faq-sub,.section-head,.section-head p) {
+  text-align:center!important;margin-inline:auto!important;justify-content:center;
+}
