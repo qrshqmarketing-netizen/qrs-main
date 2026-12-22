@@ -7,6 +7,7 @@ import RoofCheck from '@/components/sections/RoofCheck';
 import ServiceArea from '@/components/sections/ServiceArea';
 import { HERO_BACKGROUND } from '@/components/home/QrsHome';
 import '@/components/home/QrsHome.css';
+import ElNinoAd from '@/components/home/ElNinoAd';
 import HeroFilm from '@/components/home/HeroFilm';
 import { EstimateBand, ProjectShow, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
 import HomeShortcuts from '@/components/home/HomeShortcuts';
@@ -43,6 +44,7 @@ export default async function SpanishHomePage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
+      <ElNinoAd lang={lang} /> {/* the banner above the menu bar */}
       <main id="top" className="studio fm home-page showcase no-rhythm" lang={LANGS.es.code}>
         <HeroFilm
           full

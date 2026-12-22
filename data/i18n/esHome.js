@@ -18,6 +18,9 @@ export const ES_HOME = {
   'Free roof evaluation for homes': 'Evaluación gratis del techo para casas',
   'Roofer-led roof survey': 'Revisión del techo hecha por un techador',
   // ---------- New home sections (components/home/HomeApproach.jsx, data/homeShowroom.js; December 22 2026) ----------
+  'El Niño roof evaluation': 'Evaluación del techo por El Niño',
+  'El Niño is here': 'El Niño ya está aquí',
+  'Is your roof ready for the next storm?': '¿Su techo está listo para la próxima tormenta?',
   '10 years on workmanship (call for details)': '10 años en la mano de obra (llame para detalles)',
   '11 cool roof colors': '11 colores que reflejan el sol',
   'A shingle roof torn off down to the wood deck': 'Un techo de tejas asfálticas retirado hasta la base de madera',
