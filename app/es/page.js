@@ -51,7 +51,7 @@ export default async function SpanishHomePage() {
           lang={lang}
           title={h1.replace('Los Ángeles', 'Los\u00a0Ángeles')} // no line break inside the city name
           background={HERO_BACKGROUND}
-          base={['Contratista de techos familiar', `Con licencia desde ${BUSINESS.licenseSince.slice(0, 4)}`]}
+          base={[`Contratista de techos familiar · Con licencia desde ${BUSINESS.licenseSince.slice(0, 4)}`, 'Reemplazo y reparación de techos']}
         >
           <HomeShortcuts lang={lang} />
         </HeroFilm>

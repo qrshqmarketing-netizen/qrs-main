@@ -84,11 +84,13 @@ html body #top.showcase .hs-switch button[aria-pressed="true"]{background:var(--
 #top.showcase>.ha-worn{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(64px,8vw,130px);background:#041c38!important;color:#fff}
 .ha-worn>img{object-fit:cover;z-index:-2}
 .ha-worn:before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,20,38,.76)}
-.ha-worn-text{max-width:520px}
+.ha-worn-text{max-width:560px}
 #top.showcase .ha-worn h2{color:#fff!important}
 #top.showcase .ha-worn p{margin-top:16px;color:#eef3f8}
 .ha-worn p a{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
-.ha-worn .ha-actions{margin-top:28px}
+#top.showcase .ha-worn .st-label{margin:0 0 10px;color:var(--gold-2)!important}
+.ha-worn .hs-link{margin-top:12px;color:#fff}
+.ha-worn .ha-actions{margin-top:18px}
 
 /* photo and words side by side */
 #top.showcase>.ha-estimate{padding-block:var(--home-space)}

@@ -18,6 +18,10 @@ export const ES_HOME = {
   'Free roof evaluation for homes': 'Evaluación gratis del techo para casas',
   'Roofer-led roof survey': 'Revisión del techo hecha por un techador',
   // ---------- New home sections (components/home/HomeApproach.jsx, data/homeShowroom.js; December 22 2026) ----------
+  'Roof replacement in Los Angeles & Orange County': 'Reemplazo de techos en Los Ángeles y el condado de Orange',
+  'A roof replacement starts at the wood deck. We tear off the old roof, replace damaged deck, then install new underlayment, flashing and your new roof. We pull the permit, and most homes take 3 to 5 days.': 'Un reemplazo de techo empieza en la base de madera. Retiramos el techo viejo, cambiamos la madera dañada e instalamos membrana base, tapajuntas y su techo nuevo. Nosotros sacamos el permiso, y la mayoría de las casas toman de 3 a 5 días.',
+  'See [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/), [tile roof replacement](/residential-roofing/tile-roofing/replacement/), [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and your [financing options](/roof-financing/).': 'Vea [reemplazo de tejas asfálticas](/residential-roofing/shingle-roofing/replacement/), [reemplazo de techos de teja](/residential-roofing/tile-roofing/replacement/), [reemplazo de techos planos](/residential-roofing/flat-roofing/replacement/) y sus [opciones de financiamiento](/roof-financing/).',
+  'More about roof replacement': 'Más sobre el reemplazo de techos',
   'El Niño roof evaluation': 'Evaluación del techo por El Niño',
   'El Niño is here': 'El Niño ya está aquí',
   'Is your roof ready for the next storm?': '¿Su techo está listo para la próxima tormenta?',

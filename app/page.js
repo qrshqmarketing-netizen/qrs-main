@@ -67,7 +67,7 @@ export default async function HomePage() {
           full
           title={'Your roofing contractor in Los\u00a0Angeles & Orange County'} // no line break inside the city name
           background={HERO_BACKGROUND}
-          base={['Family-owned roofing contractor', `Licensed since ${BUSINESS.licenseSince.slice(0, 4)}`]}
+          base={[`Family-owned roofing contractor · Licensed since ${BUSINESS.licenseSince.slice(0, 4)}`, 'Roof replacement & roof repair']}
         >
           <HomeShortcuts />
         </HeroFilm>

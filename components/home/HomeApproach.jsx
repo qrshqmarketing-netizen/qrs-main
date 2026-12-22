@@ -112,9 +112,13 @@ export function WornRoof({ lang = 'en' }) {
       <Image src={photo('shingle-roof-replacement-tear-off-drone-view')} alt={T('A shingle roof torn off down to the wood deck')} fill sizes="100vw" />
       <div className="container">
         <div className="ha-worn-text">
-          <h2>{T('Is your roof old and worn out?')}</h2>
+          {/* The home page's roof replacement section (owner, December 22 2026: target replacement on the home page too) */}
+          <p className="st-label">{T('Is your roof old and worn out?')}</p>
+          <h2>{T('Roof replacement in Los Angeles & Orange County')}</h2>
           <p>{T('Age alone doesn’t mean you need a new roof. If the wear is in one place, we repair it. If it’s spread across the roof or the deck has gone soft, another patch only delays the work, and we’ll show you why in photos.')}</p>
-          <p><Rich text={T('Paying for it matters too. See your [roof financing options](/roof-financing/).')} /></p>
+          <p>{T('A roof replacement starts at the wood deck. We tear off the old roof, replace damaged deck, then install new underlayment, flashing and your new roof. We pull the permit, and most homes take 3 to 5 days.')}</p>
+          <p><Rich text={T('See [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/), [tile roof replacement](/residential-roofing/tile-roofing/replacement/), [flat roof replacement](/residential-roofing/flat-roofing/replacement/) and your [financing options](/roof-financing/).')} /></p>
+          <SiteLink className="hs-link" href="/roof-replacement/">{T('More about roof replacement')}</SiteLink>
           <Actions light lang={lang} />
         </div>
       </div>
