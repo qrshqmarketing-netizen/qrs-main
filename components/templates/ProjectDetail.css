@@ -121,3 +121,11 @@
 main .pd-hero[data-snow-hero]:after{opacity:1;mix-blend-mode:normal;animation:none}
 /* The cover's heading in the home hero's font and case (owner, December 22 2026) */
 html:root body.studio-site main#top .pd-hero.pd-hero h1{max-width:26ch;font:500 clamp(33px,3.8vw,72px)/1.12 var(--font-ui),Helvetica,sans-serif!important;letter-spacing:-.035em!important;text-transform:none!important}
+
+/* Less space above the title, and the photo's own color (owner, December 23 2026): the cover is no longer a full screen */
+html body main .pd-hero.pd-hero{min-height:clamp(420px,62svh,640px)}
+.pd-hero-photo{background:#0a1b2c;position:absolute;inset:0;z-index:-2;isolation:isolate}
+.pd-hero-photo .pd-hero-img{z-index:auto}
+html body main .pd-hero.pd-hero .pd-hero-inner{padding-top:32px;padding-bottom:40px}
+html body.fm-site main:not(.lp) .pd-hero.pd-hero .pd-hero-shade:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,32,.44),rgba(4,18,32,.3) 38%,transparent 66%)!important}
+@media (max-width:900px){html body.fm-site main:not(.lp) .pd-hero.pd-hero .pd-hero-shade:after{background:rgba(4,18,32,.38)!important}}

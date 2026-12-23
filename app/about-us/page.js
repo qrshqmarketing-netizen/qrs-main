@@ -31,7 +31,6 @@ export default function AboutPage() {
     <main id="top" className="home-page showcase no-rhythm about-show">
       <JsonLd data={schema} />
       <HeroFilm
-        full
         title={page.hero.heading}
         background={{ poster: '/images/woodland-hills-office.webp', alt: 'Aerial view of our office building on Ventura Blvd' }}
         base={[<><Link href="/">Home</Link> / About us</>, 'Family-owned roofing contractor']}

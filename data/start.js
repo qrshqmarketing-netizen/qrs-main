@@ -75,6 +75,13 @@ export function newRoofFromLink(params) {
   return { roof: ROOFS.find((r) => r.value === params.get('now'))?.value, note: Object.hasOwn(NEW_ROOFS, want) ? `New roof wanted: ${NEW_ROOFS[want]}` : '' };
 }
 
+// The spot picked on the Woodland Hills page (components/woodland/ValleyFinder.jsx), carried here as ?valley=hills&roof=Tile
+export const VALLEY_SPOTS = { hills: 'in the hills south of the Boulevard', floor: 'on the Valley floor', shared: 'a townhome or condo', west: 'Calabasas or a gated street' };
+export function valleyFromLink(params) {
+  const spot = params.get('valley');
+  return { roof: params.has('roofs') ? undefined : ROOFS.find((r) => r.value === params.get('roof'))?.value, note: Object.hasOwn(VALLEY_SPOTS, spot) ? `Home in the West Valley: ${VALLEY_SPOTS[spot]}` : '' };
+}
+
 // Step 3 (repairs only)
 export const URGENCY = [
   { id: 'yes', label: 'Yes, water is coming in now' },

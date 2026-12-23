@@ -1,3 +1,4 @@
+import { heroGrade } from '@/components/ui/heroGrade';
 import ProofBar from '@/components/sections/ProofBar';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/sections/Breadcrumbs';
@@ -84,7 +85,9 @@ export default function ProjectDetail({ page }) {
       <JsonLd data={schema} />
 
       <section className="pd-hero" aria-label={page.title}>
-        <Image className="pd-hero-img" src={page.image} alt={page.imageAlt || ''} fill sizes="100vw" quality={75} preload fetchPriority="high" />
+        <div className="pd-hero-photo hero-grade" style={heroGrade(page.image)}>
+          <Image className="pd-hero-img" src={page.image} alt={page.imageAlt || ''} fill sizes="100vw" quality={75} preload fetchPriority="high" />
+        </div>
         <div className="pd-hero-shade" aria-hidden="true"></div>
         <div className="container pd-hero-inner">
           <Breadcrumbs items={crumbs} />

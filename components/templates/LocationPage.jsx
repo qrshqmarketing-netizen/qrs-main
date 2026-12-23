@@ -22,7 +22,7 @@ import { articlesFor } from '@/lib/articles';
 
 // Office Facebook Pages (owner, November 2 2026): the city page whose office has a Page shows its 3 newest posts (FacebookFeed). The ID and
 // token come from Vercel's environment variables, read here on the server only.
-const FACEBOOK_FEEDS = {
+export const FACEBOOK_FEEDS = {
   'woodland-hills': { id: 'FACEBOOK_PAGE_ID', token: 'FACEBOOK_PAGE_TOKEN' },
   vernon: { id: 'FACEBOOK_VERNON_PAGE_ID', token: 'FACEBOOK_VERNON_PAGE_TOKEN' },
 };
@@ -33,9 +33,8 @@ const PHOTOS = [
   { src: '/images/roof-drone-palms.webp', position: 'center 45%' },
 ];
 
-// A city page (e.g. /service-areas/la-county/pasadena/), in the location-page design (components/loc/, after remote.com/global-hr/small-business;
-// owner, October 29 2026), with local copy from data/locationPages.js and the projects in the area (data/projects.js)
-export default async function LocationPage({ location, page, index = 0 }) {
+// The facts and structured data every city page shares (the Woodland Hills page, app/service-areas/la-county/woodland-hills/, has its own layout)
+export function cityPageData({ location, page, index = 0 }) {
   const { city, slug, county } = location;
   const region = findRegion(location.region);
   const photo = page.image ? { src: page.image, position: page.imagePosition } : PHOTOS[index % PHOTOS.length];
@@ -64,6 +63,14 @@ export default async function LocationPage({ location, page, index = 0 }) {
     faqs: page.faqs,
     image: photo.src,
   });
+  return { region, photo, crumbs, office, officePhone, schema };
+}
+
+// A city page (e.g. /service-areas/la-county/pasadena/), in the location-page design (components/loc/, after remote.com/global-hr/small-business;
+// owner, October 29 2026), with local copy from data/locationPages.js and the projects in the area (data/projects.js)
+export default async function LocationPage({ location, page, index = 0 }) {
+  const { city, slug } = location;
+  const { region, photo, crumbs, office, officePhone, schema } = cityPageData({ location, page, index });
   const nearby = projectsNear(slug);
   return (
     <main id="top" className="loc">

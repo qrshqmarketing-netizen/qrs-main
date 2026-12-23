@@ -1,10 +1,7 @@
-/* The El Niño banner above the menu bar on the home page (ElNinoAd.jsx). The page renders it with its own content, after the menu bar in the
-   HTML; `order` puts it on top. */
+/* The El Niño banner above the menu bar on every page (ElNinoAd.jsx, app/layout.js). */
 :root{--en-ad-h:76px}
 @media (min-width:901px){:root{--en-ad-h:96px}}
-body:has(> .en-ad){display:flex;flex-direction:column}
-body:has(> .en-ad) > *{flex:none;min-width:0}
-.en-ad{order:-1;height:var(--en-ad-h);background:#0b2440}
+.en-ad{height:var(--en-ad-h);background:#0b2440}
 .en-ad a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;height:100%;padding:0 max(20px,4.44vw);color:#fff;text-decoration:none}
 .en-ad img{z-index:-2;object-fit:cover;object-position:50% 46%;transition:transform 1.2s cubic-bezier(.17,.84,.44,1)}
 .en-ad a:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,45,87,.88) 0%,rgba(6,45,87,.72) 55%,rgba(6,45,87,.42) 100%)}

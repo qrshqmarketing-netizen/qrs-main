@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import SiteLink from '@/components/ui/SiteLink';
+import { heroGrade } from '@/components/ui/heroGrade';
 import HeroVideo from '@/components/widgets/HeroVideo';
 import { BBB, GOOGLE_REVIEWS } from '@/data/site';
 import { t } from '@/lib/lang';
@@ -26,7 +27,7 @@ export default function HeroFilm({ title, background, base, actions = ACTIONS, f
   return (
     <div className="qh-scope qh-opening">
       <div className={`qh-hero qh-hero-media qh-home-film hf-film${full ? ' hf-full' : ''}${background.sources ? ' hf-graded' : ''}`}>
-        <div className="qh-hero-bg">
+        <div className={`qh-hero-bg${background.sources ? '' : ' hero-grade'}`} style={background.sources ? undefined : heroGrade(background.poster)}>
           <Image src={background.poster} alt={background.alt || ''} fill priority sizes="100vw" quality={70} style={background.position ? { objectPosition: background.position } : undefined} />
           {background.sources && <HeroVideo sources={background.sources} />}
         </div>

@@ -1,13 +1,14 @@
 /* The hero of the home page, About and every sub page (owner, December 22 2026, after bricxlabs.com; HeroFilm.jsx): the film or photo under the
    solid menu bar; a proof pill and the heading at the bottom left, pill buttons at the right, a hairline and two small facts.
    The page's animation has its own section below it (QhHero in QrsSections.jsx; ".hf-scene" here). Doubled classes outrank the older hero rules. */
-html body main#top .hf-film.hf-film.qh-home-film {display:grid;place-items:stretch;height:auto;min-height:max(500px,76svh);color:#fff;background:#04203f;overflow:hidden}
-/* home and About: the menu bar and the hero together fill the screen exactly (owner); the words stay above the chat bubble and the pop-up */
+html body main#top .hf-film.hf-film.qh-home-film {display:grid;place-items:stretch;height:auto;min-height:clamp(400px,56svh,580px);color:#fff;background:#04203f;overflow:hidden}
+/* home (About too until December 23 2026): the menu bar and the hero together fill the screen exactly (owner); the words stay above the chat bubble and the pop-up */
 html body main#top .hf-film.hf-film.hf-full {min-height:max(560px,calc(100svh - 60px))}
 @media (min-width:901px) {html body main#top .hf-film.hf-film.hf-full {min-height:max(560px,calc(100svh - 68px))}}
 html body.fm-site main .hf-film.hf-film.hf-film:before {content:none!important}
+/* Sub pages: the photo's own color shows at the top, dark only behind the words */
 /* On the picture layer, since the holiday snow edge uses the film's own :after. No fade-in: the heading must be readable at first paint. */
-html body main .hf-film.hf-film .qh-hero-bg:after {content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,18,32,.4),rgba(4,18,32,.06) 30%,rgba(4,18,32,.42) 60%,rgba(4,18,32,.86));pointer-events:none}
+html body main#top .hf-film.hf-film:not(.hf-graded) .qh-hero-bg:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,32,.34),rgba(4,18,32,.26) 36%,transparent 60%),linear-gradient(transparent,rgba(4,18,32,.05) 24%,rgba(4,18,32,.34) 52%,rgba(4,18,32,.72));pointer-events:none}
 /* Home: a lighter shade so the graded film's color shows (owner, December 22 2026); still dark behind the words at the bottom. */
 html body main .hf-film.hf-film.hf-graded .qh-hero-bg:after {background:linear-gradient(rgba(4,18,32,.05),rgba(4,18,32,0) 32%,rgba(4,18,32,.34) 60%,rgba(4,18,32,.82))}
 html:root body main .hf-film.hf-film.hf-film.hf-film {animation:none!important;opacity:1}
@@ -54,3 +55,5 @@ main .hf-scene .qh-illustration-inner>* {margin-inline:auto}
 /* Small phones: long words and links in the cards wrap instead of pushing the page sideways */
 .qh-finder-card {min-width:0;overflow-wrap:anywhere}
 a.gl-group-more {white-space:normal;line-height:1.4}
+/* Sub pages on phones: the words cover the photo's whole width, so the shade does too */
+@media (max-width:900px) {html body main#top .hf-film.hf-film:not(.hf-graded) .qh-hero-bg:after {background:linear-gradient(rgba(4,18,32,.06),rgba(4,18,32,.47) 20%,rgba(4,18,32,.54) 62%,rgba(4,18,32,.78))}}
