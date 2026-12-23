@@ -476,3 +476,13 @@ main .hg-hero::before{background-image:var(--qrs-film-light)}
     animation:qrsHeroFade 950ms cubic-bezier(.22,.61,.36,1);
   }
 }
+
+/* Site-wide film grain (owner, December 22 2026): one still tile of fine light and dark specks over the page and its content, under the menu bar and the
+   floating widgets. It never takes a click, and it uses no blend mode on purpose (blending the whole page makes scrolling slow).
+   Strength: --grain. Not on the dashboard. */
+:root{--grain:.1}
+body:has(> .site-header):after{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:var(--grain);will-change:transform;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 0 -1.7'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.4 0 0 0 -1.7'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23a)'/%3E%3Crect width='256' height='256' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/256px;
+}
+@media print{body:has(> .site-header):after{content:none}}

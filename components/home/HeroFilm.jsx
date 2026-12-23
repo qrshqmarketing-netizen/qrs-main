@@ -25,7 +25,7 @@ const ACTIONS = [
 export default function HeroFilm({ title, background, base, actions = ACTIONS, full = false, commercial = false, lang = 'en', children }) {
   return (
     <div className="qh-scope qh-opening">
-      <div className={`qh-hero qh-hero-media qh-home-film hf-film${full ? ' hf-full' : ''}`}>
+      <div className={`qh-hero qh-hero-media qh-home-film hf-film${full ? ' hf-full' : ''}${background.sources ? ' hf-graded' : ''}`}>
         <div className="qh-hero-bg">
           <Image src={background.poster} alt={background.alt || ''} fill priority sizes="100vw" quality={70} style={background.position ? { objectPosition: background.position } : undefined} />
           {background.sources && <HeroVideo sources={background.sources} />}

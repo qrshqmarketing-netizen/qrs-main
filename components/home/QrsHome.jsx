@@ -41,13 +41,13 @@ const PROGRAM = [
 ];
 
 // Home hero background (owner, November 9 2026): the final cut of the "Need a Roof" reel (home-hero-final.mp4, 4K source) (truck, tear-off, underlayment, new shingles, the yard sign), silent,
-// 1600x900, VP9 WebM with an H.264 fallback; its first frame is the poster photo (phones and tablets keep the photo, see HeroVideo)
+// color graded December 22 2026 (warmer, brighter, the teal shot corrected; recipe in AGENTS.md), 1600x900, VP9 WebM with an H.264 fallback; its first frame is the poster photo (phones and tablets keep the photo, see HeroVideo)
 export const HERO_BACKGROUND = {
-  poster: '/images/home-hero-final-poster.webp',
+  poster: '/images/home-hero-graded-poster.webp',
   alt: 'A Quality Roofing Specialists truck parked at a job site',
   sources: [
-    { src: '/videos/home-hero-final.webm', type: 'video/webm' },
-    { src: '/videos/home-hero-final-h264.mp4', type: 'video/mp4' },
+    { src: '/videos/home-hero-graded.webm', type: 'video/webm' },
+    { src: '/videos/home-hero-graded-h264.mp4', type: 'video/mp4' },
   ],
 };
 

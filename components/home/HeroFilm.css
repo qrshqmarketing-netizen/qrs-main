@@ -8,6 +8,8 @@ html body main#top .hf-film.hf-film.hf-full {min-height:max(560px,calc(100svh - 
 html body.fm-site main .hf-film.hf-film.hf-film:before {content:none!important}
 /* On the picture layer, since the holiday snow edge uses the film's own :after. No fade-in: the heading must be readable at first paint. */
 html body main .hf-film.hf-film .qh-hero-bg:after {content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,18,32,.4),rgba(4,18,32,.06) 30%,rgba(4,18,32,.42) 60%,rgba(4,18,32,.86));pointer-events:none}
+/* Home: a lighter shade so the graded film's color shows (owner, December 22 2026); still dark behind the words at the bottom. */
+html body main .hf-film.hf-film.hf-graded .qh-hero-bg:after {background:linear-gradient(rgba(4,18,32,.05),rgba(4,18,32,0) 32%,rgba(4,18,32,.34) 60%,rgba(4,18,32,.82))}
 html:root body main .hf-film.hf-film.hf-film.hf-film {animation:none!important;opacity:1}
 .hf-film.hf-film .qh-film-copy {position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-width:0;max-width:none;padding:44px max(20px,4.44vw) 44px;color:#fff;text-align:left}
 .hf-film.hf-film.hf-full .qh-film-copy {padding-bottom:112px}
