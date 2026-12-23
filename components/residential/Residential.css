@@ -20,11 +20,11 @@
 [data-theme="dark"] .rs-key{stroke:var(--gold)}
 
 /* Under the hero on these pages: the promise, intro and check points, centered, with no animation beside them (owner, December 23 2026) */
-html:root body main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair) .hf-scene .hf-scene-copy{max-width:820px;margin-inline:auto;text-align:center}
-html:root body.studio-site main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair) .hf-scene .hf-scene-copy h2{max-width:none;margin-inline:auto;text-align:center!important}
-html:root body main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair) .hf-scene .hf-text{margin-inline:auto;text-align:center}
-main:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair) .hf-scene .qh-page-icon{margin-inline:auto}
-html:root body main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair) .hf-scene.hf-scene .qh-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
+html:root body main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair,.tile-repair,.flat-repair) .hf-scene .hf-scene-copy{max-width:820px;margin-inline:auto;text-align:center}
+html:root body.studio-site main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair,.tile-repair,.flat-repair) .hf-scene .hf-scene-copy h2{max-width:none;margin-inline:auto;text-align:center!important}
+html:root body main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair,.tile-repair,.flat-repair) .hf-scene .hf-text{margin-inline:auto;text-align:center}
+main:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair,.tile-repair,.flat-repair) .hf-scene .qh-page-icon{margin-inline:auto}
+html:root body main#top:is(.residential,.commercial,.roof-repair,.roof-replacement,.shingle-repair,.tile-repair,.flat-repair) .hf-scene.hf-scene .qh-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
 
 /* 1. The roof plan: a drafting table in navy; the button hangs over its edge */
 #top.showcase>.rs-planner{--pl:#8fb0d3;position:relative;padding-bottom:clamp(76px,7vw,110px);margin-bottom:28px;background-color:#062d57!important;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)!important;background-size:32px 32px!important;color:#fff}

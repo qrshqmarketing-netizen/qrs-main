@@ -1,0 +1,69 @@
+/* The Tile Roof Repair page's own sections (owner, December 24 2026): TileLifter.jsx, StepTest.jsx, TileRepairSections.jsx. The base (.rs-, .rp-) is the
+   Residential page's, the pickers (.cm-) the Commercial page's. */
+/* A tile roof with a corner lifted off */
+#top .tp-roof{align-self:center;border-radius:3px}
+.tp-deck{fill:#c79f69}.tp-planks{stroke:#8a6636;stroke-width:2}
+.tp-under{fill:#18232f;stroke:#070d14;stroke-width:3}.tp-lap{stroke:#3d4c5b;stroke-width:2}
+.tp-tile{fill:#bd6a45;stroke:#5d2b18;stroke-width:1.6}
+.tp-tile.t1{fill:#c97750}.tp-tile.t2{fill:#b05f3c}.tp-tile.t3{fill:#d08259}
+.tp-shine{stroke:#eeb794;stroke-width:5;opacity:.4}
+.tp-crack{stroke:#1a0a04;stroke-width:4.5}
+.tp-slip{transform:translate(7px,17px) rotate(8deg)}
+.tp-water{stroke:#7cc6ff;stroke-width:7;stroke-dasharray:1 15}
+.tp-tear{stroke:#ff8a70;stroke-width:5}
+.tp-answer{margin-top:24px;padding-top:18px;border-top:1px solid var(--pl)}
+#top.showcase .cm-planner .tp-answer h3{color:#fff;font-size:clamp(20px,1.8vw,25px)!important}
+#top.showcase .cm-planner .tp-answer p{margin:6px 0 0}
+@media (prefers-reduced-motion:no-preference){.tp-water{animation:tpDrip 1.4s linear infinite}@keyframes tpDrip{to{stroke-dashoffset:-16}}}
+
+.tp-check{display:grid;gap:0 28px;margin-top:10px!important;border-top:1px solid var(--fm-line)}
+.tp-check li{padding:11px 0;border-bottom:1px solid var(--fm-line);color:var(--fm-ink);font:500 16px/1.5 var(--font-text),sans-serif}
+
+/* Where to step */
+.tp-step{display:grid;gap:26px;margin-top:clamp(24px,2.8vw,40px)}
+#top .tp-side{display:block;width:100%;height:auto;border:1px solid var(--fm-line);background:var(--fm-paper);stroke-linejoin:round;stroke-linecap:round}
+.tp-side path{fill:none}
+#top .tp-side .tw-deck{fill:#d9b98a;stroke:#8a6a3c;stroke-width:1.5}
+.tw-under{stroke:#1c2733;stroke-width:5}
+#top .tp-side .tw-batten{fill:#a67c48;stroke:#5f4420;stroke-width:1.2}
+#top .tp-side .tw-tile{fill:#c97750;stroke:#5d2b18;stroke-width:1.8}
+#top .tp-side .tw-boot{fill:#22384f;stroke:#fff;stroke-width:2}
+.tw-crack{stroke:#fff;stroke-width:4;opacity:0}
+.tp-side[data-spot="middle"] .tw-crack{opacity:1}
+.tp-step .cm-steps{margin-top:16px}
+html:root body main#top.showcase .tp-step .cm-steps button{padding-left:18px}
+#top.showcase .tp-says h3{font-size:clamp(20px,1.8vw,25px)!important}
+#top.showcase .tp-step p{margin-top:6px}
+.tp-who{margin-top:22px;padding-top:20px;border-top:1px solid var(--fm-line)}
+
+/* Which tile, and clay or concrete */
+.tp-shapes{display:grid;gap:26px clamp(24px,3vw,48px);margin-top:clamp(24px,2.8vw,40px)!important}
+#top.showcase :is(.tp-shapes,.tp-two,.tp-steps) p{margin-top:4px}
+.tp-shapes svg,.tp-edges{display:block;width:100%;max-width:300px;height:auto;margin-bottom:12px;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.tp-cap{stroke:#bd6a45;stroke-width:10}.tp-pan{stroke:#d9a184;stroke-width:8}
+.tp-two{display:grid;gap:34px clamp(32px,5vw,76px);margin-top:clamp(30px,3.6vw,52px);padding-top:clamp(26px,3vw,40px);border-top:1px solid var(--fm-line)}
+.tp-clay{fill:#bd6a45}.tp-conc{fill:#a9aca9}.tp-skin{fill:#bd6a45}.tp-sand{stroke:#6f7370;stroke-width:4}
+
+/* Four steps, four sizes of job */
+.tp-steps{display:grid;gap:26px clamp(24px,2.6vw,40px);margin-top:clamp(24px,2.8vw,40px)!important;counter-reset:tp}
+.tp-steps li{padding-top:16px;border-top:3px solid var(--fm-ink);counter-increment:tp}
+.tp-steps li:before{content:counter(tp);display:block;margin-bottom:4px;color:var(--fm-ink);font:600 34px/1.1 var(--font-ui),sans-serif}
+.tp-sizes{display:grid;gap:12px;margin-top:clamp(24px,2.8vw,40px)!important}
+.tp-sizes li{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,1.8vw,26px);border:1px solid var(--fm-line)}
+.tp-sizes .is-here{border-color:var(--fm-ink);box-shadow:inset 0 5px 0 var(--gold)}
+#top.showcase .tp-sizes h3{font-size:clamp(20px,1.7vw,24px)!important}
+#top.showcase .tp-sizes p{margin-top:8px}
+.tp-sizes b{color:var(--fm-ink)}
+.tp-sizes .rs-text-link{margin-top:auto;padding-top:16px}
+
+@media (min-width:621px){.tp-check:not(.is-one){grid-template-columns:1fr 1fr}.tp-steps{grid-template-columns:1fr 1fr}}
+@media (min-width:761px){.tp-shapes{grid-template-columns:repeat(3,1fr)}.tp-two{grid-template-columns:1fr 1fr}.tp-sizes{grid-template-columns:1fr 1fr}}
+@media (min-width:1001px){
+  .tp-steps{grid-template-columns:repeat(4,1fr)}
+  .tp-step{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,72px)}
+  .tp-says{min-height:118px}
+  /* The jobs grow like steps */
+  .tp-sizes{grid-template-columns:repeat(4,1fr);align-items:end}
+  .tp-sizes li{min-height:236px}.tp-sizes li:nth-child(2){min-height:272px}.tp-sizes li:nth-child(3){min-height:308px}.tp-sizes li:nth-child(4){min-height:344px}
+}
+@media (min-width:901px){.tp-answer{min-height:206px}}

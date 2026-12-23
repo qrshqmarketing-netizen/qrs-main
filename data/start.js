@@ -76,6 +76,24 @@ export function shingleFromLink(params) {
   return { roof: 'Shingle', note: `Shingles: ${SHINGLE_TROUBLE[kind]}${Object.hasOwn(SHINGLE_SPREAD, spread) ? `, ${SHINGLE_SPREAD[spread]}` : ''}` };
 }
 
+// The tile roof described on the Tile Roof Repair page (components/tile-repair/TileLifter.jsx), carried here as ?tile=few&inside=leak
+export const TILE_LOOKS = { fine: 'look fine', few: 'a few cracked or slipped', many: 'broken in many places' };
+export const TILE_INSIDE = { dry: 'dry inside', leak: 'a new leak or stain inside', back: 'a leak that keeps coming back' };
+export function tileFromLink(params) {
+  const [look, inside] = [params.get('tile'), params.get('inside')];
+  if (!Object.hasOwn(TILE_LOOKS, look)) return {};
+  return { roof: 'Tile', note: `Tiles: ${TILE_LOOKS[look]}${Object.hasOwn(TILE_INSIDE, inside) ? `, ${TILE_INSIDE[inside]}` : ''}` };
+}
+
+// The puddle described on the Flat Roof Repair page (components/flat-repair/PuddleTest.jsx), carried here as ?puddle=drain&stays=longer
+export const PUDDLE_SPOTS = { middle: 'in the middle', drain: 'around a drain', wall: 'against a wall', unit: 'behind an AC unit or skylight' };
+export const PUDDLE_STAYS = { same: 'gone the same day', next: 'gone the next day', two: 'gone after two days', longer: 'there longer than two days' };
+export function puddleFromLink(params) {
+  const [spot, stays] = [params.get('puddle'), params.get('stays')];
+  if (!Object.hasOwn(PUDDLE_SPOTS, spot)) return {};
+  return { roof: 'Flat', note: `Water on the flat roof: ${PUDDLE_SPOTS[spot]}${Object.hasOwn(PUDDLE_STAYS, stays) ? `, ${PUDDLE_STAYS[stays]}` : ''}` };
+}
+
 // The roof picked in the Roof Replacement page's builder (components/replacement/RoofBuilder.jsx), carried here as ?want=tile&now=Shingle: the roof up
 // there now answers the roof question, the one they want goes into the notes
 export const NEW_ROOFS = { shingle: 'shingle', tile: 'new tile', relay: 'tile lift & relay, keeping their tiles', flat: 'flat' };
