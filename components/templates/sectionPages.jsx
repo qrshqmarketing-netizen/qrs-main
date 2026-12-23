@@ -151,6 +151,7 @@ export function SinglePage({ single, actions, finalCta }) {
 export const serviceHubMetadata = (page) => pageMetadata({ title: page.hub.metaTitle, description: page.hub.metaDescription, path: page.href });
 
 export function ServiceHub({ page, actions }) {
+  // Roof Repair has its own layout now (app/roof-repair/page.js, December 23 2026); its branch here is unused
   // Roof Repair in the new home page's theme with its own hero visual, the leak traced to its source (owner, November 6 2026)
   // Roof Replacement too, with its own hero visual: one roof in the four stages of a replacement (owner, November 6 2026)
   const repair = page.href === '/roof-repair/';

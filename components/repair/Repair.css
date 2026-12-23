@@ -1,0 +1,61 @@
+/* The Roof Repair page's own sections (owner, December 23 2026): RepairSections.jsx, LeakTracer.jsx, RepairTest.jsx. The base (.rs-, .rp-) is the
+   Residential page's and the picker (.cm-pick, .cm-board, .cm-words) the Commercial page's. Blue dashes are water; the gold ring is where it gets in. */
+.lt-attic{fill:#0a2f57;stroke:#d6e3f0;stroke-width:1.4}
+.lt-seam{stroke:#062d57;stroke-width:2.5}
+.lt-stain{fill:#c08c4c;stroke:#f0cf9d;stroke-width:1.5}
+.lt-run{stroke:#7fcbff;stroke-width:5;stroke-dasharray:3.4 3}
+#top.showcase .cm-planner .lt-when{min-height:52px;margin-top:14px;color:#fff}
+@media (prefers-reduced-motion:no-preference){.lt-run{animation:ltRun 1.4s linear infinite}@keyframes ltRun{from{stroke-dashoffset:6.4}to{stroke-dashoffset:0}}}
+
+/* How urgent */
+.ru{display:grid;gap:34px clamp(28px,3.4vw,54px);margin-top:clamp(26px,3vw,44px)}
+.ru>div{padding-top:20px;border-top:3px solid var(--fm-ink)}
+.ru ul{margin:12px 0 16px}
+.ru li{padding:9px 0;border-bottom:1px solid var(--fm-line);color:var(--fm-ink);font:500 16px/1.45 var(--font-text),sans-serif}
+#top.showcase .ru>.ru-now{padding:clamp(22px,2.4vw,34px);border:0;background:#5c1a3a;color:#fff}
+#top.showcase .ru-now :is(p,li,h3){color:#fff!important}
+.ru-now li{border-color:rgba(255,255,255,.28)}
+#top.showcase .ru-now .ru-tel{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;margin:20px 0 12px;border-radius:3px;background:#fff;color:#5c1a3a;font:600 clamp(19px,1.7vw,23px)/1.3 var(--font-ui),sans-serif;text-decoration:none;white-space:nowrap}
+.ru-tel svg{width:20px;height:20px}
+.ru-now .rs-text-link{color:#fff}
+
+/* What broke, and the fix */
+.rm3{display:grid;gap:40px clamp(28px,3.4vw,54px);margin-top:clamp(26px,3vw,44px)}
+#top.showcase .rm3 h3{padding-bottom:12px;border-bottom:3px solid var(--fm-ink);font-size:clamp(20px,1.7vw,24px)!important}
+.rm3 dl>div{padding:15px 0;border-bottom:1px solid var(--fm-line)}
+.rm3 dt{color:var(--fm-ink);font:600 16px/1.45 var(--font-ui),sans-serif}
+.rm3 dd{position:relative;margin-top:3px!important;padding-left:24px!important;color:var(--fm-ink);font:400 16px/1.5 var(--font-text),sans-serif}
+.rm3 dd:before{content:"";position:absolute;left:1px;top:6px;width:13px;height:7px;border:solid var(--fm-gold-ink);border-width:0 0 2px 2px;transform:rotate(-48deg)}
+.rm3 .rs-text-link{margin-top:10px}
+
+/* Covered over, or rebuilt */
+.rl{display:grid;gap:36px 4px;margin:clamp(26px,3vw,44px) 0 10px}
+.rl-photo{position:relative;aspect-ratio:1.5;background:var(--hs-gray)}
+.rl-photo img{object-fit:cover}
+#top.showcase .rl h3{margin-top:20px;font-size:clamp(20px,1.7vw,24px)!important}
+.rl ul{margin-top:8px}
+.rl li{position:relative;padding:5px 0 5px 30px;color:var(--fm-ink);font:400 clamp(16px,1.1vw,17px)/1.55 var(--font-text),sans-serif}
+.rl li:before{content:"";position:absolute;left:3px;top:16px;width:14px;border-top:2.5px solid var(--fm-mute)}
+.rl .is-good li:before{top:10px;width:14px;height:8px;border:solid var(--fm-gold-ink);border-width:0 0 2.5px 2.5px;transform:rotate(-48deg)}
+
+/* Repair or replace */
+.rt{display:grid;gap:30px;margin-top:clamp(24px,2.8vw,40px)}
+.rt li{padding:20px 0;border-top:1px solid var(--fm-line)}
+.rt li:last-child{border-bottom:1px solid var(--fm-line)}
+.rt-pick{display:grid;gap:8px;margin-top:12px}
+html:root body main#top.showcase .rt-pick button{min-height:50px;padding:10px 16px;border:1px solid var(--fm-mute);border-radius:3px;background:var(--fm-paper);color:var(--fm-ink);font:500 15px/1.35 var(--font-ui),sans-serif;text-align:left;cursor:pointer}
+html:root body main#top.showcase .rt-pick button[aria-pressed="true"]{border-color:var(--hs-solid);background:var(--hs-solid);color:var(--hs-solid-ink);font-weight:600}
+.rt-out{align-self:start;padding:clamp(24px,3vw,44px);background:#062d57;color:#fff}
+#top.showcase .rt-out h3{font-size:clamp(22px,2vw,28px)!important;line-height:1.3!important}
+#top.showcase .rt-out p{margin-top:12px;color:#e9f0f7}
+#top.showcase .rt-out .hs-btn{margin-top:24px;border-color:#fff;background:#fff;color:#062d57}
+@media (hover:hover){html:root body main#top.showcase .rt-pick button:not([aria-pressed="true"]):hover{border-color:var(--fm-ink)}}
+
+@media (min-width:621px){.rt-pick{grid-template-columns:1fr 1fr}}
+@media (min-width:761px){.rl{grid-template-columns:1fr 1fr}}
+@media (min-width:901px){
+  .ru{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
+  .rm3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rt{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,72px)}
+  .rt-out{min-height:300px}
+}

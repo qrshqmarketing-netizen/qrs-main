@@ -1,0 +1,110 @@
+/* The Roof Replacement page's own sections (owner, December 23 2026): ReplacementSections.jsx, RoofBuilder.jsx, JobCompare.jsx. The base (.rs-, .rp-) is the
+   Residential page's and the picker (.cm-) the Commercial page's. */
+/* The builder: layers pulled apart; the open one has a gold rim */
+#top .rb-stack{max-height:460px;overflow:visible}
+.rb-layer{cursor:pointer;--top:#c9a77a;--side:#8f6d42;--tex:#8f6d42}
+.rb-layer.is-under{--top:#97a5b3;--side:#66737f;--tex:#66737f}
+.rb-layer.is-metal{--top:rgba(143,176,211,.16);--side:#51759b}
+.rb-layer.is-battens{--top:rgba(143,176,211,.1);--side:#51759b}
+.rb-layer.is-shingle{--top:#5f6b78;--side:#39434d;--tex:#353f49}
+.rb-layer.is-tile{--top:#c3704a;--side:#8a4527;--tex:#8a4527}
+.rb-layer.is-base{--top:#737c86;--side:#4b535b;--tex:#4b535b}
+.rb-layer.is-cap{--top:#f1f4f7;--side:#a9b6c2;--tex:#b3bfca}
+.rb-top{fill:var(--top)}.rb-side{fill:var(--side)}
+.rb-tex{stroke:var(--tex);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.rb-layer.is-tile .rb-tex{opacity:.5}
+.rb-curve{stroke:#e8a07c;stroke-width:5;vector-effect:non-scaling-stroke}
+.rb-metal{stroke:#e8eff6;stroke-width:5;vector-effect:non-scaling-stroke}
+.rb-batten{stroke:#c9a77a;stroke-width:6;vector-effect:non-scaling-stroke}
+.rb-rim{stroke:rgba(214,227,240,.55);stroke-width:1.4}
+.rb-layer.is-open .rb-rim{stroke:var(--gold);stroke-width:4.5}
+@media (prefers-reduced-motion:no-preference){.rb-layer{animation:rbDrop .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc((var(--n) - 1)*.1s)}@keyframes rbDrop{from{transform:translateY(-46px);opacity:0}}}
+#top.showcase .cm-planner .rb-list h3{color:#fff;font-size:inherit!important}
+.rb-list li{border-top:1px solid rgba(143,176,211,.45)}
+.rb-list li:last-child{border-bottom:1px solid rgba(143,176,211,.45)}
+html:root body main#top.showcase .rb-list button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 0;border:0;background:none;color:#fff;font:600 16px/1.4 var(--font-ui),sans-serif;text-align:left;cursor:pointer}
+.rb-list button:before{content:"";flex:none;width:11px;height:11px;border:2px solid var(--pl);transform:rotate(45deg)}
+.rb-list button[aria-expanded="true"]:before{border-color:var(--gold);background:var(--gold)}
+#top.showcase .cm-planner .rb-list p{margin:0;padding:0 0 14px 27px;color:#e3ebf4}
+#top.showcase .cm-planner .rb-list p[hidden]{display:none}
+.rb-planner .cm-link{margin-top:8px}
+#top.showcase .cm-planner .rb-note{min-height:52px;margin-top:14px;color:#fff}
+
+/* During and after */
+.jc{margin-top:clamp(20px,2.4vw,34px)}
+html:root body main#top.showcase .jc .jc-pick button{padding-left:18px}
+.jc-frame{container-type:inline-size;position:relative;aspect-ratio:1.5;margin-top:18px;overflow:hidden;background:var(--hs-gray);touch-action:pan-y}
+.jc-shot{position:absolute;top:50%;left:0;width:100%;aspect-ratio:4/3}
+.jc-frame img{object-fit:cover}
+.jc-top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.jc-tag{position:absolute;left:14px;top:14px;padding:6px 12px;background:#062d57;color:#fff;font:600 14px/1.4 var(--font-ui),sans-serif}
+.jc-tag.is-after{left:auto;right:14px;background:#fff;color:#0b1a2b}
+.jc-line{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+html:root body main#top.showcase .jc-line i{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:48px;height:48px;border-radius:50%!important;background:#fff;box-shadow:0 4px 18px rgba(2,16,34,.4);transform:translate(-50%,-50%)}
+.jc-line i:before,.jc-line i:after{content:"";position:absolute;top:19px;width:9px;height:9px;border:solid #062d57;border-width:2.5px 2.5px 0 0}
+.jc-line i:before{left:11px;transform:rotate(-135deg)}.jc-line i:after{right:11px;transform:rotate(45deg)}
+html:root body main#top.showcase .jc-frame input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.jc-frame:has(input:focus-visible) .jc-line i{outline:3px solid var(--gold);outline-offset:3px}
+.jc-link[hidden]{display:none}
+
+/* Which roof fits */
+.ro{display:grid;gap:36px clamp(20px,2.4vw,34px);margin-top:clamp(26px,3vw,44px)!important}
+.ro-photo{position:relative;aspect-ratio:1.25;background:var(--hs-gray)}
+.ro-photo img{object-fit:cover}
+#top.showcase .ro h3{margin-top:18px;font-size:clamp(20px,1.6vw,23px)!important}
+.ro dl{margin:8px 0 6px!important}
+.ro dl>div{padding:10px 0;border-bottom:1px solid var(--fm-line)}
+.ro dt{color:var(--fm-gold-ink);font:600 14px/1.5 var(--font-ui),sans-serif}
+.ro dd{color:var(--fm-ink);font:400 16px/1.5 var(--font-text),sans-serif}
+
+/* The days */
+.rd{display:grid;gap:36px clamp(22px,2.6vw,38px);margin-top:clamp(28px,3vw,46px)!important}
+.rd li{padding-top:18px;border-top:4px solid var(--fm-ink)}
+#top.showcase .rd h3{font-size:clamp(20px,1.6vw,23px)!important}
+#top.showcase .rd h4{margin:18px 0 0;color:var(--fm-gold-ink);font:600 14px/1.5 var(--font-ui),sans-serif!important;letter-spacing:0!important;text-transform:none}
+#top.showcase .rd h4+p{margin-top:2px}
+#top.showcase .rd .rd-noise{display:flex;align-items:center;gap:12px;margin-top:10px;font:500 15px/1.4 var(--font-ui),sans-serif}
+.rd-noise span:first-child{display:flex;align-items:flex-end;gap:4px}
+.rd-noise i{width:7px;height:9px;background:var(--fm-line)}.rd-noise i:nth-child(2){height:16px}.rd-noise i:nth-child(3){height:23px}
+.rd-noise i.is-loud{background:var(--fm-ink)}
+
+/* Southern California */
+.rv-three{display:grid;gap:28px clamp(28px,3.4vw,54px);margin-top:clamp(24px,2.8vw,40px)!important}
+.rv-three li{padding-top:18px;border-top:1px solid var(--fm-line)}
+#top.showcase .rv-three p{margin-top:6px}
+
+/* What moves the price */
+#top.showcase>.rv-price{background:#062d57!important}
+[data-theme="dark"] #top.showcase>.rv-price{background:#021838!important}
+.rv-price:before{content:none}
+#top.showcase .rv-price .ha-call{color:#fff}
+.rv-links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:14px}
+#top.showcase .rv-price .rv-links a{color:#fff}
+#top.showcase .rv-price .rs-choose{align-items:start}
+.rq{width:100%;border-collapse:collapse;color:#fff;font:400 16px/1.45 var(--font-text),sans-serif;text-align:left}
+.rq :is(th,td){padding:17px 14px 17px 0;border:0;border-bottom:1px solid rgba(143,176,211,.4);background:none;color:inherit;text-align:left;vertical-align:baseline}
+.rq thead th{padding-top:0;border-bottom:2px solid #fff;font:600 15px/1.4 var(--font-ui),sans-serif}
+.rq thead th:last-child{color:var(--gold)}
+.rq tbody th{width:27%;font:600 16px/1.4 var(--font-ui),sans-serif}
+.rq td{width:36%}
+
+/* Finished roofs by county */
+.rn{display:grid;gap:18px clamp(28px,4vw,60px);margin-top:clamp(28px,3vw,44px);padding-top:22px;border-top:3px solid var(--fm-ink)}
+#top.showcase .rn h3 a{color:inherit;text-decoration:none}
+.rn>div p{margin-top:8px}
+#top.showcase .rn>div p{font-size:16px}
+.rn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.rn li a{display:block;color:var(--fm-ink);font:600 15px/1.45 var(--font-ui),sans-serif;text-decoration:none}
+.rn-photo{position:relative;display:block;aspect-ratio:1.4;margin-bottom:10px;background:var(--hs-gray)}
+.rn-photo img{object-fit:cover}
+@media (hover:hover){.rn li a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}}
+
+@media (min-width:621px){.ro,.rd{grid-template-columns:1fr 1fr}}
+@media (min-width:901px){
+  .ro,.rd{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rv-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rn{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+  .rn ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jc-frame{aspect-ratio:1.9}
+  .rb-planner .cm-side>div:not([hidden]){min-height:376px}
+}

@@ -69,7 +69,7 @@ export function HubQhHero({ hub, crumbs, offer, actions, visual, image, imageAlt
         actions={actions}
         badges
         visual={
-          visual || (
+          visual ?? (
             <QhSurveyFrame
               image={image}
               alt={imageAlt}

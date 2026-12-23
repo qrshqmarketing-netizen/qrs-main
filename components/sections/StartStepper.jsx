@@ -7,7 +7,7 @@ import { FOUND_US_OPTIONS, VISIT_TIMES } from '@/data/estimateOptions';
 import { OFFERS } from '@/data/offers';
 import { BUSINESS, PHONE, TEL } from '@/data/site';
 import {
-  askRole, askTiming, leadFields, NEEDS, prefillForPath, PROPERTIES, ROLES, ROOFS, START_PATH, stepDone, stepsFor, STEP_LABELS,
+  askRole, askTiming, buildingFromLink, leadFields, leakFromLink, NEEDS, newRoofFromLink, prefillForPath, PROPERTIES, ROLES, ROOFS, roofsFromLink, START_PATH, stepDone, stepsFor, STEP_LABELS,
   TIMINGS, URGENCY, zipLikelyServed,
 } from '@/data/start';
 import { currentAttribution } from '@/lib/attribution';
@@ -55,10 +55,15 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
     const params = new URLSearchParams(window.location.search);
     const need = modal ? linkNeed : params.get('need');
     const property = modal ? linkProperty : params.get('property');
+    const roofs = modal ? {} : roofsFromLink(params); // the roofs marked on the Residential page's plan
+    const next = modal ? {} : newRoofFromLink(params); // or the new roof picked on the Roof Replacement page
+    const note = roofs.note || next.note || (modal ? '' : buildingFromLink(params).note || leakFromLink(params).note); // or the building (Commercial page) or the leak (Roof Repair page)
+    if (note) setContact((c) => ({ ...c, message: c.message || note }));
     const known = {
       ...prefillForPath(modal ? window.location.pathname : lastPage()),
       ...(NEEDS.some((n) => n.id === need) && { need }),
       ...(PROPERTIES.some((p) => p.id === property) && { property }),
+      ...((roofs.roof || next.roof) && { roof: roofs.roof || next.roof }),
     };
     if (!Object.keys(known).length) return;
     setAnswers(known);

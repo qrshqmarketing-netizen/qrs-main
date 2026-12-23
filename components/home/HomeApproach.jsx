@@ -64,14 +64,14 @@ export function ServiceList({ lang = 'en' }) {
 }
 
 // Finished jobs, one wide photo at a time with a counter (the cinematic reel, ProjectReel.jsx, stays on the service and hub pages)
-export function ProjectShow({ projects, lang = 'en' }) {
+export function ProjectShow({ projects, heading = 'Projects in Los Angeles & Orange County', lang = 'en' }) {
   const T = (x) => th(lang, x);
   const items = projects.map(toReel);
   return (
     <section className="ha ha-projects" id="projects">
       <div className="container">
         <p className="st-label">{T('Featured projects')}</p>
-        <h2>{T('Projects in Los Angeles & Orange County')}</h2>
+        <h2>{T(heading)}</h2>
         <Rail single total={items.length} lang={lang} label={T('Featured projects')}>
           {items.map((p) => (
             <li key={p.href}>

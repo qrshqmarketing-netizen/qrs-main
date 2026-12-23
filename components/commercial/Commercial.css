@@ -1,0 +1,99 @@
+/* The Commercial Roofing page's own sections (owner, December 23 2026): CommercialSections.jsx, BuildingPlanner.jsx, PhasePlan.jsx. The base (.rs-, .rp-)
+   is the Residential page's: components/residential/Residential.css. */
+/* 1. The building planner */
+.cm-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+html:root body main#top.showcase .cm-pick button{min-height:46px;padding:8px 18px;border:1px solid var(--pl);border-radius:3px;background:transparent;color:#fff;font:500 15px/1.3 var(--font-ui),sans-serif;cursor:pointer}
+html:root body main#top.showcase .cm-pick button[aria-pressed="true"]{border-color:#fff;background:#fff;color:#062d57;font-weight:600}
+.cm-board{display:grid;gap:28px;margin-top:clamp(20px,2.4vw,34px)}
+#top :is(.cm-board svg,.cm-plan){display:block;width:100%;height:auto;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.cm-ground{stroke:#d6e3f0;stroke-width:3}
+.cm-fill{fill:#0f3f70;stroke:#d6e3f0;stroke-width:2.2}
+.cm-roof{fill:#d6e3f0;stroke:#d6e3f0;stroke-width:2.2}
+.cm-glass{fill:rgba(143,176,211,.24);stroke:#d6e3f0;stroke-width:1.5}
+.cm-line{stroke:#d6e3f0;stroke-width:2}
+.cm-thin{stroke:#d6e3f0;stroke-width:1.2;opacity:.6}
+.cm-roof+.cm-thin{stroke:#062d57;opacity:.45}
+.cm-ring{stroke:var(--gold);stroke-width:4}
+#top.showcase .cm-planner h3{font-size:15px!important;color:#ffd98a}
+#top.showcase .cm-planner .cm-words p{margin:2px 0 14px;color:#fff}
+.cm-words[hidden]{display:none}
+.cm-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;font:600 15px/1.4 var(--font-ui),sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.cm-side{min-width:0;align-self:center}
+@media (hover:hover){html:root body main#top.showcase .cm-pick button:not([aria-pressed="true"]):hover{border-color:#fff;background:rgba(255,255,255,.1)}}
+@media (prefers-reduced-motion:no-preference){.cm-ring{animation:cmRing .55s cubic-bezier(.2,.8,.3,1) backwards}.cm-ring+.cm-ring{animation-delay:.14s}.cm-ring+.cm-ring+.cm-ring{animation-delay:.28s}}
+@keyframes cmRing{from{stroke-width:14;opacity:0}}
+
+/* 2. One section at a time */
+.cm-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+html:root body main#top.showcase .cm-steps button{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 18px 8px 10px;border:1px solid var(--fm-mute);border-radius:3px;background:transparent;color:var(--fm-ink);font:500 15px/1.3 var(--font-ui),sans-serif;cursor:pointer}
+.cm-steps i{display:grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;font-style:normal;font-size:14px}
+html:root body main#top.showcase .cm-steps button[aria-pressed="true"]{border-color:var(--hs-solid);background:var(--hs-solid);color:var(--hs-solid-ink);font-weight:600}
+.cm-phase{display:grid;gap:26px;margin-top:26px}
+.cm-p-old{fill:#6f7780}.cm-p-oldl{stroke:#565d66;stroke-width:2}
+.cm-p-deck{fill:#d0a672}.cm-p-deckl{stroke:#a47c49;stroke-width:1.4}
+.cm-p-new{fill:#fbfcfd}.cm-p-newl{stroke:#c3ccd5;stroke-width:2}
+.cm-sec{stroke:#12283d;stroke-width:1.6;stroke-dasharray:7 6}
+.cm-edge{stroke:var(--fm-ink);stroke-width:7}
+.cm-unit rect{fill:#a9b4bf;stroke:#12283d;stroke-width:1.8}.cm-unit circle{fill:#dfe5ea;stroke:#12283d;stroke-width:1.8}
+.cm-drain{fill:#12283d;stroke:#fff;stroke-width:2}
+.cm-stage rect{fill:var(--gold);stroke:#12283d;stroke-width:1.8}.cm-stage path{stroke:#12283d;stroke-width:2}
+.cm-walk{fill:color-mix(in srgb,var(--fm-ink) 9%,transparent)}
+.cm-door path{stroke:var(--fm-ink);stroke-width:3;fill:var(--fm-paper)}
+.cm-door rect{fill:#1f6b43}.cm-door text{fill:#fff;font:600 21px/1 var(--font-ui),sans-serif;text-anchor:middle;letter-spacing:.06em}
+.cm-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px!important;color:var(--fm-ink);font:500 14px/1.5 var(--font-ui),sans-serif}
+.cm-legend li:before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:1px solid #12283d;vertical-align:-2px;background:#6f7780}
+.cm-legend .is-open:before{background:#d0a672}.cm-legend .is-fresh:before{background:#fbfcfd}.cm-legend .is-stage:before{background:var(--gold)}
+#top.showcase .cm-phases .cm-words p{margin:4px 0 20px}
+
+/* 3. Three papers */
+.cm-papers{display:grid;gap:44px clamp(24px,3vw,44px);margin-top:clamp(26px,3vw,44px)!important}
+.cm-paper{display:flex;flex-direction:column;height:300px;margin-bottom:22px;padding:20px;border:1px solid var(--fm-line);background:#fff;color:#0b1a2b;box-shadow:8px 8px 0 var(--hs-gray),8px 8px 0 1px var(--fm-line)}
+.cm-paper b{padding-bottom:10px;border-bottom:3px solid #0b1a2b;font:600 16px/1.4 var(--font-ui),sans-serif}
+.cm-paper-photo{position:relative;flex:1;margin-top:14px}
+.cm-paper-photo img{object-fit:cover}
+.cm-paper-line{padding:11px 0;border-bottom:1px solid rgba(11,26,43,.18);font:400 15px/1.4 var(--font-text),sans-serif}
+#top.showcase .cm-papers .cm-who{color:var(--fm-gold-ink);font:600 14px/1.5 var(--font-ui),sans-serif}
+#top.showcase .cm-papers p:not(.cm-who){margin-top:4px}
+
+/* 4. What's going on */
+.cm-when{display:grid;gap:0 clamp(28px,4vw,64px);margin-top:clamp(22px,2.6vw,38px)!important}
+.cm-when li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:18px;align-content:start;padding:24px 0 16px;border-top:1px solid var(--fm-line)}
+.cm-when li>:not(.ricon){grid-column:2}
+.cm-when .ricon{grid-row:1/4;width:32px;height:32px;color:var(--fm-gold-ink)}
+#top.showcase .cm-when p{margin-top:4px}
+.cm-when .rs-text-link{justify-self:start}
+
+/* 5. The bid checklist */
+.rs .cm-call{gap:10px;margin-left:8px;letter-spacing:.04em!important;white-space:nowrap}
+.cm-call svg{width:16px;height:16px}
+#top.showcase [aria-labelledby="cm-bids"] .ha-actions{margin:24px 0 8px}
+.cm-bid{padding:clamp(18px,2.4vw,34px);border:1px solid var(--fm-line);background:#fff;color:#0b1a2b;box-shadow:0 14px 40px rgba(6,30,60,.09)}
+.cm-bid table{width:100%;border-collapse:collapse;font:400 16px/1.45 var(--font-text),sans-serif}
+.cm-bid :is(th,td){padding:13px 0;border:0;border-bottom:1px solid rgba(11,26,43,.16);background:none;color:inherit;text-align:left;font-weight:400}
+.cm-bid thead th{border-bottom:3px solid #0b1a2b;font:600 15px/1.4 var(--font-ui),sans-serif}
+.cm-bid thead th:first-child{font-size:17px}
+.cm-bid :is(th,td):not(:first-child){width:84px;text-align:center}
+.cm-bid td svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:#8a6414;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.cm-bid i{display:block;width:20px;height:20px;margin:auto;border:2px solid #0b1a2b}
+#top.showcase .rs .cm-bid p{padding-top:16px;color:#2f3c4a;font-size:16px}
+
+/* 6. Contractors */
+.cm-partner-text{max-width:600px}
+#top.showcase>.cm-partner{padding-block:clamp(64px,8vw,120px)}
+#top.showcase .rs-areas .cm-near p{margin-top:14px;max-width:86ch}
+
+@media (min-width:621px){.cm-when{grid-template-columns:1fr 1fr}}
+@media (min-width:901px){
+  .cm-board{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,72px)}
+  .cm-words{min-height:0}
+  .cm-planner .cm-side>div{min-height:252px}
+  .cm-phase{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,72px);align-items:center}
+  .cm-phase>div:last-child{min-height:270px}
+  .cm-papers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cm-partner:before{background:linear-gradient(90deg,rgba(2,20,46,.94),rgba(2,20,46,.8) 45%,rgba(2,20,46,.25) 85%)}
+}
+@media (max-width:620px){
+  .cm-bid :is(th,td):not(:first-child){width:58px}
+  html:root body main#top.showcase :is(.cm-pick,.cm-steps) button{padding-inline:12px;font-size:14px}
+  .cm-steps i{display:none}
+}

@@ -34,6 +34,47 @@ export const PROPERTIES = [
   { id: 'commercial', label: 'A business or commercial building', hint: 'Offices, retail, churches, warehouses' },
 ];
 
+// The roofs marked on the Residential page's plan (components/residential/RoofPlanner.jsx), carried here as ?roofs=main,flat&roof=Tile. Only these ids
+// are read, never free text from the address; they go into the notes, where the visitor can change them.
+export const ROOF_PARTS = { main: 'main roof', flat: 'flat section', patio: 'patio cover', garage: 'garage', adu: 'ADU' };
+export function roofsFromLink(params) {
+  const parts = [...new Set((params.get('roofs') || '').split(','))].filter((id) => Object.hasOwn(ROOF_PARTS, id));
+  if (!parts.length) return {};
+  const value = ROOFS.find((r) => r.value === params.get('roof'))?.value;
+  const known = parts.includes('main') && value && value !== 'Not sure';
+  return {
+    roof: parts.includes('main') ? value : parts.join() === 'flat' ? 'Flat' : undefined,
+    note: `Roofs on the property: ${parts.map((id) => ROOF_PARTS[id] + (id === 'main' && known ? ` (${value.toLowerCase()})` : '')).join(', ')}`,
+  };
+}
+
+// The building picked on the Commercial page's planner (components/commercial/BuildingPlanner.jsx), carried here as ?building=office&keep=tenants,deliveries
+export const BUILDINGS = { office: 'office', retail: 'retail store', center: 'shopping center', warehouse: 'warehouse', industrial: 'industrial', church: 'church', shop: 'small shop' };
+export const KEEP_RUNNING = { tenants: 'tenants or staff', customers: 'customers', deliveries: 'deliveries', production: 'production', events: 'services or events' };
+export function buildingFromLink(params) {
+  const id = params.get('building');
+  if (!Object.hasOwn(BUILDINGS, id)) return {};
+  const keep = [...new Set((params.get('keep') || '').split(','))].filter((k) => Object.hasOwn(KEEP_RUNNING, k)).map((k) => KEEP_RUNNING[k]);
+  return { note: `Building: ${BUILDINGS[id]}${keep.length ? `. Has to keep running: ${keep.join(', ')}` : ''}` };
+}
+
+// The leak traced on the Roof Repair page (components/repair/LeakTracer.jsx), carried here as ?leak=chimney&when=storm
+export const LEAK_SPOTS = { middle: 'middle of a ceiling', chimney: 'beside the chimney', skylight: 'by a skylight', light: 'at a light or fan', wall: 'down a wall', flat: 'under a flat section' };
+export const LEAK_TIMES = { rain: 'in any rain', storm: 'only in hard or windy rain', dry: 'on dry days too' };
+export function leakFromLink(params) {
+  const [spot, when] = [params.get('leak'), params.get('when')];
+  const parts = [Object.hasOwn(LEAK_SPOTS, spot) && LEAK_SPOTS[spot], Object.hasOwn(LEAK_TIMES, when) && `noticed ${LEAK_TIMES[when]}`].filter(Boolean);
+  return parts.length ? { note: `Where the water shows up: ${parts.join(', ')}` } : {};
+}
+
+// The roof picked in the Roof Replacement page's builder (components/replacement/RoofBuilder.jsx), carried here as ?want=tile&now=Shingle: the roof up
+// there now answers the roof question, the one they want goes into the notes
+export const NEW_ROOFS = { shingle: 'shingle', tile: 'new tile', relay: 'tile lift & relay, keeping their tiles', flat: 'flat' };
+export function newRoofFromLink(params) {
+  const want = params.get('want');
+  return { roof: ROOFS.find((r) => r.value === params.get('now'))?.value, note: Object.hasOwn(NEW_ROOFS, want) ? `New roof wanted: ${NEW_ROOFS[want]}` : '' };
+}
+
 // Step 3 (repairs only)
 export const URGENCY = [
   { id: 'yes', label: 'Yes, water is coming in now' },
