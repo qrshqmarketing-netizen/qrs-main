@@ -67,6 +67,15 @@ export function leakFromLink(params) {
   return parts.length ? { note: `Where the water shows up: ${parts.join(', ')}` } : {};
 }
 
+// The shingle described on the Shingle Roof Repair page (components/shingle-repair/ShingleSpotter.jsx), carried here as ?shingle=creased&spread=few
+export const SHINGLE_TROUBLE = { missing: 'missing', creased: 'lifted or creased', cracked: 'cracked', curled: 'curled', nail: 'a small bump (possible nail pop)', bald: 'bald patches' };
+export const SHINGLE_SPREAD = { one: 'one spot', few: 'a few spots', all: 'every slope' };
+export function shingleFromLink(params) {
+  const [kind, spread] = [params.get('shingle'), params.get('spread')];
+  if (!Object.hasOwn(SHINGLE_TROUBLE, kind)) return {};
+  return { roof: 'Shingle', note: `Shingles: ${SHINGLE_TROUBLE[kind]}${Object.hasOwn(SHINGLE_SPREAD, spread) ? `, ${SHINGLE_SPREAD[spread]}` : ''}` };
+}
+
 // The roof picked in the Roof Replacement page's builder (components/replacement/RoofBuilder.jsx), carried here as ?want=tile&now=Shingle: the roof up
 // there now answers the roof question, the one they want goes into the notes
 export const NEW_ROOFS = { shingle: 'shingle', tile: 'new tile', relay: 'tile lift & relay, keeping their tiles', flat: 'flat' };
@@ -80,6 +89,16 @@ export const VALLEY_SPOTS = { hills: 'in the hills south of the Boulevard', floo
 export function valleyFromLink(params) {
   const spot = params.get('valley');
   return { roof: params.has('roofs') ? undefined : ROOFS.find((r) => r.value === params.get('roof'))?.value, note: Object.hasOwn(VALLEY_SPOTS, spot) ? `Home in the West Valley: ${VALLEY_SPOTS[spot]}` : '' };
+}
+
+// The house picked on the Los Angeles page (components/la/HouseMatch.jsx), carried here as ?house=spanish&added=garage,patio
+export const HOUSE_STYLES = { spanish: ['Spanish style', 'Tile'], craftsman: ['Craftsman bungalow', 'Shingle'], midcentury: ['mid-century or modern', 'Flat'], apartment: ['duplex or apartment building'] };
+export const FLAT_PARTS = { addition: 'an addition', garage: 'the garage', patio: 'a patio' };
+export function houseFromLink(params) {
+  const id = params.get('house');
+  const [name, roof] = Object.hasOwn(HOUSE_STYLES, id) ? HOUSE_STYLES[id] : [];
+  const flat = [...new Set((params.get('added') || '').split(','))].filter((k) => Object.hasOwn(FLAT_PARTS, k)).map((k) => FLAT_PARTS[k]);
+  return { roof, note: [name && `House: ${name}`, flat.length && `Flat roof over ${flat.join(', ')}`].filter(Boolean).join('. ') };
 }
 
 // Step 3 (repairs only)

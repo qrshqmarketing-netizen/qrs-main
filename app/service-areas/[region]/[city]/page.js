@@ -6,8 +6,9 @@ import { pageMetadata } from '@/lib/pages';
 // One page per city in data/locations.js, at /service-areas/<region>/<city>/, with copy from data/locationPages.js.
 // Other addresses (including a city under the wrong region) show the 404 page.
 export const dynamicParams = false;
-// Woodland Hills has its own layout and address folder (app/service-areas/la-county/woodland-hills/)
-export const generateStaticParams = () => LOCATIONS.filter((l) => l.slug !== 'woodland-hills').map((l) => ({ region: l.region, city: l.slug }));
+// These cities have their own layouts and address folders (app/service-areas/la-county/…)
+const OWN_PAGES = ['woodland-hills', 'los-angeles'];
+export const generateStaticParams = () => LOCATIONS.filter((l) => !OWN_PAGES.includes(l.slug)).map((l) => ({ region: l.region, city: l.slug }));
 
 export async function generateMetadata({ params }) {
   const { city } = await params;

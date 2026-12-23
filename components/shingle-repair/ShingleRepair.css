@@ -1,0 +1,75 @@
+/* The Shingle Roof Repair page's own sections (owner, December 24 2026): ShingleSpotter.jsx, ShingleSwap.jsx, ShingleRepairSections.jsx. The base (.rs-,
+   .rp-) is the Residential page's, the pickers (.cm-) the Commercial page's. */
+/* A piece of roof that shows the damage picked */
+#top .sf-roof{border-radius:3px;background:#0a1d33}
+.sf-tab{fill:#7388a0;stroke:#24374d;stroke-width:1.2}
+.sf-row{fill:#0a1d33;opacity:.42}
+.sf-grit{stroke:#dbe6f1;stroke-width:2;opacity:.4}
+.sf-tab.t1{fill:#7f94ab}.sf-tab.t2{fill:#677c94}.sf-tab.t3{fill:#8a9eb4}
+.sf-hole{fill:#0c1826}
+.sf-felt{stroke:#3a4c60;stroke-width:1.5}
+.sf-flap{fill:#e3c27c;stroke:#0a1d33;stroke-width:2}
+.sf-mark{stroke:#ffd98a;stroke-width:4}
+.sf-bump{fill:#b9cadb;stroke:#0a1d33;stroke-width:2}
+.sf-gold{fill:#ffd98a;stroke:#0a1d33;stroke-width:1.5}
+.sf-dots{stroke:#0c1826;stroke-width:6}
+.sf-verdict{margin-top:8px;padding-top:18px;border-top:1px solid var(--pl)}
+#top.showcase .cm-planner .sf-verdict h3{color:#fff;font-size:clamp(20px,1.8vw,25px)!important}
+#top.showcase .cm-planner .sf-verdict p{margin-top:6px;color:#fff}
+
+.sf-check{display:grid;gap:0 28px;margin-top:10px!important;border-top:1px solid var(--fm-line)}
+.sf-check li{padding:11px 0;border-bottom:1px solid var(--fm-line);color:var(--fm-ink);font:500 16px/1.45 var(--font-text),sans-serif}
+
+/* One shingle swapped, from the side */
+#top .sf-swap{display:block;width:100%;height:auto;border:1px solid var(--fm-line);background:var(--fm-paper);stroke-linejoin:round;stroke-linecap:round}
+.sf-swap path{fill:none}
+#top .sf-swap .sw-deck{fill:#d9b98a;stroke:#8a6a3c;stroke-width:1.5}
+.sw-felt{stroke:#1c2733;stroke-width:5}
+#top .sf-swap .sw-slat,#top .sf-swap .sw-old path:first-child{fill:#7d94ad;stroke:#22384f;stroke-width:1.6}
+#top .sf-swap .sw-old path:first-child{fill:#a7a39c}
+.sw-crack{stroke:#b3261e;stroke-width:3.5}
+#top .sf-swap .sw-new{fill:#d8a93a;stroke:#5f4508;stroke-width:1.6}
+.sw-nail{stroke:#22384f;stroke-width:4}
+.sw-seal{stroke:#5f4508;stroke-width:6;opacity:0}
+.sw-new,.sw-nail-new{opacity:0}
+.sw-above{transform-origin:376px 164px}
+.sf-swap[data-step="0"] .sw-above,.sf-swap[data-step="1"] .sw-above,.sf-swap[data-step="2"] .sw-above{transform:rotate(26deg)}
+.sf-swap[data-step="1"] .sw-old{transform:translate(-96px,-38px) rotate(-5deg)}
+.sf-swap:is([data-step="2"],[data-step="3"]) .sw-old,.sf-swap:not([data-step="0"]) .sw-nail-old{opacity:0}
+.sf-swap:is([data-step="2"],[data-step="3"]) :is(.sw-new,.sw-nail-new){opacity:1}
+.sf-swap[data-step="3"] .sw-seal{opacity:1}
+@media (prefers-reduced-motion:no-preference){.sf-swap :is(.sw-above,.sw-old,.sw-new,.sw-nail,.sw-seal){transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .35s}}
+#top.showcase .rs .sf-note{max-width:68ch;margin-top:clamp(22px,2.6vw,34px);font-weight:600}
+#top.showcase .sf-swap+div .hs-btn{margin-top:20px}
+
+/* Will it match */
+.sf-match{margin-top:clamp(24px,2.8vw,40px)}
+.sf-match li{display:grid;grid-template-columns:clamp(84px,24vw,150px) 1fr;gap:clamp(16px,2vw,28px);align-items:center;padding:18px 0;border-top:1px solid var(--fm-line)}
+.sf-match li:first-child{padding-top:0;border:0}
+#top.showcase .sf-match p{margin-top:4px}
+.sf-match svg{display:block;width:100%;height:auto;fill:none;stroke-linejoin:round}
+.sf-r{fill:var(--fm-line);stroke:var(--fm-ink);stroke-width:2.5}
+.sf-n{fill:var(--gold)}
+.sf-l{stroke:var(--fm-ink);stroke-width:1.5;opacity:.45}
+
+/* After the wind */
+.sf-wind{display:grid;gap:34px;margin-top:clamp(24px,2.8vw,40px)}
+.sf-wind ol{display:grid;counter-reset:sf}
+.sf-wind ol li{position:relative;padding:18px 0 18px 58px;border-top:1px solid var(--fm-line);counter-increment:sf}
+.sf-wind ol li:before{content:counter(sf);position:absolute;left:0;top:13px;color:var(--fm-ink);font:600 34px/1.1 var(--font-ui),sans-serif}
+#top.showcase .sf-wind p{margin-top:4px}
+.sf-stop{align-self:start;padding:clamp(20px,2.4vw,32px);border:1px solid var(--fm-line);border-top:5px solid #b3261e;background:var(--fm-paper)}
+
+/* Tune-up, repair or new roof */
+.sf-choose{display:grid;gap:14px;margin-top:clamp(24px,2.8vw,40px)!important}
+.sf-choose li{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.2vw,30px);border:1px solid var(--fm-line)}
+.sf-choose .is-here{border-color:var(--fm-ink);box-shadow:inset 0 5px 0 var(--gold)}
+#top.showcase .sf-choose h3{font-size:clamp(20px,1.7vw,24px)!important}
+#top.showcase .sf-choose p{margin-top:10px}
+.sf-choose b{color:var(--fm-ink)}
+html:root body main#top.shingle-repair .rs .rs-more{margin-top:26px}
+.sf-choose .rs-text-link{margin-top:auto;padding-top:16px}
+
+@media (min-width:621px){.sf-check{grid-template-columns:1fr 1fr}}
+@media (min-width:761px){.sf-choose{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:901px){.sf-wind{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,5vw,76px)}.sf-match{align-items:center}}
