@@ -340,7 +340,7 @@ export default function ProjectMap({ projects, heading, sub }) {
                 </h3>
                 <ul>
                   {g.items.map((p) => (
-                    <li className={'sa-item pm-item' + (active === p.i ? ' active' : '')} key={p.path} ref={(el) => { itemRefs.current[p.i] = el; }}>
+                    <li className={'sa-item pj-item' + (active === p.i ? ' active' : '')} key={p.path} ref={(el) => { itemRefs.current[p.i] = el; }}>
                       <button type="button" className="sa-pick" aria-pressed={active === p.i} onClick={() => select(p.i, true)}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {p.image && <img className="pm-thumb" src={thumb(p.image, 96)} alt="" width="44" height="34" loading="lazy" />}
