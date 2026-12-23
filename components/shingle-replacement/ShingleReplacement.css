@@ -1,0 +1,72 @@
+/* The Shingle Roof Replacement page's own sections (owner, December 24 2026): HouseColors.jsx, AtticAir.jsx, QuoteCheck.jsx,
+   ShingleReplacementSections.jsx. The base (.rs-, .rp-) is the Residential page's, the pickers (.cm-) the Commercial page's. */
+/* The house in its own colors */
+#top .sx-home{align-self:center}
+.sx-roof{fill:var(--sx-roof)}.sx-wall{fill:var(--sx-wall)}.sx-trim{fill:var(--sx-trim)}
+.sx-tone{fill:#000;opacity:.13}.sx-rows{stroke:#000;stroke-width:1.6;opacity:.34}
+.sx-mortar{stroke:#000;stroke-width:1.2;opacity:.2}
+.sx-pane{fill:#24445f}.sx-frame{stroke:var(--sx-trim);stroke-width:4}
+@media (prefers-reduced-motion:no-preference){.sx-roof,.sx-wall,.sx-trim{transition:fill .35s}}
+.sx-picks{display:grid;gap:8px;margin:24px 0 0;padding:0;border:0}
+.sx-picks legend{margin-bottom:10px;padding:0;color:#fff;font:600 16px/1.4 var(--font-ui),sans-serif}
+html:root body main#top.showcase .sx-picks button{display:flex;align-items:center;gap:14px;min-height:52px;padding:7px 14px 7px 7px;border:1px solid var(--pl);border-radius:3px;background:transparent;color:#fff;font:500 16px/1.3 var(--font-ui),sans-serif;text-align:left;cursor:pointer}
+html:root body main#top.showcase .sx-picks button[aria-pressed="true"]{border-color:#fff;background:#fff;color:#062d57;font-weight:600}
+.sx-picks i{flex:none;width:54px;height:38px;border:1px solid rgba(255,255,255,.4)}
+#top.showcase .cm-planner .sx-why{min-height:0;margin-bottom:12px}
+#top.showcase .cm-planner .sx-why p{margin:16px 0 0;color:#fff}
+#top.showcase .cm-planner .sx-note{max-width:74ch;margin-top:26px;color:#fff;font-size:16px}
+
+.sx-signs{display:grid;gap:0 28px;margin-top:10px!important;border-top:1px solid var(--fm-line)}
+.sx-signs li{padding:11px 0;border-bottom:1px solid var(--fm-line);color:var(--fm-ink);font:500 16px/1.5 var(--font-text),sans-serif}
+#top.showcase.shingle-replacement .rs-split h3{margin-top:22px}
+.sx-links{display:flex;flex-wrap:wrap;gap:0 28px}
+#top.showcase .rs .sx-ours{max-width:70ch;margin-top:clamp(22px,2.6vw,34px);color:var(--fm-ink);font-weight:600}
+
+/* What gets covered */
+.sx-hidden{display:grid;gap:34px clamp(20px,2.4vw,36px);margin-top:clamp(24px,2.8vw,40px)!important}
+.sx-hidden .rs-photo{aspect-ratio:1.3;margin-bottom:14px}
+#top.showcase .sx-hidden p{margin-top:4px}
+
+/* The attic */
+#top .sx-attic{display:block;width:100%;height:auto;border:1px solid var(--fm-line);background:var(--fm-paper);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sy-air{fill:#f2a35e}.sx-attic[data-cool] .sy-air{fill:#bfe0f7}
+.sy-room{fill:var(--fm-line);stroke:var(--fm-ink);stroke-width:3}.sy-wool{stroke:#d88ca0;stroke-width:8}
+.sy-roof{stroke:var(--fm-ink);stroke-width:12}
+.sy-vent{stroke:#2f8f5b;stroke-width:9}.sy-block{stroke:#c8372d;stroke-width:12}
+.sy-in{stroke:#1f7fd0;stroke-width:5;stroke-dasharray:10 11}.sy-hot{stroke:#c8372d;stroke-width:5}
+.sx-attic[data-cool] .sy-hot{stroke-dasharray:10 11}
+@media (prefers-reduced-motion:no-preference){.sy-air{transition:fill .5s}.sy-in,.sx-attic[data-cool] .sy-hot{animation:sxAir 1.4s linear infinite}@keyframes sxAir{to{stroke-dashoffset:-21}}}
+.sx-switches{display:grid;margin-top:20px;border-top:1px solid var(--fm-line)}
+html:root body main#top.showcase .sx-switches button{display:grid;grid-template-columns:1fr auto 52px;gap:14px;align-items:center;min-height:60px;padding:8px 0;border:0;border-bottom:1px solid var(--fm-line);border-radius:0;background:none;color:var(--fm-ink);font:500 16px/1.35 var(--font-ui),sans-serif;text-align:left;cursor:pointer}
+.sx-switches b{font-weight:600}
+.sx-switches i{position:relative;width:52px;height:28px;border:2px solid var(--fm-ink);border-radius:14px!important}
+.sx-switches i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--fm-ink);transition:transform .2s}
+.sx-switches [aria-checked="true"] i{border-color:#2f8f5b;background:#2f8f5b}
+.sx-switches [aria-checked="true"] i:after{background:#fff;transform:translateX(24px)}
+.sx-air{margin-top:20px}
+#top.showcase .sx-air h3{font-size:clamp(20px,1.8vw,25px)!important}
+#top.showcase .sx-air p{margin-top:4px}
+
+/* The quote check */
+.sx-quote{display:grid;gap:30px;margin-top:clamp(24px,2.8vw,40px)}
+.sx-quote>ul{border-top:3px solid var(--fm-ink)}
+.sx-quote>ul li{border-bottom:1px solid var(--fm-line)}
+.sx-quote label{display:flex;align-items:center;gap:16px;min-height:54px;padding:8px 0;color:var(--fm-ink);font:500 clamp(16px,1.15vw,17px)/1.4 var(--font-ui),sans-serif;cursor:pointer}
+.sx-quote input{flex:none;width:24px;height:24px;margin:0;accent-color:#a87808}
+.sx-asks{align-self:start;padding:clamp(20px,2.4vw,34px);background:#fff;color:#0b1a2b;border:1px solid var(--fm-line)}
+#top.showcase .sx-asks :is(p,h3){color:#0b1a2b}
+#top.showcase .sx-asks .sx-count{padding-bottom:14px;border-bottom:3px solid #0b1a2b;font:500 17px/1.3 var(--font-ui),sans-serif}
+.sx-count b{font-size:40px;line-height:1;font-weight:600}
+#top.showcase .sx-asks h3{margin-top:18px}
+.sx-asks li{padding:8px 0;color:#2f3c4a;font:400 16px/1.5 var(--font-text),sans-serif}
+#top.showcase .sx-asks>p:last-child:not(.sx-count){margin-top:18px}
+
+/* Two kinds */
+.sx-kinds{display:grid;gap:36px clamp(32px,4vw,64px);margin:clamp(24px,2.8vw,40px) 0 14px}
+.sx-kinds svg{display:block;width:100%;height:auto;margin-bottom:16px;background:#22303f;fill:none}
+.sy-tab{fill:#8d99a6}.sy-lay{fill:#aab4be}.sy-shade{stroke:#0c141d;stroke-width:4}
+#top.showcase .sx-kinds p{margin-top:2px}
+
+@media (min-width:621px){.sx-signs:not(.is-one){grid-template-columns:1fr 1fr}}
+@media (min-width:761px){.sx-hidden{grid-template-columns:repeat(3,1fr)}.sx-kinds{grid-template-columns:1fr 1fr}}
+@media (min-width:901px){.sx-quote{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,5vw,76px)}.sx-asks{position:sticky;top:120px}.sx-air{min-height:128px}}

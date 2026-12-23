@@ -8,6 +8,7 @@
 // Everything is sent to /api/lead/ in the fields it already has (service, roofType, zip, message…), plus the optional preferred
 // date and time of the visit (preferredDate, preferredTime), which have their own rows in the lead email and columns in the spreadsheet.
 
+import { ROOF_COLORS } from './roofColors';
 export const START_PATH = '/start/';
 export const ROOF_CHECK_HASH = '#roof-check'; // what the data files link to; SiteLink sends it to START_PATH
 
@@ -92,6 +93,32 @@ export function puddleFromLink(params) {
   const [spot, stays] = [params.get('puddle'), params.get('stays')];
   if (!Object.hasOwn(PUDDLE_SPOTS, spot)) return {};
   return { roof: 'Flat', note: `Water on the flat roof: ${PUDDLE_SPOTS[spot]}${Object.hasOwn(PUDDLE_STAYS, stays) ? `, ${PUDDLE_STAYS[stays]}` : ''}` };
+}
+
+// The flat roof planned on the Flat Roof Replacement page (components/flat-replacement/WaterPlan.jsx), carried here as ?out=drain&on=ac,low
+export const WATER_OUT = { gutter: 'over an edge into a gutter', scupper: 'through an opening in a wall', drain: 'down a drain in the roof' };
+export const ON_FLAT = { ac: 'an AC unit', skylight: 'a skylight', low: 'a spot that holds water' };
+export function drainFromLink(params) {
+  const out = params.get('out');
+  if (!Object.hasOwn(WATER_OUT, out)) return {};
+  const on = [...new Set((params.get('on') || '').split(','))].filter((k) => Object.hasOwn(ON_FLAT, k)).map((k) => ON_FLAT[k]);
+  return { roof: 'Flat', note: `Flat roof drains ${WATER_OUT[out]}${on.length ? `. On the roof: ${on.join(', ')}` : ''}` };
+}
+
+// The colors tried on the Shingle Roof Replacement page (components/shingle-replacement/HouseColors.jsx), carried here as ?walls=cream&color=amber
+export const WALLS = { white: 'white or light gray', cream: 'beige, tan or cream', brick: 'brick', blue: 'blue, green or gray', wood: 'wood or earth tones', modern: 'modern with dark trim' };
+export function houseColorFromLink(params) {
+  const [walls, color] = [params.get('walls'), ROOF_COLORS.find((c) => c.id === params.get('color'))];
+  if (!Object.hasOwn(WALLS, walls)) return {};
+  return { roof: 'Shingle', note: `Walls: ${WALLS[walls]}${color ? `. Shingle color to see: ${color.name}` : ''}` };
+}
+
+// The two roofs weighed on the Tile Roof Replacement page (components/tile-replacement/RoofScale.jsx), carried here as ?carries=shingle&next=clay
+export const ROOF_LOADS = { shingle: 'shingles', clay: 'clay tile', concrete: 'concrete tile' };
+export function weightFromLink(params) {
+  const [now, next] = [params.get('carries'), params.get('next')];
+  if (!Object.hasOwn(ROOF_LOADS, now)) return {};
+  return { roof: now === 'shingle' ? 'Shingle' : 'Tile', note: `On the house now: ${ROOF_LOADS[now]}${Object.hasOwn(ROOF_LOADS, next) ? `. Would like: ${ROOF_LOADS[next]}` : ''}` };
 }
 
 // The roof picked in the Roof Replacement page's builder (components/replacement/RoofBuilder.jsx), carried here as ?want=tile&now=Shingle: the roof up

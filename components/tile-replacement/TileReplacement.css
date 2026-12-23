@@ -1,0 +1,61 @@
+/* The Tile Roof Replacement page's own sections (owner, December 24 2026): RoofScale.jsx, TileStudio.jsx, TileReplacementSections.jsx. The base (.rs-,
+   .rp-) is the Residential page's, the pickers (.cm-) the Commercial page's. */
+/* The scale */
+#top .tn-scale{overflow:visible}
+.tn-post{fill:#9db2c8}
+.tn-beam{transform-origin:240px 62px}
+.tn-beam path{stroke:#e9f0f7;stroke-width:9}.tn-beam circle{fill:var(--gold);stroke:#0a1d33;stroke-width:3}
+.tn-cord{stroke:#9db2c8;stroke-width:2.5}.tn-dish{fill:#e9f0f7}
+.tn-load{stroke:#0a1d33;stroke-width:1.5}
+.tn-load.is-shingle{fill:#7d94ad}.tn-load.is-clay{fill:#c26a43}.tn-load.is-concrete{fill:#b9b6ad}
+.tn-scale text{fill:#fff;font:600 19px/1 var(--font-ui),sans-serif;text-anchor:middle}
+@media (prefers-reduced-motion:no-preference){.tn-pan,.tn-beam{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}}
+.tn-lbs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+.tn-lbs dt{color:#c9d6e4;font:500 15px/1.4 var(--font-ui),sans-serif}
+.tn-lbs dd{margin:0!important;color:#fff;font:400 15px/1.5 var(--font-text),sans-serif}
+.tn-lbs b{display:block;font:600 clamp(19px,1.7vw,24px)/1.3 var(--font-ui),sans-serif}
+.tn-says{margin-top:24px;padding-top:18px;border-top:1px solid var(--pl)}
+#top.showcase .cm-planner .tn-says h3{color:#fff;font-size:clamp(20px,1.8vw,25px)!important}
+#top.showcase .cm-planner .tn-says p{margin:6px 0 0;color:#fff}
+#top.showcase .cm-planner .tn-note{margin-top:24px;color:#fff;font-size:16px}
+
+.tn-list{display:grid;gap:0 28px;margin-top:10px!important;border-top:1px solid var(--fm-line)}
+.tn-list li{padding:11px 0;border-bottom:1px solid var(--fm-line);color:var(--fm-ink);font:500 16px/1.5 var(--font-text),sans-serif}
+#top.showcase.tile-replacement :is(.rs-split,#real-job) h3{margin-top:22px}
+.tn-links{display:flex;flex-wrap:wrap;gap:0 28px}
+#top.showcase .rs .tn-strong{margin-top:clamp(22px,2.6vw,34px);color:var(--fm-ink);font-weight:600}
+#top.showcase .rs .tn-small{max-width:70ch;margin-top:22px}
+
+/* Relay or new */
+.tn-table{width:100%;margin:clamp(24px,2.8vw,40px) 0 8px;border-collapse:collapse;table-layout:fixed;color:var(--fm-ink);text-align:left}
+.tn-table :is(th,td){padding:14px 14px 14px 0;border-bottom:1px solid var(--fm-line);font:400 clamp(15px,1.15vw,17px)/1.5 var(--font-text),sans-serif;vertical-align:top}
+.tn-table thead :is(th,td){border-bottom:3px solid var(--fm-ink);font:600 clamp(16px,1.6vw,22px)/1.3 var(--font-ui),sans-serif}
+.tn-table tbody th{font-weight:600}
+
+/* The tile, dressed up */
+#top .tn-slope{display:block;width:100%;height:auto}
+.tm-base{fill:var(--tn);stroke:rgba(0,0,0,.45);stroke-width:1.4}
+.tm-dark{fill:var(--tn);filter:brightness(.55)}.tm-shade{fill:#000;opacity:.2}
+.tm-light{stroke:#fff;stroke-width:6;opacity:.24;fill:none;stroke-linecap:round}.tm-light.is-thin{stroke-width:2}
+@media (prefers-reduced-motion:no-preference){.tm-base,.tm-dark{transition:fill .35s}}
+.tn-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;border:0}
+.tn-pick legend{margin-bottom:10px;padding:0;color:var(--fm-ink);font:600 16px/1.4 var(--font-ui),sans-serif}
+html:root body main#top.showcase .tn-pick button{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 16px;border:1px solid var(--fm-mute);border-radius:3px;background:transparent;color:var(--fm-ink);font:500 15px/1.3 var(--font-ui),sans-serif;cursor:pointer}
+html:root body main#top.showcase .tn-pick button[aria-pressed="true"]{border-color:var(--hs-solid);background:var(--hs-solid);color:var(--hs-solid-ink);font-weight:600}
+.tn-pick i{width:24px;height:24px;margin-left:-6px;border:1px solid rgba(0,0,0,.35)}
+
+/* The job, the questions */
+.tn-pair{display:grid;gap:22px;margin-top:clamp(24px,2.8vw,40px)}
+.tn-parts{display:grid;gap:0 clamp(20px,2.4vw,36px);margin-top:12px!important;counter-reset:tn}
+.tn-parts li{position:relative;padding:14px 0 14px 40px;border-top:1px solid var(--fm-line);color:var(--fm-ink);font:400 16px/1.5 var(--font-text),sans-serif;counter-increment:tn}
+.tn-parts li:before{content:counter(tn);position:absolute;left:0;top:7px;font:600 26px/1.3 var(--font-ui),sans-serif}
+.tn-ask{display:grid;gap:0 clamp(32px,4vw,64px);margin-top:clamp(24px,2.8vw,40px)!important}
+.tn-ask li{padding:20px 0;border-top:3px solid var(--fm-ink)}
+#top.showcase .tn-ask h3{font-size:clamp(18px,1.5vw,21px)!important}
+#top.showcase .tn-ask p{margin-top:4px}
+
+@media (max-width:560px){.tn-table,.tn-table tbody,.tn-table tr{display:block}.tn-table thead{display:none}.tn-table tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;padding:14px 0;border-bottom:1px solid var(--fm-line)}.tn-table :is(th,td){padding:0;border:0}.tn-table tbody th{grid-column:1/-1}.tn-table td:before{display:block;color:var(--fm-mute);font:500 13px/1.6 var(--font-ui),sans-serif}.tn-table td:nth-child(2):before{content:"Relay"}.tn-table td:nth-child(3):before{content:"New tile"}}
+@media (min-width:621px){.tn-list{grid-template-columns:1fr 1fr}.tn-parts,.tn-ask{grid-template-columns:1fr 1fr}}
+@media (min-width:761px){.tn-pair{grid-template-columns:1fr 1fr}}
+@media (min-width:901px){.tn-table thead td{width:22%}.cm-planner .cm-side>.tn-says{min-height:206px}}
+@media (min-width:1001px){.tn-parts{grid-template-columns:repeat(4,1fr)}}
