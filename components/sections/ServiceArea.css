@@ -12,11 +12,11 @@
 .loc-search{grid-row:1;background:#0f2c55;padding:18px 16px 18px;color:#fff}
 .loc-search-title{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;font-size:14px;line-height:1.35;margin-bottom:14px}
 .loc-search-title svg{flex:0 0 32px;width:32px;height:32px}
-.loc-form{display:flex;align-items:center;border:2px solid var(--gold);border-radius:999px;padding:3px 3px 3px 20px;height:50px}
+.loc-form{display:flex;align-items:center;border:2px solid var(--gold);border-radius:var(--r-cta,0px);padding:3px 3px 3px 20px;height:50px}
 .loc-form input{flex:1;min-width:0;min-height:0;border:0;background:transparent;color:#fff;padding:0;font-size:16px;box-shadow:none}
 .loc-form input::placeholder{color:var(--gold);opacity:.9}
 .loc-form input:focus{box-shadow:none}
-.loc-form button{flex:0 0 40px;width:40px;height:40px;border-radius:999px;border:0;background:var(--gold);color:var(--navy);display:grid;place-items:center;padding:0}
+.loc-form button{flex:0 0 40px;width:40px;height:40px;border-radius:var(--r-cta,0px);border:0;background:var(--gold);color:var(--navy);display:grid;place-items:center;padding:0}
 .loc-form button svg{width:16px;height:16px}
 .loc-msg{font-size:13px;line-height:1.45;color:#d6e2ee;margin-top:10px;min-height:0}
 .loc-msg:empty{display:none}
@@ -37,11 +37,11 @@
 .loc-item .loc-btn{
   grid-column:2;grid-row:1 / span 2;
   display:inline-flex;align-items:center;min-height:44px;padding:0 16px;
-  background:var(--gold);color:#101820;border-radius:999px;
+  background:var(--gold);color:#101820;border-radius:var(--r-cta,0px);
   font-size:12px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;
 }
 .loc-full{
-  position:absolute;top:10px;right:10px;z-index:500;width:40px;height:40px;border:0;border-radius:999px;
+  position:absolute;top:10px;right:10px;z-index:500;width:40px;height:40px;border:0;border-radius:var(--r-cta,0px);
   background:#0b0f14;color:#fff;display:grid;place-items:center;padding:0;
 }
 .loc-full svg{width:18px;height:18px}
@@ -64,7 +64,7 @@
   .loc-item h3{font-size:18px;margin:0 0 6px}
   .loc-item .loc-phone{display:block;align-items:normal;min-height:0;font-size:1rem;margin-bottom:10px}
   .loc-item .loc-btn{display:inline-block;align-items:normal;min-height:0;padding:6px 13px;font-size:.64rem}
-  .loc-full{width:32px;height:32px;border-radius:999px}
+  .loc-full{width:32px;height:32px;border-radius:var(--r-cta,0px)}
 }
 @media (min-width:901px){
   .area{padding:110px 0 100px}
@@ -126,7 +126,7 @@
 .sa-also-group{padding:18px 18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--wash)}
 .area .sa-also-group h4{margin:0 0 12px;color:var(--gold-ink);font:800 16px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase}
 .sa-also-group ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.sa-also-group li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--navy);font:600 14.5px/1.2 var(--font-head)}
+.sa-also-group li{padding:8px 14px;border:1px solid var(--line);border-radius:var(--r-cta,0px);background:var(--paper);color:var(--navy);font:600 14.5px/1.2 var(--font-head)}
 .sa-also-grid.sa-also-one{grid-template-columns:minmax(0,1fr)!important}
 .sa-also-note{margin:22px auto 0;max-width:560px;color:var(--muted);font-size:15px;line-height:1.6}
 .sa-also-note b{color:var(--navy)}
@@ -316,7 +316,7 @@
   background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   border-bottom:1px solid var(--line);color:var(--gold-ink);font:500 11px/1.2 var(--sa-mono)!important;letter-spacing:.14em;text-transform:uppercase;
 }
-:is(#service-area,#project-map).sa-premium .sa-count{min-width:24px;padding:3px 7px;border:1px solid var(--line);border-radius:999px!important;color:var(--muted);font:500 10px/1 var(--sa-mono);letter-spacing:.04em;text-align:center}
+:is(#service-area,#project-map).sa-premium .sa-count{min-width:24px;padding:3px 7px;border:1px solid var(--line);border-radius:var(--r-cta,0px)!important;color:var(--muted);font:500 10px/1 var(--sa-mono);letter-spacing:.04em;text-align:center}
 :is(#service-area,#project-map).sa-premium .sa-item{position:relative;border-bottom:1px solid var(--line);border-left:0;transition:background .25s}
 :is(#service-area,#project-map).sa-premium .sa-item:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:50% 0;transition:transform .35s var(--sa-ease)}
 :is(#service-area,#project-map).sa-premium .sa-item.active:before{transform:scaleY(1)}
@@ -328,7 +328,7 @@
 :is(#service-area,#project-map).sa-premium .sa-dot.is-place{width:6px;height:6px;margin:0 2px;background:var(--muted);opacity:.6}
 :is(#service-area,#project-map).sa-premium .sa-dot.is-office{width:10px;height:10px;background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 28%,transparent)}
 :root[data-theme="dark"] :is(#service-area,#project-map).sa-premium .sa-dot.is-city{background:#2c5a8c}
-:is(#service-area,#project-map).sa-premium .sa-tag{margin-left:auto;flex:0 0 auto;padding:3px 6px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:999px!important;color:var(--gold-ink);font:500 9px/1 var(--sa-mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+:is(#service-area,#project-map).sa-premium .sa-tag{margin-left:auto;flex:0 0 auto;padding:3px 6px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:var(--r-cta,0px)!important;color:var(--gold-ink);font:500 9px/1 var(--sa-mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase}
 :is(#service-area,#project-map).sa-premium .sa-go{color:var(--gold-ink);font:500 10.5px/1 var(--sa-mono);letter-spacing:.14em;padding-right:16px}
 :is(#service-area,#project-map).sa-premium .sa-go svg{transition:transform .25s var(--sa-ease)}
 @media (hover:hover){:is(#service-area,#project-map).sa-premium .sa-go:hover{color:var(--ink)}:is(#service-area,#project-map).sa-premium .sa-go:hover svg{transform:translateX(3px)}}

@@ -23,7 +23,7 @@
 /* Labels that follow 3D points */
 .hw-anchor{position:absolute;left:0;top:0;will-change:transform;transition:opacity .3s ease}
 .hw-anchor[data-off]{opacity:0}
-.hw-tag{position:absolute;left:0;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:baseline;gap:7px;padding:7px 11px;border:1px solid var(--hw-line);border-radius:999px;
+.hw-tag{position:absolute;left:0;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:baseline;gap:7px;padding:7px 11px;border:1px solid var(--hw-line);border-radius:var(--r-cta,0px);
   background:var(--hw-glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 30px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1);
   font:500 12px/1.2 var(--font-text),sans-serif;letter-spacing:.01em;white-space:nowrap}
 .hw-tag:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:linear-gradient(var(--hw-gold),transparent)}
@@ -59,7 +59,7 @@
 .hw-check{flex:none;width:18px;height:18px;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .hw-check circle{stroke:rgba(224,198,138,.45);stroke-width:1.4}
 .hw-check path{stroke:var(--hw-gold);stroke-width:2;stroke-dasharray:14;stroke-dashoffset:0}
-.hw-chip{display:inline-flex;align-items:center;margin:12px 0 0;padding:5px 11px;border:1px solid var(--hw-line);border-radius:999px;font:500 12px/1.2 var(--font-text),sans-serif;color:rgba(255,255,255,.9);background:rgba(255,255,255,.05)}
+.hw-chip{display:inline-flex;align-items:center;margin:12px 0 0;padding:5px 11px;border:1px solid var(--hw-line);border-radius:var(--r-cta,0px);font:500 12px/1.2 var(--font-text),sans-serif;color:rgba(255,255,255,.9);background:rgba(255,255,255,.05)}
 .hw-chip-gold{border-color:rgba(224,198,138,.45);color:var(--hw-gold);background:rgba(212,181,114,.1)}
 .hw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
 .hw-chips .hw-chip{margin:0}

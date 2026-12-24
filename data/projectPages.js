@@ -9,6 +9,7 @@ import { LA_90029_PROJECT as commercial } from './pages/la-90029-project';
 import { WESTMINSTER_COMMERCIAL_PROJECT as warehouse } from './pages/westminster-commercial-project';
 import { LA_90063_HILLSIDE_PROJECT as hillside } from './pages/la-90063-hillside-project';
 import { LA_90065_PROJECT as solar } from './pages/la-90065-project';
+import { RIVERSIDE_PROJECT as riverside } from './pages/riverside-project';
 import { LA_90048_PROJECT as valley } from './pages/la-90048-project';
 import { LA_90020_PROJECT as apartments } from './pages/la-90020-project';
 import { GARDEN_GROVE_TILE_PROJECT as relay } from './pages/garden-grove-tile-project';
@@ -40,7 +41,8 @@ export const projectPagesFor = (href, limit = 4) => PROJECT_PAGES.filter((p) => 
 // score, up to `limit`. Returns { projects, exact, roof, heading } (heading: for the section, with one underlined word).
 const KINDS = ['repair', 'replacement', 'installation'];
 const ROOF_TYPES = ['tile', 'flat', 'shingle', 'metal'];
-export const projectRoofs = (p) => [/tile/.test(p.path) && 'tile', /flat/.test(p.path) && 'flat', /shingle|full-roof/.test(p.path) && 'shingle'].filter(Boolean);
+// A project can name its roofs itself (`roofs`), when its address also names the roof it had before
+export const projectRoofs = (p) => p.roofs || [/tile/.test(p.path) && 'tile', /flat/.test(p.path) && 'flat', /shingle|full-roof/.test(p.path) && 'shingle'].filter(Boolean);
 
 export function projectsShownOn(href, limit = 4) {
   const roof = ROOF_TYPES.find((r) => href.includes(`/${r}-roofing/`)); // the roof a page is about, from its section (/tile-roofing/ ...)
@@ -133,7 +135,7 @@ const covers = {
   '/service-areas/la-county/': [hillside, 9],
   '/service-areas/orange-county/': [coastal, 9],
   '/service-areas/san-bernardino-county/': [inland, 1],
-  '/service-areas/riverside-county/': [inland, 2],
+  '/service-areas/riverside-county/': [riverside, 2],
   '/service-areas/santa-clara-county/': [valley, 2],
   '/service-areas/santa-clara-county/san-jose/': [solar, 9],
   '/service-areas/la-county/los-angeles/': [solar, 3],

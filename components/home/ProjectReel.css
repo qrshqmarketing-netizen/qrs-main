@@ -75,8 +75,8 @@ main .pr .pr-head h2{margin:0;max-width:22ch;text-align:left;color:#fff}
 html body.studio-site main .pr .pr-title{margin:0 0 10px;color:#fff;font-family:var(--font-heading),Georgia,serif!important;font-weight:400!important;letter-spacing:.005em!important;font-size:clamp(24px,6.4vw,40px)!important;line-height:1.08!important;text-wrap:balance}
 .pr-desc{margin:0 0 16px;max-width:52ch;font-size:15px;line-height:1.55;color:rgba(255,255,255,.78);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pr-meta{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.pr-meta li{padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font:500 12px/1 var(--font-text),sans-serif;color:rgba(255,255,255,.86);background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
-.pr-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;background:var(--gold);color:#062d57;font:600 15px/1 var(--font-btn,var(--font-text)),sans-serif;transition:gap .3s ease,background .3s ease}
+.pr-meta li{padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-cta,0px);font:500 12px/1 var(--font-text),sans-serif;color:rgba(255,255,255,.86);background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.pr-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--r-cta,0px);background:var(--gold);color:#062d57;font:600 15px/1 var(--font-btn,var(--font-text)),sans-serif;transition:gap .3s ease,background .3s ease}
 @media (hover:hover){.pr-cta:hover{gap:18px;background:#e7cc8c}}
 
 /* The whole slim panel is a button that opens it */

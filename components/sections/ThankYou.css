@@ -12,7 +12,7 @@ body .ty-hero h1{margin:0;text-align:left;font-size:clamp(38px,7vw,64px);line-he
 .ty-actions svg,.ty-urgent svg{width:17px;height:17px;flex:none}
 .ty-photo{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);background:#0a1b2c}
 .ty-photo img{object-fit:cover;object-position:58% 30%}
-.ty-photo figcaption{position:absolute;left:12px;bottom:12px;padding:8px 12px;border-radius:999px;background:rgba(3,22,40,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 12.5px/1.2 var(--font-text),sans-serif}
+.ty-photo figcaption{position:absolute;left:12px;bottom:12px;padding:8px 12px;border-radius:var(--r-cta,0px);background:rgba(3,22,40,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 12.5px/1.2 var(--font-text),sans-serif}
 
 .ty-next{padding:64px 0;background:var(--paper)}
 body .ty-next h2,body .ty-more h2{margin:0 0 30px;text-align:left}

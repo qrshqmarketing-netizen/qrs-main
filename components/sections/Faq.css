@@ -20,7 +20,7 @@
 .faq-item[open] summary:after{transform:rotate(45deg);background:var(--gold);color:var(--navy)}
 .faq-item p{margin:0;padding:0 18px 20px;text-align:left;color:var(--navy);font-family:var(--font-body);font-size:16px;font-weight:500;line-height:1.7}
 .faq-cta{text-align:center;margin-top:32px}
-.faq-cta .btn{border-radius:999px}
+.faq-cta .btn{border-radius:var(--r-cta,0px)}
 @media (min-width:621px){
   .faq{padding:88px 0 96px}
   .faq-sub{font-size:18px;line-height:1.7;margin-bottom:40px}

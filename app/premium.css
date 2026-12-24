@@ -1,0 +1,66 @@
+/* Gilda Display headings and square buttons on every page (owner, December 24 2026: "change headings to the Gilda Display font family and no pill
+   CTAs, make them square and premium all throughout site"). One place for both, loaded after the other site-wide styles. The page styles set their own
+   fonts with !important and ids, so `:not(#p1#p2#p3)` is here only to outweigh them; it matches everything. Not on /admin/. */
+:root {
+  --font-heading:var(--font-serif);
+  --r-cta:0px; /* the corner of every button, chip and tag; was 999px (pills) */
+}
+
+/* Headings, and the few lines that are styled as headings without being one */
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(h1,h2,h3,h4,h5,h6,.qh-h2,.st-lead,.sv-statement,.pd-lead,.ft-phone,.as-numbers dt,.st-cat-body>b,.lps-title,.en-ad-text b,.en-ad-word,.rs th a,.cookie-title,.promo-title) {
+  font-family:var(--font-serif),Georgia,"Times New Roman",serif!important;
+  font-weight:400!important;
+  font-synthesis-weight:none;
+}
+/* Poppins was set tight in the large sentence-case headings; the serif needs its natural spacing */
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) main h1 {letter-spacing:-.005em!important}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) main .hf-scene .hf-scene-copy h2 {letter-spacing:0!important}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) main :is(h2,.qh-h2):not(.hf-scene-copy h2) {letter-spacing:.045em!important}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) main :is(h3,h4,h5,h6) {letter-spacing:.03em!important}
+
+/* Buttons: square, spaced capitals, and a fine line that draws along the bottom edge on hover */
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn,.hf-btn,.en-ad-btn,.pr-cta,.hd-cta,.hs-btn,.rp-go,.st-film-btn,.mfold-btn) {
+  border-radius:0!important;
+  font-family:var(--font-ui),Helvetica,Arial,sans-serif!important;
+  font-weight:500!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn,.hf-btn) {min-height:54px;padding-inline:28px}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn,.hf-btn,.en-ad-btn,.pr-cta,.hd-cta,.hs-btn,.rp-go) {
+  --cta-line:var(--gold);
+  background-image:linear-gradient(var(--cta-line),var(--cta-line))!important;
+  background-repeat:no-repeat!important;
+  background-position:0 100%!important;
+  background-size:0 3px!important;
+  transition:background-size .45s cubic-bezier(.22,.8,.3,1),background-color .25s,color .25s,border-color .25s!important;
+}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn-gold,.rp-go) {--cta-line:#062d57}
+@media (hover:hover) {
+  body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn,.hf-btn,.en-ad-btn,.pr-cta,.hd-cta,.hs-btn,.rp-go):hover {background-size:100% 3px!important}
+}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn,.hf-btn,.en-ad-btn,.pr-cta,.hd-cta,.hs-btn,.rp-go):focus-visible {background-size:100% 3px!important}
+@media (max-width:480px) {
+  body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn,.hf-btn) {padding-inline:18px;letter-spacing:.09em!important}
+}
+@media (prefers-reduced-motion:reduce) {
+  body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.btn,.hf-btn,.en-ad-btn,.pr-cta,.hd-cta,.hs-btn,.rp-go) {transition:none!important}
+}
+/* Everything else that was still rounded: cards, fields, the chat, the pop-ups and the side tab. Round things stay round (switches, dots, the chat bubble). */
+body.studio-site:not(:has(.adm)) {--radius:0px;--radius-sm:0px}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.rm-tab,.cookie,.cookie-btn,.rv-toast,.hd-search-hits a,.rm-coat,.oe-inline,.oe-h input) {border-radius:0!important}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) .qa-typing i {border-radius:50%!important}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) .qa-avatar:after {border-radius:50%!important}
+
+/* Small headings the serif would make hard to read */
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) .pm h4 {font-size:clamp(17px,1.4vw,20px)!important}
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) main :is(.rp-side,.lk-out,.rs-planner,.sa-premium) :is(h3,h4) {font-size:max(16px,1em)!important}
+@media print {body.studio-site :is(.btn,.hf-btn) {background-image:none!important}}
+/* FAQ questions are headings too, though they sit in a button or a summary */
+body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.faq-item,.qh-faq,.lc-acc-faq,.lp-faqs,.lp-faq,.post-faq) :is(summary,summary>span,h3>button,.faq-q) {font-family:var(--font-serif),Georgia,serif!important;font-weight:400!important;letter-spacing:.02em!important}
+/* The El Niño banner's button on phones: two short lines that fit */
+@media (max-width:620px) {
+  body.studio-site:not(#p1#p2#p3):not(:has(.adm)) .en-ad-btn {max-width:none;width:min-content;min-width:104px;padding:10px 12px;font-size:11px!important;letter-spacing:.06em!important}
+}

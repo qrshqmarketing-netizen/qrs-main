@@ -4,7 +4,7 @@
 .aud-lead{color:var(--muted);font-size:17px;line-height:1.6;margin:12px auto 0}
 .aud-tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .aud-tabs::-webkit-scrollbar{display:none}
-.aud-tabs button{flex:0 0 auto;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px/1 var(--font-text),sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.aud-tabs button{flex:0 0 auto;min-height:44px;padding:0 20px;border-radius:var(--r-cta,0px);border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px/1 var(--font-text),sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .aud-tabs button.on{background:var(--surface-navy);border-color:var(--surface-navy);color:#fff}
 @media (hover:hover){.aud-tabs button:not(.on):hover{border-color:var(--gold-ink);color:var(--gold-ink)}}
 .aud-panel{display:grid;gap:24px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}

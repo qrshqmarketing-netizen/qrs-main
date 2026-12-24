@@ -2,7 +2,7 @@
    definition or answer right from 901px), in the studio look and theme tokens */
 .gl{padding-top:56px}
 .gl-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
-.gl-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--navy);text-decoration:none;font:500 14px/1 var(--font-text),sans-serif;transition:border-color .2s,background .2s}
+.gl-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-cta,0px);color:var(--navy);text-decoration:none;font:500 14px/1 var(--font-text),sans-serif;transition:border-color .2s,background .2s}
 @media (hover:hover){.gl-jump a:hover{border-color:var(--gold);background:var(--wash)}}
 .gl-group{padding:28px 0 8px;scroll-margin-top:96px}
 .gl-group h2,body.studio-site main .gl-group h2{margin:0 0 14px;text-align:left;font:400 clamp(26px,3.6vw,40px)/1.1 var(--font-text),sans-serif;letter-spacing:-.025em;color:var(--navy)}

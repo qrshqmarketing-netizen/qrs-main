@@ -17,7 +17,7 @@ html:root body main .hf-film.hf-film.hf-film.hf-film {animation:none!important;o
 .hf-main {display:grid;gap:26px}
 html:root body.studio-site main#top .hf-film.hf-film #qh-h1 {margin:14px 0 0;max-width:24ch;color:#fff!important;font:500 clamp(33px,3.8vw,72px)/1.12 var(--font-ui),Helvetica,sans-serif!important;letter-spacing:-.035em!important;text-transform:none!important;text-align:left;text-wrap:balance;text-shadow:0 1px 18px rgba(2,12,26,.45)}
 html:root body.studio-site main#top .hf-film.hf-film.hf-full #qh-h1 {max-width:none;font-size:clamp(36px,4.5vw,84px)!important;line-height:1.1!important}
-html body main#top .hf-film.hf-film :is(.hf-proof,.hf-btn) {border-radius:999px!important;text-decoration:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html body main#top .hf-film.hf-film :is(.hf-proof,.hf-btn) {border-radius:var(--r-cta,0px)!important;text-decoration:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .hf-proof {display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:5px 15px 5px 11px;background:rgba(4,18,32,.42);color:#fff;font:500 15px/1.4 var(--font-ui),sans-serif;letter-spacing:-.01em}
 .hf-proof svg {flex:none;color:var(--gold)}
 .hf-actions {display:flex;flex-wrap:wrap;gap:8px}

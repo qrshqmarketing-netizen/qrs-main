@@ -8,7 +8,7 @@
 .local-card{padding:24px 22px;border-radius:var(--radius);background:var(--wash);border:1px solid var(--line)}
 .local-card h3{color:var(--navy);font-size:19px;font-weight:800;line-height:1.3;letter-spacing:.01em;margin:0 0 14px}
 .local-areas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.local-areas li{padding:7px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--navy);font:600 14px/1.3 var(--font-head)}
+.local-areas li{padding:7px 13px;border-radius:var(--r-cta,0px);background:var(--paper);border:1px solid var(--line);color:var(--navy);font:600 14px/1.3 var(--font-head)}
 .local-card-navy{background:var(--surface-navy);border-color:var(--navy)}
 .local-card-navy h3{color:var(--gold)}
 .local-notes{list-style:none;margin:0;padding:0;display:grid;gap:14px}

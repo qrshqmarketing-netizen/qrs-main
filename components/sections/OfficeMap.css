@@ -29,7 +29,7 @@
   filter:grayscale(1) sepia(.28) hue-rotate(180deg) saturate(.8) brightness(1.04) contrast(.92)}
 :root[data-theme="dark"] .office-map-frame iframe{background:#0a1a2e;filter:invert(1) grayscale(1) sepia(.45) hue-rotate(180deg) saturate(1.6) brightness(.78) contrast(1.05)}
 .office-map-tag{
-  position:absolute;z-index:2;right:22px;top:22px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;
+  position:absolute;z-index:2;right:22px;top:22px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:var(--r-cta,0px);
   background:#04213f;color:#f0d58f;font:500 10.5px/1 var(--fm-mono,var(--font-text)),monospace;letter-spacing:.16em;text-transform:uppercase;
   box-shadow:0 10px 24px -10px rgba(0,0,0,.6);pointer-events:none
 }

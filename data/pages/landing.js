@@ -479,7 +479,7 @@ Object.assign(LANDING_PAGES, {
     heading: 'Heat wears roofs out where you can’t see it.',
     sub: 'From Riverside and Corona to Menifee, Murrieta and Temecula, a licensed roofer checks how your roof is holding up in the sun, shows you photos and gives you a written scope and price before any work.',
     quote: { name: 'Emilee Crowley', text: 'Definitely within the budget and did a perfect job.' },
-    workSub: 'Recent roofs our crews finished across Southern California.',
+    workSub: 'Recent roofs, our Riverside County work first.',
   }),
   'san-bernardino': countyPage({
     name: 'san-bernardino',

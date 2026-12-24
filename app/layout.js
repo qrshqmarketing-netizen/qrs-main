@@ -7,8 +7,9 @@ import './dark-theme.css'; // dark theme colors, toggled from the header and sav
 import '@/components/studio/StudioSite.css'; // the studio look for every page (STUDIO_THEME in data/promo.js)
 import '@/components/cinema/Cinema.css'; // the projects reel's cinematic look for the sections every page shares (December 9 2026; off while FORMED_THEME)
 import '@/components/formed/Formed.css'; // the Formed look on every page but the ad landing pages (December 11 2026; body.fm-site)
+import './premium.css'; // Gilda Display headings and square buttons on every page (December 24 2026)
 
-import { EB_Garamond, Open_Sans, Poppins } from 'next/font/google';
+import { EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
 import ElNinoAd from '@/components/home/ElNinoAd';
 import Header from '@/components/layout/Header';
@@ -47,7 +48,8 @@ import HeadScript from '@/components/ui/HeadScript';
 import HtmlLang from '@/components/ui/HtmlLang';
 import { callrailSwapScript } from '@/lib/callrail';
 
-// Poppins for headings and controls, variable Open Sans for reading text.
+// Gilda Display (one weight) for every heading (owner, December 24 2026; app/premium.css), Poppins for controls and labels, variable Open Sans for reading text.
+const headingFont = Gilda_Display({ subsets: ['latin'], weight: '400', variable: '--font-serif', display: 'swap' });
 const bodyFont = Open_Sans({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
 const uiFont = Poppins({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-ui', display: 'swap' });
 // Product names inside headings (TotalShield, LeakRescue, SecondLife…): EB Garamond italic, a traditional serif, in normal case (owner,
@@ -131,7 +133,7 @@ export default async function RootLayout({ children }) {
 })();`
     : '';
   return (
-    <html lang="en" className={bodyFont.variable + ' ' + uiFont.variable + ' ' + brandFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={headingFont.variable + ' ' + bodyFont.variable + ' ' + uiFont.variable + ' ' + brandFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* WebMCP origin trial (components/widgets/WebMcpTools.jsx): set NEXT_PUBLIC_WEBMCP_OT_TOKEN to Google's token for this domain */}
         {process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN && <meta httpEquiv="origin-trial" content={process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN} />}

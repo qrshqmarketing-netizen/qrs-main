@@ -83,6 +83,8 @@ export const HERO_GRADES = {
   'projects/tile-lift-and-relay-garden-grove-92841/tile-garden-grove-92841-03.webp': [0.95, 1.09, 1.23, '#fdfdff'],
   'projects/tile-lift-and-relay-garden-grove-92841/tile-garden-grove-92841-09.webp': [0.95, 1.1, 1.22, '#fffeff'],
   'projects/tile-lift-and-relay-garden-grove-92841/tile-garden-grove-92841-10.webp': [0.93, 1.08, 1.21, '#fcfdff'],
+  'projects/tile-to-shingle-flat-roof-conversion-riverside-92505/tile-shingle-flat-riverside-92505-01.webp': [1, 1.05, 1.18, '#fffaf8'],
+  'projects/tile-to-shingle-flat-roof-conversion-riverside-92505/tile-shingle-flat-riverside-92505-02.webp': [0.96, 1.08, 1.19, '#fffffe'],
   'projects/townhome-flat-roof-replacement-west-hollywood-90046/flat-west-hollywood-90046-10.webp': [1.1, 1.05, 1.24, '#fffcf8'],
   'projects/townhome-flat-roof-replacement-west-hollywood-90046/flat-west-hollywood-90046-16.webp': [0.98, 1.05, 1.23, '#fffefb'],
   'projects/townhome-flat-roof-replacement-west-hollywood-90046/flat-west-hollywood-90046-37.webp': [1.1, 1.05, 1.24, '#fffffd'],

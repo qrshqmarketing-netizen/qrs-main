@@ -394,8 +394,8 @@ html body .hd-search-hits li a b{font:500 15px/1.25 var(--font-text),sans-serif;
   .site-header .hd-menu,.site-header .hd-panel,.site-header .hd-backdrop{display:none!important}
   .site-header .hd-links{flex:1 1 auto;min-width:0;padding-left:0}
   .site-header .hd-brand{border-right:0;margin-right:0;padding-right:20px}
-  .hd-seg{display:flex;align-self:center;flex:none;gap:2px;padding:3px;border:1px solid var(--hd-line,var(--line));border-radius:999px}
-  .hd-seg-link{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;color:inherit;text-decoration:none;
+  .hd-seg{display:flex;align-self:center;flex:none;gap:2px;padding:3px;border:1px solid var(--hd-line,var(--line));border-radius:var(--r-cta,0px)}
+  .hd-seg-link{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:var(--r-cta,0px);color:inherit;text-decoration:none;
     font:600 11px/1 var(--font-text),sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
     transition:background-color .3s cubic-bezier(.17,.84,.44,1),color .3s ease}
   .hd-seg-link.on{background:var(--hd-seg-on-bg);color:var(--hd-seg-on-ink)}
@@ -473,4 +473,4 @@ html:root[data-theme="dark"] body.fm-site .site-header:not(#x,.is-lp) .hd-bar {-
   }
   html:root[data-theme="dark"] body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open) .hd-bar:before {background:rgba(6,45,87,.72)!important}
 }
-html:root body.fm-site .site-header:not(#x,.is-lp) .hd-cta {border-radius:999px!important}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-cta {border-radius:var(--r-cta,0px)!important}

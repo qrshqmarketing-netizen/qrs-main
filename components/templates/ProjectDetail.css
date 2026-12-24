@@ -51,7 +51,7 @@
 /* Gallery */
 .pd-gallery{padding:8px 0 72px;background:var(--wash)}
 .pd-views{display:flex;align-items:center;gap:6px;margin:0 0 28px;padding-top:48px}
-.pd-views button{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:600 13px/1 var(--font-text),sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pd-views button{padding:9px 16px;border:1px solid var(--line);border-radius:var(--r-cta,0px);background:transparent;color:var(--muted);font:600 13px/1 var(--font-text),sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .pd-views button:hover{color:var(--navy);border-color:var(--navy)}
 .pd-views button.on{background:var(--navy);border-color:var(--navy);color:var(--paper)}
 :root[data-theme="dark"] .pd-views button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
