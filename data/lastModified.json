@@ -1,207 +1,431 @@
 {
   "/": {
-    "date": "2026-10-02",
-    "hash": "698f36509c04e1a3"
+    "date": "2026-12-24",
+    "hash": "cd809ef913d801d6"
   },
   "/residential-roofing/": {
-    "date": "2026-10-02",
-    "hash": "692eb56714ac0485"
+    "date": "2026-12-24",
+    "hash": "e58678de26025169"
   },
   "/roof-repair/": {
-    "date": "2026-10-02",
-    "hash": "54f4f1ce26e3c89b"
+    "date": "2026-12-24",
+    "hash": "808c65ed1f79881f"
   },
   "/roof-replacement/": {
-    "date": "2026-10-01",
-    "hash": "fd367d0ee2246e2c"
+    "date": "2026-12-24",
+    "hash": "55366cd52fb55cb8"
   },
   "/roof-repair/emergency/": {
-    "date": "2026-10-01",
-    "hash": "2351bb93d6b5d4cf"
+    "date": "2026-12-22",
+    "hash": "bd18c7f4bae73eb7"
+  },
+  "/roof-repair/storm-damage/": {
+    "date": "2026-12-22",
+    "hash": "66647ac39806447e"
+  },
+  "/roof-repair/flashing/": {
+    "date": "2026-12-22",
+    "hash": "9a4db10d271bed39"
+  },
+  "/roof-repair/fire-damage/": {
+    "date": "2026-12-22",
+    "hash": "7111fc26c8dfbf7c"
   },
   "/roof-inspection/": {
-    "date": "2026-10-02",
-    "hash": "6fdf51778b37584d"
+    "date": "2026-12-22",
+    "hash": "ded87e6f86c83278"
   },
   "/roof-financing/": {
-    "date": "2026-10-02",
-    "hash": "238b064cf523613a"
+    "date": "2026-12-22",
+    "hash": "fb7057f6abed5fa4"
+  },
+  "/free-roof-estimate/": {
+    "date": "2026-12-22",
+    "hash": "c2558c636a49685b"
   },
   "/roof-maintenance-plans/": {
-    "date": "2026-10-02",
-    "hash": "5b24f48697352e94"
+    "date": "2026-12-22",
+    "hash": "c2338d20024917d0"
   },
   "/residential-roofing/shingle-roofing/": {
-    "date": "2026-10-02",
-    "hash": "1cc1cfd81dbd716f"
+    "date": "2026-12-22",
+    "hash": "d5c57d93a22e84d2"
   },
   "/residential-roofing/shingle-roofing/replacement/": {
-    "date": "2026-10-02",
-    "hash": "bf7b9c4edf3f3be8"
+    "date": "2026-12-22",
+    "hash": "de352e317d80e842"
   },
   "/residential-roofing/shingle-roofing/repair/": {
-    "date": "2026-10-01",
-    "hash": "18ab2fd6203271fe"
+    "date": "2026-12-22",
+    "hash": "2b7c5af96e1b3a70"
   },
   "/residential-roofing/shingle-roofing/installation/": {
-    "date": "2026-10-02",
-    "hash": "d05e3522ae449be7"
+    "date": "2026-12-22",
+    "hash": "0760acb9dde9c6f9"
   },
   "/residential-roofing/tile-roofing/": {
-    "date": "2026-10-02",
-    "hash": "c8dc7ba0151b6d25"
+    "date": "2026-12-22",
+    "hash": "7e693c27173e36f0"
   },
   "/residential-roofing/tile-roofing/replacement/": {
-    "date": "2026-10-02",
-    "hash": "4b714afd379b9a35"
+    "date": "2026-12-22",
+    "hash": "43a4c97ca98f5c5d"
   },
   "/residential-roofing/tile-roofing/repair/": {
-    "date": "2026-10-02",
-    "hash": "37bd1b32bf401d15"
+    "date": "2026-12-22",
+    "hash": "5b4c5dfc8308299b"
   },
   "/residential-roofing/tile-roofing/lift-and-relay/": {
-    "date": "2026-10-02",
-    "hash": "840bddbf9baa5314"
+    "date": "2026-12-22",
+    "hash": "6d3f029e09123477"
   },
   "/residential-roofing/tile-roofing/slate/": {
-    "date": "2026-10-01",
-    "hash": "681ae8fbf65faafd"
+    "date": "2026-12-22",
+    "hash": "c86063df2932e09a"
   },
   "/residential-roofing/tile-roofing/concrete/": {
-    "date": "2026-10-01",
-    "hash": "2d0ec1aec2c09ea7"
+    "date": "2026-12-22",
+    "hash": "de161cbf97fc0198"
   },
   "/residential-roofing/flat-roofing/": {
-    "date": "2026-10-02",
-    "hash": "004f9924937f5736"
+    "date": "2026-12-22",
+    "hash": "76d00d6ba18992bc"
   },
   "/residential-roofing/flat-roofing/replacement/": {
-    "date": "2026-10-02",
-    "hash": "b814b9a505208eca"
+    "date": "2026-12-22",
+    "hash": "8bf3db4a3e4b3ef4"
   },
   "/residential-roofing/flat-roofing/repair/": {
-    "date": "2026-10-01",
-    "hash": "8004a8939836dc6d"
+    "date": "2026-12-22",
+    "hash": "9a802209754a0cb4"
   },
   "/residential-roofing/flat-roofing/installation/": {
-    "date": "2026-10-02",
-    "hash": "6736f3e9b41824b5"
+    "date": "2026-12-22",
+    "hash": "b6882808242042a5"
+  },
+  "/residential-roofing/flat-roofing/torch-down/": {
+    "date": "2026-12-22",
+    "hash": "d9dc0ee8002d086e"
   },
   "/residential-roofing/hoa-multi-family/": {
-    "date": "2026-10-02",
-    "hash": "a7e0a0614bee6231"
+    "date": "2026-12-22",
+    "hash": "f8a18406889dcf01"
+  },
+  "/residential-roofing/attic-ventilation/": {
+    "date": "2026-12-22",
+    "hash": "2814a4558c6e9c7c"
+  },
+  "/residential-roofing/cool-roofing/": {
+    "date": "2026-12-22",
+    "hash": "cabbd128d4f6276a"
   },
   "/commercial-roofing/": {
-    "date": "2026-10-02",
-    "hash": "296d15d06e1f3e5b"
+    "date": "2026-12-24",
+    "hash": "b614030e94353ca3"
   },
   "/commercial-roofing/office-buildings/": {
-    "date": "2026-10-02",
-    "hash": "36f1e8873a772295"
+    "date": "2026-12-22",
+    "hash": "e4b081597c131f6d"
   },
   "/commercial-roofing/retail/": {
-    "date": "2026-10-01",
-    "hash": "f468bb0e65cf798e"
+    "date": "2026-12-22",
+    "hash": "55d2f20f84b7d97e"
   },
   "/commercial-roofing/churches/": {
-    "date": "2026-10-01",
-    "hash": "7190f018d568cd13"
+    "date": "2026-12-22",
+    "hash": "70d70391dd8da78a"
   },
   "/commercial-roofing/industrial/": {
-    "date": "2026-10-01",
-    "hash": "0faff38eb3762080"
+    "date": "2026-12-22",
+    "hash": "6bc8763142840905"
   },
   "/commercial-roofing/shops/": {
-    "date": "2026-10-02",
-    "hash": "b3386c1cc6c209b9"
+    "date": "2026-12-22",
+    "hash": "6fdb857bf6ab660b"
   },
   "/commercial-roofing/warehouses/": {
-    "date": "2026-10-01",
-    "hash": "0128f5c7bf25a480"
+    "date": "2026-12-22",
+    "hash": "7cd846fc8dc05623"
   },
   "/commercial-roofing/malls/": {
-    "date": "2026-10-01",
-    "hash": "b4481706bc7133f8"
+    "date": "2026-12-22",
+    "hash": "a7884992729aed27"
+  },
+  "/commercial-roofing/property-managers/": {
+    "date": "2026-12-22",
+    "hash": "d6303ec94b3e2f60"
   },
   "/commercial-roofing/repair/": {
-    "date": "2026-10-02",
-    "hash": "29c12f8b13a2255a"
+    "date": "2026-12-22",
+    "hash": "15f22f753384533d"
   },
   "/commercial-roofing/replacement/": {
-    "date": "2026-10-01",
-    "hash": "cd8a69af0e8f0a8b"
+    "date": "2026-12-22",
+    "hash": "f52fb2e18afc8eae"
   },
   "/commercial-roofing/maintenance/": {
-    "date": "2026-10-01",
-    "hash": "c27aa0aa25a2d9f2"
+    "date": "2026-12-22",
+    "hash": "1bb7d7a6529ba1a9"
+  },
+  "/commercial-roofing/inspection/": {
+    "date": "2026-12-22",
+    "hash": "7f8cad57e30a31aa"
+  },
+  "/commercial-roofing/industrial-roof-repair/": {
+    "date": "2026-12-22",
+    "hash": "a0d4cbd8a87792dd"
+  },
+  "/commercial-roofing/orange-county/": {
+    "date": "2026-12-22",
+    "hash": "ab22a19592aeedbe"
   },
   "/contractors/": {
-    "date": "2026-10-02",
-    "hash": "1130aea95c70c696"
+    "date": "2026-12-22",
+    "hash": "3ab87d90e2cdec34"
+  },
+  "/credentials/": {
+    "date": "2026-12-22",
+    "hash": "73a49f4df01afe22"
+  },
+  "/roofing-faq/": {
+    "date": "2026-12-22",
+    "hash": "f162091bfc5c9b19"
+  },
+  "/roofing-glossary/": {
+    "date": "2026-12-22",
+    "hash": "909f72e1c96b8a8e"
   },
   "/service-areas/": {
-    "date": "2026-10-01",
-    "hash": "159f664328ba7126"
+    "date": "2026-12-22",
+    "hash": "8b8d858aefc400b0"
   },
   "/service-areas/la-county/": {
-    "date": "2026-10-02",
-    "hash": "9b09d60fd6faa33c"
+    "date": "2026-12-22",
+    "hash": "941ba64691f4d2b9"
   },
   "/service-areas/la-county/los-angeles/": {
-    "date": "2026-10-01",
-    "hash": "dcc6f1eeeb835cfd"
+    "date": "2026-12-24",
+    "hash": "d543c9496bbfd276"
   },
   "/service-areas/la-county/santa-monica/": {
-    "date": "2026-10-01",
-    "hash": "7c59334aff3af731"
+    "date": "2026-12-22",
+    "hash": "f436c98bce973fd9"
   },
   "/service-areas/la-county/pasadena/": {
-    "date": "2026-10-02",
-    "hash": "cee3d57cbe010c9f"
+    "date": "2026-12-22",
+    "hash": "c2abc2790bfc8cba"
   },
   "/service-areas/la-county/burbank/": {
-    "date": "2026-10-02",
-    "hash": "8c96bbd2bbf7434e"
+    "date": "2026-12-22",
+    "hash": "f19565d9787a2bc4"
   },
   "/service-areas/la-county/woodland-hills/": {
-    "date": "2026-10-01",
-    "hash": "8190ae989e09418b"
+    "date": "2026-12-24",
+    "hash": "1c1e0ae6f6ced76e"
   },
   "/service-areas/la-county/long-beach/": {
-    "date": "2026-10-01",
-    "hash": "61a047fd09f86085"
+    "date": "2026-12-22",
+    "hash": "78299be93f12d0d5"
   },
   "/service-areas/la-county/vernon/": {
-    "date": "2026-10-01",
-    "hash": "8376146e90d4bf7d"
+    "date": "2026-12-22",
+    "hash": "c65a3af6d9bc773f"
+  },
+  "/service-areas/la-county/west-hollywood/": {
+    "date": "2026-12-22",
+    "hash": "449e1e7a68025961"
+  },
+  "/service-areas/la-county/venice/": {
+    "date": "2026-12-22",
+    "hash": "3f7be347d4d3ac1f"
+  },
+  "/service-areas/la-county/hollywood-hills/": {
+    "date": "2026-12-22",
+    "hash": "08e85893d5c116d9"
+  },
+  "/service-areas/la-county/san-pedro/": {
+    "date": "2026-12-22",
+    "hash": "65f3d2f131c83af6"
+  },
+  "/service-areas/la-county/panorama-city/": {
+    "date": "2026-12-22",
+    "hash": "efa9dd9334e942ca"
+  },
+  "/service-areas/la-county/granada-hills/": {
+    "date": "2026-12-22",
+    "hash": "6b10a4fc4b8948f2"
+  },
+  "/service-areas/la-county/pico-rivera/": {
+    "date": "2026-12-22",
+    "hash": "e143050a71c0fc77"
+  },
+  "/service-areas/la-county/hacienda-heights/": {
+    "date": "2026-12-22",
+    "hash": "34861e01bf074b65"
+  },
+  "/service-areas/la-county/mid-wilshire/": {
+    "date": "2026-12-22",
+    "hash": "f763bdc3ee54c47b"
+  },
+  "/service-areas/la-county/westlake/": {
+    "date": "2026-12-22",
+    "hash": "32c255b7b20ca134"
   },
   "/service-areas/orange-county/": {
-    "date": "2026-10-02",
-    "hash": "8915a5d17d1bc530"
+    "date": "2026-12-22",
+    "hash": "1549e6bec45af84d"
   },
   "/service-areas/orange-county/huntington-beach/": {
-    "date": "2026-10-02",
-    "hash": "ee5133956764df94"
+    "date": "2026-12-22",
+    "hash": "07adfa53174f43a6"
   },
   "/service-areas/orange-county/newport-beach/": {
-    "date": "2026-10-01",
-    "hash": "45672455f88d8cec"
+    "date": "2026-12-22",
+    "hash": "787a3d619143e526"
+  },
+  "/service-areas/riverside-county/": {
+    "date": "2026-12-24",
+    "hash": "8021122554cf928d"
+  },
+  "/service-areas/san-bernardino-county/": {
+    "date": "2026-12-22",
+    "hash": "5416e2a53b8f74d2"
+  },
+  "/service-areas/santa-clara-county/": {
+    "date": "2026-12-22",
+    "hash": "025c612583671b8c"
+  },
+  "/service-areas/santa-clara-county/san-jose/": {
+    "date": "2026-12-22",
+    "hash": "628aefc487281bfc"
   },
   "/projects/": {
-    "date": "2026-10-01",
-    "hash": "ba8eb3b04d2aee8a"
+    "date": "2026-12-24",
+    "hash": "5aa8553d4fbe463c"
   },
   "/projects/tile-flat-roofing-in-mid-wilshire-90019/": {
-    "date": "2026-10-02",
-    "hash": "09a9817b5d67bbb4"
+    "date": "2026-12-22",
+    "hash": "4a42298a5441b282"
   },
   "/projects/shingle-roof-replacements-90731/": {
-    "date": "2026-10-01",
-    "hash": "91a88b65b33aa3e0"
+    "date": "2026-12-22",
+    "hash": "53a4c2acb2fb3271"
   },
   "/projects/full-roof-replacement-san-pedro-90732/": {
     "date": "2026-10-01",
     "hash": "889dc61538978b36"
+  },
+  "/projects/commercial-flat-roof-replacement-westminster-92683/": {
+    "date": "2026-12-22",
+    "hash": "33f9915533b3db6b"
+  },
+  "/projects/shingle-roof-replacement-solar-pico-rivera-90660/": {
+    "date": "2026-12-22",
+    "hash": "f37d997d10bf3a23"
+  },
+  "/projects/shingle-roof-replacement-hacienda-heights-91745/": {
+    "date": "2026-12-22",
+    "hash": "d98cc248893dc31f"
+  },
+  "/projects/shingle-roof-replacement-granada-hills-91344/": {
+    "date": "2026-12-22",
+    "hash": "9d3bdbd66b87dc4a"
+  },
+  "/projects/shingle-roof-replacement-garden-grove-92840/": {
+    "date": "2026-12-22",
+    "hash": "47e5a53a2c1dc1ee"
+  },
+  "/projects/shingle-roof-replacement-los-angeles-90057/": {
+    "date": "2026-12-22",
+    "hash": "f32d7d6ddb04b0bd"
+  },
+  "/projects/shingle-roof-replacement-los-angeles-90061/": {
+    "date": "2026-12-22",
+    "hash": "3bfbfa06b36deb1c"
+  },
+  "/projects/tile-to-shingle-flat-roof-conversion-riverside-92505/": {
+    "date": "2026-12-24",
+    "hash": "8bca84adbc07a5f4"
+  },
+  "/projects/partial-shingle-roof-replacement-los-angeles-90065/": {
+    "date": "2026-12-22",
+    "hash": "bc0b69582de24d16"
+  },
+  "/projects/hillside-shingle-roof-replacement-los-angeles-90063/": {
+    "date": "2026-12-22",
+    "hash": "9499f355f88413a5"
+  },
+  "/projects/shingle-roof-replacement-los-angeles-90048/": {
+    "date": "2026-12-22",
+    "hash": "406b5c43962342a4"
+  },
+  "/projects/flat-roof-replacement-los-angeles-90029/": {
+    "date": "2026-12-22",
+    "hash": "acefd7d7e113c609"
+  },
+  "/projects/tile-lift-and-relay-garden-grove-92841/": {
+    "date": "2026-12-22",
+    "hash": "8fbe7016094e5594"
+  },
+  "/projects/flat-roof-replacement-south-pasadena-91030/": {
+    "date": "2026-12-22",
+    "hash": "57d67af743b8a0ac"
+  },
+  "/projects/shingle-roof-replacement-san-dimas-91773/": {
+    "date": "2026-12-22",
+    "hash": "12e8cecc79416c83"
+  },
+  "/projects/shingle-roof-replacement-east-los-angeles-90063/": {
+    "date": "2026-12-22",
+    "hash": "f4fede558384f0f7"
+  },
+  "/projects/flat-roof-replacement-huntington-beach-92649/": {
+    "date": "2026-12-22",
+    "hash": "d08a64ffc12b02bc"
+  },
+  "/projects/townhome-flat-roof-replacement-west-hollywood-90046/": {
+    "date": "2026-12-22",
+    "hash": "44ec61d990d1b5dd"
+  },
+  "/projects/multi-family-shingle-flat-roof-los-angeles-90020/": {
+    "date": "2026-12-22",
+    "hash": "3d7c372d59adaeda"
+  },
+  "/projects/single-family-shingle-flat-roof-garden-grove-92840/": {
+    "date": "2026-12-22",
+    "hash": "a93efe3b32a1f18b"
+  },
+  "/projects/shingle-roof-replacement-placentia-92870/": {
+    "date": "2026-12-22",
+    "hash": "91413a05ddac7659"
+  },
+  "/projects/shingle-roof-replacement-torch-down-downey-90241/": {
+    "date": "2026-12-22",
+    "hash": "b366d03bba792224"
+  },
+  "/projects/shingle-roof-replacement-burbank-91501/": {
+    "date": "2026-12-22",
+    "hash": "4ef68ccca944a2d1"
+  },
+  "/projects/shingle-flat-roof-replacement-encino/": {
+    "date": "2026-12-22",
+    "hash": "a9d48b7b5d4d922f"
+  },
+  "/projects/shingle-roof-replacement-san-bernardino-92346/": {
+    "date": "2026-12-22",
+    "hash": "d4f65b4641a425aa"
+  },
+  "/projects/shingle-roof-replacement-ladera-heights-90056/": {
+    "date": "2026-12-22",
+    "hash": "74259345640cd8ff"
+  },
+  "/projects/white-flat-roof-los-angeles-90049/": {
+    "date": "2026-12-22",
+    "hash": "2e594aa7049e6ed7"
+  },
+  "/projects/shingle-roof-replacement-venice-90291/": {
+    "date": "2026-12-22",
+    "hash": "6d5255ca40b93e7b"
   },
   "/projects/shingle-roof-replacement-panorama-city-91402/": {
     "date": "2026-10-01",
@@ -212,39 +436,403 @@
     "hash": "f8155695d45bfb0b"
   },
   "/reviews/": {
-    "date": "2026-10-01",
-    "hash": "6b096ede14560fa8"
+    "date": "2026-12-22",
+    "hash": "5434ac3d1ef866cf"
   },
   "/about-us/": {
-    "date": "2026-10-02",
-    "hash": "ed4622fd08c2b8ef"
+    "date": "2026-12-22",
+    "hash": "5c4a6a8678071506"
   },
   "/careers/": {
-    "date": "2026-10-02",
-    "hash": "b08202efe1e208c7"
+    "date": "2026-12-22",
+    "hash": "378ccb9cf9df470a"
   },
   "/contact-us/": {
-    "date": "2026-10-02",
-    "hash": "d2c9d84565ad2495"
+    "date": "2026-12-22",
+    "hash": "8476246e10380ecb"
   },
   "/blog/": {
-    "date": "2026-10-02",
-    "hash": "555ce45f97b82b60"
+    "date": "2026-12-22",
+    "hash": "cc52395b1e1be3ec"
+  },
+  "/blog/commercial-roof-repair-restore-or-replace/": {
+    "date": "2026-12-22",
+    "hash": "9f49510f2a5f89ec"
+  },
+  "/blog/will-a-roof-patch-match/": {
+    "date": "2026-12-22",
+    "hash": "38105b797fe56cae"
+  },
+  "/blog/protect-your-home-during-a-roof-leak/": {
+    "date": "2026-12-22",
+    "hash": "7e19564aabfdbad4"
+  },
+  "/blog/whats-under-your-shingles/": {
+    "date": "2026-12-22",
+    "hash": "684aabd3474a66d8"
+  },
+  "/blog/roof-replacement-day-hour-by-hour/": {
+    "date": "2026-12-22",
+    "hash": "faed1c80177c8ac7"
+  },
+  "/blog/stay-open-during-a-roof-replacement/": {
+    "date": "2026-12-22",
+    "hash": "56bdf9d05bce2634"
+  },
+  "/blog/hoa-roof-repair-who-pays/": {
+    "date": "2026-12-22",
+    "hash": "100b2256038016a2"
+  },
+  "/blog/what-voids-a-commercial-roof-warranty/": {
+    "date": "2026-12-22",
+    "hash": "ad791c2f4fbae3bd"
+  },
+  "/blog/how-to-pick-a-shingle-color/": {
+    "date": "2026-12-22",
+    "hash": "8c8cb5e6169ff13f"
+  },
+  "/blog/attic-condensation-before-mold/": {
+    "date": "2026-12-22",
+    "hash": "9f945c6d42a1851d"
+  },
+  "/blog/flat-roof-seams-opening-up/": {
+    "date": "2026-12-22",
+    "hash": "16d2419c39fdc073"
+  },
+  "/blog/keep-critters-out-of-your-roofline/": {
+    "date": "2026-12-22",
+    "hash": "2ee7bfb8f1d451c9"
+  },
+  "/blog/yearly-roof-tune-up/": {
+    "date": "2026-12-22",
+    "hash": "539289dad96f3e39"
+  },
+  "/blog/tree-branches-over-your-roof/": {
+    "date": "2026-12-22",
+    "hash": "4766ff5ad01a05ff"
+  },
+  "/blog/leaking-skylight-reseal-or-replace/": {
+    "date": "2026-12-22",
+    "hash": "f21d99a8620cf2b1"
+  },
+  "/blog/never-pressure-wash-shingles/": {
+    "date": "2026-12-22",
+    "hash": "6a0846225160eefc"
+  },
+  "/blog/commercial-cool-roof-cooling-costs/": {
+    "date": "2026-12-22",
+    "hash": "a8a69a452472400a"
+  },
+  "/blog/commercial-roof-lifespan/": {
+    "date": "2026-12-22",
+    "hash": "4d442a915efd6e86"
+  },
+  "/blog/tpo-vs-epdm-vs-modified-bitumen/": {
+    "date": "2026-12-22",
+    "hash": "d2362c1d917f9bc4"
+  },
+  "/blog/roof-coating-worth-it/": {
+    "date": "2026-12-22",
+    "hash": "9ad3eeafd70cfc27"
+  },
+  "/blog/commercial-roof-drains-and-scuppers/": {
+    "date": "2026-12-22",
+    "hash": "9fc353b002fa05e9"
+  },
+  "/blog/find-a-leak-on-a-commercial-flat-roof/": {
+    "date": "2026-12-22",
+    "hash": "402bdeb6e7c4a97b"
+  },
+  "/blog/ponding-water-commercial-flat-roof/": {
+    "date": "2026-12-22",
+    "hash": "1cc7064db403ffb8"
+  },
+  "/blog/clean-gutters-without-damaging-roof-edge/": {
+    "date": "2026-12-22",
+    "hash": "03204a72844c3e51"
+  },
+  "/blog/prepare-for-a-roof-replacement/": {
+    "date": "2026-12-22",
+    "hash": "7c7253d28869ba76"
+  },
+  "/blog/types-of-asphalt-shingles/": {
+    "date": "2026-12-22",
+    "hash": "0dd705b842a9761b"
+  },
+  "/blog/cheapest-roofing-quote/": {
+    "date": "2026-12-22",
+    "hash": "58398b14cbbad8c2"
+  },
+  "/blog/new-shingles-over-old-shingles/": {
+    "date": "2026-12-22",
+    "hash": "d4f284a57735aa55"
+  },
+  "/blog/repair-or-replace-roof-3-question-test/": {
+    "date": "2026-12-22",
+    "hash": "8183fead558671e2"
+  },
+  "/blog/how-old-is-my-roof/": {
+    "date": "2026-12-22",
+    "hash": "f7c2d49cefd04a94"
+  },
+  "/blog/hail-damage-vs-normal-wear/": {
+    "date": "2026-12-22",
+    "hash": "44c6c9c0a74220d6"
+  },
+  "/blog/small-roof-leak-big-problem/": {
+    "date": "2026-12-22",
+    "hash": "cc90d845535b5ceb"
+  },
+  "/blog/first-hour-active-roof-leak/": {
+    "date": "2026-12-22",
+    "hash": "822550c7b02c75b6"
+  },
+  "/blog/sagging-roofline-urgent/": {
+    "date": "2026-12-22",
+    "hash": "a81ddde4f3c608fb"
+  },
+  "/blog/moss-on-roof-myth-vs-fact/": {
+    "date": "2026-12-22",
+    "hash": "bc708fd3e52f7757"
+  },
+  "/blog/failing-chimney-flashing/": {
+    "date": "2026-12-22",
+    "hash": "ea1619ca033a23ea"
+  },
+  "/blog/curling-cracked-missing-shingles/": {
+    "date": "2026-12-22",
+    "hash": "09e8806d28e839f9"
+  },
+  "/blog/shingle-granule-loss/": {
+    "date": "2026-12-22",
+    "hash": "a706f936b7fdb1a9"
+  },
+  "/blog/how-to-trace-a-roof-leak-in-the-attic/": {
+    "date": "2026-12-22",
+    "hash": "2862439582718d8f"
+  },
+  "/blog/how-to-read-a-ceiling-stain/": {
+    "date": "2026-12-22",
+    "hash": "34b0b6136998e08b"
+  },
+  "/blog/how-to-check-your-roof-from-the-ground/": {
+    "date": "2026-12-22",
+    "hash": "eb253dc80327b22f"
+  },
+  "/blog/best-roof-for-solar-panels/": {
+    "date": "2026-12-22",
+    "hash": "6444f96ef2bb9b01"
+  },
+  "/blog/how-to-choose-a-roofing-firm-near-me/": {
+    "date": "2026-12-22",
+    "hash": "b3fe8f5d7bd6165b"
+  },
+  "/blog/spanish-tile-roof-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "5df1aef201e97064"
+  },
+  "/blog/how-to-stop-a-leaking-roof-now/": {
+    "date": "2026-12-22",
+    "hash": "203ad3c883e0575c"
+  },
+  "/blog/roof-repair-cost/": {
+    "date": "2026-12-22",
+    "hash": "2f3211711ac29862"
+  },
+  "/blog/how-to-vet-commercial-roofing-near-me/": {
+    "date": "2026-12-22",
+    "hash": "e33487e2b000ef7a"
+  },
+  "/blog/top-qualities-shingle-roofers-los-angeles-orange-county/": {
+    "date": "2026-12-22",
+    "hash": "1a0133b6a5971c51"
+  },
+  "/blog/prepare-your-roof-for-el-nino/": {
+    "date": "2026-12-22",
+    "hash": "943fb348622c85f3"
+  },
+  "/blog/prepare-a-commercial-roof-for-el-nino/": {
+    "date": "2026-12-22",
+    "hash": "bbb0313fb14cf8a9"
+  },
+  "/blog/commercial-roof-repair-company/": {
+    "date": "2026-12-22",
+    "hash": "cb70f29faa2aff97"
+  },
+  "/blog/how-to-choose-a-shingle-roofer-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "41b05ac83cc941b0"
+  },
+  "/blog/roof-drip-edge-flashing/": {
+    "date": "2026-12-22",
+    "hash": "faabf5286ab395ed"
+  },
+  "/blog/roofing-permits-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "faa407d3f8d8feb8"
+  },
+  "/blog/tile-roof-reset-vs-repair/": {
+    "date": "2026-12-22",
+    "hash": "a8f84623186a9bcd"
+  },
+  "/blog/how-to-choose-a-commercial-roofing-company-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "059744e615a5cf08"
+  },
+  "/blog/how-to-choose-a-roofer-los-angeles-ca/": {
+    "date": "2026-12-22",
+    "hash": "64c5874fbc7212f7"
+  },
+  "/blog/roof-warranty-explained/": {
+    "date": "2026-12-22",
+    "hash": "0e10ac21b9ca6df5"
+  },
+  "/blog/what-does-a-roof-inspection-include/": {
+    "date": "2026-12-22",
+    "hash": "57764c6bfde6ae10"
+  },
+  "/blog/best-roofer-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "43b430f26825c432"
+  },
+  "/blog/tile-roofing-specialist-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "c3ef08cfbe011c6b"
+  },
+  "/blog/how-to-find-a-roof-leak/": {
+    "date": "2026-12-22",
+    "hash": "67befea512996859"
+  },
+  "/blog/stop-a-roof-leak/": {
+    "date": "2026-12-22",
+    "hash": "a70af5097bb913bf"
+  },
+  "/blog/tile-roof-guide-southern-california/": {
+    "date": "2026-12-22",
+    "hash": "ebb683182e56cc81"
+  },
+  "/blog/flat-roofs-los-angeles-guide/": {
+    "date": "2026-12-22",
+    "hash": "ba074933d8cbba43"
+  },
+  "/blog/asphalt-shingle-roof-guide/": {
+    "date": "2026-12-22",
+    "hash": "789fd7ece1ebd1b8"
+  },
+  "/blog/roof-replacement-guide/": {
+    "date": "2026-12-22",
+    "hash": "60f9cc113c3c6af7"
+  },
+  "/blog/most-in-demand-commercial-roofing/": {
+    "date": "2026-12-22",
+    "hash": "472df2fd05efeb10"
+  },
+  "/blog/how-to-pay-for-a-new-roof/": {
+    "date": "2026-12-22",
+    "hash": "a7967988f7a8a54b"
+  },
+  "/blog/shingle-granules-in-gutter/": {
+    "date": "2026-12-22",
+    "hash": "860ddb35d28b26e7"
+  },
+  "/blog/asphalt-shingle-vs-tile-roof/": {
+    "date": "2026-12-22",
+    "hash": "cf08fd93e526db28"
+  },
+  "/blog/tile-lift-and-relay-vs-new-tile-roof/": {
+    "date": "2026-12-22",
+    "hash": "f61bdbd93d0c2b36"
+  },
+  "/blog/clay-vs-concrete-tile-roof/": {
+    "date": "2026-12-22",
+    "hash": "2a228f3e68b3f592"
+  },
+  "/blog/metal-roof-vs-shingles/": {
+    "date": "2026-12-22",
+    "hash": "2b278396d1bba22e"
+  },
+  "/blog/architectural-vs-3-tab-shingles/": {
+    "date": "2026-12-22",
+    "hash": "738cc7145a90f2f8"
+  },
+  "/blog/roof-replacement-cost-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "c763ca440c3c5aa2"
+  },
+  "/blog/torch-down-roofing-app-vs-sbs/": {
+    "date": "2026-12-22",
+    "hash": "9bffa9717acc3afb"
+  },
+  "/blog/cool-roof-southern-california/": {
+    "date": "2026-12-22",
+    "hash": "3f3cb269fce7cc73"
+  },
+  "/blog/wildfire-resistant-roof-los-angeles/": {
+    "date": "2026-12-22",
+    "hash": "9f54b6e3c9ebe4b9"
+  },
+  "/blog/how-to-choose-a-commercial-roofing-contractor/": {
+    "date": "2026-12-22",
+    "hash": "fae86d2f666ef62d"
+  },
+  "/blog/commercial-roof-leak-repair/": {
+    "date": "2026-12-22",
+    "hash": "b8268baf6bed189a"
+  },
+  "/blog/commercial-roof-replacement-planning/": {
+    "date": "2026-12-22",
+    "hash": "7d9e099bde57c70d"
+  },
+  "/blog/tpo-roofing-pros-and-cons/": {
+    "date": "2026-12-22",
+    "hash": "9d25fbb8e145ad28"
+  },
+  "/blog/commercial-roof-inspection-checklist/": {
+    "date": "2026-12-22",
+    "hash": "17ae3a4918d33e89"
+  },
+  "/blog/roof-leak-source/": {
+    "date": "2026-12-22",
+    "hash": "0564784f12453d64"
+  },
+  "/blog/roof-maintenance-checklist/": {
+    "date": "2026-12-22",
+    "hash": "d25659030e4dfec0"
+  },
+  "/blog/roof-restoration-vs-replacement/": {
+    "date": "2026-12-22",
+    "hash": "0a61947780923f24"
+  },
+  "/blog/roof-storm-damage-signs/": {
+    "date": "2026-12-22",
+    "hash": "136a3417cd0f8e49"
+  },
+  "/blog/temporary-roof-repair-options/": {
+    "date": "2026-12-22",
+    "hash": "3ea43864e32d4f49"
+  },
+  "/blog/roof-insurance-claims-california/": {
+    "date": "2026-12-22",
+    "hash": "56e831d8082c3d81"
+  },
+  "/blog/wooden-roof-pros-and-cons/": {
+    "date": "2026-12-22",
+    "hash": "c67058bb6c5d9438"
   },
   "/blog/tile-roof-underlayment/": {
-    "date": "2026-10-02",
-    "hash": "df6d73f76bb7c20a"
+    "date": "2026-12-22",
+    "hash": "89c29e35f7225f54"
   },
   "/privacy-policy/": {
-    "date": "2026-09-30",
-    "hash": "2091f341735afec7"
+    "date": "2026-12-22",
+    "hash": "d265699e822e90e4"
   },
   "/terms-and-conditions/": {
-    "date": "2026-09-30",
-    "hash": "cd3e68d378f92222"
+    "date": "2026-12-22",
+    "hash": "e9926a1255a2536a"
   },
   "/accessibility-statement/": {
-    "date": "2026-09-25",
-    "hash": "af3e766944c99298"
+    "date": "2026-12-22",
+    "hash": "e1809f2e6c876d35"
   }
 }
