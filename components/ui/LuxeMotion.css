@@ -1,0 +1,80 @@
+/* The site's motion (LuxeMotion.jsx; owner, December 24 2026). `main:not(.lp)`: not the ad landing pages. Long, even easing and no bounce. Everything is inside no-preference, so reduced
+   motion and print get the finished page. */
+main:not(.lp){--lx-ease:cubic-bezier(.16,1,.3,1);--lx-curtain:cubic-bezier(.76,0,.18,1)}
+
+@media screen and (prefers-reduced-motion:no-preference){
+  /* ---------- Hero: from the first paint, CSS only ---------- */
+  main:not(.lp) .hf-film .qh-hero-bg{animation:lxSettle 3.4s var(--lx-ease) both}
+  html:root body main#top:not(.lp) .hf-film #qh-h1{animation:lxTitle 1.7s var(--lx-ease) .15s both!important}
+  main:not(.lp) .hf-film .hf-proof{animation:lxUp 1.3s var(--lx-ease) .55s both}
+  main:not(.lp) .hf-film .hf-actions{animation:lxUp 1.4s var(--lx-ease) .7s both}
+  main:not(.lp) .hf-film .hf-base{position:relative;border-top-color:transparent;animation:lxUp 1.4s var(--lx-ease) .85s both}
+  main:not(.lp) .hf-film .hf-base:before{content:"";position:absolute;inset:-1px 0 auto;height:1px;background:linear-gradient(90deg,var(--gold),rgba(255,255,255,.4) 34%);transform-origin:0 50%;animation:lxDraw 2.2s var(--lx-curtain) .5s both}
+  /* a project's cover: the same title */
+  html:root body main#top:not(.lp) .pd-hero h1{animation:lxTitle 1.7s var(--lx-ease) .15s both}
+  /* on scroll the film sinks behind the page and the words leave first */
+  main.luxe-on .hf-film .qh-hero-bg{transform:translate3d(0,calc(var(--lx-hero,0)*16%),0) scale(calc(1 + var(--lx-hero,0)*.07))}
+  main.luxe-on .hf-film .qh-film-copy{transform:translate3d(0,calc(var(--lx-hero,0)*-64px),0);opacity:calc(1.12 - var(--lx-hero,0)*1.25)}
+  /* the four tiles: the drawing of each icon */
+  main:not(.lp) .home-shortcuts path{stroke-dasharray:1;animation:lxInk 2.4s var(--lx-curtain) .9s both}
+  main:not(.lp) .home-shortcuts a:nth-child(2) path{animation-delay:1.05s}
+  main:not(.lp) .home-shortcuts a:nth-child(3) path{animation-delay:1.2s}
+  main:not(.lp) .home-shortcuts a:nth-child(4) path{animation-delay:1.35s}
+
+  /* ---------- Headings, line by line ---------- */
+  main:not(.lp) .lx-w{display:inline-block;clip-path:inset(-.12em -.2em -.16em)}
+  main:not(.lp) .lx-w>span{display:inline-block;transform:translate3d(0,122%,0) rotate(2.5deg);transform-origin:0 100%}
+  main:not(.lp) .lx-lines.lx-in .lx-w>span{transform:none;transition:transform 1.5s var(--lx-ease) calc(var(--l,0)*.13s)}
+
+
+  /* ---------- Photos and cards open like a curtain ---------- */
+  main:not(.lp) .lx-curtain:not(.hs-card)>img,main:not(.lp) .lx-curtain:not(.hs-card) img{clip-path:inset(100% 0 0);scale:1.3}
+  main:not(.lp) .lx-curtain.lx-in:not(.hs-card) img{clip-path:inset(0);scale:var(--lx-rest,1);transition:clip-path 1.5s var(--lx-curtain),scale 2.3s var(--lx-ease)}
+  main:not(.lp) .hs-card.lx-curtain{clip-path:inset(100% 0 0)}
+  main:not(.lp) .hs-card.lx-curtain img{scale:1.35}
+  main:not(.lp) .hs-card.lx-curtain.lx-in{clip-path:inset(0);transition:clip-path 1.35s var(--lx-curtain) var(--lx-d,0s)}
+  main:not(.lp) .hs-card.lx-curtain.lx-in img{scale:1;transition:scale 2.2s var(--lx-ease) var(--lx-d,0s)}
+  /* then drift against the scroll */
+  main.luxe-on .lx-frame,main:not(.lp) .lx-curtain{overflow:clip}
+  main.luxe-on .lx-drift{--lx-rest:1.13;scale:1.13;translate:0 calc(var(--lx-y,0)*-5.5%)}
+
+  /* ---------- Soft arrivals: never invisible ---------- */
+  main:not(.lp) .lx-soft{opacity:.3;translate:0 34px}
+  main:not(.lp) .lx-soft.lx-in{opacity:1;translate:0 0;transition:opacity 1.1s ease var(--lx-d,0s),translate 1.5s var(--lx-ease) var(--lx-d,0s)}
+  main:not(.lp) .lx-soft:focus-within{opacity:1;translate:0 0}
+
+  /* ---------- Projects: a framed picture that opens to the full width ---------- */
+  main.luxe-on .hs-rail.single .hs-shot{overflow:clip;background:none;clip-path:inset(calc(var(--lx-open,0)*11%) calc(var(--lx-open,0)*15%))}
+  main.luxe-on .hs-rail.single .hs-shot img{scale:calc(1 + var(--lx-open,0)*.24);translate:calc(var(--lx-x,0)*-22%) 0}
+  main.luxe-on .hs-rail.single .hs-arrows button{opacity:calc(1 - var(--lx-open,0)*3)}
+  main.luxe-on .hs-rail.single .hs-arrows button:disabled{opacity:calc(.45 - var(--lx-open,0)*3)}
+
+  /* ---------- The two full-photo bands ---------- */
+  main#top.luxe-on>.lx-band{clip-path:inset(calc(var(--lx-open,0)*7%) calc(var(--lx-open,0)*7vw) 0)}
+  main.luxe-on .lx-band>img{scale:1.2;translate:0 calc(var(--lx-y,0)*-8%)}
+  /* quick facts: the hairlines draw across */
+  main:not(.lp) .lx-rules>div{position:relative;border-bottom-color:transparent!important}
+  main:not(.lp) .lx-rules>div:after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:linear-gradient(90deg,var(--gold),var(--fm-line) 45%);transform:scaleX(0);transform-origin:0 50%}
+  main:not(.lp) .lx-rules.lx-in>div:after{transform:none;transition:transform 1.6s var(--lx-curtain) var(--lx-d,0s)}
+
+  /* ---------- Under the mouse: slow, and a gold line ---------- */
+  main:not(.lp) .hs-card:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%;transition:transform 1s var(--lx-ease);pointer-events:none}
+  main:not(.lp) .hs-card h3{transition:translate .9s var(--lx-ease)}
+  main:not(.lp) .hs-card-foot{transition:translate .9s var(--lx-ease)}
+  @media (hover:hover){
+    main:not(.lp) .hs-card img{transition:transform 2s var(--lx-ease)}
+    main:not(.lp) .hs-card:hover img{transform:scale(1.07)}
+    main:not(.lp) .hs-card:hover:after{transform:none;transform-origin:0 50%}
+    main:not(.lp) .hs-card:hover h3{translate:0 4px}
+    main:not(.lp) .hs-card:hover .hs-card-foot{translate:0 -6px}
+    main:not(.lp) .home-shortcuts a:hover path{animation:lxInk2 1.5s var(--lx-curtain)}
+    main:not(.lp) .art-media img{transition:transform 2s var(--lx-ease)}
+    main:not(.lp) .art-grid>*:hover .art-media img{transform:scale(1.05)}
+  }
+}
+@keyframes lxSettle{from{scale:1.14}to{scale:1}}
+@keyframes lxTitle{from{clip-path:inset(-10% -5% 100%);translate:0 .55em}to{clip-path:inset(-10% -5% -20%);translate:0 0}}
+@keyframes lxUp{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes lxDraw{from{transform:scaleX(0)}to{transform:none}}
+@keyframes lxInk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lxInk2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

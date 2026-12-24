@@ -1,0 +1,25 @@
+/* The large logo below the footer (BrandReveal.jsx). The section is only a window (clip-path); the frame inside it is fixed to the bottom of the
+   screen, so the footer slides off it. --melt is the footer's own background (Footer.css, the dark theme's below). */
+.brand-reveal{position:relative;margin-top:-3px;height:var(--br-h);--br-h:clamp(560px,92svh,980px);--gut:max(20px,4.44vw);--melt:#0a1929;clip-path:inset(0);background:#04101d;overflow:hidden}
+:root[data-theme="dark"] .brand-reveal{--melt:#021838}
+footer:has(+ .brand-reveal){position:relative;z-index:1} /* laps 3px over the photo, so no hairline shows between them */
+.br-frame{position:fixed;inset:auto 0 0;height:var(--br-h);overflow:hidden}
+.br-photo{position:absolute;inset:0;transform:scale(calc(1.18 - var(--open,1)*.18));will-change:transform}
+.br-photo img{object-fit:cover;object-position:50% 45%}
+/* The gradient: deep blue-black under the logo, easing off so the roof shows through the middle, with a soft vignette at the sides */
+.br-frame:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(0deg,rgba(2,10,20,.96) 0%,rgba(3,16,31,.86) 20%,rgba(4,22,42,.6) 42%,rgba(4,24,46,.3) 66%,rgba(4,24,46,.16) 100%),
+  radial-gradient(120% 95% at 50% 32%,transparent 42%,rgba(2,10,20,.55) 100%)}
+/* The footer's color melting into the photo; it travels with the footer's edge */
+.brand-reveal:after{content:"";position:absolute;inset:0 0 auto;height:min(46%,400px);pointer-events:none;background:linear-gradient(180deg,var(--melt) 0%,color-mix(in srgb,var(--melt) 82%,transparent) 22%,color-mix(in srgb,var(--melt) 45%,transparent) 52%,color-mix(in srgb,var(--melt) 14%,transparent) 78%,transparent 100%)}
+.br-logo{position:absolute;z-index:1;inset:auto var(--gut) clamp(104px,14svh,136px)} /* clear of the chat bubble and the review pop-up */
+.br-logo svg{display:block;width:100%;height:auto;max-height:calc(var(--br-h) - 330px);margin:0 auto;overflow:visible;filter:drop-shadow(0 14px 40px rgba(0,6,14,.5))}
+/* From the bottom up: each piece is uncovered from its bottom edge while it rises into place. The clip box is generous so the outlines aren't shaved. */
+.br-logo .lo{transform:translate3d(0,calc((1 - var(--k,1))*150px),0);clip-path:inset(calc((1 - var(--k,1))*104% - 4%) -4% -4%);opacity:min(1,calc(var(--k,1)*2.4))}
+.lo-1{--k:var(--k0,1)}.lo-2{--k:var(--k1,1)}.lo-3{--k:var(--k2,1)}.lo-4{--k:var(--k3,1)}.lo-5{--k:var(--k4,1)}.lo-6{--k:var(--k5,1)}
+@media (max-width:700px){
+  .brand-reveal{--br-h:clamp(440px,70svh,620px)}
+  .br-logo{bottom:clamp(186px,26svh,226px)} /* and of the action bar */
+}
+@media (prefers-reduced-motion:reduce){.br-photo{transform:none}}
+@media print{.brand-reveal{display:none}}

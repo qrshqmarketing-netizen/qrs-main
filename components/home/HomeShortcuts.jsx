@@ -11,7 +11,7 @@ export default function HomeShortcuts({ lang = 'en' }) {
         ['/service-areas/', 'Service areas', 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z'],
       ].map(([href, label, path]) => (
         <SiteLink key={href} href={href}>
-          <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round"><path d={path} /></svg>
+          <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round"><path d={path} pathLength="1" /></svg>
           {t(lang, label)}
         </SiteLink>
       ))}

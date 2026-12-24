@@ -64,3 +64,13 @@ body.studio-site:not(#p1#p2#p3):not(:has(.adm)) :is(.faq-item,.qh-faq,.lc-acc-fa
 @media (max-width:620px) {
   body.studio-site:not(#p1#p2#p3):not(:has(.adm)) .en-ad-btn {max-width:none;width:min-content;min-width:104px;padding:10px 12px;font-size:11px!important;letter-spacing:.06em!important}
 }
+
+/* ---------- Hero shade (owner, December 24 2026): one light black fade on every hero, from the bottom up to nothing at the top ----------
+   Replaces every navy side and top shade. Tune the stops here. Phones and the ad landing pages carry words higher up, so theirs reaches higher. */
+:root{--hero-fade:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.56) 36%,rgba(0,0,0,.34) 62%,rgba(0,0,0,.08) 86%,rgba(0,0,0,0) 100%)}
+@media (max-width:900px){:root{--hero-fade:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.56) 42%,rgba(0,0,0,.42) 72%,rgba(0,0,0,0) 100%)}}
+body.studio-site:not(#p1#p2#p3) main .pd-hero-shade {background:var(--hero-fade)!important}
+body.studio-site:not(#p1#p2#p3) main .hf-film .qh-hero-bg:after,body.studio-site:not(#p1#p2#p3) main .hero-roof-texture:after {background:var(--hero-fade)!important}
+body.studio-site:not(#p1#p2#p3) main .pd-hero-shade:after {content:none!important}
+body.studio-site:not(#p1#p2#p3) main .lp-hero:before {background:linear-gradient(0deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.54) 84%,rgba(0,0,0,.2) 100%)!important}
+body.studio-site:not(#p1#p2#p3) main :is(.hf-film #qh-h1,.pd-hero h1,.lp-hero h1) {text-shadow:0 1px 22px rgba(0,0,0,.5)}

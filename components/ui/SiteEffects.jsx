@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { hasLuxeMotion } from '@/lib/luxe';
 import { usePathname } from '@/lib/sitePath';
 import './SiteEffects.css';
 
@@ -53,7 +54,7 @@ export default function SiteEffects() {
     // a moment after the new page is in, and before the section fade's own scan (150-200 ms)
     const boot = setTimeout(() => {
     const main = document.querySelector('main');
-    if (!main) return;
+    if (!main || hasLuxeMotion(pathname)) return; // those pages have their own motion (LuxeMotion.jsx)
     const below = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.96;
     const timers = new Set();
     const cleanups = [];

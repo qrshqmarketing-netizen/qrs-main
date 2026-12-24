@@ -34,6 +34,7 @@ import SitePoll from '@/components/widgets/SitePoll';
 import { SITE_POLLS, WELCOME_POPUP } from '@/data/welcome';
 import RoofAssistant from '@/components/widgets/RoofAssistant';
 import RevealSections from '@/components/ui/RevealSections';
+import LuxeMotion from '@/components/ui/LuxeMotion';
 import SiteEffects from '@/components/ui/SiteEffects';
 import StudioMotion from '@/components/studio/StudioMotion';
 import HolidayEffects from '@/components/studio/HolidayEffects';
@@ -150,6 +151,7 @@ export default async function RootLayout({ children }) {
           {SCROLL_REVEALS && <RevealSections />}
           {/* Tiles wiping in, items popping, rows sliding and numbers counting up as each group scrolls into view (SiteEffects.jsx) */}
           <SiteEffects />
+          <LuxeMotion /> {/* the slow, high-end motion of the main pages (lib/luxe.js) */}
           <StudioMotion />
           <HelpfulTitles />
           {FORMED_THEME && <FormedMotion />}

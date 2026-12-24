@@ -8,10 +8,11 @@ import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from '@/compon
 import CookieSettingsLink from '@/components/ui/CookieSettingsLink';
 import SiteLink from '@/components/ui/SiteLink';
 import { FOOTER } from '@/data/navigation';
+import { PROJECT_PAGES } from '@/data/pages/projects';
 import { BUSINESS, FOOTER_HOURS, OFFICES, PHONE, SOCIAL, TEL } from '@/data/site';
 import CopyrightYear from './CopyrightYear';
 import FooterColumn from './FooterColumn';
-import FooterLogo from './FooterLogo';
+import BrandReveal from './BrandReveal';
 import HideOnStart from './HideOnStart';
 import './Footer.css';
 
@@ -27,89 +28,91 @@ const links = (list) =>
 // columns under a hairline, and the small print last. The request page (/start/) keeps only the small print (HideOnStart).
 export default function Footer() {
   return (
-    <footer>
-      {/* A neighborhood from above, barely there under the navy (owner, December 9 2026); lazy, decorative */}
-      <div className="ft-photo" aria-hidden="true">
-        <Image src="/images/home-hero-shingle-neighborhood-drone-view.webp" alt="" fill sizes="100vw" quality={55} loading="lazy" />
-      </div>
-      <div className="container">
-        <HideOnStart>
-          <div className="ft-top">
-            <div className="ft-call">
-              <p className="ft-label"><T>Talk to a roofer</T></p>
-              <a className="ft-phone" href={TEL}>{PHONE}</a>
-              <br />
-              <a className="ft-email" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
-              <dl className="ft-hours">
-                {FOOTER_HOURS.map(([day, time]) => (
-                  <div key={day}>
-                    <dt><T>{day}</T></dt>
-                    <dd><T>{time}</T></dd>
-                  </div>
+    <>
+      <footer>
+        {/* A neighborhood from above, barely there under the navy (owner, December 9 2026); lazy, decorative */}
+        <div className="ft-photo" aria-hidden="true">
+          <Image src="/images/home-hero-shingle-neighborhood-drone-view.webp" alt="" fill sizes="100vw" quality={55} loading="lazy" />
+        </div>
+        <div className="container">
+          <HideOnStart>
+            <div className="ft-top">
+              <div className="ft-call">
+                <p className="ft-label"><T>Talk to a roofer</T></p>
+                <a className="ft-phone" href={TEL}>{PHONE}</a>
+                <br />
+                <a className="ft-email" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+                <dl className="ft-hours">
+                  {FOOTER_HOURS.map(([day, time]) => (
+                    <div key={day}>
+                      <dt><T>{day}</T></dt>
+                      <dd><T>{time}</T></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="ft-offices">
+                {OFFICES.map((office) => (
+                  <address key={office.name}>
+                    <b><T>{office.name}</T></b>
+                    {office.address.street}
+                    <br />
+                    {office.address.city}, {office.address.region} {office.address.postalCode}
+                    {office.phone && (
+                      <>
+                        <br />
+                        <a href={office.tel}>{office.phone}</a>
+                      </>
+                    )}
+                  </address>
                 ))}
-              </dl>
+              </div>
             </div>
-            <div className="ft-offices">
-              {OFFICES.map((office) => (
-                <address key={office.name}>
-                  <b><T>{office.name}</T></b>
-                  {office.address.street}
-                  <br />
-                  {office.address.city}, {office.address.region} {office.address.postalCode}
-                  {office.phone && (
-                    <>
-                      <br />
-                      <a href={office.tel}>{office.phone}</a>
-                    </>
-                  )}
-                </address>
+
+            <NewsletterSignup />
+
+            <div className="ft-grid">
+              <div className="ft-col ft-brand">
+                <BrandLogo variant="dark" />
+                <div className="ft-social">
+                  {SOCIAL.facebook && <a href={SOCIAL.facebook} aria-label="Facebook"><FacebookIcon /></a>}
+                  {SOCIAL.instagram && <a href={SOCIAL.instagram} aria-label="Instagram"><InstagramIcon /></a>}
+                  {SOCIAL.linkedin && <a href={SOCIAL.linkedin} aria-label="LinkedIn"><LinkedInIcon /></a>}
+                  {SOCIAL.youtube && <a href={SOCIAL.youtube} aria-label="YouTube"><YouTubeIcon /></a>}
+                </div>
+                <BbbBadge width={200} className="ft-bbb" />
+                <PreferredSource className="ft-pref" />
+              </div>
+              {/* each column is an accordion on phones (FooterColumn.jsx) */}
+              {FOOTER.columns.map((col) => (
+                <FooterColumn title={col.title} key={col.title}>
+                  {links(col.links)}
+                </FooterColumn>
               ))}
             </div>
-          </div>
 
-          <NewsletterSignup />
-
-          <div className="ft-grid">
-            <div className="ft-col ft-brand">
-              <BrandLogo variant="dark" />
-              <div className="ft-social">
-                {SOCIAL.facebook && <a href={SOCIAL.facebook} aria-label="Facebook"><FacebookIcon /></a>}
-                {SOCIAL.instagram && <a href={SOCIAL.instagram} aria-label="Instagram"><InstagramIcon /></a>}
-                {SOCIAL.linkedin && <a href={SOCIAL.linkedin} aria-label="LinkedIn"><LinkedInIcon /></a>}
-                {SOCIAL.youtube && <a href={SOCIAL.youtube} aria-label="YouTube"><YouTubeIcon /></a>}
-              </div>
-              <BbbBadge width={200} className="ft-bbb" />
-              <PreferredSource className="ft-pref" />
-            </div>
-            {/* each column is an accordion on phones (FooterColumn.jsx) */}
-            {FOOTER.columns.map((col) => (
-              <FooterColumn title={col.title} key={col.title}>
-                {links(col.links)}
-              </FooterColumn>
-            ))}
-          </div>
-
-        </HideOnStart>
-        <div className="ft-copy">
-          <span>
-            <T>Copyright</T> &copy; <CopyrightYear builtYear={new Date().getFullYear()} /> {BUSINESS.legalName}, <T>All Rights Reserved</T>
-          </span>
-          <span className="ft-license">CSLB Lic # {BUSINESS.license}</span>
-          {FOOTER.legal.map((link) => (
-            <span key={link.href}>
-              <SiteLink href={link.href} prefetch={false} {...(link.newTab && { target: '_blank', rel: 'noopener' })}>
-                <T>{link.label}</T>
-              </SiteLink>
+          </HideOnStart>
+          <div className="ft-copy">
+            <span>
+              <T>Copyright</T> &copy; <CopyrightYear builtYear={new Date().getFullYear()} /> {BUSINESS.legalName}, <T>All Rights Reserved</T>
             </span>
-          ))}
-          <span>
-            <CookieSettingsLink className="ft-cookie" />
-          </span>
+            <span className="ft-license">CSLB Lic # {BUSINESS.license}</span>
+            {FOOTER.legal.map((link) => (
+              <span key={link.href}>
+                <SiteLink href={link.href} prefetch={false} {...(link.newTab && { target: '_blank', rel: 'noopener' })}>
+                  <T>{link.label}</T>
+                </SiteLink>
+              </span>
+            ))}
+            <span>
+              <CookieSettingsLink className="ft-cookie" />
+            </span>
+          </div>
         </div>
-        <HideOnStart>
-          <FooterLogo />
-        </HideOnStart>
-      </div>
-    </footer>
+      </footer>
+      <HideOnStart>
+        <BrandReveal photo={PROJECT_PAGES[0].image} />
+      </HideOnStart>
+    </>
   );
 }

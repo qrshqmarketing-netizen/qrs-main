@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import { hasLuxeMotion } from '@/lib/luxe';
 import { usePathname } from '@/lib/sitePath';
 
 // Leave text readable throughout. Only reveal media and rows below the first screen.
@@ -51,7 +52,7 @@ export default function FormedMotion() {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     if (/bot|crawl|spider|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return undefined;
     const main = document.querySelector('main:not(.lp)');
-    if (!main) return undefined;
+    if (!main || hasLuxeMotion(pathname)) return undefined; // those pages have their own motion (LuxeMotion.jsx)
     const below = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
     const timers = new Set();
     const later = (fn, ms) => {
