@@ -1,10 +1,12 @@
 import Image from 'next/image';
+import RoofScene from '@/components/roof3d/RoofScene';
 import Rich from '@/components/ui/Rich';
 import RoofIcon from '@/components/ui/RoofIcon';
 import SiteLink from '@/components/ui/SiteLink';
 import { PhoneIcon } from '@/components/ui/icons';
 import { COMMERCIAL_SECTIONS as S } from '@/data/pages/commercialSections';
 import { PHONE, TEL } from '@/data/site';
+import PartnerScene from './PartnerScene';
 import './Commercial.css';
 
 // The Commercial Roofing page's own sections (owner, December 23 2026): words in data/pages/commercialSections.js and data/services/commercial.js (hub).
@@ -49,10 +51,7 @@ export function CmPapers() {
         <ol className="cm-papers" role="list">
           {s.items.map((it) => (
             <li key={it.title}>
-              <div className="cm-paper" aria-hidden="true">
-                <b>{it.title}</b>
-                {it.image ? <span className="cm-paper-photo"><Image src={it.image} alt="" fill sizes="(min-width: 901px) 320px, 90vw" /></span> : it.lines.map((l) => <span className="cm-paper-line" key={l}>{l}</span>)}
-              </div>
+              <RoofScene name="papers" pic={`papers-${it.kind}`} phone={false} state={{ kind: it.kind, title: it.title, lines: it.lines }} className="r3-paper" />
               <p className="cm-who">{it.who}</p>
               <h3>{it.title}</h3>
               <p>{it.text}</p>
@@ -60,6 +59,7 @@ export function CmPapers() {
             </li>
           ))}
         </ol>
+        <p className="cm-drawn">{s.drawn}</p>
       </div>
     </section>
   );
@@ -115,12 +115,12 @@ export function CmPartner() {
   const s = S.partner;
   return (
     <section className="ha rs rs-answers cm-partner own-band" aria-labelledby="cm-partner">
-      <Image src={s.image} alt={s.alt} fill sizes="100vw" />
       <div className="container">
         <div className="cm-partner-text">
           <Head s={s} id="cm-partner" />
           <div className="ha-actions"><SiteLink className="hs-btn" href={s.link.href}>{s.link.label}</SiteLink></div>
         </div>
+        <PartnerScene />
       </div>
     </section>
   );

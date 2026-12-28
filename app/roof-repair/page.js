@@ -1,6 +1,7 @@
 import '@/components/home/QrsHome.css';
 import '@/app/home.css';
 import '@/components/residential/Residential.css';
+import LeakRoof from '@/components/commercial/LeakRoof';
 import LeakTracer from '@/components/repair/LeakTracer';
 import RepairTest from '@/components/repair/RepairTest';
 import { RrLasts, RrMenu, RrOverview, RrUrgency } from '@/components/repair/RepairSections';
@@ -11,7 +12,6 @@ import FinalCta from '@/components/sections/FinalCta';
 import LatestArticles from '@/components/sections/LatestArticles';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import RoofDiagram from '@/components/sections/RoofDiagram';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { serviceHubMetadata } from '@/components/templates/sectionPages';
@@ -28,7 +28,8 @@ import { articlesFor } from '@/lib/articles';
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Roof Repair page (owner, December 23 2026: "layout and elements and components unique to this topic"), in the home page's look: a leak tracer, how
-// urgent it is, what broke and how we fix it, sealant vs. new flashing, and a repair-or-replace test. components/repair/; words in
+// urgent it is, what broke and how we fix it, sealant vs. new flashing, and a repair-or-replace test, all with live 3D scenes (components/roof3d/) in
+// place of photos. components/repair/; words in
 // data/pages/repairSections.js and ROOF_REPAIR_HUB (data/services/serviceHubs.js). The hero has the "Leaking now? Call" button.
 export const metadata = serviceHubMetadata(REPAIR_HUB);
 
@@ -59,7 +60,7 @@ export default async function RoofRepairPage() {
       <RrOverview overview={hub.overview} />
       <RrUrgency />
       <RrMenu />
-      <RoofDiagram diagram={diagramFor(href)} />
+      <LeakRoof diagram={diagramFor(href)} scene="homeleaks" id="rr-leaks" />
       <RrLasts />
       <RepairTest />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />

@@ -1,0 +1,166 @@
+/* The 3D scenes of the Residential, Commercial and Roof Repair pages (RoofScene.jsx and the sections in components/residential/, components/commercial/ and
+   components/repair/).
+   Unique prefix: r3-. */
+.r3{position:relative;isolation:isolate}
+.r3>picture{display:contents}
+.r3>picture img,.r3>canvas{position:absolute;inset:0;width:100%;height:100%}
+.r3>picture img{object-fit:cover;transition:opacity .5s}
+.r3>canvas{opacity:0;transition:opacity .5s;pointer-events:none}
+.r3[data-live]>canvas{opacity:1}
+.r3[data-live]>picture img{opacity:0;transition-delay:.4s}
+html:root body main#top.showcase .r3-pause{position:absolute;z-index:5;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid rgba(255,255,255,.38);border-radius:0;background:rgba(2,24,56,.78);color:#fff;font:600 13px/1 var(--font-ui),sans-serif;cursor:pointer}
+.r3-pause i{width:9px;height:11px;border:solid currentColor;border-width:0 3px}
+.r3-pause i[data-held]{width:0;height:0;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+#top :is(.r3-pause,.r3-pin):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.r3-bar{position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--gold);transform-origin:0 50%;animation:r3Time linear both}
+@keyframes r3Time{from{transform:scaleX(0)}}
+
+/* buttons that carry a whole row */
+html:root body main#top.showcase :is(.r3-types tbody th,.r3-spots h3,.r3-sheet h3) button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+:is(.r3-types tbody th,.r3-spots h3,.r3-sheet h3) button:after{content:"";position:absolute;inset:0}
+:is(.r3-types tbody th,.r3-spots h3,.r3-sheet h3) button:focus-visible{outline:0}
+#top :is(.r3-types tr,.r3-spots li,.r3-sheet li):has(button:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+:is(.r3-types td,.r3-spots,.r3-sheet) a{position:relative;z-index:1}
+
+/* the property */
+.rs-planner .rp-plan{max-width:none}
+.r3-plan{aspect-ratio:1.18;margin-inline:-16px;cursor:pointer}
+html:root body main#top.showcase .r3-plan .rp-hit{z-index:2;min-width:44px;min-height:44px;transform:translate(-50%,-50%)}
+.r3-plan .rp-hit span{border:1px solid rgba(255,255,255,.34);background:rgba(2,24,56,.84);box-shadow:0 8px 22px rgba(0,8,20,.35);white-space:nowrap}
+.r3-plan .rp-hit[aria-pressed="true"] span{border-color:var(--gold);background:var(--gold)}
+
+/* three roofs over their table */
+.r3-types thead :is(th,td){position:relative}
+.r3-types thead td{vertical-align:bottom}
+html:root body main#top.showcase .r3-types .r3-pause{position:static;margin-top:14px;border-color:var(--fm-ink);background:none;color:var(--fm-ink)}
+#top .rs-table.r3-types{margin-top:0}
+.r3-tip{display:block;max-width:15ch;color:var(--fm-muted,var(--fm-ink));font:500 15px/1.5 var(--font-ui),sans-serif}
+.r3-sample{aspect-ratio:1.04;margin:0 -14px}
+.r3-sample>picture img{object-fit:contain}
+.r3-types tbody tr{position:relative;transition:background .3s}
+.r3-types tbody tr.is-now{background:var(--fm-paper)}
+.r3-types tbody tr.is-now th{box-shadow:inset 4px 0 0 var(--gold)}
+.r3-types tbody :is(th,td:last-child){padding-inline:20px!important}
+
+/* the house cut open */
+.r3-stage{overflow:hidden;margin-top:28px;background:linear-gradient(#0a2748,#123f6b)}
+.r3-signs{aspect-ratio:1.24}
+html:root body main#top.showcase .r3-pin{position:absolute;left:0;top:0;z-index:3;display:none;place-items:center;width:44px;height:44px;padding:0;border:2px solid #fff;border-radius:50%!important;background:rgba(2,24,56,.86);color:#fff;font:600 16px/1 var(--font-ui),sans-serif;cursor:pointer}
+html:root body main#top.showcase [data-live]>.r3-pin{display:grid}
+html:root body main#top.showcase .r3-pin[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:#0b1a2b;box-shadow:0 0 0 6px rgba(240,190,80,.26)}
+.r3-spots li{position:relative;padding-inline:16px;transition:background .3s}
+.r3-spots .is-now{background:var(--hs-gray)}
+.r3-spots li:is(.is-now)>span{background:var(--gold);color:#0b1a2b}
+
+/* the drone's four answers */
+.r3-top{display:grid;gap:24px}
+.r3-roof{aspect-ratio:1.2;margin-inline:-20px}
+.r3-roof>canvas,.r3-roof>picture img{-webkit-mask:linear-gradient(90deg,transparent,#000 13% 87%,transparent);mask:linear-gradient(90deg,transparent,#000 13% 87%,transparent)}
+.r3-sheet ul{display:grid}
+.r3-sheet li{transition:background .3s}
+.r3-sheet .is-now{background:#f6efdf}
+.r3-sheet .is-now:after{content:"";position:absolute;left:4px;top:27px;width:12px;height:6px;border:solid #0b1a2b;border-width:0 0 3px 3px;transform:rotate(-48deg)}
+.rs-sheet.r3-sheet li{padding:18px 14px 10px 44px}
+.rs-sheet.r3-sheet li:before{left:12px}
+.rs-sheet.r3-sheet .is-now:before{background:var(--gold)}
+.r3-sheet .is-now:after{left:16px}
+#top.showcase .r3-answers .r3-note{margin-top:18px;color:#c9d6e4;font-size:14px;line-height:1.5}
+
+/* ---- Commercial Roofing ---- */
+.r3-building{aspect-ratio:1.2;margin-inline:-20px}
+.r3-phase{aspect-ratio:1.25}
+.cm-phases .cm-legend{position:relative;z-index:1}
+html:root body main#top.showcase .cm-steps button{position:relative}
+#top .cm-steps .r3-bar{display:block;width:100%;height:3px;border:0}
+.r3-leaks .r3-leak{aspect-ratio:1.15;margin-top:10px}
+.r3-places{display:grid;margin-top:0!important}
+.r3-places li{position:relative;border-top:1px solid rgba(255,255,255,.2);transition:background .3s}
+.r3-places li.is-now{background:rgba(255,255,255,.09)}
+html:root body main#top.showcase .r3-places button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 14px;width:100%;height:100%;align-content:start;padding:16px 14px 18px;border:0;border-radius:0;background:none;color:#fff;font:400 15px/1.5 var(--font-text),sans-serif;letter-spacing:0;text-align:left;text-transform:none;cursor:pointer}
+html:root body main#top.showcase .r3-places button i{display:grid;grid-row:1/3;place-items:center;width:32px;height:32px;border:1.5px solid rgba(255,255,255,.65);border-radius:50%!important;font:600 14px/1 var(--font-ui),sans-serif}
+.r3-places .is-now button i{border-color:var(--gold)!important;background:var(--gold);color:#0b1a2b}
+.r3-places strong{font:600 16px/1.4 var(--font-ui),sans-serif}
+.r3-places span{color:#d3deea}
+#top .r3-places button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+#top.showcase .r3-leaks .r3-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;color:#fff;font:600 15px/1.4 var(--font-ui),sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.r3-paper{aspect-ratio:1.22;margin-bottom:14px}
+.r3-paper>picture img{object-fit:contain}
+#top.showcase .cm-drawn{margin-top:34px!important;color:var(--fm-mute);font-size:14px;line-height:1.5}
+.cm-partner .container{display:grid;gap:10px}
+.r3-site{aspect-ratio:1.2}
+
+/* ---- Roof Repair ---- */
+.r3-roof.r3-trace{aspect-ratio:1.14}
+html:root body main#top.showcase .cm-pick button{position:relative}
+.r3-roof.r3-joint{aspect-ratio:1.25}
+.rs-figure .r3-joint{margin:0}
+.r3-on-homeleaks>canvas,.r3-on-homeleaks>picture img{-webkit-mask:linear-gradient(90deg,transparent,#000 13% 87%,transparent),linear-gradient(transparent,#000 16%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 13% 87%,transparent),linear-gradient(transparent,#000 16%);mask-composite:intersect}
+.r3-room{aspect-ratio:1.16;margin:0 -10px 14px}
+.r3-room>picture img,.r3-fix>picture img{object-fit:contain}
+.r3-side{aspect-ratio:1.35;background:var(--hs-gray)}
+.r3-verdict{aspect-ratio:1.42;margin:calc(clamp(24px,3vw,44px)*-1) calc(clamp(24px,3vw,44px)*-1) 20px}
+.r3-roof.r3-fix{aspect-ratio:1.24}
+#top .rm3 .r3-fix{margin:0 -10px 4px}
+#top .r3-fixes dl>div{position:relative;padding-inline:14px;transition:background .3s}
+.r3-fixes .is-now{background:var(--hs-gray)}
+.r3-fixes :is(dt,.is-now){box-shadow:none}
+html:root body main#top.showcase .r3-fixes dt button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer}
+.r3-fixes dt button:after{content:"";position:absolute;inset:0}
+.r3-fixes dt button:focus-visible{outline:0}
+#top .r3-fixes dl>div:has(button:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+.r3-fixes dd a{position:relative;z-index:1}
+@media (hover:hover){.r3-fixes dl>div:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 9%,transparent)}}
+@media (min-width:621px){.r3-roof.r3-trace{aspect-ratio:1.4}}
+@media (min-width:901px){
+  .r3-roof.r3-trace{margin:0 0 0 calc(clamp(20px,4vw,72px)*-1)}
+  .cm-planner .cm-board:has(.r3-trace){margin-top:26px}
+  .r3-leaks .r3-roof.r3-leak.r3-on-homeleaks{margin-top:14px}
+  .r3-roof.r3-joint{margin:0 -20px}
+  html:root body main#top.showcase .r3-roof:is(.r3-trace,.r3-joint,.r3-fix) .r3-pause{top:auto;right:14px;bottom:4px}
+}
+
+@media (hover:hover){.r3-types tbody tr:not(.is-now):hover,.r3-spots li:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 9%,transparent)}.r3-sheet li:not(.is-now):hover{background:#f7f5f0}}
+@media (min-width:621px){.r3-plan{aspect-ratio:1.4;margin-inline:0}.r3-roof{aspect-ratio:1.55}.r3-signs{aspect-ratio:1.3}}
+@media (hover:hover){.r3-places li:not(.is-now):hover{background:rgba(255,255,255,.05)}}
+@media (min-width:621px){.r3-building{aspect-ratio:1.4;margin-inline:0}.r3-leaks .r3-leak{aspect-ratio:1.7}.r3-places{grid-template-columns:1fr 1fr}.r3-phase{aspect-ratio:1.45}.r3-site{aspect-ratio:1.4}}
+@media (min-width:901px){
+  .cm-planner .cm-board{grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,3vw,48px);margin-top:0;align-items:center}
+  .r3-building{margin-left:calc(clamp(20px,4vw,72px)*-1)}
+  .cm-phases .cm-phase{grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,3vw,56px)}
+  .r3-roof.r3-phase{margin:0 0 0 -40px}
+  .r3-leaks .r3-roof.r3-leak{aspect-ratio:2.2;margin:-30px calc(clamp(20px,4vw,72px)*-1) 0}
+  html:root body main#top.showcase .r3-roof.r3-phase .r3-pause{top:auto;right:14px;bottom:0}
+  .r3-places{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1px}
+  .cm-partner .container{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+  .r3-roof.r3-site{margin:-60px calc(clamp(20px,4vw,72px)*-1) -70px -60px}
+}
+@media (min-width:901px){
+  .rs-planner .rp-board{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,3vw,48px)}
+  .r3-plan{aspect-ratio:1.4;margin-right:calc(clamp(20px,4vw,72px)*-1)}
+  .r3-walk>div{position:sticky;top:110px}
+  .r3-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+  .r3-roof{margin:-40px calc(clamp(20px,4vw,72px)*-1) -56px -40px}
+  html:root body main#top.showcase .r3-roof .r3-pause{bottom:auto;top:34px;right:clamp(20px,4vw,72px)}
+  .r3-sheet{position:relative;z-index:2}
+  .r3-sheet ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rs-sheet.r3-sheet li{padding:22px 18px 12px 18px;border:0;border-left:1px solid rgba(11,26,43,.16)}
+  .rs-sheet.r3-sheet li:first-child{border-left:0}
+  .rs-sheet.r3-sheet li:before{position:static;display:block;margin-bottom:12px}
+  .r3-sheet .is-now:after{left:22px;top:28px}
+}
+@media (max-width:900px){
+  .r3-types tbody tr{padding-inline:14px}
+  .r3-types tbody :is(th,td,td:last-child){padding-inline:0!important}
+  .r3-types tbody tr.is-now th{box-shadow:none}
+  .r3-types tbody th{position:static}
+  .r3-sample{margin:0 -4px}
+  .r3-tip{max-width:none}
+  #top .rs-table.r3-types{margin-top:18px}
+  /* the three roofs stay in view while their lines are read; the line above them slides under the menu bar */
+  .rs-table.r3-types thead{position:sticky;z-index:3;top:calc(var(--hd-h,60px) - 56px);background:var(--hs-gray)}
+  .rs-table.r3-types thead td{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:14px;height:52px}
+  html:root body main#top.showcase .r3-types .r3-pause{margin:0}
+}
+@media (max-width:480px){.r3-plan .rp-hit span{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.r3 *,.r3-bar{transition:none!important;animation:none!important}}
+@media print{.r3-pause,.r3-pin{display:none!important}}

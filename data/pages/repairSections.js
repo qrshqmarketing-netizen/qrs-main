@@ -1,8 +1,6 @@
 // The Roof Repair page's own sections (owner, December 23 2026): components/repair/. Title, description, H1, intro, overview and FAQs stay in
 // ROOF_REPAIR_HUB (data/services/serviceHubs.js). Every line restates the repair pages, the emergency page or the leak articles: no prices,
 // response times or lifespans, and no ceiling, mold, plumbing or air conditioning work (those go to another trade).
-const BLOG = '/images/blog/';
-
 export const REPAIR_SECTIONS = {
   // The leak tracer. Ids and lead wording: LEAK_SPOTS and LEAK_TIMES in data/start.js
   tracer: {
@@ -28,7 +26,7 @@ export const REPAIR_SECTIONS = {
     button: 'Have a roofer trace it',
   },
 
-  overview: { image: '/images/roofscan-360-roofer-tablet-chimney-flashing-v2.webp', alt: 'A roofer in a hard hat with a tablet pointing at worn flashing beside a chimney', caption: 'Most leaks start at a joint like this one.', link: { label: 'How to find a roof leak', href: '/blog/how-to-find-a-roof-leak/' } },
+  overview: { caption: 'Most leaks start at a joint like this one.', link: { label: 'How to find a roof leak', href: '/blog/how-to-find-a-roof-leak/' } },
 
   urgency: {
     label: 'How urgent is it?',
@@ -41,8 +39,8 @@ export const REPAIR_SECTIONS = {
       link: { label: 'Emergency roof repair', href: '/roof-repair/emergency/' },
     },
     others: [
-      { title: 'Book a visit', signs: ['A stain that grows when it rains', 'A few cracked tiles or missing shingles', 'Water that stays on a flat roof', 'A repair that didn’t hold'], text: 'Small openings tend to grow with each storm. Fixing it early usually keeps the repair small.', link: { label: 'Free Estimate', href: '#roof-check' } },
-      { title: 'It may not be the roof', signs: ['A stain that grows on dry days', 'Damp spots under a bathroom', 'Water near the air conditioner'], text: 'Have a plumber or an HVAC technician look first. If they rule it out, call us.', link: { label: 'Roof leak, condensation or plumbing?', href: '/blog/how-to-read-a-ceiling-stain/' } },
+      { kind: 'visit', title: 'Book a visit', signs: ['A stain that grows when it rains', 'A few cracked tiles or missing shingles', 'Water that stays on a flat roof', 'A repair that didn’t hold'], text: 'Small openings tend to grow with each storm. Fixing it early usually keeps the repair small.', link: { label: 'Free Estimate', href: '#roof-check' } },
+      { kind: 'other', title: 'It may not be the roof', signs: ['A stain that grows on dry days', 'Damp spots under a bathroom', 'Water near the air conditioner'], text: 'Have a plumber or an HVAC technician look first. If they rule it out, call us.', link: { label: 'Roof leak, condensation or plumbing?', href: '/blog/how-to-read-a-ceiling-stain/' } },
     ],
   },
 
@@ -86,10 +84,11 @@ export const REPAIR_SECTIONS = {
     heading: 'Sealant hides a leak. Flashing stops it.',
     text: 'Both of these are the side of a chimney. Ask any roofer which one you’re paying for.',
     items: [
-      { tag: 'Covered over', image: `${BLOG}failing-chimney-flashing-cracked-sealant.webp`, alt: 'Dried, cracked sealant pulling away along old chimney flashing', points: ['Goes on top of the problem', 'Dries out and cracks in the sun', 'The water finds the gap again'] },
-      { tag: 'Rebuilt', good: true, image: `${BLOG}failing-chimney-flashing-new-step-flashing.webp`, alt: 'New step flashing woven in with the shingles up the side of a chimney', points: ['The old, bent or rusted metal comes out', 'New pieces overlap, so water runs over them', 'You see photos before and after'] },
+      { tag: 'Covered over', scene: 'covered', points: ['Goes on top of the problem', 'Dries out and cracks in the sun', 'The water finds the gap again'] },
+      { tag: 'Rebuilt', good: true, scene: 'rebuilt', points: ['The old, bent or rusted metal comes out', 'New pieces overlap, so water runs over them', 'You see photos before and after'] },
     ],
     link: { label: 'Roof flashing repair', href: '/roof-repair/flashing/' },
+    drawn: 'The 3D scenes on this page are illustrations, not photos of our jobs. The project photos are.',
   },
 
   test: {

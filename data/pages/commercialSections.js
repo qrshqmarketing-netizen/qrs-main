@@ -53,10 +53,11 @@ export const COMMERCIAL_SECTIONS = {
     label: 'What you get on paper',
     heading: 'Three things you can forward',
     text: 'Owners, boards and tenants all ask what’s happening with the roof. You’ll have an answer to send them.',
+    drawn: 'The 3D scenes on this page are illustrations. The photos on these papers are real, from our Los Angeles 90029 roof.',
     items: [
-      { title: 'The survey', who: 'For the owner or the board', image: `${LA}09.webp`, text: 'Photos of each problem area with one next step for each: repair, monitor, maintain or replace.', link: 'Commercial roof inspection', href: `${COM}/inspection/` },
-      { title: 'The scope', who: 'For approval', lines: ['Roof area and system', 'Flashing at curbs, walls and drains', 'Permit', 'Phases and access', 'Price'], text: 'Everything we’ll do and what it costs, in writing. Nothing starts until you approve it.', link: 'For property managers', href: `${COM}/property-managers/` },
-      { title: 'The closeout photos', who: 'For your building file', image: `${LA}11.webp`, text: 'The finished roof, section by section, to keep with the building’s records.', link: 'Commercial roof maintenance', href: `${COM}/maintenance/` },
+      { kind: 'survey', title: 'The survey', who: 'For the owner or the board', text: 'Photos of each problem area with one next step for each: repair, monitor, maintain or replace.', link: 'Commercial roof inspection', href: `${COM}/inspection/` },
+      { kind: 'scope', title: 'The scope', who: 'For approval', lines: ['Roof area and system', 'Flashing at curbs, walls and drains', 'Permit', 'Phases and access', 'Price'], text: 'Everything we’ll do and what it costs, in writing. Nothing starts until you approve it.', link: 'For property managers', href: `${COM}/property-managers/` },
+      { kind: 'closeout', title: 'The closeout photos', who: 'For your building file', text: 'The finished roof, section by section, to keep with the building’s records.', link: 'Commercial roof maintenance', href: `${COM}/maintenance/` },
     ],
   },
   // "What's going on?" → the service that answers it. Every commercial service page is here.
@@ -91,8 +92,6 @@ export const COMMERCIAL_SECTIONS = {
     heading: 'Need a roofing partner on your project?',
     text: 'We work with contractors, builders and property management clients: roofer-led assessments, written scopes and photo-documented work on every job we do with you.',
     link: { label: 'Partner with us', href: '/contractors/' },
-    image: '/images/commercial-low-slope-roof-install-crew-drone-view.webp',
-    alt: 'A crew installing a low-slope commercial roof',
   },
   areas: { label: 'Where we work', heading: 'Commercial roofers near you' },
 };

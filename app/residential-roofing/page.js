@@ -8,11 +8,14 @@ import '@/components/home/QrsHome.css';
 import '@/app/home.css';
 import { ProjectShow } from '@/components/home/HomeApproach';
 import RoofPlanner from '@/components/residential/RoofPlanner';
-import { RsAnswers, RsAreas, RsChoose, RsOverview, RsServices, RsSigns, RsTypes } from '@/components/residential/ResidentialSections';
+import { RsAreas, RsChoose, RsOverview, RsServices } from '@/components/residential/ResidentialSections';
+import RoofTypes from '@/components/residential/RoofTypes';
+import RoofSigns from '@/components/residential/RoofSigns';
+import RoofAnswers from '@/components/residential/RoofAnswers';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import { HERO_ANNOTATIONS } from '@/data/site';
 import { languagesFor } from '@/lib/lang';
-import { projectsShownOn } from '@/data/projectPages';
+import { projectCover, projectsShownOn } from '@/data/projectPages';
 import { closingCta } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, RESIDENTIAL, RESIDENTIAL_TYPES } from '@/data/catalog';
@@ -26,7 +29,7 @@ const base = pageMetadata({ title: page.metaTitle, description: page.metaDescrip
 export const metadata = { ...base, alternates: { ...base.alternates, languages: languagesFor(RESIDENTIAL.href) } }; // the Spanish page is /es/residential-roofing/
 
 const CRUMBS = [HOME, RESIDENTIAL];
-const HERO_IMAGE = '/images/home-hero-drone-view.webp';
+const HERO_IMAGE = projectCover(RESIDENTIAL.href); // the hero's own photo, a finished job
 
 const schema = pageJsonLd({
   path: RESIDENTIAL.href,
@@ -42,7 +45,7 @@ const schema = pageJsonLd({
 // The Residential Roofing page (owner, December 23 2026: "layout and elements and components unique to this topic"): the home page's look
 // (`showcase no-rhythm`) with sections made for a house: a roof plan to mark up, the three roof types side by side, four places to look, the four
 // answers an evaluation ends with, every service by roof type, five questions for any roofer, and the offices. components/residential/;
-// words in data/pages/residential.js and residentialSections.js. The Spanish page (/es/residential-roofing/) keeps its own layout.
+// words in data/pages/residential.js and residentialSections.js. The plan, the types, the places and the answers are live 3D scenes (components/roof3d/). The Spanish page (/es/residential-roofing/) keeps its own layout.
 export default async function ResidentialRoofingPage() {
   return (
     <main id="top" className="home-page showcase no-rhythm residential">
@@ -53,9 +56,9 @@ export default async function ResidentialRoofingPage() {
       <TrustLogos />
       <RoofPlanner />
       <RsOverview overview={page.overview} />
-      <RsTypes />
-      <RsSigns />
-      <RsAnswers />
+      <RoofTypes />
+      <RoofSigns />
+      <RoofAnswers />
       <RsServices finder={page.finder} />
       <RsChoose />
       <ProjectShow projects={projectsShownOn(RESIDENTIAL.href).projects} heading="Homes we have re-roofed" />

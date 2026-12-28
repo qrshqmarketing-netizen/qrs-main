@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import RepairFixes from '@/components/repair/RepairFixes';
+import { Live } from '@/components/roof3d/RoofScene';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
 import { PhoneIcon } from '@/components/ui/icons';
@@ -7,7 +8,7 @@ import { PHONE, TEL } from '@/data/site';
 import '../commercial/Commercial.css';
 import './Repair.css';
 
-// The Roof Repair page's own sections (owner, December 23 2026): words in data/pages/repairSections.js and ROOF_REPAIR_HUB (data/services/serviceHubs.js).
+// The Roof Repair page's own sections (owner, December 23 2026; 3D scenes in place of the photos since December 28, components/roof3d/): words in data/pages/repairSections.js and ROOF_REPAIR_HUB (data/services/serviceHubs.js).
 const Head = ({ s, id }) => (
   <>
     <p className="st-label">{s.label}</p>
@@ -27,7 +28,7 @@ export function RrOverview({ overview }) {
           {overview.paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}
         </div>
         <figure className="rs-figure">
-          <div className="rs-photo"><Image src={o.image} alt={o.alt} fill sizes="(min-width: 901px) 560px, 100vw" /></div>
+          <Live name="joint" pic="joint-open" state="open" what="the chimney" className="r3-roof r3-joint" phone={false} />
           <figcaption>{o.caption} <SiteLink href={o.link.href}>{o.link.label}</SiteLink></figcaption>
         </figure>
       </div>
@@ -43,6 +44,7 @@ export function RrUrgency() {
         <Head s={s} id="rr-urgency" />
         <div className="ru">
           <div className="ru-now">
+            <Live name="urgency" pic="urgency-now" state="now" what="the house" className="r3-room" phone={false} />
             <h3>{now.title}</h3>
             <Signs items={now.signs} />
             <p>{now.todo}</p>
@@ -52,6 +54,7 @@ export function RrUrgency() {
           </div>
           {others.map((o) => (
             <div key={o.title}>
+              <Live name="urgency" pic={`urgency-${o.kind}`} state={o.kind} what="the house" className="r3-room" phone={false} />
               <h3>{o.title}</h3>
               <Signs items={o.signs} />
               <p>{o.text}</p>
@@ -71,15 +74,7 @@ export function RrMenu() {
       <div className="container">
         <Head s={s} id="rr-menu" />
         <div className="rm3">
-          {s.roofs.map((r) => (
-            <div key={r.title}>
-              <h3>{r.title}</h3>
-              <dl>
-                {r.rows.map(([problem, fix]) => <div key={problem}><dt><span className="sr-only">{s.problem}: </span>{problem}</dt><dd><span className="sr-only">{s.fix}: </span><Rich text={fix} /></dd></div>)}
-              </dl>
-              <SiteLink className="rs-text-link" href={r.href}>{r.link}</SiteLink>
-            </div>
-          ))}
+          {s.roofs.map((r) => <RepairFixes roof={r} problem={s.problem} fix={s.fix} key={r.title} />)}
         </div>
         <p className="rs-more">{s.more} {s.links.map((l) => <SiteLink className="hs-link" href={l.href} key={l.href}>{l.label}</SiteLink>)}</p>
       </div>
@@ -96,13 +91,14 @@ export function RrLasts() {
         <div className="rl">
           {s.items.map((it) => (
             <div className={it.good ? 'is-good' : undefined} key={it.tag}>
-              <div className="rl-photo"><Image src={it.image} alt={it.alt} fill sizes="(min-width: 761px) 50vw, 100vw" /></div>
+              <Live name="joint" pic={`joint-${it.scene}`} state={it.scene} what="the chimney" className="r3-side" phone={false} />
               <h3>{it.tag}</h3>
               <Signs items={it.points} />
             </div>
           ))}
         </div>
         <SiteLink className="rs-text-link" href={s.link.href}>{s.link.label}</SiteLink>
+        <p className="cm-drawn">{s.drawn}</p>
       </div>
     </section>
   );

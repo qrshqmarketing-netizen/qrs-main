@@ -2,6 +2,7 @@ import '@/components/home/QrsHome.css';
 import '@/app/home.css';
 import '@/components/residential/Residential.css';
 import BuildingPlanner from '@/components/commercial/BuildingPlanner';
+import LeakRoof from '@/components/commercial/LeakRoof';
 import PhasePlan from '@/components/commercial/PhasePlan';
 import { CmBids, CmOverview, CmPapers, CmPartner, CmServices } from '@/components/commercial/CommercialSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
@@ -11,7 +12,6 @@ import FinalCta from '@/components/sections/FinalCta';
 import LatestArticles from '@/components/sections/LatestArticles';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import RoofDiagram from '@/components/sections/RoofDiagram';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { hubMetadata } from '@/components/templates/sectionPages';
@@ -27,7 +27,7 @@ import { pageJsonLd } from '@/lib/structuredData';
 
 // The Commercial Roofing page (owner, December 23 2026: "layout and elements and components unique to this topic"), in the home page's look: a building
 // planner, the leak picture, a replacement stepped through section by section, the three papers a client can forward, services by what's going on, a bid
-// checklist, projects, contractors and the offices. components/commercial/; words in data/pages/commercialSections.js and the `hub` object in
+// checklist, projects, contractors and the offices. components/commercial/, live 3D scenes in components/roof3d/; words in data/pages/commercialSections.js and the `hub` object in
 // data/services/commercial.js. The survey is never called free. The Spanish page (/es/commercial-roofing/) keeps its own layout.
 export const metadata = hubMetadata(COMMERCIAL);
 
@@ -62,7 +62,7 @@ export default async function CommercialRoofingPage() {
       <BuildingPlanner />
       <CmOverview overview={hub.overview} />
       <CmServices />
-      <RoofDiagram diagram={diagramFor(COMMERCIAL.href)} />
+      <LeakRoof diagram={diagramFor(COMMERCIAL.href)} />
       <PhasePlan />
       <CmPapers />
       <ProjectShow projects={projectsShownOn(COMMERCIAL.href).projects} heading="Commercial roofs we have replaced" />

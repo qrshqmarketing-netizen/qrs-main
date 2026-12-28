@@ -36,6 +36,7 @@ export const RESIDENTIAL_SECTIONS = {
     label: 'Roofing by roof type',
     heading: 'Shingle, tile and flat roofs wear out differently',
     text: 'So we check each one differently. The gold line marks the part that usually wears first.',
+    pick: 'Pick a line to see it on all three roofs.',
     columns: [
       { id: 'shingle', title: 'Shingle', href: `${RES}/shingle-roofing/`, link: 'Shingle roofing' },
       { id: 'tile', title: 'Tile', href: `${RES}/tile-roofing/`, link: 'Tile roofing' },
@@ -71,6 +72,7 @@ export const RESIDENTIAL_SECTIONS = {
     heading: 'It ends with one of four answers',
     text: 'A roofer looks at every roof on the property, takes photos and tells you in plain English which of these you need. If it’s work, you get a written scope and price before anything starts.',
     sheet: 'Roof evaluation',
+    drawn: 'The 3D scenes on this page are illustrations, not photos of our jobs. The project photos are.',
     items: [
       { title: 'Repair', text: 'One area has failed and the rest is sound. We fix it at the source.', link: 'Roof repair', href: '/roof-repair/' },
       { title: 'Monitor', text: 'There’s some wear, but nothing to fix yet. Keep the photos to compare next time.', link: 'Roof inspection', href: '/roof-inspection/' },
