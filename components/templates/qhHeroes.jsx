@@ -12,17 +12,21 @@ import '@/components/home/QrsHome.css';
 // new theme's styles (QrsHome.css, `:is(main.qh,main .qh-scope)`) reach only the hero. The H1 is the page's earlier one (searchHeading with
 // its place), the line is the page's own hero.intro.
 
-// visual={false} leaves the animation out and centers the words (pages with their own layout)
-export function ServiceQhHero({ page, crumbs, offer, actions, visual: own }) {
-  const path = crumbs.at(-1).href;
-  const commercial = offer === 'commercial';
-  const links = (page.related || [])
+// The pages a service page points to, as short labels
+export const relatedLinks = (page) =>
+  (page.related || [])
     .map((href) => {
       const c = cardFor(href);
       const label = c?.title || RESIDENTIAL_TYPES.find((t) => t.href === href)?.label || OTHER_LABELS[href];
       return label && { label: label.replace(/\s*·.*$/, ''), href };
     })
     .filter(Boolean);
+
+// visual={false} leaves the animation out and centers the words (pages with their own layout)
+export function ServiceQhHero({ page, crumbs, offer, actions, visual: own }) {
+  const path = crumbs.at(-1).href;
+  const commercial = offer === 'commercial';
+  const links = relatedLinks(page);
   let visual;
   try {
     visual = VISUALS[path]?.(page, links);

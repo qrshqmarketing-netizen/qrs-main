@@ -115,41 +115,33 @@ export const HOA_MULTI_FAMILY = {
       'HOA & multi-family roofing for boards and property management clients. Roof inspections, repairs and replacements, phased building by building. Our *ReserveReady* program gives your board photo reports, phased proposals and long-range budget planning, with one point of contact throughout. Across Los Angeles and Orange County, starting with a roofer-led roof survey of each building.',
     highlights: ['Photo reports your board can review', 'Work phased building by building', 'One point of contact, start to finish'],
   },
-  // Told the home page's way (owner, October 16 2026; ServiceStory): one statement, one paragraph, then the principles, each fact said once
+  // The page's sections (components/hoa/Hoa.jsx): the statement over the five roofs, then the four steps, each beside its 3D scene (owner, December 28 2026)
   story: {
     label: 'HOA & multi-family roofing',
     lead: 'A multi-family property is really a collection of __roofs__.',
     text: 'Buildings put up at the same time age differently with sun, shade and drainage, and carports, clubhouses and common-area roofs often use a different system altogether. Before a board decides anything, it needs a clear picture of every one of them.',
+    roofs: [
+      { title: 'In full sun', text: 'Slopes that face the sun all day fade, dry out and curl first.' },
+      { title: 'In the shade', text: 'Under trees, leaves pile up and moss holds moisture against the shingles.' },
+      { title: 'Where water backs up', text: 'A blocked gutter spills down the wall instead of into the downspout.' },
+      { title: 'Carports', text: 'Many are flat or low-slope, so the roof is planned around its [drains](/residential-roofing/flat-roofing/).' },
+      { title: 'Clubhouse and common areas', text: 'Often a different roof altogether, such as clay [tile](/residential-roofing/tile-roofing/).' },
+    ],
+    article: { label: 'Who pays for HOA roof repairs?', href: '/blog/hoa-roof-repair-who-pays/' },
     heading: 'How we work with boards and property managers',
     principles: [
-      { title: 'Every roof, inspected and photographed.', text: 'We walk the property and inspect each building’s roof, including carports and common areas, so decisions don’t rest on memory or one person’s description.', bullets: ['Condition of each building’s roof', 'Carports and common-area roofs', 'Drains and downspouts', 'Access, parking and staging needs'] },
-      { title: 'A report your board can take into a meeting.', text: 'Photos, plain-English findings and a written proposal with scope and price for each building or phase give every board member the same picture. The *ReserveReady* program adds phased proposals and long-range budget planning.', bullets: ['Repair, maintain or replace, by building', 'Photos of each problem area', 'Options your board can compare'] },
-      { title: 'Phased around residents.', text: 'Work goes building by building, with start dates, parking changes and access routes set ahead of each phase for resident notices, so noise, crews and staging stay in one area at a time.' },
-      { title: 'One contact, matching roofs.', text: 'Your manager or board has one contact for schedule, scope and resident questions from the first walk to closeout, and materials and details stay matched across phases so the property looks uniform when the last building is done. Closeout includes photos of each building and our 10-year workmanship warranty (call for details). For office, retail or mixed-use buildings, see [commercial roofing](/commercial-roofing/).' },
+      { title: 'Every roof, inspected and photographed.', text: 'We walk the property and inspect each building’s roof, the carports and common areas, the drains and downspouts, and where crews can park and stage.' },
+      { title: 'A report your board can take into a meeting.', text: 'Photos, plain-English findings and a written proposal with scope and price for each building or phase: repair, maintain or replace. The *ReserveReady* program adds phased proposals and long-range budget planning.' },
+      { title: 'Phased around residents.', text: 'Work goes building by building. Start dates, parking changes and access routes are set ahead of each phase for resident notices, and noise, crews and staging stay in one area at a time.' },
+      { title: 'One contact, matching roofs.', text: 'One contact from the first walk to closeout, and materials matched across phases, so the property looks uniform. Closeout includes photos of each building and our 10-year workmanship warranty (call for details). For office, retail or mixed-use buildings, see [commercial roofing](/commercial-roofing/).' },
     ],
+    drawn: 'The 3D scenes are illustrations of how we work, not photos of a job.',
   },
   faqs: [
+    { q: 'How do you decide between repair and replacement across many units?', a: 'We judge each roof on its own condition, not the age of the complex. It’s common for one building to be due for replacement while the next only needs repairs or monitoring, and our photos show the difference. That way the budget goes where it’s actually needed.' },
+    { q: 'Can the work be phased across several buildings?', a: 'Yes. Phases can follow condition, priority or budget, and each one has its own written scope, so it’s always clear what’s finished and what’s next. We confirm each phase’s schedule with your manager before crews arrive.' },
+    { q: 'Can carports and common-area roofs be included?', a: 'Yes. Carports, clubhouses and other common-area roofs can be part of the same report and phasing plan. Many carports are flat or low-slope, so they get a [flat roofing](/residential-roofing/flat-roofing/) system planned around drainage.' },
     { q: 'Do you offer a warranty on roofs for rental and multi-family properties?', a: 'Yes. Our installs are backed by a 10-year workmanship warranty (call for details), and the roofing materials carry the manufacturer’s own warranty, which depends on the product. The written scope for each building lists the roof system and the warranties that come with it, so owners, boards and property managers can keep it with the building’s records.' },
-    {
-      q: 'What will our board receive before approving roof work?',
-      a: 'A photo-documented report on each roof and a written proposal with scope and price. Findings are in plain English, so board members who have never been on a roof can still weigh the options side by side.',
-    },
-    {
-      q: 'Can the work be phased across several buildings?',
-      a: 'Yes. Phases can follow condition, priority or budget, and each one has its own written scope, so it’s always clear what’s finished and what’s next. We confirm each phase’s schedule with your manager before crews arrive.',
-    },
-    {
-      q: 'How do you handle residents, parking and common areas?',
-      a: 'We work out staging, parking and access with your manager before work begins and share the schedule so residents can be notified. Crews keep walkways and common areas clear during the day and clean up as they go.',
-    },
-    {
-      q: 'How do you decide between repair and replacement across many units?',
-      a: 'We judge each roof on its own condition, not the age of the complex. It’s common for one building to be due for replacement while the next only needs repairs or monitoring, and our photos show the difference. That way the budget goes where it’s actually needed.',
-    },
-    {
-      q: 'Can carports and common-area roofs be included?',
-      a: 'Yes. Carports, clubhouses and other common-area roofs can be part of the same report and phasing plan. Many carports are flat or low-slope, so they get a [flat roofing](/residential-roofing/flat-roofing/) system planned around drainage.',
-    },
     { q: 'Our owners or board members don’t live on site. How do they follow the work?', a: 'From the photos and the written scope. Owners, board members and managers approve the work from the same photo-documented report wherever they are, and each phase ends with photos of the finished roof for the building’s records.' },
   ],
   related: ['/residential-roofing/flat-roofing/replacement/', '/residential-roofing/tile-roofing/replacement/'],

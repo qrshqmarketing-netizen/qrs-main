@@ -58,13 +58,22 @@ a.gl-group-more {white-space:normal;line-height:1.4}
 /* Sub pages on phones: the words cover the photo's whole width, so the shade does too */
 @media (max-width:900px) {html body main#top .hf-film.hf-film:not(.hf-graded) .qh-hero-bg:after {background:linear-gradient(rgba(4,18,32,.06),rgba(4,18,32,.47) 20%,rgba(4,18,32,.54) 62%,rgba(4,18,32,.78))}}
 
-/* The gold wave behind sub-page heroes and project covers (owner, December 28 2026): its own blue shade, light enough for the gold to show. On phones the
-   wave sits at the top, above the words, and melts into the same blue. */
-html body main .hf-film.hf-wave,html body main .pd-hero.pd-wave {--hero-fade:linear-gradient(90deg,rgba(0,28,60,.5),rgba(0,28,60,.22) 46%,transparent 70%),linear-gradient(0deg,rgba(0,22,48,.62),rgba(0,22,48,.16) 46%,transparent 74%);background:#022e5c}
+/* The gold wave behind sub-page heroes and project covers (owner, December 28 2026), with nothing over it: no shade, no film grain ("no overlay on the sub
+   hero background"). On phones the wave sits at the top, above the words, and fades into its own blue. */
+html body main .hf-film.hf-wave,html body main .pd-hero.pd-wave {--hero-fade:none;background:#022e5c}
 .hf-wave .qh-hero-bg img,.pd-wave .pd-hero-img {object-position:100% 50%}
-.pd-wave .pd-hero-photo {background:none}
+html body main#top .hf-film.hf-wave :is(.qh-hero-bg,.hf-bg),html body main#top .pd-hero.pd-wave .pd-hero-photo {background:#022e5c}
+/* No shade, so the small words that lie on the gold carry their own */
+.hf-wave .hf-base,.pd-wave :is(.crumbs,.pd-hero-bottom) {text-shadow:0 0 2px rgba(0,22,48,.75),0 1px 10px rgba(0,22,48,.85),0 0 26px rgba(0,22,48,.7)}
+html body main .pd-hero.pd-wave:after {content:none}
 html body main .pd-hero.pd-wave .crumbs [aria-current] {color:#fff}
 @media (max-width:900px) {
-  html body main .hf-film.hf-wave,html body main .pd-hero.pd-wave {--hero-fade:linear-gradient(0deg,rgba(0,22,48,.5),rgba(0,28,60,.36) 60%,rgba(0,28,60,.08))}
-  .hf-wave .qh-hero-bg img,.pd-wave .pd-hero-img {height:66%!important;object-position:86% 50%;-webkit-mask:linear-gradient(#000 38%,transparent);mask:linear-gradient(#000 38%,transparent)}
+  .hf-wave .qh-hero-bg img,.pd-wave .pd-hero-img {height:58%!important;object-position:80% 50%;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}
+}
+
+/* The words of every sub-page hero and project cover stay within the menu bar's contents (owner, December 28 2026): from the logo's left edge to the
+   search icon's right one. The bar's side margin (`.hd-bar` in components/layout/Header.css) plus its cells' 16px; phones keep the page's own margin. */
+@media (min-width:621px) {
+  html body main .hf-film.hf-film:not(.hf-full) .qh-film-copy,html body main .pd-hero.pd-hero .pd-hero-inner {--hero-side:calc(max(16px,4.44vw,(100% - 1680px) / 2) + 16px);padding-left:var(--hero-side);padding-right:var(--hero-side)}
+  html body main .pd-hero.pd-hero .pd-hero-inner {width:100%;max-width:none}
 }

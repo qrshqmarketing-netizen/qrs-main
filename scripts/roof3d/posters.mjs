@@ -1,4 +1,4 @@
-// Draws the still pictures of the 3D scenes on /residential-roofing/, /commercial-roofing/, /roof-repair/ and /roof-replacement/ (components/roof3d/) with Chrome and saves them as WebP in
+// Draws the still pictures of the 3D scenes on /residential-roofing/, /commercial-roofing/, /roof-repair/, /roof-replacement/ and /roof-inspection/ (components/roof3d/) with Chrome and saves them as WebP in
 // public/images/roof3d/: `<name>.webp` for desktop, `<name>-s.webp` in the phone shape. Run it again after changing a scene:
 //   node scripts/roof3d/posters.mjs            all pictures
 //   node scripts/roof3d/posters.mjs signs answers only these scenes
@@ -31,6 +31,15 @@ const SCENES = {
   days: { sizes: [[1400, 609], [780, 629]], states: four.map((i) => [`days-${i}`, i]) },
   place: { sizes: [[720, 590]], fresh: true, states: ['frame', 'match', 'exposure'].map((k) => [`place-${k}`, k]) },
   price: { sizes: [[900, 474]], states: [0, 1, 2, 3, 4, 5].map((i) => [`price-${i}`, i]) },
+  scan: { sizes: [[900, 740], [780, 676]], states: [['scan', 0]] },
+  checks: { sizes: [[960, 720]], fresh: true, states: ['shingle', 'tile', 'flat'].flatMap((kind) => four.map((row) => [`checks-${kind}-${row}`, { kind, row }])) },
+  visit: { sizes: [[1120, 800], [780, 676]], states: four.map((i) => [`visit-${i}`, i]) },
+  tarp: { sizes: [[900, 740], [780, 676]], states: [['tarp', 0]] },
+  firsthour: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4].map((i) => [`firsthour-${i}`, i]) },
+  rescue: { sizes: [[1120, 800], [780, 676]], states: four.map((i) => [`rescue-${i}`, i]) },
+  community: { sizes: [[900, 740], [780, 676]], states: [['community', 0]] },
+  collection: { sizes: [[1400, 718], [780, 676]], states: [0, 1, 2, 3, 4].map((i) => [`collection-${i}`, i]) },
+  board: { sizes: [[1120, 903], [780, 676]], states: four.map((i) => [`board-${i}`, i]) },
   answers: { sizes: [[1120, 723], [780, 650]], states: four.map((i) => [`answers-${i}`, i]) },
 };
 const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SCENES);

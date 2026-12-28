@@ -1,0 +1,62 @@
+/* The Roof Inspection page's own sections (Inspection.jsx). Unique prefix: ri-. Tokens, headings and labels come from the home page (app/home.css) and
+   Residential.css; the scenes' shared parts from roof3d/RoofScene.css. */
+
+/* the drone round the home, beside the introduction */
+html:root body main#top.roof-inspection .hf-scene .qh-illustration{max-width:none;border:0;background:linear-gradient(#0a2748,#134470)!important;box-shadow:none}
+main.roof-inspection .hf-scene .qh-illustration-inner{padding:0 0 26px}
+.ri-scan{position:relative;width:100%}
+.r3-scan{aspect-ratio:1.154}
+.ri-scan .r3>picture img{object-fit:cover}
+html:root body main#top.roof-inspection .ri-scan .qh-rr-time{margin:0;min-height:44px;padding:18px 124px 0 20px;color:#d3deea;text-align:left;font:400 15px/1.5 var(--font-text),sans-serif}
+html:root body main#top.roof-inspection .ri-scan .r3-pause{bottom:-54px} /* beside the caption, clear of the sign on the lawn */
+
+/* one roof type and its four checks */
+.ri-top{display:grid;gap:26px}
+#top.showcase .ri-words p:not(.st-label){margin-top:18px;max-width:62ch}
+#top.showcase .ri-words p+p:not(.st-label){margin-top:14px}
+#top.showcase .rs-answers .ri-words p:not(.st-label),#top.showcase .rs-answers .ri-points p{color:#e3ebf4}
+.r3-roof.r3-checks{aspect-ratio:1.24;margin:0 -16px}
+.ri-points{display:grid;margin-top:18px!important}
+.ri-points li{position:relative;display:grid;align-content:start;grid-template-columns:26px minmax(0,1fr);gap:4px 14px;padding:18px 14px 20px;border-top:1px solid var(--fm-line);transition:background .3s}
+.rs-answers .ri-points li{border-color:rgba(255,255,255,.22)}
+.ri-points li.is-now{background:color-mix(in srgb,#e8b84f 17%,transparent)}
+.ri-points p{grid-column:2;margin:0;font:400 16px/1.55 var(--font-text),sans-serif}
+.ri-tick{position:relative;width:24px;height:24px;margin-top:1px;border:1.5px solid currentColor;transition:background .3s,border-color .3s}
+.ri-tick:after{content:"";position:absolute;left:5px;top:5px;width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-48deg)}
+.is-now .ri-tick{border-color:var(--gold);background:var(--gold);color:#0b1a2b}
+html:root body main#top.showcase :is(.ri-points,.ri-steps) h3 button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+:is(.ri-points,.ri-steps) h3 button:after{content:"";position:absolute;inset:0}
+:is(.ri-points,.ri-steps) h3 button:focus-visible{outline:0}
+#top :is(.ri-points,.ri-steps) li:has(button:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+:is(.ri-points,.ri-steps) p a{position:relative;z-index:1}
+
+/* the visit */
+.ri-steps{display:grid;gap:20px;margin-top:22px}
+.r3-roof.r3-visit{aspect-ratio:1.154;margin:0 -16px}
+.ri-steps li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 16px;padding:20px 16px 22px;border-top:1px solid var(--fm-line);transition:background .3s}
+.ri-steps li>span{grid-row:1/3;color:var(--fm-gold-ink);font:400 30px/1 var(--display-face)}
+.ri-steps li.is-now{background:var(--hs-gray)}
+.ri-steps li p{margin:0;font:400 16px/1.6 var(--font-text),sans-serif}
+@media (hover:hover){.ri-points li:not(.is-now):hover,.ri-steps li:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 7%,transparent)}}
+
+@media (min-width:621px){
+  .ri-points{grid-template-columns:1fr 1fr;gap:0 24px}
+  .r3-roof.r3-visit{aspect-ratio:1.4;margin:0}
+  .r3-roof.r3-checks{aspect-ratio:1.4;margin:0}
+}
+@media (min-width:901px){
+  .ri-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,56px);align-items:center}
+  .r3-roof.r3-checks{aspect-ratio:1.333;margin:-34px calc(clamp(20px,4vw,72px)*-1) -10px 0}
+  .is-turned .ri-top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .is-turned .ri-words{order:2}
+  .is-turned .r3-roof.r3-checks{margin:-34px 0 -10px calc(clamp(20px,4vw,72px)*-1)}
+  html:root body main#top.showcase .r3-roof:is(.r3-checks,.r3-visit) .r3-pause{top:auto;right:14px;bottom:14px}
+  .ri-steps{grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,3vw,48px);align-items:center}
+  .r3-roof.r3-visit{margin:0 0 0 calc(clamp(20px,4vw,72px)*-1)}
+}
+@media (min-width:1101px){.ri-points{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.ri-points li{padding:22px 18px 24px}}
+@media (prefers-reduced-motion:reduce){:is(.ri-points,.ri-steps) li,.ri-tick{transition:none}}
+
+/* the visit scene has air at its top for the notes and the drone: it may reach up under the heading */
+@media (min-width:901px){html:root body main#top.roof-inspection .ri-visit .r3-visit{margin-top:-56px}}
+html:root body main#top.roof-inspection .ri-scan figcaption{text-wrap:balance}
