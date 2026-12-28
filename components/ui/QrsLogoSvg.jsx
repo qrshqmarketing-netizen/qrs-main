@@ -1,6 +1,6 @@
 // The full official logo as SVG, for dark backgrounds (owner, December 24 2026): redrawn over qrs-logo-official-white-v2.webp, the only full logo we had, which is
 // 581px wide; the words are Arial Bold as outlines, fitted to the original word by word. The same drawing as a file: /images/logo/qrs-logo-official-white.svg.
-// Each piece has its own class so it can move on its own (components/layout/BrandReveal.css): lo-1 chimney, lo-2 and lo-3 roofs, lo-4 to lo-6 the words
+// Each piece has its own class so it can move on its own (components/layout/FooterMark.css): lo-1 chimney, lo-2 and lo-3 roofs, lo-4 to lo-6 the words
 // from the bottom line up.
 const ROOFS = [
   'M70 131H208V173L70 331Z',

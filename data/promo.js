@@ -42,7 +42,7 @@ export const STUDIO_THEME = true;
 export const FORMED_THEME = true;
 // Holiday decorations: falling snow, garlands between sections, snow along the hero and footer edges, the proof strip's garland trim
 // (components/studio/HolidayEffects.*, ProofBar.jsx). Disabled sitewide December 17, 2026; back on December 18, 2026 (owner).
-export const HOLIDAY_DECOR = true;
+export const HOLIDAY_DECOR = false;
 
 // The three scroll effects of components/studio/StudioMotion.jsx (each can be switched off on its own; none runs for visitors who ask for reduced motion):
 // headings (and the home page's big statement) slide up word by word out of a mask, photos drift a little inside their frames, and the mouse wheel and trackpad glide.

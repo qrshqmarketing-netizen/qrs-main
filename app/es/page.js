@@ -1,34 +1,18 @@
-import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
-import FinalCta from '@/components/sections/FinalCta';
-import PartnerLogos from '@/components/sections/PartnerLogos';
-import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
-import ServiceArea from '@/components/sections/ServiceArea';
-import { HERO_BACKGROUND } from '@/components/home/QrsHome';
+import { HERO_FILM, HomeEstimate, HomeHero, HomeMainPages, HomeNews, HomeRequest, HomeStatement, HomeTiles } from '@/components/home/HomeBrief';
 import '@/components/home/QrsHome.css';
-import HeroFilm from '@/components/home/HeroFilm';
-import { EstimateBand, ProjectShow, QuickFacts, ServiceList, WornRoof } from '@/components/home/HomeApproach';
-import HomeShortcuts from '@/components/home/HomeShortcuts';
 import '../home.css';
 import TrustLogos from '@/components/sections/TrustLogos';
-import StudioIntro from '@/components/studio/StudioIntro';
-import StudioHowWeWork from '@/components/studio/StudioHowWeWork';
 import JsonLd from '@/components/ui/JsonLd';
-import { ES_HOME_FAQS, ES_HOME_META } from '@/data/i18n/esHome';
-import { LATEST_PROJECTS } from '@/data/projectPages';
-import { ROOF_FINANCING } from '@/data/services/programs';
-import { BUSINESS, GOOGLE_REVIEWS } from '@/data/site';
-import { homeArticles } from '@/lib/articles';
-import { ES_HOME, HOME_LANGUAGES, LANGS, t } from '@/lib/lang';
+import { HOME_PARTS } from '@/data/homeBrief';
+import { ES_HOME_META } from '@/data/i18n/esHome';
+import { ES_HOME, HOME_LANGUAGES, LANGS } from '@/lib/lang';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
 
-// The home page in Spanish (Mexico) (owner, December 22 2026: matched to the new English home page): the same sections as app/page.js, in the same
-// order; change one and change the other. Client sections read the language from the address and the words from data/i18n/es.js; server ones take
-// `lang` (data/i18n/esHome.js). Project names, article titles and Google reviews stay as written in English. Keyword: "contratista de techos".
+// The home page in Spanish (Mexico): the same sections as app/page.js, in the same order; change one and change the other. The words are in
+// data/i18n/esHome.js ("Short home page"), keyed by the exact English text. Project names and article titles stay in English. Keyword: "contratista de techos".
 const lang = 'es';
-const { title, description, h1 } = ES_HOME_META;
+const { title, description } = ES_HOME_META;
 
 export const metadata = {
   title: { absolute: title },
@@ -38,36 +22,19 @@ export const metadata = {
   twitter: { ...twitterBase, title, description },
 };
 
-export default async function SpanishHomePage() {
-  const partners = ROOF_FINANCING.partners;
+export default function SpanishHomePage() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, faqs: ES_HOME_FAQS, language: LANGS.es.code })} />
+      <JsonLd data={pageJsonLd({ path: ES_HOME, title, description, image: HERO_FILM.poster, parts: HOME_PARTS, language: LANGS.es.code })} />
       <main id="top" className="studio fm home-page showcase no-rhythm" lang={LANGS.es.code}>
-        <HeroFilm
-          full
-          lang={lang}
-          title={h1.replace('Los Ángeles', 'Los\u00a0Ángeles')} // no line break inside the city name
-          background={HERO_BACKGROUND}
-          base={[`Contratista de techos familiar · Con licencia desde ${BUSINESS.licenseSince.slice(0, 4)}`, 'Reemplazo y reparación de techos']}
-        >
-          <HomeShortcuts lang={lang} />
-        </HeroFilm>
+        <HomeHero lang={lang} title={['Su contratista de techos en', 'Los\u00a0Ángeles y el condado de Orange']} />
         <TrustLogos lang={lang} />
-        <StudioIntro lang={lang} />
-        <ServiceList lang={lang} />
-        <StudioHowWeWork />
-        <ProjectShow lang={lang} projects={LATEST_PROJECTS.slice(0, 8)} />
-        <WornRoof lang={lang} />
-        <ServiceArea allAreasLink premium />
-        <EstimateBand lang={lang} />
-        <PartnerLogos {...partners} heading={t(lang, partners.heading)} intro={t(lang, partners.intro)} />
-        <QuickFacts lang={lang} />
-        <LatestArticles lang={lang} posts={await homeArticles()} heading="Featured Roofing __Articles__" />
-        <ReviewMarquee singleRow heading="Lo que dicen nuestros clientes" text={t(lang, '{count} reviews from the people we roof for, on Google.', { count: GOOGLE_REVIEWS.count })} />
-        <Faq cta={false} faqs={ES_HOME_FAQS} heading="__Preguntas__ sobre techos, con respuesta" />
-        <RoofCheck lang={lang} />
-        <FinalCta lang={lang} />
+        <HomeStatement lang={lang} />
+        <HomeMainPages lang={lang} />
+        <HomeTiles lang={lang} />
+        <HomeNews lang={lang} />
+        <HomeEstimate lang={lang} />
+        <HomeRequest lang={lang} />
       </main>
     </>
   );

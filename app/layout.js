@@ -11,7 +11,6 @@ import './premium.css'; // Gilda Display headings and square buttons on every pa
 
 import { EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
-import ElNinoAd from '@/components/home/ElNinoAd';
 import Header from '@/components/layout/Header';
 import HideOnLanding from '@/components/layout/HideOnLanding';
 import SiteChrome from '@/components/layout/SiteChrome';
@@ -146,7 +145,6 @@ export default async function RootLayout({ children }) {
       <body className={[PAGE_ENTRANCES ? '' : 'no-entrance', STUDIO_THEME ? 'studio-site' : '', STUDIO_THEME && FORMED_THEME ? 'fm-site' : ''].filter(Boolean).join(' ') || undefined}>
         {STUDIO_THEME && HOLIDAY_DECOR && <HolidayEffects />}
         <SiteChrome>
-          <ElNinoAd /> {/* the banner above the menu bar, on every page */}
           <Header />
           {SCROLL_REVEALS && <RevealSections />}
           {/* Tiles wiping in, items popping, rows sliding and numbers counting up as each group scrolls into view (SiteEffects.jsx) */}

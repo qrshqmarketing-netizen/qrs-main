@@ -20,10 +20,10 @@ const HEADINGS = 'h2, .st-lead, .sv-statement';
 const NO_SPLIT = '[hidden], .sr-only, .qh-sr, .pd-chapters, .hw-stage'; // a project's pinned chapters slide by themselves
 // Frames that hold one photo. Not the before / after pairs, whose two photos have to line up.
 const CURTAINS = `.intro-photo, .ha-estimate-photo, .art-media, .hs-card, .as-photo, .as-trio > div, .rs-photo, .cm-paper-photo, .rl-photo, .ro-photo,
-  .sv-tile-img, .sv-card-img, .sv-photo-in, .pmp-photo, .lc-photo, .lc-feat-img, .lc-xcard-img, .pd-gallery .pd-photo, .pd-next-img, .qh-steps-photo,
+  .sv-tile-img, .sv-card-img, .sv-photo-in, .pmp-photo, .lc-photo, .lc-feat-img, .lc-xcard-img, .pd-gallery .pd-photo, .pd-next-img, .qh-steps-photo, .hb-card, .hb-tile,
   .qh-proj, .qh-post-img, .pc-media, .process-block .scroll-parallax-layer`;
 const DRIFT = '.intro-photo img, .art-media img, .as-photo img, .rs-photo img, .lc-photo img, .qh-steps-photo img, .pd-next-img img'; // not the estimate picture: its labels must stay in view
-const BANDS = 'section.ha:has(> img), .qh-banner:has(> img)'; // a photo behind the whole section
+const BANDS = 'section.ha:has(> img), section.hb-band:has(> img), .qh-banner:has(> img)'; // a photo behind the whole section
 // [holder, items in it, seconds between them]
 const SOFT = [
   ['.st-split', '.st-facts, .st-intro-reveal, .st-link', 0.12],
@@ -33,6 +33,7 @@ const SOFT = [
   ['.as :is(ol, ul, dl), .rs :is(ol, ul, dl, .rm3, .cm-near):not(.hs-track, .rs-planner *, [role] *)', ':scope > *', 0.09],
   ['.sv-grid, .sv-includes, .sv-reviews, .sv-list, .lc-cols, .lc-features, .lc-cards, .lc-quotes, .spi-list, .process-list, .why-choose-grid, .band-points', ':scope > *', 0.09],
   ['.vg-grid, .cp-grid, .difference-grid, .qh-feat, .qh-finder-grid, .qh-steps, .qh-proj-grid, .qh-posts, .office-grid, .cr-standards, .cr-facts, .pd-facts', ':scope > *', 0.09],
+  ['.hb-news', '.hb-new', 0.12],
   ['.review-destinations-grid, .pc-grid', ':scope > *', 0.09],
   ['.faq-list, .lc-acc, .qh-faq', ':scope > details', 0.07],
 ];
@@ -134,7 +135,7 @@ export default function LuxeMotion() {
       main.querySelectorAll(CURTAINS).forEach((el) => {
         if (!below(el) || !el.offsetHeight) return;
         const item = el.closest('li');
-        const place = item && el.matches('.hs-card') ? [...item.parentElement.children].filter((n) => !n.hidden).indexOf(item) : 0;
+        const place = item && el.matches('.hs-card, .hb-card, .hb-tile') ? [...item.parentElement.children].filter((n) => !n.hidden).indexOf(item) : 0;
         el.style.setProperty('--lx-d', `${Math.min(place, 4) * 0.14}s`);
         el.classList.add('lx-curtain');
         loader.observe(el.parentElement);

@@ -1,3 +1,4 @@
+import T from './T';
 import { PREFERRED_SOURCE_URL } from '@/data/site';
 import './PreferredSource.css';
 
@@ -8,8 +9,8 @@ export default function PreferredSource({ className = '' }) {
     <p className={`pref-source ${className}`.trim()}>
       <a href={PREFERRED_SOURCE_URL} target="_blank" rel="noopener noreferrer">
         <span className="pref-star" aria-hidden="true">★</span>
-        Add QRS as a preferred source on Google
-        <span className="sr-only"> (opens in a new tab)</span>
+        <T>Add QRS as a preferred source on Google</T>
+        <span className="sr-only"> <T>(opens in a new tab)</T></span>
       </a>
     </p>
   );

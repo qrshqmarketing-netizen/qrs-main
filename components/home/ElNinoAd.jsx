@@ -19,6 +19,7 @@ const WORDS = {
   es: { label: 'Evaluación del techo por El Niño', kicker: 'El Niño ya está aquí', line: '¿Su techo está listo para la próxima tormenta?', home: 'Evaluación gratis', survey: 'Pida una revisión' },
 };
 
+// Off since December 28 2026 (owner: "remove el nino top row"): app/layout.js no longer shows it. To bring it back, render it there above <Header />.
 export default function ElNinoAd() {
   const path = usePathname() || '/';
   if (!SEASON_PROMO.active || path.startsWith(PROMO_LANDING_PATH) || isFocusPath(path)) return null;

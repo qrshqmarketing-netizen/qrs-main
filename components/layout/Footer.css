@@ -1,133 +1,78 @@
-/* ---------- Footer: the studio look ----------
-   Solid primary navy (--surface-navy, the logo blue; the neighborhood photo was removed on October 28 2026). The phone number is the big line, with the three offices beside it; the logo and link columns sit
-   under a hairline and the small print comes last. Always dark, in both themes. Mobile first. */
-footer{position:relative;isolation:isolate;overflow:hidden;background:var(--surface-navy);color:#fff;padding:52px 0 96px;border-top:1px solid rgba(212,181,114,.22)} /* bottom room so the chat bubble never covers the copyright */
-footer .container{position:relative;max-width:1540px}
-.ft-label{margin:0 0 16px;display:flex;align-items:center;gap:12px;font:600 12px/1.2 var(--font-text),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-.ft-label:before{content:"";width:28px;height:1px;background:currentColor}
+/* ---------- Footer: minimal (owner, December 28 2026; Footer.jsx) ----------
+   How to reach us beside three rows of page links, the offices in one line, the newsletter with our profiles, the large logo and the small print.
+   Always dark, in both themes. Phones first: there the link groups fold (FooterColumn.jsx) but every link stays in the HTML. */
+footer{--ft-line:rgba(255,255,255,.16);--ft-text:#d4dae1;position:relative;isolation:isolate;overflow:hidden;background:#0a1929;color:var(--ft-text);padding:48px 0 210px;border-top:1px solid rgba(212,181,114,.22);font:400 14px/1.6 var(--font-text),sans-serif} /* the bottom room keeps the action bar, the chat bubble and the review pop-up off the small print */
+:root[data-theme="dark"] footer{background:#021838}
+footer .container{position:relative;max-width:1320px}
+footer :is(a,button){transition:color .2s ease}
 
-.ft-top{display:grid;gap:28px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.18)}
-.ft-phone{display:inline-block;white-space:nowrap;font:300 clamp(34px,9.4vw,76px)/1 var(--font-text),sans-serif;letter-spacing:-.04em;color:#fff;transition:color .2s ease}
-.ft-phone:hover{color:var(--gold-2)}
-.ft-hours{margin:12px 0 0;max-width:260px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.72)}
-.ft-hours div{display:flex;justify-content:space-between;gap:16px}
-.ft-hours dt,.ft-hours dd{margin:0}
-.ft-hours dt{color:rgba(255,255,255,.92)}
-.ft-offices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
-.ft-offices address{font-style:normal;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere;color:rgba(255,255,255,.72)}
-.ft-offices b{display:block;margin-bottom:4px;font:500 15px/1.3 var(--font-text),sans-serif;letter-spacing:-.01em;color:#fff}
+/* phone, email, hours */
+.ft-top{display:grid;gap:28px}
+.ft-phone{display:inline-block;color:#fff;font-size:clamp(34px,3.2vw,46px);line-height:1.1;white-space:nowrap}
+.ft-call a.ft-email{display:block;width:fit-content;max-width:100%;margin-top:12px;color:#fff;font-size:15px;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.ft-hours{display:flex;flex-wrap:wrap;gap:2px 18px;max-width:340px;margin:14px 0 0}
+.ft-hours div{display:flex;gap:7px}
+.ft-hours dt{color:#fff}
+.ft-hours dd{margin:0}
 
-.ft-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:32px 0 0}
-.ft-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.ft-col h3{margin:0 0 14px;font:600 12px/1.2 var(--font-text),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-/* 40px tall rows on phones so every link is an easy tap target */
-.ft-col a{display:flex;align-items:center;min-height:40px;font:400 16px/1.35 var(--font-text),sans-serif;color:rgba(255,255,255,.88);transition:color .2s ease}
-.ft-col a:hover{color:var(--gold-2)}
-.ft-brand{grid-column:1/-1}
-.ft-brand .brand{font-size:26px}
-.ft-social{display:flex;gap:6px;margin:14px 0 0 -11px}
-.ft-social a{width:44px;height:44px;color:rgba(255,255,255,.6);display:grid;place-items:center}
-.ft-social a:hover{color:var(--gold)}
-.ft-social svg{width:22px;height:22px}
-
-.ft-copy{margin:28px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.62);font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.ft-copy a{color:inherit;transition:color .2s ease}
-.ft-copy .ft-license{color:#fff} /* the license number stands out in white (owner, October 14 2026) */
-.ft-copy a:hover{color:var(--gold-2)}
-.ft-cookie{padding:6px 0;margin:-6px 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:color .2s ease} /* Cookie settings (opens the cookie bar) */
-@media (hover:hover){.ft-cookie:hover{color:var(--gold-2)}}
-
-@media (min-width:621px){
-  footer{padding:96px 0 64px}
-  /* the phone layout above is compact (December 16 2026); larger screens keep the earlier spacing */
-  .ft-top{gap:40px;padding-bottom:48px}
-  .ft-hours{margin-top:16px;font-size:15px;line-height:1.7}
-  .ft-offices address{font-size:15px;line-height:1.6}
-  .ft-offices b{font-size:17px}
-  .ft-grid{padding:48px 0 8px}
-  .ft-copy{margin-top:40px;padding-top:22px} /* the floating review pop-up and chat bubble sit in the bottom corners: room so they don't cover the company name */
-  .ft-offices{grid-template-columns:repeat(2,1fr);gap:28px} /* four offices (San Jose added November 5 2026): two by two */
-  .ft-grid{grid-template-columns:repeat(4,1fr);gap:40px 28px}
-  .ft-col a{min-height:0;margin-bottom:12px}
-  .ft-copy{gap:8px 22px}
-  .ft-copy span+span{padding-left:22px;border-left:1px solid rgba(255,255,255,.22)}
-}
-@media (min-width:901px){
-  footer{padding-top:120px}
-  .ft-phone{font-size:clamp(48px,5.4vw,92px)}
-  .ft-top{grid-template-columns:1.25fr 1fr;align-items:end;gap:72px;padding-bottom:64px}
-  .ft-offices{grid-template-columns:repeat(2,1fr)}
-  .ft-grid{grid-template-columns:1.3fr repeat(4,1fr);padding-top:60px}
-  .ft-brand{grid-column:1}
-  .ft-social{margin-left:-11px}
-}
-/* /start/ shows only the small print (HideOnStart): no gap above it */
-footer .container > .ft-copy:first-child{margin-top:0;border-top:0;padding-top:0}
-/* Kept from the later footer: the email under the phone, the BBB seal and the preferred source button in the brand column */
-.ft-call a.ft-email{display:inline-block;margin-top:12px;font-size:16px;color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
-.ft-bbb{display:inline-block;margin-top:14px;line-height:0;border-radius:10px}
-.ft-bbb:focus-visible{outline:3px solid rgba(212,181,114,.85);outline-offset:3px}
-
-/* Photo background (owner, December 9 2026): a neighborhood from above, faintly visible under the navy with a cinematic grade (cool, dark,
-   vignette, film grain), fading out at the top where it meets the closing call to action. Decorative and lazy. */
-.ft-photo{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.ft-photo img{object-fit:cover;opacity:.14;filter:grayscale(.4) contrast(1.1) brightness(.85)}
-.ft-photo:after{content:"";position:absolute;inset:0;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(80% 70% at 50% 60%,transparent 35%,rgba(4,24,48,.66) 100%),
-    linear-gradient(180deg,var(--surface-navy) 0%,transparent 28%)}
-@media print{.ft-photo{display:none}}
-
-/* Footer menu accordions on phones (FooterColumn.jsx; owner, December 16 2026): each column is a hairline row with its label and a chevron;
-   tapping it opens the links under it, in two columns. With no JavaScript every link shows. From 621px the columns are as before. */
-.ft-brand{padding-bottom:22px}
-.ft-acc{border-top:1px solid rgba(255,255,255,.16)}
-.ft-acc:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.ft-acc h3{margin:0;width:100%}
-.ft-acc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0;border:0;background:none;color:rgba(255,255,255,.75);font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+/* the page links */
+.ft-acc{border-top:1px solid var(--ft-line)}
+.ft-acc:last-child{border-bottom:1px solid var(--ft-line)}
+.ft-acc h3{margin:0}
+.ft-acc-btn,.ft-offices b{color:#fff;font:500 12px/1.55 var(--font-ui),sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:left}
+.ft-acc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0;border:0;background:none;cursor:pointer}
 .ft-acc-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ft-acc-chev{width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
 .ft-acc.is-open .ft-acc-chev{transform:translateY(2px) rotate(-135deg)}
-.ft-acc-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;width:100%;padding-bottom:10px}
-.ft-acc-body a{min-height:40px;font-size:15px}
+.ft-acc-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;padding-bottom:10px}
+.ft-acc-body a{display:flex;align-items:center;min-height:44px;color:var(--ft-text);font-size:15px}
 html[data-js] .ft-acc:not(.is-open) .ft-acc-body{display:none}
-@media (prefers-reduced-motion:reduce){.ft-acc-chev{transition:none}}
+
+/* offices, then newsletter and profiles */
+.ft-offices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-block:28px}
+.ft-offices address{font-style:normal;overflow-wrap:anywhere}
+.ft-offices b{display:block;margin-bottom:5px}
+.ft-offices a{color:#fff}
+.ft-more{display:grid;gap:24px;padding-top:28px;border-top:1px solid var(--ft-line)}
+.ft-more .ft-news{gap:12px;padding:0;border:0}
+.ft-more .ft-news h3{margin:0;font-size:18px}
+.ft-more .ft-news-copy p{margin-top:4px;font-size:13px;color:#b9c3cd}
+.ft-badges{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.ft-badges .bbb-badge{line-height:0}
+.ft-badges .pref-source.ft-pref{margin:0}
+.ft-badges .ft-pref a{min-height:44px;padding:0;border:0;color:var(--ft-text);font-size:14px;font-weight:400}
+.ft-social{display:flex;gap:2px;margin-left:-11px}
+.ft-social a{display:grid;place-items:center;width:44px;height:44px;color:#fff}
+.ft-social svg{width:21px;height:21px}
+
+/* the small print */
+.ft-copy{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-top:18px;border-top:1px solid var(--ft-line);color:#c6ced8;font-size:12px}
+footer .container > .ft-copy:first-child{padding-top:0;border-top:0} /* /start/ and the ad pages show only this */
+.ft-copy :is(a,button){color:inherit;font:500 11px/1.6 var(--font-ui),sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ft-copy .ft-license{color:#fff} /* the license number stands out in white (owner, October 14 2026) */
+.ft-cookie{margin:-6px 0;padding:6px 0;border:0;background:none;cursor:pointer}
+
+@media (hover:hover){footer .container :is(.ft-phone,.ft-acc-body a,.ft-offices a,.ft-social a,.ft-badges .ft-pref a,.ft-copy a,.ft-cookie):hover{color:var(--gold-2)}}
+@media (prefers-reduced-motion:reduce){.ft-acc-chev,footer :is(a,button){transition:none}}
+
+/* from here the links show as plain rows: the group's name, then its pages in one flowing line */
 @media (min-width:621px){
-  .ft-brand{padding-bottom:0}
   .ft-acc,.ft-acc:last-child{border:0}
-  .ft-acc h3{margin:0 0 14px}
-  .ft-acc-btn{display:block;min-height:0;color:inherit;cursor:default;pointer-events:none}
+  .ft-acc{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:baseline}
+  .ft-acc+.ft-acc{margin-top:16px}
+  .ft-acc-btn{min-height:0;cursor:default;pointer-events:none}
   .ft-acc-chev{display:none}
-  html[data-js] .ft-acc:not(.is-open) .ft-acc-body,.ft-acc-body{display:flex;flex-direction:column;align-items:flex-start;padding:0}
-  .ft-acc-body a{min-height:0;font-size:16px}
+  html[data-js] .ft-acc:not(.is-open) .ft-acc-body,.ft-acc-body{display:flex;flex-wrap:wrap;gap:2px 24px;padding:0}
+  .ft-acc-body a{min-height:28px}
+  .ft-offices{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:34px;border-top:1px solid var(--ft-line)}
+  .ft-copy span+span{padding-left:18px;border-left:1px solid rgba(255,255,255,.22)}
 }
-
-/* Compact directory, with larger tap targets in the mobile accordions. */
-body.fm-site footer {background:#0a1929;padding-top:clamp(48px,5vw,84px)}
-body.fm-site footer .ft-photo {display:none}
-body.fm-site footer .container {max-width:1320px}
-body.fm-site footer :is(.ft-label,.ft-col h3,.ft-acc-btn,.ft-offices b) {
-  font:500 12px/1.55 var(--font-ui),sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase;color:white;
+@media (min-width:901px){
+  footer{padding:64px 0 116px}
+  .ft-top{grid-template-columns:minmax(300px,1fr) 2.4fr;gap:5vw}
+  .ft-more{grid-template-columns:minmax(0,1.35fr) auto;align-items:center;gap:5vw}
+  .ft-more .ft-news{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:28px}
 }
-body.fm-site footer .ft-label:before {display:none}
-body.fm-site footer .ft-phone {font:400 clamp(27px,2.5vw,38px)/1.2 var(--font-ui),sans-serif;letter-spacing:.02em}
-body.fm-site footer .ft-call .ft-email {display:block;overflow-wrap:anywhere;font-size:14px}
-body.fm-site footer :is(.ft-hours,.ft-offices address,.ft-acc-body a) {
-  font:400 14px/1.65 var(--font-text),sans-serif;letter-spacing:.018em;color:#d4dae1;
-}
-body.fm-site footer .ft-offices b {margin-bottom:10px}
-body.fm-site footer .ft-copy {font-size:12px;color:#c6ced8;letter-spacing:.025em}
-body.fm-site footer .ft-copy :is(a,button) {text-transform:uppercase;font:500 11px/1.6 var(--font-ui),sans-serif;letter-spacing:.1em}
-body.fm-site footer .ft-acc-body a {min-height:44px}
-@media (min-width:901px) {
-  body.fm-site footer .ft-top {grid-template-columns:minmax(280px,1fr) 2fr;align-items:start;gap:6vw;padding-bottom:44px}
-  body.fm-site footer .ft-offices {gap:32px 6vw}
-  body.fm-site footer .ft-grid {padding-top:44px;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));column-gap:3vw}
-  body.fm-site footer .ft-acc-body a {min-height:0;margin-bottom:10px}
-}
-@media (hover:hover) {body.fm-site footer .ft-acc-body a:hover {color:var(--gold)}}
-
-
-/* Dark mode: the footer is the same deep blue as the cards */
-:root[data-theme="dark"] body.fm-site footer{background:#021838}
+.ft-more .ft-news-form{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.ft-more .ft-news-form .ft-news-error{grid-column:1/-1}
+.ft-more .ft-news-form button{padding-inline:20px}

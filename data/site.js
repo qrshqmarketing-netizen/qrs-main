@@ -10,12 +10,9 @@ export const OPENAI_PIXEL_ID = 'YaBuojKQNC3M5hqixqLaWm';
 // The hours shown in the footer, day by day (owner, November 11 2026). The company-wide `BUSINESS.hours` below (Monday-Friday 8 am-6 pm) still feeds the
 // Contact page, the structured data, the confirmation email, the chat assistant and the visit-date rules; change it too if these become the hours there.
 export const FOOTER_HOURS = [
-  ['Sunday', '10 am–3 pm'],
-  ['Monday', '8 am–6 pm'],
-  ['Tuesday', '8 am–6 pm'],
-  ['Wednesday', '8 am–6 pm'],
-  ['Thursday', '8 am–6 pm'],
+  ['Mon–Thu', '8 am–6 pm'],
   ['Friday', '8 am–5 pm'],
+  ['Sunday', '10 am–3 pm'],
   ['Saturday', 'CLOSED'],
 ];
 
@@ -159,11 +156,15 @@ export const GOOGLE_REVIEWS = { count: 292, asOf: '2026-12-04' };
 // "Roofer" searches (owner, October 30 2026, from Search Console, last 28 days: "roofer los angeles" 179 impressions at 12, "roofers los angeles"
 // 164 at 17, "roofers in los angeles" 145 at 18, "roofer in los angeles" 140 at 11, plus licensed / best / quality roofers): the title leads with
 // "Roofers in Los Angeles" and keeps "Roofing Contractor" (the home keyword) and both counties. 59 characters, no brand suffix.
-export const HOME_TITLE = 'Roofing Contractor in Los Angeles, CA | Roof Replacement'; // owner, December 22 2026: target roof replacement too; was 'Roofing Contractor in Los Angeles & Orange County, CA'
+// Owner, December 28 2026, after the metadata of sherritt.com and angeluspavingstones.com: the company name first, then what it is and where, and one
+// plain sentence that says who we are and what we do. The home keyword ("roofing contractor") and both places stay. Before (December 22 2026):
+// 'Roofing Contractor in Los Angeles, CA | Roof Replacement'
+export const HOME_TITLE = 'Quality Roofing Specialists | Los Angeles Roofing Contractor';
 export const HOME_H1 = 'Roofing Contractor in Los Angeles & Orange County';
 // "Licensed roofers" for those searches; the review count answers the "best roofers" ones without claiming "best". 149 characters.
-export const HOME_DESCRIPTION = // rolled back to the October 28 wording (owner, November 2 2026)
-  'Family-owned roofing contractor for roof replacement and roof repair in Los Angeles & Orange County. Free roof evaluation, written price before any work.'; // owner, December 22 2026; was 'Roofing company near you in Los Angeles & Orange County: QRS is a family-owned roofing contractor. Roof repair, replacement and a free roof evaluation.'
+// Before (December 22 2026): 'Family-owned roofing contractor for roof replacement and roof repair in Los Angeles & Orange County. Free roof evaluation, written price before any work.'
+export const HOME_DESCRIPTION =
+  'Meet Quality Roofing Specialists, a family-owned roofing contractor for roof replacement, roof repair and commercial roofing in Los Angeles & Orange County.';
 
 // The number of Google reviews across our three listings (281 on November 3 2026). Updated every day by lib/googleReviewCount.js once
 // GITHUB_TOKEN is set in Vercel (until then, update it by hand); it shows on the

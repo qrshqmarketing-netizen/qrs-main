@@ -1,0 +1,132 @@
+/* The short home page (owner, December 28 2026, after sherritt.com and angeluspavingstones.com; HomeBrief.jsx). From the first: two-color statements,
+   a slanted rule over each heading, cards with cut corners, date tiles. From the second: the film with a large heading and a badge, edge-to-edge photo
+   tiles with a small label, full photo bands with one underlined link, a short form on a photo. Headings stay in Gilda Display.
+   `:not(#p1#p2#p3)` only outweighs app/premium.css. */
+.hb{--hb-gap:6px;--hb-navy:#062d57;--hb-side:max(20px,4.44vw);color:var(--fm-ink)}
+main .hb.hb{padding:0;border:0}
+main .hb.hb:is(:before,:after){content:none}
+.hb-in{width:min(1312px,100% - 2*var(--hb-side));margin-inline:auto}
+main#top .hb p{margin:0;font:400 clamp(16px,1.2vw,18px)/1.65 var(--font-text),sans-serif}
+.hb a{color:inherit}
+.hb :is(a,button):focus-visible,.hb-hero a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* headings: the slanted rule, then quiet capitals; on the photo bands large and in sentence case, one phrase in gold */
+.hb h2 em,.hb-hero h1 em{color:var(--gold-2,#e9c56a);font-style:normal}
+body.studio-site:not(#p1#p2#p3) main#top .hb .hb-rule{margin:0;max-width:none;text-align:left!important;font-size:clamp(25px,2.6vw,40px)!important;line-height:1.2!important}
+.hb-rule:after{content:"";display:block;position:static;width:64px;height:4px;margin:14px 0 0;background:var(--gold);transform:skewX(-32deg)}
+body.studio-site:not(#p1#p2#p3) main#top .hb-band h2{margin:0;max-width:15em;color:#fff!important;font-size:clamp(33px,4.7vw,76px)!important;line-height:1.1!important;letter-spacing:-.005em!important;text-align:left!important;text-transform:none!important;text-wrap:balance;text-shadow:0 1px 22px rgba(0,0,0,.4)}
+
+/* the underlined link: fills from the line up under the mouse */
+.hb-line{position:relative;z-index:0;display:inline-flex;align-items:center;min-height:50px;padding:10px 4px;border-bottom:4px solid #fff;color:#fff!important;font:500 16px/1.4 var(--font-ui),sans-serif;text-decoration:none;transition:padding .45s cubic-bezier(.16,1,.3,1),color .3s,border-color .3s}
+.hb-line:before{content:"";position:absolute;z-index:-1;inset:0;background:var(--gold);transform:scaleY(0);transform-origin:0 100%;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.hb-line:hover{padding-inline:20px;border-color:var(--gold);color:#0b1a2b!important}.hb-line:hover:before{transform:none}}
+.hb-go{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.4 var(--font-ui),sans-serif;text-decoration:underline!important;text-underline-offset:6px!important;text-decoration-thickness:1px!important}
+@media (hover:hover){.hb-go:hover{color:var(--fm-gold-ink)}}
+
+/* ---------- Hero ---------- */
+/* the menu bar and the film fill the screen together, so the links and the badge are on the first screen, above the chat bubble */
+.hb-hero{--hb-top:60px}
+@media (min-width:901px){.hb-hero{--hb-top:68px}}
+html body main#top .hf-film.hf-film.hf-full.hb-hero{min-height:max(560px,min(calc(100svh - var(--hb-top)),1080px))}
+.hf-film.hf-film.hf-full.hb-hero .hb-copy{justify-content:flex-end;gap:clamp(22px,2.6vw,40px);padding:clamp(40px,9svh,110px) var(--hb-side,max(20px,4.44vw)) clamp(104px,14svh,140px)}
+.hb-hero{--hb-side:max(20px,4.44vw)}
+html:root body.studio-site main#top .hf-film.hf-film.hf-full.hb-hero #qh-h1{margin:0;max-width:12.5em;font-size:clamp(40px,5.7vw,98px)!important;line-height:1.08!important;text-wrap:balance}
+.hb-hero .hf-actions{align-items:center;gap:14px 28px;padding:0;flex-direction:row}
+.hb-badge{position:absolute;z-index:3;right:var(--hb-side);bottom:clamp(116px,16svh,150px);width:clamp(118px,12vw,176px);color:var(--gold-2,#e9c56a);text-decoration:none;filter:drop-shadow(0 10px 26px rgba(0,0,0,.4))}
+.hb-badge svg{display:block;width:100%;height:auto}
+.hb-badge-fill{fill:var(--hb-navy,#062d57)}
+.hb-badge :is(.hb-badge-line,.hb-badge-rule){fill:none;stroke:var(--gold);stroke-width:1.5}
+.hb-badge text{fill:#fff;text-anchor:middle;font:600 13px/1 var(--font-ui),sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.hb-badge text.big{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:25px;letter-spacing:0;text-transform:none;fill:var(--gold-2,#e9c56a)}
+.hb-badge text.small{font-size:11px;font-weight:500;letter-spacing:.04em}
+.hb-badge .hb-badge-mark{position:absolute;top:17%;left:50%;width:33%;translate:-50% 0;color:var(--gold)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.hb-badge{transition:translate .6s cubic-bezier(.16,1,.3,1)}.hb-badge:hover{translate:0 -6px}}
+@media (max-width:760px){
+  .hf-film.hf-film.hf-full.hb-hero .hb-copy{padding-bottom:104px}
+  .hb-badge{top:20px;right:20px;bottom:auto;width:104px}
+}
+
+/* ---------- Photo bands ---------- */
+.hb-band{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(440px,66svh,700px);overflow:hidden;background:#04203f;color:#fff}
+main .hb-band.hb-band.hb-band{background-color:#04203f!important}
+.hb-band>img{z-index:-2;object-fit:cover}
+.hb-band:before,main .hb.hb.hb-band:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.44) 46%,rgba(0,0,0,.06) 84%)}
+.hb-band .hb-in{display:grid;justify-items:start;gap:22px;width:min(1600px,100% - 2*var(--hb-side));padding-block:clamp(52px,7vw,104px)}
+main#top .hb-band p{max-width:56ch;color:#fff;text-align:left}
+.hb-band p a{color:#fff;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:760px){
+  main .hb.hb.hb-band:before{background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.6) 55%,rgba(0,0,0,.18))}
+}
+/* the statement: our truck at the right, navy behind the words */
+main .hb.hb.hb-say:before{background:linear-gradient(90deg,#062d57 46.5%,rgba(6,45,87,.5) 49%,rgba(6,45,87,0) 53%)}
+@media (min-width:901px){.hb-say>img{left:46%!important;width:54%!important;object-position:0 50%}.hb-say .hb-in>*{max-width:calc(43vw - var(--hb-side))!important}}
+@media (max-width:900px){main .hb.hb.hb-say:before{background:linear-gradient(0deg,#062d57 52%,rgba(6,45,87,.6) 60%,rgba(6,45,87,0) 74%)}.hb-say{min-height:clamp(700px,96svh,820px)}.hb-say>img{height:52%!important;object-position:0 50%}}
+
+/* ---------- The four main pages ---------- */
+main .hb.hb.hb-main{padding-block:clamp(56px,6.4vw,104px) clamp(10px,1.6vw,26px)}
+.hb-cards{display:grid;gap:20px;margin:clamp(24px,2.6vw,40px) 0 0;padding:0;list-style:none}
+.hb-card{--cut:clamp(26px,3.2vw,46px);--a:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));--b:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));position:relative;display:block;min-height:clamp(270px,31vw,440px);overflow:hidden;clip-path:var(--a);background:#04203f;color:#fff!important;text-decoration:none}
+.hb-cards li:is(:nth-child(4n+2),:nth-child(4n+3)) .hb-card{clip-path:var(--b)}
+.hb-card img{object-fit:cover}
+.hb-card:before{content:"";position:absolute;z-index:1;inset:0;background:rgba(6,45,87,.8);clip-path:inset(0 0 68%);transition:clip-path .7s cubic-bezier(.16,1,.3,1)}
+.hb-card-text{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;padding:clamp(24px,2.7vw,40px) clamp(30px,3.2vw,48px)}
+body.studio-site:not(#p1#p2#p3) main .hb-card-title{font:400 clamp(23px,2.1vw,33px)/1.2 var(--font-serif),Georgia,serif}
+.hb-card-title:after{content:"";display:block;width:52px;height:3px;margin-top:12px;background:var(--gold);transform:skewX(-32deg)}
+.hb-card-more{display:flex;flex:1;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:20px;font:400 clamp(16px,1.25vw,19px)/1.55 var(--font-text),sans-serif}
+.hb-card-more>span:first-child{max-width:40ch}
+.hb-card-go{padding:12px 22px;background:#fff;color:#062d57;font:600 14px/1.3 var(--font-ui),sans-serif}
+@media (hover:hover) and (min-width:760px){
+  .hb-card-more{opacity:0;translate:0 18px;transition:opacity .35s,translate .7s cubic-bezier(.16,1,.3,1)}
+  .hb-card:is(:hover,:focus-visible) .hb-card-more{opacity:1;translate:0 0;transition-delay:.1s}
+  .hb-card:is(:hover,:focus-visible):before{clip-path:inset(0)}
+}
+@media (hover:none),(max-width:759px){.hb-card:before{clip-path:none;background:linear-gradient(rgba(6,45,87,.9),rgba(6,45,87,.74) 58%,rgba(6,45,87,.3))}}
+.hb .hb-card:focus-visible{outline-offset:-8px}
+@media (min-width:760px){.hb-cards{grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px)}}
+
+/* ---------- Edge-to-edge tiles ---------- */
+main .hb.hb.hb-roofs{padding-block:clamp(60px,5.4vw,88px) var(--hb-gap)}
+main#top .hb-roofs p{margin:18px 0 clamp(26px,3vw,46px);max-width:62ch;color:var(--fm-mute);text-align:left}
+.hb-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--hb-gap);margin:0;padding:0;list-style:none}
+.hb-tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#04203f}
+.hb-tile img{object-fit:cover}
+body.studio-site:not(#p1#p2#p3) main .hb-tile b{position:absolute;left:0;bottom:14px;max-width:calc(100% - 14px);padding:8px 14px;background:#fff;color:#0b1a2b;font:600 clamp(13px,1.05vw,16px)/1.3 var(--font-ui),sans-serif;text-align:left;transition:background .3s}
+.hb-tag{position:absolute;top:14px;left:0;padding:6px 14px 6px 12px;background:#062d57;color:#fff;font:500 13px/1.3 var(--font-ui),sans-serif;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.hb .hb-tile:focus-visible{outline-offset:-6px}
+@media (hover:hover){
+  .hb-tile img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+  .hb-tile:hover img{transform:scale(1.06)}
+  body.studio-site:not(#p1#p2#p3) main .hb-tile:hover b{background:var(--gold)}
+}
+@media (min-width:901px){.hb-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.hb-tag{padding:7px 20px 7px 16px}}
+
+/* ---------- Recent work and advice ---------- */
+main .hb.hb.hb-news{padding-block:clamp(56px,6.4vw,104px)}
+.hb-news .hb-in{display:grid;gap:52px}
+.hb-news ul{display:grid;gap:24px;margin:28px 0 20px;padding:0;list-style:none}
+.hb-new{display:grid;grid-template-columns:68px minmax(0,1fr);gap:20px;align-items:start;text-decoration:none}
+.hb-stamp{display:grid;border:3px solid var(--hb-navy);background:#fff;color:var(--hb-navy);font:600 25px/40px var(--font-ui),sans-serif;text-align:center}
+.hb-stamp i{background:var(--hb-navy);color:#fff;font:600 13px/21px var(--font-ui),sans-serif;text-transform:capitalize}
+.hb-stamp.zip{font-size:17px}
+[data-theme="dark"] .hb-stamp{border-color:#1d5690;--hb-navy:#062d57}
+[data-theme="dark"] .hb-stamp i{background:#1d5690}
+.hb-new-title{font:500 clamp(17px,1.4vw,21px)/1.42 var(--font-ui),sans-serif;text-wrap:pretty}
+@media (hover:hover){.hb-new:hover .hb-new-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+@media (min-width:760px){.hb-news .hb-in{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,110px)}}
+
+/* ---------- The estimate and the request form ---------- */
+main .hb.hb.hb-est{margin-bottom:var(--hb-gap)}
+.hb-ask{min-height:clamp(560px,88svh,860px)}
+.hb-ask #estimate{width:min(560px,100%);scroll-margin-top:120px}
+main .hb-ask .qlf.qlf{padding:0;background:none;box-shadow:none;color:#fff;gap:16px}
+main .hb-ask .qlf.qlf label>span{color:#fff;font-size:15px}
+main .hb-ask .qlf.qlf .qlf-row{grid-template-columns:minmax(0,1fr) 128px}
+main .hb-ask .qlf.qlf input{width:100%;min-height:52px;background:#fff;color:#0b1a2b;border:0}
+main .hb-ask .qlf.qlf input::placeholder{color:#5b6773}
+body.studio-site:not(#p1#p2#p3) main .hb-ask .qlf.qlf .btn{--cta-line:#062d57;width:auto;justify-self:start;background-color:var(--gold)!important;border-color:var(--gold)!important;color:#0b1a2b!important}
+main#top .hb-ask .qlf.qlf .qlf-fine{max-width:none;color:#dfe6ec;font-size:13px;line-height:1.55;text-align:left}
+main#top .hb-ask .hb-call{font-size:17px}
+.hb-call a{font-weight:600}
+main .hb.hb.hb-ask:before{background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.72) 40%,rgba(0,0,0,.1) 78%)}
+@media (max-width:760px){main .hb.hb.hb-ask:before{background:rgba(0,0,0,.76)}}
+.hb-main{scroll-margin-top:60px}

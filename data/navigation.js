@@ -342,6 +342,7 @@ export const FOOTER = {
       title: 'Company',
       links: [
         { label: 'About QRS', href: '/about-us/' },
+        { label: 'Contact Us', href: '/contact-us/' },
         { label: 'Projects', href: '/projects/' },
         { label: 'Give a Review', href: '/reviews/' },
         { label: 'Roofing Blog', href: '/blog/' },
@@ -371,14 +372,6 @@ export const FOOTER = {
       links: [
         { label: 'All Service Areas', href: '/service-areas/' },
         ...REGIONS.map((r) => ({ label: r.name, href: regionPath(r.slug) })),
-      ],
-    },
-    {
-      title: 'Contact',
-      links: [
-        { label: PHONE, href: TEL },
-        { label: 'Contact Us', href: '/contact-us/' },
-        { label: 'Free Estimate', href: '#roof-check' },
       ],
     },
   ],
