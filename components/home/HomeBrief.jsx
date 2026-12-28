@@ -57,10 +57,6 @@ export function HomeHero({ lang = 'en', title }) {
           <Image src={HERO_FILM.poster} alt={T('A Quality Roofing Specialists truck parked at a job site')} fill priority sizes="100vw" quality={70} />
           <HeroVideo sources={HERO_FILM.sources} />
         </div>
-        {/* The owner's blue and gold roof, rising from the bottom right corner over the film (December 28 2026); home pages only, decorative */}
-        <div className="hb-roof" aria-hidden="true">
-          <Image src="/images/home-hero-gold-ridge-corner.webp" alt="" fill sizes="(max-width: 700px) 130vw, 78vw" quality={75} priority />
-        </div>
         <div className="qh-film-copy hb-copy">
           <h1 id="qh-h1">{title[0]} <em>{title[1]}</em></h1>
           <div className="hf-actions">
