@@ -40,7 +40,7 @@ const BTN = { gold: 'qh-btn-sun', plum: 'qh-btn-plum', line: 'qh-btn-ghost' };
 // Shared opening: media, marquee, centered copy and optional supporting illustration.
 // background: { poster, alt, sources } puts a photo with a muted looping video over it (HeroVideo: on every screen size, after load; the photo is the
 // first paint and the fallback) behind the hero; visual={false} leaves the right-hand visual out (the home page, owner, November 9 2026)
-export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, contentBelowVideo = false, afterVideo, commercial = false, hideControls = false, background, backdrop = null, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
+export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, actions, visual, contentBelowVideo = false, afterVideo, commercial = false, hideControls = false, background, map = null, badges = false, layers = ['Shingle, tile or flat roof', 'New underlayment', 'Deck, inspected and secured'], lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   cta = cta || T('Free Estimate');
   const controls = (
@@ -106,7 +106,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
         lang={lang}
         commercial={commercial || /^(\/es)?\/(commercial-roofing|contractors)\//.test(crumbs?.at(-1)?.href || '')}
         title={typeof title === 'string' ? <Rich text={lang === 'en' ? sentenceCase(title) : title} registeredMark /> : title}
-        background={backdrop ? { poster: cover.src, alt: cover.alt, position: cover.position } : WAVE} // `backdrop` is a location page's map: those keep their photo
+        background={map || WAVE}
         actions={hideControls ? [] : actions || [{ label: cta, href: '#roof-check' }, { label: T('Call {phone}', { phone: PHONE }), href: TEL }]}
         base={[
           <nav aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'} key="trail">
@@ -125,7 +125,6 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
           </div>
           {illustration && (
             <div className="qh-hero qh-illustration">
-              {backdrop}
               <div className="qh-illustration-inner">{illustration}</div>
             </div>
           )}
@@ -156,7 +155,6 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
         </div>
         {illustration && (
           <div className="qh-hero qh-illustration">
-            {backdrop}
             <div className="qh-illustration-inner">{illustration}</div>
           </div>
         )}

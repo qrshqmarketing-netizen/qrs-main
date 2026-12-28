@@ -129,3 +129,11 @@ html body main .pd-hero.pd-hero{min-height:clamp(420px,62svh,640px)}
 html body main .pd-hero.pd-hero .pd-hero-inner{padding-top:32px;padding-bottom:40px}
 html body.fm-site main:not(.lp) .pd-hero.pd-hero .pd-hero-shade:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,32,.44),rgba(4,18,32,.3) 38%,transparent 66%)!important}
 @media (max-width:900px){html body.fm-site main:not(.lp) .pd-hero.pd-hero .pd-hero-shade:after{background:rgba(4,18,32,.38)!important}}
+/* The cover photos are back (owner, December 28 2026) and the menu lies over them: a shade behind the menu and one behind the title, so the white words read
+   on a white roof too. The right side of the photo stays clear. */
+body.studio-site:not(#p1#p2#p3) main .pd-hero .pd-hero-shade:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(2,14,30,.74),rgba(2,14,30,.48) 60px,transparent 170px),linear-gradient(90deg,rgba(4,18,32,.68),rgba(4,18,32,.52) 32%,transparent 58%)}
+html body main .pd-hero.pd-hero{--hero-fade:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,.3) 34%,rgba(0,0,0,0) 74%)}
+html body main .pd-hero.pd-hero .crumbs{margin-bottom:16px}
+html body main .pd-hero.pd-hero .crumbs [aria-current]{color:#fff}
+@media (max-width:900px){body.studio-site:not(#p1#p2#p3) main .pd-hero .pd-hero-shade:before{background:linear-gradient(rgba(2,14,30,.7),rgba(2,14,30,.5) 90px,rgba(4,18,32,.5))}}
+@media (min-width:621px){html body main .pd-hero.pd-hero .pd-hero-inner{--hero-side:calc(max(16px,4.44vw,(100% - 1680px) / 2) + 16px);width:100%;max-width:none;padding-left:var(--hero-side);padding-right:var(--hero-side)}} /* inside the menu bar's margins, as every hero (HeroFilm.css) */

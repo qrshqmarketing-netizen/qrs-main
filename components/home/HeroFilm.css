@@ -60,21 +60,23 @@ a.gl-group-more {white-space:normal;line-height:1.4}
 
 /* The blue and gold roof ridge behind sub-page heroes and project covers (owner, December 28 2026), with nothing over it: no shade, no film grain ("no overlay on the sub
    hero background"). On phones the ridge sits behind the top of the words and fades into its own blue. */
-html body main .hf-film.hf-wave,html body main .pd-hero.pd-wave {--hero-fade:none;background:#00204a}
-.hf-wave .qh-hero-bg img,.pd-wave .pd-hero-img {object-position:100% 50%}
-html body main#top .hf-film.hf-wave :is(.qh-hero-bg,.hf-bg),html body main#top .pd-hero.pd-wave .pd-hero-photo {background:#00204a}
+html body main .hf-film.hf-wave {--hero-fade:none;background:#00204a}
+.hf-wave .qh-hero-bg img {object-position:100% 50%}
+html body main#top .hf-film.hf-wave :is(.qh-hero-bg,.hf-bg) {background:#00204a}
 /* No shade, so the small words that lie on the gold carry their own */
-.hf-wave .hf-base,.pd-wave :is(.crumbs,.pd-hero-bottom) {text-shadow:0 0 2px rgba(0,22,48,.75),0 1px 10px rgba(0,22,48,.85),0 0 26px rgba(0,22,48,.7)}
-html body main .pd-hero.pd-wave:after {content:none}
-html body main .pd-hero.pd-wave .crumbs [aria-current] {color:#fff}
+.hf-wave .hf-base {text-shadow:0 0 2px rgba(0,22,48,.75),0 1px 10px rgba(0,22,48,.85),0 0 26px rgba(0,22,48,.7)}
 @media (max-width:900px) {
-  body.studio-site:not(#p1#p2#p3) main#top :is(.hf-wave #qh-h1,.pd-wave h1) {text-shadow:0 0 3px rgba(0,22,48,.7),0 1px 12px rgba(0,22,48,.9),0 0 28px rgba(0,22,48,.75)}
-  .hf-wave .qh-hero-bg img,.pd-wave .pd-hero-img {height:58%!important;object-position:80% 50%;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}
+  body.studio-site:not(#p1#p2#p3) main#top .hf-wave #qh-h1 {text-shadow:0 0 3px rgba(0,22,48,.7),0 1px 12px rgba(0,22,48,.9),0 0 28px rgba(0,22,48,.75)}
+  .hf-wave .qh-hero-bg img {height:58%!important;object-position:80% 50%;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}
 }
 
-/* The words of every sub-page hero and project cover stay within the menu bar's contents (owner, December 28 2026): from the logo's left edge to the
+/* The words of every sub-page hero stay (project covers: the same rule in ProjectDetail.css) within the menu bar's contents (owner, December 28 2026): from the logo's left edge to the
    search icon's right one. The bar's side margin (`.hd-bar` in components/layout/Header.css) plus its cells' 16px; phones keep the page's own margin. */
 @media (min-width:621px) {
-  html body main .hf-film.hf-film:not(.hf-full) .qh-film-copy,html body main .pd-hero.pd-hero .pd-hero-inner {--hero-side:calc(max(16px,4.44vw,(100% - 1680px) / 2) + 16px);padding-left:var(--hero-side);padding-right:var(--hero-side)}
-  html body main .pd-hero.pd-hero .pd-hero-inner {width:100%;max-width:none}
+  html body main .hf-film.hf-film:not(.hf-full) .qh-film-copy {--hero-side:calc(max(16px,4.44vw,(100% - 1680px) / 2) + 16px);padding-left:var(--hero-side);padding-right:var(--hero-side)}
 }
+/* The location pages' own maps (December 28 2026; HeroFilm.jsx, locationMap): the place sits right of the middle, clear of the heading; on phones above it */
+html body main#top .hf-film.hf-map .qh-hero-bg img {object-position:60% 36%}
+.hf-credit {position:absolute;z-index:2;right:10px;bottom:6px;color:rgba(255,255,255,.62);font:400 10px/1.4 var(--font-text),sans-serif}
+@media (hover:hover) {.hf-credit:hover {color:#fff;text-decoration:underline}}
+@media (max-width:900px) {html body main#top .hf-film.hf-map .qh-hero-bg img {object-position:77% 50%}}
