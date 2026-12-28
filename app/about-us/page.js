@@ -24,7 +24,7 @@ const HERO_IMAGE = '/images/home-hero-drone-view.webp';
 const schema = pageJsonLd({ path: ABOUT_LINK.href, title: page.metaTitle, description: page.metaDescription, type: 'AboutPage', crumbs: CRUMBS, faqs: page.faqs, image: HERO_IMAGE });
 
 // About page (content in data/pages/about.js and data/site.js) in the home page's manner (owner, December 22 2026, after mazdausa.com): the office
-// building fills the hero behind the see-through menu bar, heading at the bottom left and two buttons at the right (HeroFilm); then
+// building (the shared gold wave since December 28) fills the hero behind the see-through menu bar, heading at the bottom left and two buttons at the right (HeroFilm); then
 // four tiles, and the sections of components/about/AboutShow.jsx. `showcase no-rhythm` brings the home page's headings, buttons and tokens.
 export default function AboutPage() {
   return (
@@ -32,7 +32,6 @@ export default function AboutPage() {
       <JsonLd data={schema} />
       <HeroFilm
         title={page.hero.heading}
-        background={{ poster: '/images/woodland-hills-office.webp', alt: 'Aerial view of our office building on Ventura Blvd' }}
         base={[<><Link href="/">Home</Link> / About us</>, 'Family-owned roofing contractor']}
       >
         <AboutTiles />

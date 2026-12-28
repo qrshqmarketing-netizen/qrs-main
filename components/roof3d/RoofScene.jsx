@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import './RoofScene.css';
 
-// One 3D scene of the Residential, Commercial or Roof Repair page (owner, December 28 2026): a still picture first (`pic`, drawn by the same scene: scripts/roof3d/), then the
+// One 3D scene of the Residential, Commercial, Roof Repair or Roof Replacement page (owner, December 28 2026): a still picture first (`pic`, drawn by the same scene: scripts/roof3d/), then the
 // live scene over it once it scrolls near; stage.js and the scene's own file are fetched only then. Without WebGL the pictures stay and still follow
 // what is picked. With reduced motion a scene is drawn once per change and nothing moves by itself. `state` is what the visitor picked; `phone`: the
 // picture has a phone shape too (`-s`).
 const LOAD = { planner: () => import('./planner'), samples: () => import('./samples'), signs: () => import('./signs'), answers: () => import('./answers'),
   buildings: () => import('./buildings'), leaks: () => import('./leaks'), phases: () => import('./phases'), papers: () => import('./papers'), partner: () => import('./partner'),
-  tracer: () => import('./tracer'), joint: () => import('./joint'), urgency: () => import('./urgency'), fixes: () => import('./fixes'), homeleaks: () => import('./homeleaks'), verdict: () => import('./verdict') };
+  tracer: () => import('./tracer'), joint: () => import('./joint'), urgency: () => import('./urgency'), fixes: () => import('./fixes'), homeleaks: () => import('./homeleaks'), verdict: () => import('./verdict'),
+  builder: () => import('./builder'), tearoff: () => import('./tearoff'), homes: () => import('./homes'), days: () => import('./days'), place: () => import('./place'), price: () => import('./price') };
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function RoofScene({ name, pic = name, phone = true, state = 0, held = false, onLive, className = '', children }) {

@@ -1,18 +1,17 @@
 import Image from 'next/image';
+import { Live } from '@/components/roof3d/RoofScene';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
-import { PhoneIcon } from '@/components/ui/icons';
 import { cityPath, LOCATIONS, REGIONS, regionPath } from '@/data/locations';
 import { REPLACEMENT_SECTIONS as S } from '@/data/pages/replacementSections';
 import { PROJECT_PAGES } from '@/data/projectPages';
 import { replacementProjectsByRegion } from '@/data/projects';
-import { PHONE, TEL } from '@/data/site';
 import JobCompare from './JobCompare';
 import '../home/HomeApproach.css';
 import '../commercial/Commercial.css';
 import './Replacement.css';
 
-// The Roof Replacement page's own sections (owner, December 23 2026): words in data/pages/replacementSections.js and ROOF_REPLACEMENT_HUB.
+// The Roof Replacement page's own sections (owner, December 23 2026; 3D scenes since December 28, components/roof3d/): words in data/pages/replacementSections.js and ROOF_REPLACEMENT_HUB.
 const Head = ({ s, id }) => (
   <>
     <p className="st-label">{s.label}</p>
@@ -27,7 +26,7 @@ export function RvOverview({ overview }) {
     <section className="ha rs" aria-labelledby="rv-overview">
       <div className="container rs-split">
         <figure className="rs-figure">
-          <div className="rs-photo"><Image src={o.image} alt={o.alt} fill sizes="(min-width: 901px) 560px, 100vw" /></div>
+          <Live name="tearoff" phone={false} what="the tear-off" className="r3-roof r3-joint" />
           <figcaption>{o.caption} <SiteLink href={o.link.href}>{o.link.label}</SiteLink></figcaption>
         </figure>
         <div>
@@ -62,7 +61,7 @@ export function RvOptions() {
         <ul className="ro" role="list">
           {s.items.map((o) => (
             <li key={o.href}>
-              <div className="ro-photo"><Image src={o.image} alt="" fill sizes="(min-width: 901px) 280px, (min-width: 621px) 50vw, 100vw" /></div>
+              <Live name="homes" pic={`homes-${o.scene}`} phone={false} state={o.scene} what={`the ${o.title.toLowerCase()} home`} className="r3-home" />
               <h3>{o.title}</h3>
               <dl><div><dt>{s.fits}</dt><dd>{o.fits}</dd></div><div><dt>{s.know}</dt><dd>{o.know}</dd></div></dl>
               <SiteLink className="rs-text-link" href={o.href}>{o.link}</SiteLink>
@@ -75,56 +74,16 @@ export function RvOptions() {
   );
 }
 
-export function RvDays() {
-  const s = S.days;
-  return (
-    <section className="ha rs rs-gray" id="timeline" aria-labelledby="rv-days">
-      <div className="container">
-        <Head s={s} id="rv-days" />
-        <ol className="rd" role="list">
-          {s.steps.map((d) => (
-            <li key={d.when}>
-              <h3>{d.when}</h3>
-              <p className="rd-noise"><span aria-hidden="true">{[1, 2, 3].map((n) => <i className={n <= d.noise ? 'is-loud' : undefined} key={n} />)}</span><span className="sr-only">{s.noise}: </span>{d.noiseText}</p>
-              <h4>{s.roof}</h4><p>{d.roof}</p>
-              <h4>{s.house}</h4><p>{d.house}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="rs-more">{s.links.map((l) => <SiteLink className="hs-link" href={l.href} key={l.href}>{l.label}</SiteLink>)}</p>
-      </div>
-    </section>
-  );
-}
-
+const PLACES = ['frame', 'match', 'exposure']; // the hub's three points, in order
 export function RvPlace({ highlights }) {
   return (
     <section className="ha rs" aria-labelledby="rv-place">
       <div className="container">
         <h2 id="rv-place">{highlights.heading}</h2>
-        <ul className="rv-three" role="list">{highlights.points.map((p) => <li key={p.title}><h3>{p.title}</h3><p><Rich text={p.text} /></p></li>)}</ul>
-      </div>
-    </section>
-  );
-}
-
-export function RvPrice() {
-  const s = S.price;
-  return (
-    <section className="ha rs rs-answers own-band rv-price" id="price" aria-labelledby="rv-price">
-      <div className="container rs-choose">
-        <div>
-          <Head s={s} id="rv-price" />
-          <div className="ha-actions">
-            <SiteLink className="hs-btn" href={s.estimate.href}>{s.estimate.label}</SiteLink>
-            <a className="ha-call" href={TEL}><PhoneIcon /> Call {PHONE}</a>
-          </div>
-          <p className="rv-links">{s.links.map((l) => <SiteLink className="rs-text-link" href={l.href} key={l.href}>{l.label}</SiteLink>)}</p>
-        </div>
-        <table className="rq">
-          <thead><tr><th scope="col"><span className="sr-only">What</span></th><th scope="col">{s.less}</th><th scope="col">{s.more}</th></tr></thead>
-          <tbody>{s.rows.map(([name, less, more]) => <tr key={name}><th scope="row">{name}</th><td>{less}</td><td>{more}</td></tr>)}</tbody>
-        </table>
+        <ul className="rv-three" role="list">
+          {highlights.points.map((p, i) => <li key={p.title}>{PLACES[i] && <Live name="place" pic={`place-${PLACES[i]}`} phone={false} state={PLACES[i]} what="the model" className="r3-home" />}<h3>{p.title}</h3><p><Rich text={p.text} /></p></li>)}
+        </ul>
+        <p className="cm-drawn">{S.drawn}</p>
       </div>
     </section>
   );

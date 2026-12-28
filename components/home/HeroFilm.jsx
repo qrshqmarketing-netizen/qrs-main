@@ -9,7 +9,7 @@ import HeroProof from './HeroProof';
 import './HeroFilm.css';
 
 // The hero of the home page, About (`full`: a whole screen) and, through QhHero, every sub page (owner, December 22 2026, after bricxlabs.com): the
-// film or photo; at the bottom a proof pill over the heading at the left, pill buttons at the right, then a hairline with one small fact at each end.
+// film or background picture (WAVE; location pages: a photo); at the bottom a proof pill over the heading at the left, pill buttons at the right, then a hairline with one small fact at each end.
 // No paragraph. The outer class names are QhHero's, which the snow edge and the shade already know. `base`: [left, right], text or nodes.
 const proofFor = (lang, commercial) => [
   { text: th(lang, '{n} Google reviews', { n: GOOGLE_REVIEWS.count }), href: '/reviews/' },
@@ -18,17 +18,20 @@ const proofFor = (lang, commercial) => [
     ? { text: th(lang, 'Roofer-led roof survey'), href: '/commercial-roofing/inspection/' }
     : { text: th(lang, 'Free roof evaluation for homes'), href: '/roof-inspection/' },
 ];
+// The background of every sub-page hero and project cover (owner, December 28 2026), in place of the job photos. Not on the location pages, which keep
+// their photo and maps. A new picture needs a new file name.
+export const WAVE = { poster: '/images/sub-hero-gold-wave.webp', wave: true };
 const ACTIONS = [
   { label: 'Free Estimate', href: '#roof-check' },
   { label: 'View projects', href: '/projects/' },
 ];
 
-export default function HeroFilm({ title, background, base, actions = ACTIONS, full = false, commercial = false, lang = 'en', children }) {
+export default function HeroFilm({ title, background = WAVE, base, actions = ACTIONS, full = false, commercial = false, lang = 'en', children }) {
   return (
     <div className="qh-scope qh-opening">
-      <div className={`qh-hero qh-hero-media qh-home-film hf-film${full ? ' hf-full' : ''}${background.sources ? ' hf-graded' : ''}`}>
-        <div className={`qh-hero-bg${background.sources ? '' : ' hero-grade'}`} style={background.sources ? undefined : heroGrade(background.poster)}>
-          <Image src={background.poster} alt={background.alt || ''} fill priority sizes="100vw" quality={70} style={background.position ? { objectPosition: background.position } : undefined} />
+      <div className={`qh-hero qh-hero-media qh-home-film hf-film${full ? ' hf-full' : ''}${background.sources ? ' hf-graded' : ''}${background.wave ? ' hf-wave' : ''}`}>
+        <div className={`qh-hero-bg${background.sources || background.wave ? '' : ' hero-grade'}`} style={background.sources || background.wave ? undefined : heroGrade(background.poster)}>
+          <Image src={background.poster} alt={background.alt || ''} fill priority sizes="100vw" quality={background.wave ? 75 : 70} style={background.position ? { objectPosition: background.position } : undefined} />
           {background.sources && <HeroVideo sources={background.sources} />}
         </div>
         <div className="qh-film-copy">

@@ -19,7 +19,7 @@ import './LuxeMotion.css';
 const HEADINGS = 'h2, .st-lead, .sv-statement';
 const NO_SPLIT = '[hidden], .sr-only, .qh-sr, .pd-chapters, .hw-stage'; // a project's pinned chapters slide by themselves
 // Frames that hold one photo. Not the before / after pairs, whose two photos have to line up.
-const CURTAINS = `.intro-photo, .ha-estimate-photo, .art-media, .hs-card, .as-photo, .as-trio > div, .rs-photo, .cm-paper-photo, .ro-photo,
+const CURTAINS = `.intro-photo, .ha-estimate-photo, .art-media, .hs-card, .as-photo, .as-trio > div, .rs-photo, .cm-paper-photo,
   .sv-tile-img, .sv-card-img, .sv-photo-in, .pmp-photo, .lc-photo, .lc-feat-img, .lc-xcard-img, .pd-gallery .pd-photo, .pd-next-img, .qh-steps-photo, .hb-card, .hb-tile,
   .qh-proj, .qh-post-img, .pc-media, .process-block .scroll-parallax-layer`;
 const DRIFT = '.intro-photo img, .art-media img, .as-photo img, .rs-photo img, .lc-photo img, .qh-steps-photo img, .pd-next-img img'; // not the estimate picture: its labels must stay in view

@@ -18,7 +18,7 @@ import { articleDate } from '@/lib/articles';
 import { sortReviewsFor } from '@/lib/reviewTopics';
 import QrsHomeServices from './QrsHomeServices';
 import QhReviewRotator from './QhReviewRotator';
-import HeroFilm from './HeroFilm';
+import HeroFilm, { WAVE } from './HeroFilm';
 import { sentenceCase } from '@/lib/headings';
 import { ES_HOME_REVIEWS } from '@/data/i18n/esHome';
 import { th } from '@/lib/langHome';
@@ -98,7 +98,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
       <span className="qh-stack-cap">{T('Every QRS roof, built from the deck up')}</span>
     </div>
   );
-  // Every sub page (owner, December 22 2026): the home page's hero (HeroFilm) over the page's project photo, then the page's animation in a section
+  // Every sub page (owner, December 22 2026): the home page's hero (HeroFilm) over one shared background (WAVE), then the page's animation in a section
   // of its own with its one-line promise, introduction and check points.
   if (cover) {
     return (
@@ -106,7 +106,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
         lang={lang}
         commercial={commercial || /^(\/es)?\/(commercial-roofing|contractors)\//.test(crumbs?.at(-1)?.href || '')}
         title={typeof title === 'string' ? <Rich text={lang === 'en' ? sentenceCase(title) : title} registeredMark /> : title}
-        background={{ poster: cover.src, alt: cover.alt, position: cover.position }}
+        background={backdrop ? { poster: cover.src, alt: cover.alt, position: cover.position } : WAVE} // `backdrop` is a location page's map: those keep their photo
         actions={hideControls ? [] : actions || [{ label: cta, href: '#roof-check' }, { label: T('Call {phone}', { phone: PHONE }), href: TEL }]}
         base={[
           <nav aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'} key="trail">

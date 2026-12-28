@@ -49,7 +49,7 @@ export const REPLACEMENT_SECTIONS = {
     button: 'Price my new roof',
   },
 
-  overview: { image: '/images/shingle-roof-replacement-tear-off-crew-drone-view.webp', alt: 'A roofing crew tearing an old shingle roof off down to the deck, seen from above', caption: 'Tear-off day: the old roof comes off so the deck can be checked.', link: { label: 'What happens that day', href: '/blog/roof-replacement-day-hour-by-hour/' } },
+  overview: { caption: 'Tear-off day: the old roof comes off so the deck can be checked.', link: { label: 'What happens that day', href: '/blog/roof-replacement-day-hour-by-hour/' } },
 
   // Real jobs photographed from about the same spot (each project's `reveal`)
   compare: {
@@ -70,10 +70,10 @@ export const REPLACEMENT_SECTIONS = {
     label: 'Your options',
     heading: 'Which roof fits your house?',
     items: [
-      { title: 'Shingle', image: '/images/shingle-roof-grey-roofing-services-card.webp', fits: 'Craftsman and ranch homes', know: 'The lightest of the three on your framing.', href: '/residential-roofing/shingle-roofing/replacement/', link: 'Shingle roof replacement' },
-      { title: 'New tile', image: '/images/tile-roof-replacement-drone-view.webp', fits: 'Spanish and Mediterranean homes', know: 'Heavy, so the framing has to be able to carry it.', href: '/residential-roofing/tile-roofing/replacement/', link: 'Tile roof replacement' },
-      { title: 'Your tiles, relaid', image: '/images/tile-lift-and-relay-crew-stacking-tiles-drone-view.webp', fits: 'Sound tiles over worn underlayment', know: 'Keeps the look and usually costs less than new tile.', href: '/residential-roofing/tile-roofing/lift-and-relay/', link: 'Tile lift & relay' },
-      { title: 'Flat', image: '/images/flat-roof-replacement-white-cap-sheet-tile-coping-drone-view.webp', fits: 'Low slopes, additions, patio covers', know: 'Planned around where the water drains.', href: '/residential-roofing/flat-roofing/replacement/', link: 'Flat roof replacement' },
+      { title: 'Shingle', scene: 'shingle', fits: 'Craftsman and ranch homes', know: 'The lightest of the three on your framing.', href: '/residential-roofing/shingle-roofing/replacement/', link: 'Shingle roof replacement' },
+      { title: 'New tile', scene: 'tile', fits: 'Spanish and Mediterranean homes', know: 'Heavy, so the framing has to be able to carry it.', href: '/residential-roofing/tile-roofing/replacement/', link: 'Tile roof replacement' },
+      { title: 'Your tiles, relaid', scene: 'relay', fits: 'Sound tiles over worn underlayment', know: 'Keeps the look and usually costs less than new tile.', href: '/residential-roofing/tile-roofing/lift-and-relay/', link: 'Tile lift & relay' },
+      { title: 'Flat', scene: 'flat', fits: 'Low slopes, additions, patio covers', know: 'Planned around where the water drains.', href: '/residential-roofing/flat-roofing/replacement/', link: 'Flat roof replacement' },
     ],
     fits: 'Fits',
     know: 'Good to know',
@@ -115,6 +115,7 @@ export const REPLACEMENT_SECTIONS = {
     links: [{ label: 'Pay monthly', href: '/roof-financing/' }, { label: 'What a replacement includes', href: '/blog/roof-replacement-cost-los-angeles/' }],
   },
 
+  drawn: 'The 3D scenes on this page are illustrations. The during and after photos and the finished roofs below are our own jobs.',
   near: { label: 'Finished roofs', heading: 'Roof replacement near you' },
   areas: { label: 'Where we work', heading: 'Your nearest QRS office' },
 };

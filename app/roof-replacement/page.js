@@ -2,7 +2,9 @@ import '@/components/home/QrsHome.css';
 import '@/app/home.css';
 import '@/components/residential/Residential.css';
 import RoofBuilder from '@/components/replacement/RoofBuilder';
-import { RvCompare, RvDays, RvNear, RvOptions, RvOverview, RvPlace, RvPrice } from '@/components/replacement/ReplacementSections';
+import { RvCompare, RvNear, RvOptions, RvOverview, RvPlace } from '@/components/replacement/ReplacementSections';
+import RoofDays from '@/components/replacement/RoofDays';
+import RoofPrice from '@/components/replacement/RoofPrice';
 import { RsAreas } from '@/components/residential/ResidentialSections';
 import Faq from '@/components/sections/Faq';
 import FinalCta from '@/components/sections/FinalCta';
@@ -50,9 +52,9 @@ export default async function RoofReplacementPage() {
       <RvOverview overview={hub.overview} />
       <RvCompare />
       <RvOptions />
-      <RvDays />
+      <RoofDays />
       <RvPlace highlights={hub.highlights} />
-      <RvPrice />
+      <RoofPrice />
       <RvNear />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <RsAreas areas={REPLACEMENT_SECTIONS.areas}>
