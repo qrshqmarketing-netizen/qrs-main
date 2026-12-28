@@ -1,5 +1,4 @@
 import Faq from '@/components/sections/Faq';
-import FinalCta from '@/components/sections/FinalCta';
 import { QhFinder, QhHero, QhHiringCard, QhPoints, QhSteps } from '@/components/home/QrsSections';
 import JsonLd from '@/components/ui/JsonLd';
 import { CAREERS_LINK, HOME } from '@/data/catalog';
@@ -82,7 +81,6 @@ export default function CareersPage() {
           </div>
         }
       />
-      <FinalCta trust={false} heading="Ready to Join the Crew?" text={`Email us your info or call ${PHONE} during business hours.`} cta={{ label: 'Email Us Your Info', href: EMAIL_LINK }} />
     </main>
   );
 }

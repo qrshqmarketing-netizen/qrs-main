@@ -1,5 +1,4 @@
 import FeatureBand from '@/components/sections/FeatureBand';
-import FinalCta from '@/components/sections/FinalCta';
 import PartnerLogos from '@/components/sections/PartnerLogos';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import TrustLogos from '@/components/sections/TrustLogos';
@@ -117,7 +116,7 @@ export const VISUALS = {
   ),
 };
 
-export default async function QhServicePage({ page, crumbs, eyebrow, offer, actions, finalCta, processImage, processImageAlt }) {
+export default async function QhServicePage({ page, crumbs, eyebrow, offer, actions, processImage, processImageAlt }) {
   const path = crumbs.at(-1).href;
   const commercial = offer === 'commercial';
   const story = page.story; // pages without one show their overview, process steps and reasons instead
@@ -193,7 +192,6 @@ export default async function QhServicePage({ page, crumbs, eyebrow, offer, acti
       {page.partners && <PartnerLogos {...page.partners} />}
       <QhPosts posts={await articlesFor(path)} heading="Related roofing articles" />
       {page.faqs?.length > 0 && <QhStart faqs={page.faqs} heading="Frequently asked questions" offer={offer} finance={path !== '/roof-financing/'} />}
-      <FinalCta {...finalCta} />
     </main>
   );
 }

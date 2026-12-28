@@ -1,4 +1,3 @@
-import FinalCta from '@/components/sections/FinalCta';
 import TrustLogos from '@/components/sections/TrustLogos';
 import Image from 'next/image';
 import { QhFaqChat, QhHero } from '@/components/home/QrsSections';
@@ -123,7 +122,6 @@ export default async function RoofingFaqPage() {
         </div>
       </section>
       <RoofCheck tone="white" />
-      <FinalCta heading="Still Have a __Question__?" text="Ask a roofer. Start with a free roof evaluation and get a written scope and price before any work." />
     </main>
   );
 }

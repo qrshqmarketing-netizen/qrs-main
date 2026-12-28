@@ -1,6 +1,5 @@
 import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
-import FinalCta from '@/components/sections/FinalCta';
 import Process from '@/components/sections/Process';
 import TrustLogos from '@/components/sections/TrustLogos';
 import RoofCheck from '@/components/sections/RoofCheck';
@@ -12,7 +11,7 @@ import JsonLd from '@/components/ui/JsonLd';
 import { HubQhHero } from './qhHeroes';
 import { SvcCardGrid, SvcIncludes, SvcIntro, SvcOffer, SvcReviews, SvcTrust } from '@/components/svc/SvcSections';
 import { pageJsonLd } from '@/lib/structuredData';
-import { closingCta, faqHeading, faqSub, nearYou, REVIEWS_HEADING } from './shared';
+import { faqHeading, faqSub, nearYou, REVIEWS_HEADING } from './shared';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { projectsShownOn } from '@/data/projectPages';
@@ -68,7 +67,6 @@ export default async function HubPage({ hub, crumbs, eyebrow, image, imageAlt, c
         </div>
       )}
       <RoofCheck tone="white" offer={offer} />
-      <FinalCta {...closingCta(hub.keyword, offer)} />
     </main>
   );
 }

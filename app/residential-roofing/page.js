@@ -1,6 +1,5 @@
 import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
-import FinalCta from '@/components/sections/FinalCta';
 import TrustLogos from '@/components/sections/TrustLogos';
 import RoofCheck from '@/components/sections/RoofCheck';
 import { QhHero } from '@/components/home/QrsSections';
@@ -16,7 +15,6 @@ import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import { HERO_ANNOTATIONS } from '@/data/site';
 import { languagesFor } from '@/lib/lang';
 import { projectCover, projectsShownOn } from '@/data/projectPages';
-import { closingCta } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, RESIDENTIAL, RESIDENTIAL_TYPES } from '@/data/catalog';
 import { RESIDENTIAL_PAGE as page } from '@/data/pages/residential';
@@ -67,7 +65,6 @@ export default async function ResidentialRoofingPage() {
       <LatestArticles posts={await articlesFor(RESIDENTIAL.href)} heading="Related Roofing Articles" />
       <Faq heading="Residential roofing questions, answered" sub="Straight answers about residential roofing." faqs={page.faqs} cta={false} />
       <RoofCheck />
-      <FinalCta {...closingCta(page.keyword)} />
     </main>
   );
 }

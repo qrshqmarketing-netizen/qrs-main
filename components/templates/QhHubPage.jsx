@@ -1,4 +1,3 @@
-import FinalCta from '@/components/sections/FinalCta';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhBanner, QhHero, QhOffer, QhPoints, QhPosts, QhProjects, QhReviews, QhServices, QhSteps, QhStart, QhStory, QhSurveyFrame } from '@/components/home/QrsSections';
@@ -11,7 +10,6 @@ import { HERO_ANNOTATIONS } from '@/data/site';
 import { articlesFor } from '@/lib/articles';
 import { searchHeading } from '@/lib/headings';
 import { pageJsonLd } from '@/lib/structuredData';
-import { closingCta } from './shared';
 
 // A hub page in the new home page's theme (owner, November 6 2026; the Commercial Roofing page first, via SectionHub): the same content, photos,
 // links, structured data and meta as HubPage, laid out with the shared sections of components/home/QrsSections.jsx (styles QrsHome.css). Hero
@@ -73,7 +71,6 @@ export default async function QhHubPage({ hub, crumbs, image, imageAlt, cards, e
       {feature && <QhBanner heading={feature.heading} text={feature.paragraphs.join(' ')} image={feature.image} cta={feature.cta.label} href={feature.cta.href} links={false} />}
       <QhPosts posts={await articlesFor(path)} heading="Related roofing articles" />
       {hub.faqs?.length > 0 && <QhStart faqs={hub.faqs} heading="Frequently asked questions" offer={offer} />}
-      <FinalCta {...closingCta(hub.keyword, offer)} />
     </main>
   );
 }

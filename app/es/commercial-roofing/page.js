@@ -1,4 +1,3 @@
-import FinalCta from '@/components/sections/FinalCta';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhBanner, QhHero, QhOffer, QhPoints, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
 import CommercialSurveyPro from '@/components/home/premium/CommercialSurveyPro';
@@ -75,7 +74,6 @@ export default async function SpanishCommercialRoofingPage() {
       <QhBanner lang="es" heading={page.banner.heading} text={page.banner.text} image="/images/commercial-low-slope-roof-install-crew-drone-view.webp" cta={page.banner.cta} href={CONTRACTORS_LINK.href} links={false} />
       <QhPosts lang="es" posts={await articlesFor(COMMERCIAL.href)} heading={page.postsHeading} />
       <QhStart lang="es" offer="commercial" faqs={page.faqs} heading={page.faqHeading} />
-      <FinalCta lang="es" heading={page.final.heading} text={page.final.text} />
     </main>
   );
 }

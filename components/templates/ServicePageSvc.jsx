@@ -1,7 +1,6 @@
 import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FeatureBand from '@/components/sections/FeatureBand';
-import FinalCta from '@/components/sections/FinalCta';
 import Overview from '@/components/sections/Overview';
 import PartnerLogos from '@/components/sections/PartnerLogos';
 import ProofBar from '@/components/sections/ProofBar';
@@ -15,7 +14,7 @@ import { relatedLinks } from '@/data/content';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { SvcFeatures, SvcHero, SvcIncludes, SvcOffer, SvcRelated, SvcReviews, SvcTrust } from '@/components/svc/SvcSections';
 import { pageJsonLd } from '@/lib/structuredData';
-import { closingCta, faqSub } from './shared';
+import { faqSub } from './shared';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { searchHeading } from '@/lib/headings';
@@ -113,15 +112,14 @@ function cardPhotos(page, first) {
 // The service page in the remote.com/global-hr/global-payroll design (owner, October 29 2026). ServicePage.jsx sends the pages listed in
 // SVC_DESIGN_PAGES there (released October 30 2026: emergency roof repair and roof financing); every other service page keeps the classic layout.
 // Content shape: see data/services/*.js.
-// crumbs: breadcrumb trail; eyebrow: the section's name (structured data); actions: hero buttons; finalCta: the closing call to action
-// (FinalCta props; defaults to page.final, else one worded around page.keyword). page.sections (optional): bands after the overview, e.g. one
+// crumbs: breadcrumb trail; eyebrow: the section's name (structured data); actions: hero buttons. page.sections (optional): bands after the overview, e.g. one
 // per roof type on /roof-inspection/. hub: the service-first hub this page belongs to ({ label, href }).
 // Layout (owner, October 29 2026; the section patterns of remote.com/global-hr/global-payroll, components/svc/): the gradient hero with the WebGL
 // roof frame, the proof strip, the page's own story as feature cards (or, on pages without a `story`, the overview and the process steps as
 // cards), the roof diagram, `about` and `sections`, local credibility with numbers, what every job includes (the story's bullets, or the "why"
 // points), the written-price offer, projects, review cards, related services, financing logos, articles, FAQ, the request form and the closing
 // call to action. Every page keeps all of its own copy.
-export default async function ServicePageSvc({ page, crumbs, eyebrow, offer, actions, hub, finalCta = page.final || closingCta(page.keyword, offer) }) {
+export default async function ServicePageSvc({ page, crumbs, eyebrow, offer, actions, hub }) {
   const path = crumbs.at(-1).href;
   const [processImage, processImageAlt] = page.process?.image ? [page.process.image, page.process.imageAlt] : processPhoto(page);
   const firstPhoto = page.story?.image === false ? null : page.story?.image ? [page.story.image, page.story.imageAlt] : [processImage, processImageAlt];
@@ -194,7 +192,6 @@ export default async function ServicePageSvc({ page, crumbs, eyebrow, offer, act
         </div>
       )}
       <RoofCheck tone="white" offer={offer} />
-      <FinalCta {...finalCta} />
     </main>
   );
 }

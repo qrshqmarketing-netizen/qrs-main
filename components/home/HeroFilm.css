@@ -58,16 +58,17 @@ a.gl-group-more {white-space:normal;line-height:1.4}
 /* Sub pages on phones: the words cover the photo's whole width, so the shade does too */
 @media (max-width:900px) {html body main#top .hf-film.hf-film:not(.hf-graded) .qh-hero-bg:after {background:linear-gradient(rgba(4,18,32,.06),rgba(4,18,32,.47) 20%,rgba(4,18,32,.54) 62%,rgba(4,18,32,.78))}}
 
-/* The gold wave behind sub-page heroes and project covers (owner, December 28 2026), with nothing over it: no shade, no film grain ("no overlay on the sub
-   hero background"). On phones the wave sits at the top, above the words, and fades into its own blue. */
-html body main .hf-film.hf-wave,html body main .pd-hero.pd-wave {--hero-fade:none;background:#022e5c}
+/* The blue and gold roof ridge behind sub-page heroes and project covers (owner, December 28 2026), with nothing over it: no shade, no film grain ("no overlay on the sub
+   hero background"). On phones the ridge sits behind the top of the words and fades into its own blue. */
+html body main .hf-film.hf-wave,html body main .pd-hero.pd-wave {--hero-fade:none;background:#00204a}
 .hf-wave .qh-hero-bg img,.pd-wave .pd-hero-img {object-position:100% 50%}
-html body main#top .hf-film.hf-wave :is(.qh-hero-bg,.hf-bg),html body main#top .pd-hero.pd-wave .pd-hero-photo {background:#022e5c}
+html body main#top .hf-film.hf-wave :is(.qh-hero-bg,.hf-bg),html body main#top .pd-hero.pd-wave .pd-hero-photo {background:#00204a}
 /* No shade, so the small words that lie on the gold carry their own */
 .hf-wave .hf-base,.pd-wave :is(.crumbs,.pd-hero-bottom) {text-shadow:0 0 2px rgba(0,22,48,.75),0 1px 10px rgba(0,22,48,.85),0 0 26px rgba(0,22,48,.7)}
 html body main .pd-hero.pd-wave:after {content:none}
 html body main .pd-hero.pd-wave .crumbs [aria-current] {color:#fff}
 @media (max-width:900px) {
+  body.studio-site:not(#p1#p2#p3) main#top :is(.hf-wave #qh-h1,.pd-wave h1) {text-shadow:0 0 3px rgba(0,22,48,.7),0 1px 12px rgba(0,22,48,.9),0 0 28px rgba(0,22,48,.75)}
   .hf-wave .qh-hero-bg img,.pd-wave .pd-hero-img {height:58%!important;object-position:80% 50%;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}
 }
 

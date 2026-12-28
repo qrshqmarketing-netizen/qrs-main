@@ -2,7 +2,6 @@ import CarePlanPricing from '@/components/sections/CarePlanPricing';
 import Faq from '@/components/sections/Faq';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FeatureBand from '@/components/sections/FeatureBand';
-import FinalCta from '@/components/sections/FinalCta';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhHero, QhSeasonDial } from '@/components/home/QrsSections';
 import '@/components/home/QrsHome.css';
@@ -72,7 +71,6 @@ export default async function RoofMaintenancePlansPage() {
       <LatestArticles posts={await articlesFor(PROGRAMS.plans.href)} heading="Related Roofing Articles" />
       <Faq heading="Roof Care Plan FAQs" sub="Straight answers about how the plan works." faqs={page.faqs} />
       <RoofCheck />
-      <FinalCta heading={page.final.heading} text={page.final.text} />
     </main>
   );
 }

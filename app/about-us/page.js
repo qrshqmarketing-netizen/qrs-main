@@ -1,4 +1,3 @@
-import FinalCta from '@/components/sections/FinalCta';
 import Link from 'next/link';
 import '@/app/home.css';
 import HeroFilm from '@/components/home/HeroFilm';
@@ -49,10 +48,6 @@ export default function AboutPage() {
       <AsJoin careers={page.careers} partners={page.partners} />
       <Faq cta={false} faqs={page.faqs} heading="About QRS: FAQs" />
       <RoofCheck />
-      <FinalCta
-        heading="Work With a Roofer-Led Team"
-        text="QRS is family-owned and local. Tell us about your roof and a roofer, not a salesperson, gives you a clear next step with a written scope and price."
-      />
     </main>
   );
 }

@@ -11,6 +11,7 @@ import './premium.css'; // Gilda Display headings and square buttons on every pa
 
 import { EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
+import FooterCta from '@/components/layout/FooterCta';
 import Header from '@/components/layout/Header';
 import HideOnLanding from '@/components/layout/HideOnLanding';
 import SiteChrome from '@/components/layout/SiteChrome';
@@ -156,6 +157,7 @@ export default async function RootLayout({ children }) {
         </SiteChrome>
         {children}
         <SiteChrome>
+          <FooterCta />
           <Footer />
           <MobileActionBar />
           {/* No chat bubble on the ad landing pages (lib/landing.js) */}

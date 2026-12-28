@@ -2,7 +2,6 @@ import { WAVE } from '@/components/home/HeroFilm';
 import ProofBar from '@/components/sections/ProofBar';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/sections/Breadcrumbs';
-import FinalCta from '@/components/sections/FinalCta';
 import RelatedLinks from '@/components/sections/RelatedLinks';
 import ProjectChapters from '@/components/project/ProjectChapters';
 import ProjectCounter from '@/components/project/ProjectCounter';
@@ -153,7 +152,6 @@ export default function ProjectDetail({ page }) {
 
       <RelatedLinks heading="Related services" links={relatedLinks(page.related)} />
       <RoofCheck tone="white" />
-      <FinalCta />
     </main>
   );
 }

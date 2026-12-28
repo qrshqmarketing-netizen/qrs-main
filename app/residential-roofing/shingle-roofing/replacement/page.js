@@ -10,14 +10,13 @@ import { SxHidden, SxKinds, SxOverview } from '@/components/shingle-replacement/
 import { ProjectShow } from '@/components/home/HomeApproach';
 import { RsAreas } from '@/components/residential/ResidentialSections';
 import Faq from '@/components/sections/Faq';
-import FinalCta from '@/components/sections/FinalCta';
 import LatestArticles from '@/components/sections/LatestArticles';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
-import { closingCta, faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
 import { findService, serviceCrumbs, SHINGLE } from '@/data/content';
@@ -68,7 +67,6 @@ export default async function ShingleRoofReplacementPage() {
       <LatestArticles posts={await articlesFor(path)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
       <RoofCheck />
-      <FinalCta {...(page.final || closingCta(page.keyword))} />
     </main>
   );
 }

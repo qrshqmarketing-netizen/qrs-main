@@ -132,7 +132,7 @@ export function SectionService({ section, slug }) {
 export const singleMetadata = (single) =>
   pageMetadata({ title: single.page.metaTitle, description: single.page.metaDescription, path: single.href });
 
-export function SinglePage({ single, actions, finalCta }) {
+export function SinglePage({ single, actions }) {
   return (
     <ServicePage
       page={single.page}
@@ -142,7 +142,6 @@ export function SinglePage({ single, actions, finalCta }) {
       scenes={[single.scenes[0], 'scene-inspect']}
       offer={single.key === 'hoa' ? 'commercial' : 'home'}
       actions={actions}
-      {...(finalCta && { finalCta })}
     />
   );
 }

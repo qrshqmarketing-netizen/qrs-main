@@ -4,7 +4,6 @@ import '@/components/home/QrsHome.css';
 import FacebookFeed from '@/components/loc/FacebookFeed';
 import TrustLogos from '@/components/sections/TrustLogos';
 import LatestArticles from '@/components/sections/LatestArticles';
-import FinalCta from '@/components/sections/FinalCta';
 import OfficeMap from '@/components/sections/OfficeMap';
 import StudioProjects from '@/components/studio/StudioProjects';
 import RoofCheck from '@/components/sections/RoofCheck';
@@ -127,7 +126,6 @@ export default async function LocationPage({ location, page, index = 0 }) {
       <div className="lc-keep">
         <RoofCheck tone="white" offer={page.offer || 'home'} />
       </div>
-      <FinalCta heading={page.final.heading} text={page.final.text} />
     </main>
   );
 }

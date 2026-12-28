@@ -1,0 +1,14 @@
+/* The compact call to action above the footer (FooterCta.jsx; owner, December 28 2026): flat gold, no gradient, with the footer's own blue (#001f46,
+   Footer.css) for its words and button and the footer's margins, so the two read as one piece. The same in both themes. */
+.ft-cta{position:relative;background:var(--gold);color:#001f46}
+.ft-cta-in{display:grid;justify-items:center;gap:18px;max-width:1320px;padding:30px 0;text-align:center}
+body.studio-site .ft-cta-line{margin:0;color:inherit;font:400 clamp(28px,3vw,42px)/1.15 var(--font-serif),serif}
+.ft-cta-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px}
+html body.studio-site .ft-cta .ft-cta-main{background:#001f46;border-color:#001f46;color:#fff}
+.ft-cta-call{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:inherit;font:500 18px/1 var(--font-ui),sans-serif;white-space:nowrap}
+.ft-cta-call svg{width:19px;height:19px}
+.ft-cta a:focus-visible{outline:3px solid #001f46;outline-offset:4px}
+@media (hover:hover){.ft-cta-call:hover{text-decoration:underline;text-underline-offset:6px}}
+@media (min-width:761px){.ft-cta-in{grid-template-columns:1fr auto;justify-items:start;align-items:center;text-align:left}}
+.ft-cta + footer{border-top:0}
+@media print{.ft-cta{display:none}}

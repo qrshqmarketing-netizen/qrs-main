@@ -1,5 +1,4 @@
 import DifferenceBand from '@/components/sections/DifferenceBand';
-import FinalCta from '@/components/sections/FinalCta';
 import RelatedLinks from '@/components/sections/RelatedLinks';
 import { QhHero, QhPoints, QhStart, QhSteps, QhStory, QhTradeSchedule } from '@/components/home/QrsSections';
 import JsonLd from '@/components/ui/JsonLd';
@@ -89,7 +88,6 @@ export default function ContractorsPage() {
         <RelatedLinks heading="Related pages" links={RELATED} />
       </div>
       <QhStart faqs={page.faqs} heading="Contractor FAQs" offer="commercial" />
-      <FinalCta heading="Let’s Build Something Together" text="Tell us about your project and we’ll start with a roofer-led look at the roof." cta={{ label: 'Start a Conversation', href: '#roof-check' }} />
     </main>
   );
 }

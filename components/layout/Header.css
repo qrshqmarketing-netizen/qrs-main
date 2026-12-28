@@ -450,27 +450,58 @@ html body.fm-site .site-header .hd-drop-link {font:400 15px/1.5 var(--font-text)
 
 /* Reserve space for all four mobile controls while keeping the logo proportional. */
 body.fm-site .site-header .hd-brand .brand-img{max-width:calc(100vw - 216px);object-fit:contain}
-/* The menu bar (owner, December 22 2026): solid white in light mode, solid dark blue in dark mode, above the hero when the
-   page loads; once the page scrolls it follows as frosted glass in the same color. No line or shadow under it. Text, logo and buttons follow the theme. */
-html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar {--hd-ink:#062d57;background:#fff!important;color:#062d57;border-bottom:0!important;box-shadow:none!important}
+/* ---------- The menu bar (owner, December 28 2026) ----------
+   Over a hero it has no background at all: the hero runs up behind it and its words are white. Once the page scrolls it turns into clear liquid glass
+   (below; LiquidGlass.jsx), its words white or navy by what is behind it (data-tone). Solid in the theme's color on pages with no hero until they scroll,
+   and while the menu or the search is open. The ad landing pages (.is-lp) keep their own bar. One set of colors per state: */
+:root{--menu-h:60px}
+@media (min-width:901px){:root{--menu-h:68px}}
+html:root body.fm-site .site-header:not(#x,.is-lp) {--b-bg:#fff;--b-ink:#062d57;--b-on:var(--gold-ink);--b-cta:#062d57;--b-cta-ink:#fff;--b-logo-l:block;--b-logo-d:none;--b-halo:none;background:transparent}
+html:root[data-theme="dark"] body.fm-site .site-header:not(#x,.is-lp) {--b-bg:#062d57;--b-ink:#fff;--b-on:var(--gold);--b-cta:#fff;--b-cta-ink:#101923;--b-logo-l:none;--b-logo-d:block}
+/* over a hero, before the page scrolls (data-past on <html>: ThemeScript.jsx, so it holds even before the bar's own script has loaded) */
+html:root body.fm-site:has(main :is(.hf-film,.pd-hero)) .site-header:not(#x,.is-lp) {margin-bottom:calc(var(--menu-h) * -1)}
+html:root:not([data-past]) body.fm-site:has(main :is(.hf-film,.pd-hero)) .site-header:not(#x,.is-lp,.is-open,[data-scrolled],:has(.hd-search-box.is-open)),
+html:root body.fm-site .site-header[data-scrolled][data-tone="dark"]:not(#x,.is-lp,.is-open,:has(.hd-search-box.is-open)) {
+  --b-bg:transparent;--b-ink:#fff;--b-on:var(--gold);--b-cta:#fff;--b-cta-ink:#062d57;--b-logo-l:none;--b-logo-d:block;--b-halo:0 0 2px rgba(0,16,40,.55),0 1px 9px rgba(0,16,40,.5)}
+html:root body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open,[data-tone="dark"],:has(.hd-search-box.is-open)) {
+  --b-bg:transparent;--b-ink:#062d57;--b-on:#6b4e08;--b-cta:#062d57;--b-cta-ink:#fff;--b-logo-l:block;--b-logo-d:none;--b-halo:0 0 3px rgba(255,255,255,.95),0 0 9px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.7)}
+/* the colors in use */
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar {--hd-ink:var(--b-ink);background:var(--b-bg)!important;color:var(--b-ink);border-bottom:0!important;box-shadow:none!important}
 html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar:before {display:none!important}
-html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-brand .brand-img-light {display:block!important}
-html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-brand .brand-img-dark {display:none!important}
-html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar :is(.hd-link,.hd-seg-link,.hd-lang,.hd-phone,.hd-theme,.hd-menu,.hd-search) {color:#062d57}
-html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-seg-link.on {color:var(--gold-ink)}
-html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-cta {background:#062d57;color:#fff}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-brand .brand-img-light {display:var(--b-logo-l)!important}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-brand .brand-img-dark {display:var(--b-logo-d)!important}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar :is(.hd-link,.hd-seg-link,.hd-lang,.hd-phone,.hd-theme,.hd-menu,.hd-search) {color:var(--b-ink);text-shadow:var(--b-halo);transition:color .3s ease}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-seg-link.on {color:var(--b-on)}
+html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-cta {background:var(--b-cta);color:var(--b-cta-ink);border-radius:var(--r-cta,0px)!important;text-shadow:none;transition:background-color .3s ease,color .3s ease}
 @media (hover:hover) {
-  html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar :is(.hd-link,.hd-seg-link,.hd-cell:not(.hd-cta)):hover {color:var(--gold-ink)}
-  html:root:not([data-theme="dark"]) body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-cta:hover {background:var(--gold);color:#0b1a2b}
+  html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar :is(.hd-link,.hd-seg-link,.hd-cell:not(.hd-cta)):hover {color:var(--b-on)}
+  html:root body.fm-site .site-header:not(#x,.is-lp) .hd-bar .hd-cta:hover {background:var(--gold);color:#0b1a2b}
 }
-html:root[data-theme="dark"] body.fm-site .site-header:not(#x,.is-lp) .hd-bar {--hd-ink:#fff;background:#062d57!important;color:#fff}
-/* the frosted glass, on :before so the menu and search panels keep their own positioning; solid without backdrop-filter and while the menu is open */
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
-  html:root body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open) .hd-bar {background:transparent!important}
-  html:root body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open) .hd-bar:before {
-    display:block!important;background:rgba(255,255,255,.7)!important;box-shadow:none!important;
-    -webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;
-  }
-  html:root[data-theme="dark"] body.fm-site .site-header[data-scrolled]:not(#x,.is-lp,.is-open) .hd-bar:before {background:rgba(6,45,87,.72)!important}
+/* The heroes start behind the bar and keep their height below it */
+html:root body main#top .hf-film.hf-film.qh-home-film {min-height:calc(clamp(400px,56svh,580px) + var(--menu-h))}
+html:root body main#top .hf-film.hf-film.hf-full.qh-home-film {min-height:max(620px,100svh)}
+html:root body main#top .hf-film.hf-film .qh-film-copy {padding-top:calc(var(--menu-h) + 44px)}
+html:root body main .pd-hero.pd-hero {min-height:calc(clamp(420px,62svh,640px) + var(--menu-h))}
+html:root body main .pd-hero.pd-hero .pd-hero-inner {padding-top:calc(var(--menu-h) + 32px)}
+/* films and photos (not the ridge picture) are a little darker at the very top, so the white words read on a bright sky */
+html:root body main .hf-film:not(.hf-wave) .qh-hero-bg:before {content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(var(--menu-h) * 2.4);background:linear-gradient(rgba(2,14,30,.74),rgba(2,14,30,.5) 32%,rgba(2,14,30,.16) 72%,transparent);pointer-events:none}
+
+/* ---------- Liquid glass ----------
+   .hd-glass lies behind the bar's words. In Chromium its backdrop-filter is the bending filter; elsewhere the page shows through clear with the same rims.
+   The tints are only as strong as the words need. :before is the light in the glass, :after its bright lower rim. */
+.hd-glass {position:absolute;inset:0;z-index:-1;box-shadow:0 12px 26px -18px rgba(2,20,44,.55);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+.hd-glass svg {position:absolute}
+.hd-glass:before,.hd-glass:after {content:"";position:absolute;inset:0}
+.site-header[data-scrolled]:not(.is-open,:has(.hd-search-box.is-open)) .hd-glass {opacity:1;visibility:visible;transition:opacity .45s ease;-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}
+.site-header[data-scrolled][data-liquid]:not(.is-open,:has(.hd-search-box.is-open)) .hd-glass {-webkit-backdrop-filter:url(#hd-liquid) saturate(1.35);backdrop-filter:url(#hd-liquid) saturate(1.35)}
+.hd-glass:before {background:linear-gradient(rgba(236,244,253,.66),rgba(240,246,253,.56) 46%,rgba(214,230,248,.14) 82%,rgba(255,255,255,.42));transition:opacity .3s ease}
+.hd-glass:after {box-shadow:0 1px 0 rgba(6,45,87,.3),inset 0 -1px 0 #fff,inset 0 -3px 3px rgba(255,255,255,.85),inset 0 -17px 15px -9px rgba(28,84,148,.42),inset 0 1px 0 rgba(255,255,255,.9),inset 0 12px 12px -11px rgba(28,84,148,.22)}
+.site-header[data-tone="dark"] .hd-glass:before {background:linear-gradient(rgba(4,26,54,.56),rgba(4,26,54,.46) 46%,rgba(4,26,54,.05) 82%,rgba(150,195,255,.2))}
+.site-header[data-tone="dark"] .hd-glass:after {box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -3px 4px rgba(170,205,255,.42),inset 0 -17px 15px -9px rgba(120,175,240,.24),inset 0 1px 0 rgba(255,255,255,.28)}
+/* asked for less see-through: a solid bar */
+@media (prefers-reduced-transparency:reduce) {
+  .hd-glass:before {background:#fff}
+  .site-header[data-tone="dark"] .hd-glass:before {background:#062d57}
 }
-html:root body.fm-site .site-header:not(#x,.is-lp) .hd-cta {border-radius:var(--r-cta,0px)!important}
+@media (prefers-reduced-motion:reduce) {.hd-glass,.hd-glass:before {transition:none!important}}
+@media print {.hd-glass {display:none}}

@@ -42,17 +42,6 @@ export const nearYou = (keyword, offer = 'home') => {
 
 // FAQ section subtitle on service and hub pages
 export const faqSub = (keyword) => `Straight answers about ${properCase(keyword)}.`;
-export const closingCta = (keyword, offer = 'home') => {
-  const topic = properCase(keyword);
-  return {
-    heading: `Get a Straight Answer on ${topic}`,
-    text:
-      offer === 'commercial'
-        ? `Tell us about the building. A roofer, not a salesperson, walks the roof and gives you a clear next step on ${topic}, with a written scope and price.`
-        : `Tell us what’s going on with your roof. A roofer, not a salesperson, looks at it and gives you a clear next step on ${topic}, with a written scope and price.`,
-    cta: { label: offer === 'commercial' ? 'Request a Roof Survey' : 'Free Estimate', href: '#roof-check' },
-  };
-};
 
 // Plum is kept for "call now" actions (see --plum in app/globals.css).
 // Repair pages: the gold Roof Check button, plus a plum call button for a roof that's leaking now
@@ -72,8 +61,3 @@ export const EMERGENCY_ACTIONS = [
   { label: `Call ${PHONE}`, href: TEL, style: 'plum' },
   { label: 'Free Estimate', href: '#roof-check', style: 'line' },
 ];
-export const EMERGENCY_CTA = {
-  heading: 'Storm Damage or a Sudden Leak?',
-  text: 'Call and tell us what happened. A roofer assesses and photographs the damage, adds temporary protection if it’s needed and prices the permanent repair in writing.',
-  cta: { label: `Call ${PHONE}`, href: TEL, style: 'plum' },
-};

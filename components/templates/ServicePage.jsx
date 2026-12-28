@@ -2,7 +2,6 @@ import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import LatestArticles from '@/components/sections/LatestArticles';
 import FeatureBand from '@/components/sections/FeatureBand';
-import FinalCta from '@/components/sections/FinalCta';
 import TrustLogos from '@/components/sections/TrustLogos';
 import JumpCta from '@/components/sections/JumpCta';
 import Overview from '@/components/sections/Overview';
@@ -17,7 +16,7 @@ import JsonLd from '@/components/ui/JsonLd';
 import { projectsShownOn } from '@/data/projectPages';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { pageJsonLd } from '@/lib/structuredData';
-import { closingCta, faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from './shared';
+import { faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from './shared';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { articlesFor } from '@/lib/articles';
 import { searchHeading } from '@/lib/headings';
@@ -114,8 +113,7 @@ function processPhoto(page, commercial = false) {
 
 // A service page (e.g. /residential-roofing/tile-roofing/lift-and-relay/). Content shape: see data/services/*.js.
 // crumbs: breadcrumb trail; eyebrow: section label above the H1; scenes: [heroArt, processArt] placeholder
-// art until photos exist. actions: hero buttons (Hero); finalCta: the closing call to action (FinalCta
-// props; defaults to page.final, else one worded around page.keyword). page.sections (optional): bands after the
+// art until photos exist. actions: hero buttons (Hero). page.sections (optional): bands after the
 // overview, e.g. one per roof type on /roof-inspection/ ([{ eyebrow, heading, paragraphs, points }]). hub: the service-first
 // hub this page belongs to ({ label, href }); the overview links back to it, so the hub is the page for the general search.
 // The new design (components/svc/, ServicePageSvc.jsx): released for SVC_DESIGN_PAGES first (October 30 2026), then for every service page
@@ -126,8 +124,8 @@ const SVC_DESIGN_EVERYWHERE = false;
 // The new-theme layout (QhServicePage.jsx, November 6-9 2026) is no longer used: since November 10 2026 every service page is this studio
 // layout with the earlier content and meta, under the new-theme hero (ServiceQhHero).
 
-export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], offer, actions, hub, finalCta = page.final || closingCta(page.keyword, offer) }) {
-  if (SVC_DESIGN_EVERYWHERE || SVC_DESIGN_PAGES.has(crumbs.at(-1).href)) return ServicePageSvc({ page, crumbs, eyebrow, offer, actions, hub, finalCta });
+export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], offer, actions, hub }) {
+  if (SVC_DESIGN_EVERYWHERE || SVC_DESIGN_PAGES.has(crumbs.at(-1).href)) return ServicePageSvc({ page, crumbs, eyebrow, offer, actions, hub});
   // The jump-to-form buttons' words: a roof survey on commercial pages (never called free), else the site's usual Get Pro Advice
   const jumpLabel = offer === 'commercial' ? 'Request a Roof Survey' : 'Free Estimate';
   const [heroScene = 'scene-shingle', processScene = heroScene] = scenes;
@@ -194,7 +192,6 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       <Overview {...nearYou(page.keyword, offer)} />
       {page.faqs?.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />}
       <RoofCheck tone="white" offer={offer} />
-      <FinalCta {...finalCta} />
     </main>
   );
 }

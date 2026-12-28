@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import BbbBadge from '@/components/ui/BbbBadge';
 import PreferredSource from '@/components/ui/PreferredSource';
 import NewsletterSignup from '@/components/ui/NewsletterSignup';
@@ -27,6 +28,12 @@ const links = (list) =>
 export default function Footer() {
   return (
     <footer>
+      {/* The owner's blue and gold roof ridge fills the footer (December 28 2026); decorative */}
+      <HideOnStart>
+        <div className="ft-ridge" aria-hidden="true">
+          <Image src="/images/footer-gold-ridge.webp" alt="" fill sizes="(max-width: 900px) 1020px, 100vw" quality={75} />
+        </div>
+      </HideOnStart>
       <div className="container">
         <HideOnStart>
           <div className="ft-top">

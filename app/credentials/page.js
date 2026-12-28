@@ -1,6 +1,5 @@
 import { QhHero, QhCredentialShield, QhReviews, QhStart } from '@/components/home/QrsSections';
 import Credentials from '@/components/sections/Credentials';
-import FinalCta from '@/components/sections/FinalCta';
 import JsonLd from '@/components/ui/JsonLd';
 import { CREDENTIALS_LINK, HOME } from '@/data/catalog';
 import { CREDENTIALS_PAGE as page, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
@@ -51,7 +50,6 @@ export default function CredentialsPage() {
       </div>
       <QhReviews path={CREDENTIALS_LINK.href} />
       <QhStart faqs={page.faqs} heading="Credentials FAQs" />
-      <FinalCta certs={false} heading="Work With a Licensed Roofer" text="Start with a free roof evaluation. A roofer looks at your roof and gives you a written scope and price before any work begins." />
     </main>
   );
 }

@@ -230,6 +230,9 @@ export const ES = {
 
   // ---------- Footer ----------
   'Roofs built right, from the deck up.': 'Techos bien hechos, desde la base.',
+  'Call now': 'Llame ahora',
+  'Need a roofer?': '¿Necesita un techador?', // the gold strip above the footer (FooterCta.jsx)
+  'Have a roof to look after?': '¿Tiene un techo a su cargo?',
   'Contact us': 'Contáctenos',
   'Contact Us': 'Contáctenos',
   'Storm Damage Repair': 'Daños por tormenta',

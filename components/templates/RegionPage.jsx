@@ -5,7 +5,6 @@ import { LocRegionHero } from '@/components/loc/LocQhHero';
 import '@/components/home/QrsHome.css';
 import { LocCta, LocFaq, LocReviews, LocStory } from '@/components/loc/LocSections';
 import LatestArticles from '@/components/sections/LatestArticles';
-import FinalCta from '@/components/sections/FinalCta';
 import OfficeMap from '@/components/sections/OfficeMap';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { projectsInRegion } from '@/data/projects';
@@ -110,10 +109,6 @@ export default async function RegionPage({ region, page }) {
       <div className="lc-keep">
         <RoofCheck tone="white" />
       </div>
-      <FinalCta
-        heading={`Roofing Across ${region.name}`}
-        text={`Wherever you are in ${region.name}, a local roofer, not a salesperson, looks at your roof and gives you a clear next step with a written scope and price.`}
-      />
     </main>
   );
 }

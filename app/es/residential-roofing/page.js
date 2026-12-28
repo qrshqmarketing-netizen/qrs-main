@@ -1,4 +1,3 @@
-import FinalCta from '@/components/sections/FinalCta';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { QhAccount, QhFinder, QhHero, QhOffer, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
 import HomeStreetPro from '@/components/home/HomeStreetPro';
@@ -68,7 +67,6 @@ export default async function SpanishResidentialRoofingPage() {
       <QhReviews lang="es" path={RESIDENTIAL.href} heading={page.reviewsHeading} />
       <QhPosts lang="es" posts={await articlesFor(RESIDENTIAL.href)} heading={page.postsHeading} />
       <QhStart lang="es" faqs={page.faqs} heading={page.faqHeading} />
-      <FinalCta lang="es" heading={page.final.heading} text={page.final.text} />
     </main>
   );
 }

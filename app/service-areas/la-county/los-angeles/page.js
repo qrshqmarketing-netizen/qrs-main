@@ -9,7 +9,6 @@ import { LaJobs, LaOffices, LaOverview, LaQuotes } from '@/components/la/LaSecti
 import { ProjectShow } from '@/components/home/HomeApproach';
 import { LocCityHero } from '@/components/loc/LocQhHero';
 import Faq from '@/components/sections/Faq';
-import FinalCta from '@/components/sections/FinalCta';
 import LatestArticles from '@/components/sections/LatestArticles';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
@@ -64,7 +63,6 @@ export default async function LosAngelesPage() {
       <LatestArticles posts={await articlesFor(path)} heading="Roofing Articles for Los Angeles" />
       <Faq heading="Los Angeles Roofing FAQs" sub="Straight answers for Los Angeles homeowners." faqs={page.faqs} cta={false} />
       <RoofCheck />
-      <FinalCta heading={page.final.heading} text={page.final.text} />
     </main>
   );
 }

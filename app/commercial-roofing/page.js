@@ -8,14 +8,13 @@ import { CmBids, CmOverview, CmPapers, CmPartner, CmServices } from '@/component
 import { ProjectShow } from '@/components/home/HomeApproach';
 import { RsAreas } from '@/components/residential/ResidentialSections';
 import Faq from '@/components/sections/Faq';
-import FinalCta from '@/components/sections/FinalCta';
 import LatestArticles from '@/components/sections/LatestArticles';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { hubMetadata } from '@/components/templates/sectionPages';
-import { closingCta, faqHeading, faqSub, nearYou, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, nearYou, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
 import { COMMERCIAL, sectionCrumbs, serviceCards, serviceTypeCards } from '@/data/content';
@@ -77,7 +76,6 @@ export default async function CommercialRoofingPage() {
       <LatestArticles posts={await articlesFor(COMMERCIAL.href)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
       <RoofCheck offer="commercial" />
-      <FinalCta {...closingCta(hub.keyword, 'commercial')} />
     </main>
   );
 }

@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Breadcrumbs from '@/components/sections/Breadcrumbs';
-import FinalCta from '@/components/sections/FinalCta';
 import RelatedLinks from '@/components/sections/RelatedLinks';
 import LatestArticles from '@/components/sections/LatestArticles';
 import SitePoll from '@/components/widgets/SitePoll';
@@ -294,10 +293,6 @@ export default function BlogPost({ post, posts }) {
       </article>
       <RelatedLinks heading="Related services" links={relatedLinks(post.related)} />
       <LatestArticles posts={related} heading="Related __Articles__" />
-      <FinalCta
-        heading="Have a Question About Your Roof?"
-        text="An article only goes so far. A roofer, not a salesperson, can look at your roof and give you a clear next step with a written scope and price."
-      />
     </main>
   );
 }

@@ -20,7 +20,7 @@ const proofFor = (lang, commercial) => [
 ];
 // The background of every sub-page hero and project cover (owner, December 28 2026), in place of the job photos. Not on the location pages, which keep
 // their photo and maps. A new picture needs a new file name.
-export const WAVE = { poster: '/images/sub-hero-gold-wave.webp', wave: true };
+export const WAVE = { poster: '/images/sub-hero-gold-ridge.webp', wave: true };
 const ACTIONS = [
   { label: 'Free Estimate', href: '#roof-check' },
   { label: 'View projects', href: '/projects/' },

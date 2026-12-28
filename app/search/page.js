@@ -1,4 +1,3 @@
-import FinalCta from '@/components/sections/FinalCta';
 import SiteLink from '@/components/ui/SiteLink';
 import { ArrowRight } from '@/components/ui/icons';
 import { HOME } from '@/data/catalog';
@@ -143,7 +142,6 @@ export default async function SearchPage({ searchParams }) {
           </div>
         </div>
       </section>
-      <FinalCta heading="Rather ask a roofer?" text="Start with a free roof evaluation. A roofer looks at your roof and gives you a written scope and price before any work." />
     </main>
   );
 }

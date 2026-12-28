@@ -8,14 +8,13 @@ import { RrLasts, RrMenu, RrOverview, RrUrgency } from '@/components/repair/Repa
 import { ProjectShow } from '@/components/home/HomeApproach';
 import { RsAreas } from '@/components/residential/ResidentialSections';
 import Faq from '@/components/sections/Faq';
-import FinalCta from '@/components/sections/FinalCta';
 import LatestArticles from '@/components/sections/LatestArticles';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
 import TrustLogos from '@/components/sections/TrustLogos';
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { serviceHubMetadata } from '@/components/templates/sectionPages';
-import { closingCta, faqHeading, faqSub, nearYou, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, nearYou, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
 import { HOME } from '@/data/catalog';
@@ -71,7 +70,6 @@ export default async function RoofRepairPage() {
       <LatestArticles posts={await articlesFor(href)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
       <RoofCheck />
-      <FinalCta {...closingCta(hub.keyword)} />
     </main>
   );
 }

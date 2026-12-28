@@ -1,8 +1,15 @@
 /* ---------- Footer: minimal (owner, December 28 2026; Footer.jsx) ----------
    How to reach us beside three rows of page links, the offices in one line, the newsletter with our profiles, the large logo and the small print.
-   Always dark, in both themes. Phones first: there the link groups fold (FooterColumn.jsx) but every link stays in the HTML. */
-footer{--ft-line:rgba(255,255,255,.16);--ft-text:#d4dae1;position:relative;isolation:isolate;overflow:hidden;background:#0a1929;color:var(--ft-text);padding:48px 0 210px;border-top:1px solid rgba(212,181,114,.22);font:400 14px/1.6 var(--font-text),sans-serif} /* the bottom room keeps the action bar, the chat bubble and the review pop-up off the small print */
-:root[data-theme="dark"] footer{background:#021838}
+   The same blue in both themes. Phones first: there the link groups fold (FooterColumn.jsx) but every link stays in the HTML. */
+footer{--ft-line:rgba(255,255,255,.16);--ft-text:#d4dae1;position:relative;isolation:isolate;overflow:hidden;background:#001f46;color:var(--ft-text);padding:48px 0 210px;border-top:1px solid rgba(212,181,114,.22);font:400 14px/1.6 var(--font-text),sans-serif} /* the bottom room keeps the action bar, the chat bubble and the review pop-up off the small print */
+/* The owner's picture fills the footer (December 28 2026): whole from edge to edge along the bottom, its plain blue top melting into the footer's own
+   color, which is the same blue. On phones it is as tall as keeps the ridge's peak just under the small print. */
+.ft-ridge{position:absolute;z-index:-1;inset:auto 0 0;height:570px;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.ft-ridge img{object-fit:cover;object-position:79% 100%}
+@media (min-width:901px){.ft-ridge{height:auto;aspect-ratio:1672/941}}
+.ft-mark svg{filter:drop-shadow(0 2px 9px rgba(0,16,40,.6))} /* sets the gold letters off the gold line behind them */
+footer:has(.ft-ridge) .ft-copy{color:#fff;text-shadow:0 0 3px rgba(0,16,40,.9),0 1px 8px rgba(0,16,40,.9),0 0 18px rgba(0,16,40,.8)}
+@media print{.ft-ridge{display:none}}
 footer .container{position:relative;max-width:1320px}
 footer :is(a,button){transition:color .2s ease}
 

@@ -10,7 +10,6 @@ import { ProjectShow } from '@/components/home/HomeApproach';
 import FacebookFeed from '@/components/loc/FacebookFeed';
 import { LocCityHero } from '@/components/loc/LocQhHero';
 import Faq from '@/components/sections/Faq';
-import FinalCta from '@/components/sections/FinalCta';
 import LatestArticles from '@/components/sections/LatestArticles';
 import OfficeMap from '@/components/sections/OfficeMap';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
@@ -70,7 +69,6 @@ export default async function WoodlandHillsPage() {
       <LatestArticles posts={await articlesFor(path)} heading="Roofing Articles for Woodland Hills" />
       <Faq heading="Woodland Hills Roofing FAQs" sub="Straight answers for Woodland Hills homeowners." faqs={page.faqs} cta={false} />
       <RoofCheck />
-      <FinalCta heading={page.final.heading} text={page.final.text} />
     </main>
   );
 }

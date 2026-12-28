@@ -9,6 +9,7 @@ import { HEADER_CTA, HEADER_MENU } from '@/data/navigation';
 import { isFocusPath, isLandingPath } from '@/lib/landing';
 import HeaderPreferences from './HeaderPreferences';
 import HeaderSearch from './HeaderSearch';
+import LiquidGlass from './LiquidGlass';
 import { PHONE, TEL } from '@/data/site';
 import { LANGS, esHref, langOf, t } from '@/lib/lang';
 import './Header.css';
@@ -53,7 +54,7 @@ export default function Header() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
   }, [drop]);
 
-  // Frosted glass once the page has scrolled (owner, October 29 2026): data-scrolled on the header, styled at the end of Header.css
+  // Liquid glass once the page has scrolled (LiquidGlass.jsx): data-scrolled on the header, styled at the end of Header.css
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     // On the home page the El Niño banner sits above the bar: glass only once the bar itself has reached the top of the screen
@@ -98,6 +99,7 @@ export default function Header() {
       >
       <div className="hd-backdrop" onClick={close} aria-hidden="true"></div>
       <div className="hd-bar">
+        {!landing && <LiquidGlass on={scrolled} />}
         <div className="hd-brand">
           <BrandLogo variant="adaptive" preload />
         </div>
