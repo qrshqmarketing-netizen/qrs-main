@@ -81,7 +81,8 @@ main#top .hb-band p{max-width:56ch;color:#fff;text-align:left}
   main .hb.hb.hb-band:before{background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.6) 55%,rgba(0,0,0,.18))}
 }
 /* the statement: our truck at the right, navy behind the words */
-main .hb.hb.hb-say:before{background:linear-gradient(90deg,#062d57 46.5%,rgba(6,45,87,.5) 49%,rgba(6,45,87,0) 53%)}
+main .hb.hb.hb-say:before{background:linear-gradient(90deg,#062d57 46.2%,rgba(6,45,87,.45) 48%,rgba(6,45,87,0) 50.5%)}
+.hb-say>img{transform-origin:0 50%} /* the scroll motion enlarges the photo: from the left edge, so the logo on the door stays in */
 @media (min-width:901px){.hb-say>img{left:46%!important;width:54%!important;object-position:0 50%}.hb-say .hb-in>*{max-width:calc(43vw - var(--hb-side))!important}}
 @media (max-width:900px){main .hb.hb.hb-say:before{background:linear-gradient(0deg,#062d57 52%,rgba(6,45,87,.6) 60%,rgba(6,45,87,0) 74%)}.hb-say{min-height:clamp(700px,96svh,820px)}.hb-say>img{height:52%!important;object-position:0 50%}}
 
