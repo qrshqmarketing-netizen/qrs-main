@@ -5,23 +5,23 @@ import '@/components/commercial/Commercial.css';
 import '@/components/woodland/Woodland.css';
 import SunDay from '@/components/woodland/SunDay';
 import ValleyFinder from '@/components/woodland/ValleyFinder';
-import { WhOverview, WhPermits, WhReady, WhRoofs } from '@/components/woodland/WoodlandSections';
+import { WhOverview, WhPermits, WhRoofs } from '@/components/woodland/WoodlandSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
 import FacebookFeed from '@/components/loc/FacebookFeed';
 import { LocCityHero } from '@/components/loc/LocQhHero';
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import OfficeMap from '@/components/sections/OfficeMap';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { cityPageData, FACEBOOK_FEEDS } from '@/components/templates/LocationPage';
 import JsonLd from '@/components/ui/JsonLd';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { LOCATION_PAGES } from '@/data/locationPages';
 import { cityPath, findCity } from '@/data/locations';
 import { projectsNear } from '@/data/projects';
-import { articlesFor } from '@/lib/articles';
+
 import { pageMetadata } from '@/lib/pages';
 
 // The Woodland Hills page (owner, December 23 2026: "layout and elements and components unique to this topic"), in the home page's look: where in the
@@ -55,18 +55,15 @@ export default async function WoodlandHillsPage() {
           photo={{ ...photo, alt: office.imageAlt }}
         />
       </div>
-      <TrustLogos />
       <ValleyFinder />
       <WhOverview heading={page.intro.heading} paragraphs={[local, visit]} neighborhoods={page.neighborhoods} />
       <SunDay />
       <WhRoofs text={services} />
       <WhPermits office={office} text={[calabasas]} />
-      <WhReady />
       {nearby.projects.length > 0 && <ProjectShow projects={nearby.projects} heading="Recent roofing projects near Woodland Hills" />}
       <ReviewMarquee singleRow heading="Roofing reviews near Woodland Hills" places={[location.city, ...page.neighborhoods]} />
       <OfficeMap office={office} city={location.city} />
       <FacebookFeed pageId={process.env[feed.id]} token={process.env[feed.token]} place={location.city} />
-      <LatestArticles posts={await articlesFor(path)} heading="Roofing Articles for Woodland Hills" />
       <Faq heading="Woodland Hills Roofing FAQs" sub="Straight answers for Woodland Hills homeowners." faqs={page.faqs} cta={false} />
       <RoofCheck />
     </main>

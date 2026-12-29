@@ -128,7 +128,7 @@ export default function ProjectDetail({ page }) {
 
       <ProjectGallery photos={page.photos} name={page.title} />
 
-      <ReviewMarquee places={placesOf(page.place)} />
+      <ReviewMarquee singleRow places={placesOf(page.place)} />
 
       {next && next.path !== page.path && (
         <section className="pd-next" aria-label="Next project">

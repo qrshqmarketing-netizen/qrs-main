@@ -1,21 +1,17 @@
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
-import Process from '@/components/sections/Process';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import RoofCheck from '@/components/sections/RoofCheck';
-import SplitFeature from '@/components/sections/SplitFeature';
+
 import StudioProjects from '@/components/studio/StudioProjects';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import { diagramFor } from '@/data/roofDiagrams';
 import JsonLd from '@/components/ui/JsonLd';
 import { HubQhHero } from './qhHeroes';
-import { SvcCardGrid, SvcIncludes, SvcIntro, SvcOffer, SvcReviews, SvcTrust } from '@/components/svc/SvcSections';
+import { SvcCardGrid, SvcIntro, SvcReviews } from '@/components/svc/SvcSections';
 import { pageJsonLd } from '@/lib/structuredData';
-import { faqHeading, faqSub, nearYou, REVIEWS_HEADING } from './shared';
-import { heroOutcome } from '@/data/heroOutcomes';
-import { articlesFor } from '@/lib/articles';
+import { faqHeading, faqSub, REVIEWS_HEADING } from './shared';
+
 import { projectsShownOn } from '@/data/projectPages';
-import { searchHeading } from '@/lib/headings';
 
 // A hub page (e.g. /residential-roofing/tile-roofing/ or /commercial-roofing/): intro, cards for every page in the section,
 // why-choose points and the Roof Check form. Content shape: `hub` in data/services/*.js.
@@ -43,24 +39,14 @@ export default async function HubPage({ hub, crumbs, eyebrow, image, imageAlt, c
       <JsonLd data={schema} />
       {/* The new-theme hero with the hub's own animation on the earlier layout (owner, November 10 2026; qhHeroes.jsx) */}
       <HubQhHero hub={hub} crumbs={crumbs} offer={offer} actions={actions} visual={visual} image={image} imageAlt={imageAlt} cards={cards} />
-      {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
-      <TrustLogos />
       <SvcIntro heading={hub.overview.heading} paragraphs={hub.overview.paragraphs} />
       {extraGrid && <SvcCardGrid id="services" heading={extraGrid.heading} intro={extraGrid.intro} cards={extraGrid.cards} />}
       <SvcCardGrid id={extraGrid ? 'buildings' : 'services'} heading={hub.cards.heading} intro={hub.cards.intro} cards={cards} tone={extraGrid ? 'cream' : 'white'} />
       {/* The blog's roof illustration where it explains this hub (data/roofDiagrams.js) */}
       <RoofDiagram diagram={diagramFor(path)} />
-      <SvcTrust path={path} />
-      <SvcIncludes heading={hub.highlights.heading} points={hub.highlights.points} />
       {extra}
-      {process && <Process />}
-      <SvcOffer offer={offer} />
       <StudioProjects projects={projectsShownOn(path).projects} heading="Recent roofing projects" />
       <SvcReviews path={path} heading={REVIEWS_HEADING} />
-      {feature && <SplitFeature {...feature} tone="wash" />}
-      <LatestArticles posts={await articlesFor(path)} heading="Related Roofing Articles" />
-      {/* Where we do this work, with links to the county and office pages (owner, November 10 2026) */}
-      <SvcIntro {...nearYou(hub.keyword, offer)} />
       {hub.faqs?.length > 0 && (
         <div className="sv-faq-wrap">
           <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />

@@ -5,21 +5,21 @@ import '@/components/commercial/Commercial.css';
 import '@/components/la/LosAngeles.css';
 import CityRules from '@/components/la/CityRules';
 import HouseMatch from '@/components/la/HouseMatch';
-import { LaJobs, LaOffices, LaOverview, LaQuotes } from '@/components/la/LaSections';
+import { LaJobs, LaOffices, LaOverview } from '@/components/la/LaSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
 import { LocCityHero } from '@/components/loc/LocQhHero';
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { cityPageData } from '@/components/templates/LocationPage';
 import JsonLd from '@/components/ui/JsonLd';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { LOCATION_PAGES } from '@/data/locationPages';
 import { cityPath, findCity } from '@/data/locations';
 import { projectsNear } from '@/data/projects';
-import { articlesFor } from '@/lib/articles';
+
 import { pageMetadata } from '@/lib/pages';
 
 // The Los Angeles page (owner, December 24 2026: "layout and elements and components unique to this topic"), in the home page's look: four LA house
@@ -51,16 +51,13 @@ export default async function LosAngelesPage() {
           photo={{ ...photo, alt: 'Los Angeles from above' }}
         />
       </div>
-      <TrustLogos />
       <HouseMatch />
       <LaOverview heading={page.intro.heading} paragraphs={[local, visit]} considerations={page.considerations} />
       <CityRules />
       <LaJobs text={jobs} />
       <LaOffices text={westHollywood} />
-      <LaQuotes />
       {nearby.projects.length > 0 && <ProjectShow projects={nearby.projects} heading="Recent roofs in and around Los Angeles" />}
       <ReviewMarquee singleRow heading="Roofing reviews near Los Angeles" places={[location.city, ...page.neighborhoods]} />
-      <LatestArticles posts={await articlesFor(path)} heading="Roofing Articles for Los Angeles" />
       <Faq heading="Los Angeles Roofing FAQs" sub="Straight answers for Los Angeles homeowners." faqs={page.faqs} cta={false} />
       <RoofCheck />
     </main>

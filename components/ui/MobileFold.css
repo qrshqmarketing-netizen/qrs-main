@@ -12,5 +12,7 @@ html[data-js] .mfold.is-open .mfold-x{animation:mfoldIn .35s ease both}
 @keyframes mfoldIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (hover:hover){.mfold-btn:hover{border-color:var(--gold)}}
 @media (prefers-reduced-motion:reduce){html[data-js] .mfold.is-open .mfold-x{animation:none}.mfold-chev{transition:none}}
-@media (min-width:761px){html[data-js] .mfold-btn{display:none}}
+@media (min-width:761px){html[data-js] .mfold:not(.mfold-all) .mfold-btn{display:none}}
+/* the FAQs fold at every width (owner, December 28 2026) */
+html[data-js] .mfold.mfold-all:not(.is-open) .mfold-x{display:none}
 @media print{.mfold-btn{display:none!important}}

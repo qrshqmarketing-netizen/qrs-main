@@ -1,11 +1,11 @@
-import TrustLogos from '@/components/sections/TrustLogos';
-import { QhAccount, QhFinder, QhHero, QhOffer, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
+
+import { QhFinder, QhHero, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
 import HomeStreetPro from '@/components/home/HomeStreetPro';
 import JsonLd from '@/components/ui/JsonLd';
 import { RESIDENTIAL, RESIDENTIAL_TYPES } from '@/data/catalog';
 import { ES_RESIDENTIAL as page, ES_RESIDENTIAL_PATH as PATH } from '@/data/i18n/esResidential';
 import { projectsShownOn } from '@/data/projectPages';
-import { articlesFor } from '@/lib/articles';
+
 import { LANGS, languagesFor } from '@/lib/lang';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
@@ -57,15 +57,11 @@ export default async function SpanishResidentialRoofingPage() {
         visual={<HomeStreetPro items={TYPES} caption={page.fanCaption} photoLabel="Fotos con dron" />}
         badges
       />
-      <TrustLogos lang="es" />
       <QhStory id="overview" heading={page.overview.heading} paragraphs={page.overview.paragraphs} images={page.overview.images} />
       <QhServices id="roof-types" heading={page.cards.heading} lede={page.cards.intro} cats={page.serviceLinks} items={TYPES} />
       <QhFinder heading={page.finder.heading} intro={page.finder.intro} rows={page.finder.rows} />
-      <QhAccount lang="es" />
-      <QhOffer lang="es" />
       <QhProjects lang="es" projects={projectsShownOn(RESIDENTIAL.href).projects} heading={page.projectsHeading} />
       <QhReviews lang="es" path={RESIDENTIAL.href} heading={page.reviewsHeading} />
-      <QhPosts lang="es" posts={await articlesFor(RESIDENTIAL.href)} heading={page.postsHeading} />
       <QhStart lang="es" faqs={page.faqs} heading={page.faqHeading} />
     </main>
   );

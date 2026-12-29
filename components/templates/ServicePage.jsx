@@ -1,9 +1,8 @@
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import FeatureBand from '@/components/sections/FeatureBand';
-import TrustLogos from '@/components/sections/TrustLogos';
-import JumpCta from '@/components/sections/JumpCta';
+
 import Overview from '@/components/sections/Overview';
 import PartnerLogos from '@/components/sections/PartnerLogos';
 import ProcessSteps from '@/components/sections/ProcessSteps';
@@ -11,15 +10,13 @@ import ServiceStory from '@/components/sections/ServiceStory';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import { diagramFor } from '@/data/roofDiagrams';
 import RoofCheck from '@/components/sections/RoofCheck';
-import WhyChoose from '@/components/sections/WhyChoose';
+
 import JsonLd from '@/components/ui/JsonLd';
 import { projectsShownOn } from '@/data/projectPages';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { pageJsonLd } from '@/lib/structuredData';
-import { faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from './shared';
-import { heroOutcome } from '@/data/heroOutcomes';
-import { articlesFor } from '@/lib/articles';
-import { searchHeading } from '@/lib/headings';
+import { faqHeading, faqSub, projectsHeading, REVIEWS_HEADING } from './shared';
+
 import ServicePageSvc from './ServicePageSvc';
 import { ServiceQhHero } from './qhHeroes';
 import PmPacket from '@/components/sections/PmPacket';
@@ -145,8 +142,6 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       <JsonLd data={schema} />
       {/* The new-theme hero with the page's own animation on the earlier layout (owner, November 10 2026; qhHeroes.jsx) */}
       <ServiceQhHero page={page} crumbs={crumbs} offer={offer} actions={actions} />
-      {/* Google, BBB and Yelp logos under the proof strip, as on the studio home page */}
-      <TrustLogos />
       {/* Pages rewritten the home page's way have a `story` (ServiceStory: statement + "How we …" principles), which replaces the overview, the
           process steps and "Why choose QRS"; the rest keep those three (owner, October 16 2026: page by page) */}
       {page.story ? (
@@ -178,18 +173,10 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       {page.leadMagnet === 'pm-packet' && <PmPacket />}
       {/* The story in order (owner, October 15 2026, after maben.com.au): what we do, how we do it, then the work itself on real roofs, what people
           say, why QRS, and the questions. The projects used to sit at the bottom, under the FAQ. */}
-      <StudioProjects projects={work.projects} heading={projectsHeading(page.keyword, work.exact)} />
+      {(work.exact || work.roof || offer === 'commercial') && <StudioProjects projects={work.projects} heading={projectsHeading(page.keyword, work.exact)} />}
       {/* Google reviews, a few sections below the hero (owner, October 14 2026) */}
-      {page.showReviews !== false && <ReviewMarquee heading={page.reviewsHeading || REVIEWS_HEADING} />}
-      {/* A jump to the estimate form under the reviews (owner, November 6 2026) */}
-      <div className="container jump-cta-band">
-        <JumpCta label={jumpLabel} align="center" />
-      </div>
-      {!page.story && <WhyChoose heading={page.why.heading} intro={page.why.intro} points={page.why.points} />}
+      {page.showReviews !== false && <ReviewMarquee singleRow heading={page.reviewsHeading || REVIEWS_HEADING} />}
       {page.partners && <PartnerLogos {...page.partners} />}
-      <LatestArticles posts={await articlesFor(crumbs.at(-1).href)} heading="Related Roofing Articles" />
-      {/* Where we do this work, with links to the county and office pages (owner, November 10 2026) */}
-      <Overview {...nearYou(page.keyword, offer)} />
       {page.faqs?.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />}
       <RoofCheck tone="white" offer={offer} />
     </main>

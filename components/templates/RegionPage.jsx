@@ -1,10 +1,10 @@
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import LocExplorer from '@/components/loc/LocExplorer';
 import { cityCards, placeCards } from '@/components/loc/LocHub';
 import { LocRegionHero } from '@/components/loc/LocQhHero';
 import '@/components/home/QrsHome.css';
-import { LocCta, LocFaq, LocReviews, LocStory } from '@/components/loc/LocSections';
-import LatestArticles from '@/components/sections/LatestArticles';
+import { LocFaq, LocReviews, LocStory } from '@/components/loc/LocSections';
+
 import OfficeMap from '@/components/sections/OfficeMap';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { projectsInRegion } from '@/data/projects';
@@ -16,7 +16,6 @@ import { SERVICES } from '@/data/services';
 import { OFFICES } from '@/data/site';
 import { pageJsonLd } from '@/lib/structuredData';
 import { heroOutcome } from '@/data/heroOutcomes';
-import { articlesFor } from '@/lib/articles';
 
 // Hero photos rotate across region pages until each region has its own
 const PHOTOS = [
@@ -61,8 +60,6 @@ export default async function RegionPage({ region, page }) {
       <div className="qh-scope">
         <LocRegionHero crumbs={crumbs} title={page.hero.heading} outcome={heroOutcome(path)} text={page.hero.intro} region={region} cities={cities} offices={offices} photo={photo} />
       </div>
-      {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
-      <TrustLogos />
       <LocExplorer
         label="County guide"
         heading={cityList.length ? `Roofers across ${region.name}, city by city` : `Every place we serve in ${region.name}`}
@@ -101,9 +98,7 @@ export default async function RegionPage({ region, page }) {
       <div className="lc-keep">
         {/* The county's finished projects, newest first (owner, November 10 2026); a county with none shows no section */}
         <StudioProjects id="projects" label={`Projects in ${region.name}`} heading={`Roofing Projects in ${region.name}`} projects={projectsInRegion(region.slug)} layout="list" />
-        <LatestArticles posts={await articlesFor(path)} heading={`Roofing Articles for ${region.name}`} />
       </div>
-      <LocCta place={region.name} />
       <LocFaq heading={`${region.name} Roofing FAQs`} sub={`Straight answers for property owners across ${region.name}.`} faqs={page.faqs} />
       {/* The request form, in the same column as the sections above */}
       <div className="lc-keep">

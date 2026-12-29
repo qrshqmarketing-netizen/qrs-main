@@ -1,3 +1,4 @@
+import MobileFold from '@/components/ui/MobileFold';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/sections/Breadcrumbs';
 import { HeadlineText } from '@/components/sections/Hero';
@@ -324,9 +325,10 @@ export function LocFaq({ heading, sub, faqs = [], phone = PHONE, tel = TEL }) {
             Still have a question? Call <a href={tel}>{phone}</a>.
           </p>
         </div>
+        <MobileFold always total={faqs.length} shown={5} more="Show {n} more questions">
         <div className="lc-acc lc-acc-faq">
           {faqs.map((f, i) => (
-            <details key={f.q} name="lc-faq" open={i === 0}>
+            <details key={f.q} name="lc-faq" className={i >= 5 ? 'mfold-x' : undefined} open={i === 0}>
               <summary>
                 <Rich text={f.q} />
               </summary>
@@ -336,6 +338,7 @@ export function LocFaq({ heading, sub, faqs = [], phone = PHONE, tel = TEL }) {
             </details>
           ))}
         </div>
+        </MobileFold>
       </div>
     </section>
   );

@@ -1,11 +1,11 @@
 import CarePlanPricing from '@/components/sections/CarePlanPricing';
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import FeatureBand from '@/components/sections/FeatureBand';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { QhHero, QhSeasonDial } from '@/components/home/QrsSections';
 import '@/components/home/QrsHome.css';
-import { SvcReviews, SvcTrust } from '@/components/svc/SvcSections';
+import { SvcReviews } from '@/components/svc/SvcSections';
 import PlanScope from '@/components/sections/PlanScope';
 import ProcessSteps from '@/components/sections/ProcessSteps';
 import RoofCheck from '@/components/sections/RoofCheck';
@@ -13,7 +13,7 @@ import ValueGrid from '@/components/sections/ValueGrid';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, PROGRAMS } from '@/data/catalog';
 import { CARE_PLAN as page } from '@/data/pages/carePlan';
-import { articlesFor } from '@/lib/articles';
+
 import { heroOutcome } from '@/data/heroOutcomes';
 import { pageMetadata } from '@/lib/pages';
 import { pageJsonLd } from '@/lib/structuredData';
@@ -56,8 +56,6 @@ export default async function RoofMaintenancePlansPage() {
           }
         />
       </div>
-      {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
-      <TrustLogos />
       <ValueGrid heading={page.whatGoesWrong.heading} items={page.whatGoesWrong.items} tone="wash" pattern />
       <CarePlanPricing />
       <PlanScope />
@@ -67,9 +65,10 @@ export default async function RoofMaintenancePlansPage() {
       <ProcessSteps heading={page.schedule.heading} steps={page.schedule.steps} scene="scene-inspect" image={page.schedule.image} imageAlt={page.schedule.imageAlt} tone="white" />
       <FeatureBand {...page.tuneUp} tone="light" />
       <FeatureBand eyebrow={page.memberBenefits.eyebrow} heading={page.memberBenefits.heading} paragraphs={page.memberBenefits.paragraphs} points={page.memberBenefits.points} cta={{ label: 'Get Started', href: '#roof-check' }} />
-      <SvcTrust path={PROGRAMS.plans.href} />
-      <LatestArticles posts={await articlesFor(PROGRAMS.plans.href)} heading="Related Roofing Articles" />
-      <Faq heading="Roof Care Plan FAQs" sub="Straight answers about how the plan works." faqs={page.faqs} />
+      {/* own-band: outside the section backgrounds' cycle, so it isn't navy right under the navy member benefits */}
+      <div className="own-band">
+        <Faq heading="Roof Care Plan FAQs" sub="Straight answers about how the plan works." faqs={page.faqs} />
+      </div>
       <RoofCheck />
     </main>
   );

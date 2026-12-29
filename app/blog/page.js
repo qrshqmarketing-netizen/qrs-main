@@ -1,7 +1,7 @@
 import { QhHero } from '@/components/home/QrsSections';
 import { titleOverPicture } from '@/data/blog/thumbnails';
 import HeroLatestPost from '@/components/sections/HeroLatestPost';
-import IndexNote from '@/components/sections/IndexNote';
+
 import BlogBrowser from '@/components/sections/BlogBrowser';
 import { postDate } from '@/components/sections/PostCards';
 import JsonLd from '@/components/ui/JsonLd';
@@ -61,9 +61,6 @@ export default async function BlogPage() {
         visual={featured ? <HeroLatestPost post={featured} /> : false}
       />
       <BlogBrowser posts={cards} heading={published.length ? 'Browse Articles' : 'Coming Soon'} />
-      <div className="container">
-      </div>
-      <IndexNote note={page.note} />
       <RoofCheck tone="white" />
     </main>
   );

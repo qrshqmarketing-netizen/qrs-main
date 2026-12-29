@@ -7,21 +7,21 @@ import { FnDetails, FnOver, FnOverview, FnPrice, FnSurface } from '@/components/
 import JobDays from '@/components/flat-replacement/JobDays';
 import WaterPlan from '@/components/flat-replacement/WaterPlan';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { RsAreas } from '@/components/residential/ResidentialSections';
+
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
-import { faqHeading, faqSub, nearYou, projectsHeading, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, projectsHeading, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
-import Rich from '@/components/ui/Rich';
+
 import { findService, serviceCrumbs, FLAT } from '@/data/content';
-import { FLAT_REPLACEMENT } from '@/data/pages/flatReplacement';
+
 import { projectsShownOn } from '@/data/projectPages';
-import { articlesFor } from '@/lib/articles';
+
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Flat Roof Replacement page (owner, December 24 2026: "layout and elements and components unique to this topic"), in the home page's look: planning
@@ -49,7 +49,6 @@ export default async function FlatRoofReplacementPage() {
     <main id="top" className="home-page showcase no-rhythm flat-replacement">
       <JsonLd data={schema} />
       <ServiceQhHero page={page} crumbs={crumbs} offer="home" visual={false} />
-      <TrustLogos />
       <WaterPlan />
       <FnOverview story={page.story} />
       <JobDays />
@@ -59,10 +58,6 @@ export default async function FlatRoofReplacementPage() {
       <FnPrice />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       {work.projects.length > 0 && <ProjectShow projects={work.projects} heading={projectsHeading(page.keyword, work.exact) || 'Flat roofs we have worked on'} />}
-      <RsAreas areas={FLAT_REPLACEMENT.areas}>
-        <div className="cm-near">{nearYou(page.keyword, 'home').paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}</div>
-      </RsAreas>
-      <LatestArticles posts={await articlesFor(path)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
       <RoofCheck />
     </main>

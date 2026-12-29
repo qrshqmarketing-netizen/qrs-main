@@ -34,6 +34,6 @@
   .rmq-track{animation:none}
   .rmq-set[aria-hidden],.rmq-card[aria-hidden]{display:none}
   .rmq-card{scroll-snap-align:start}
-  .rmq-set{padding-left:max(20px,calc((100% - var(--max)) / 2))}
+  .rmq-set{padding-left:max(20px,calc((100vw - var(--max)) / 2))}
 }
 @media print{.rmq-track{animation:none}.rmq-set[aria-hidden],.rmq-card[aria-hidden]{display:none}.rmq-set{flex-wrap:wrap}}

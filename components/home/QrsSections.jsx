@@ -1,3 +1,4 @@
+import MobileFold from '@/components/ui/MobileFold';
 import ProofBar from '@/components/sections/ProofBar';
 import { projectCover } from '@/data/projectPages';
 import { useId } from 'react';
@@ -5188,14 +5189,16 @@ export function QhStart({ faqs = [], heading, formHeading, offer = 'home', finan
         <div className="qh-faq">
           <p className="qh-kicker">{T('Questions')}</p>
           <h2 id="qh-faq-h">{heading}</h2>
+          <MobileFold always total={faqs.length} shown={5} more="Show {n} more questions">
           {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0}>
+            <details key={f.q} className={i >= 5 ? 'mfold-x' : undefined} open={i === 0}>
               <summary>{f.q}</summary>
               <p>
                 <Rich text={f.a} />
               </p>
             </details>
           ))}
+          </MobileFold>
           {home && finance && (
           <p className="qh-finance">
             <strong>{T('Financing:')}</strong> {T('for home roof replacements, through Momnt Financing or Service Financing, subject to credit approval.')}{' '}

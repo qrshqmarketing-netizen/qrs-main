@@ -1,4 +1,4 @@
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import Image from 'next/image';
 import { QhFaqChat, QhHero } from '@/components/home/QrsSections';
 import RoofCheck from '@/components/sections/RoofCheck';
@@ -83,7 +83,6 @@ export default async function RoofingFaqPage() {
         ]}
         visual={<QhFaqChat items={chat} caption="Real questions, answered by roofers." />}
       />
-      <TrustLogos />
       <section className="gl section">
         <div className="qh-wrap">
           {/* The page's photo (it was the hero's background before the redesign) */}

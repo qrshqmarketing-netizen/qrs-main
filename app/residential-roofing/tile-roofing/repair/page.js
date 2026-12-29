@@ -7,24 +7,24 @@ import StepTest from '@/components/tile-repair/StepTest';
 import TileLifter from '@/components/tile-repair/TileLifter';
 import { TpChoose, TpJoin, TpMatch, TpOverview, TpSteps } from '@/components/tile-repair/TileRepairSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { RsAreas } from '@/components/residential/ResidentialSections';
+
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
 import RoofDiagram from '@/components/sections/RoofDiagram';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
-import { faqHeading, faqSub, nearYou, projectsHeading, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, projectsHeading, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
-import Rich from '@/components/ui/Rich';
+
 import { findService, serviceCrumbs, TILE } from '@/data/content';
-import { TILE_REPAIR } from '@/data/pages/tileRepair';
+
 import { projectsShownOn } from '@/data/projectPages';
 import { diagramFor } from '@/data/roofDiagrams';
 import { BUSINESS } from '@/data/site';
-import { articlesFor } from '@/lib/articles';
+
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Tile Roof Repair page (owner, December 24 2026: "layout and elements and components unique to this topic"), in the home page's look: is it the tile or
@@ -54,7 +54,6 @@ export default async function TileRoofRepairPage() {
     <main id="top" className="home-page showcase no-rhythm tile-repair">
       <JsonLd data={schema} />
       <ServiceQhHero page={{ ...page, heroNotes }} crumbs={crumbs} offer="home" actions={REPAIR_ACTIONS} visual={false} />
-      <TrustLogos />
       <TileLifter />
       <TpOverview story={page.story} />
       <StepTest />
@@ -65,11 +64,6 @@ export default async function TileRoofRepairPage() {
       <TpChoose />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       {work.projects.length > 0 && <ProjectShow projects={work.projects} heading={projectsHeading(page.keyword, work.exact) || 'Tile roofs we have worked on'} />}
-      {/* The page's "specialists" section (`about`), with the places */}
-      <RsAreas areas={{ ...TILE_REPAIR.areas, heading: page.about.heading }}>
-        <div className="cm-near">{[...page.about.paragraphs, ...nearYou(page.keyword, 'home').paragraphs].map((p) => <p key={p}><Rich text={p} /></p>)}</div>
-      </RsAreas>
-      <LatestArticles posts={await articlesFor(path)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
       <RoofCheck />
     </main>

@@ -7,24 +7,23 @@ import { SfChoose, SfMatch, SfOverview, SfWind } from '@/components/shingle-repa
 import ShingleSpotter from '@/components/shingle-repair/ShingleSpotter';
 import ShingleSwap from '@/components/shingle-repair/ShingleSwap';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { RsAreas } from '@/components/residential/ResidentialSections';
+
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import RoofDiagram from '@/components/sections/RoofDiagram';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
-import { faqHeading, faqSub, nearYou, projectsHeading, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, projectsHeading, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
-import Rich from '@/components/ui/Rich';
+
 import { findService, serviceCrumbs, SHINGLE } from '@/data/content';
-import { SHINGLE_REPAIR } from '@/data/pages/shingleRepair';
+
 import { projectsShownOn } from '@/data/projectPages';
-import { diagramFor } from '@/data/roofDiagrams';
+
 import { BUSINESS } from '@/data/site';
-import { articlesFor } from '@/lib/articles';
+
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Shingle Roof Repair page (owner, December 24 2026: "layout and elements and components unique to this topic"), in the home page's look: what the
@@ -54,20 +53,14 @@ export default async function ShingleRoofRepairPage() {
     <main id="top" className="home-page showcase no-rhythm shingle-repair">
       <JsonLd data={schema} />
       <ServiceQhHero page={{ ...page, heroNotes }} crumbs={crumbs} offer="home" actions={REPAIR_ACTIONS} visual={false} />
-      <TrustLogos />
       <ShingleSpotter />
       <SfOverview story={page.story} />
       <ShingleSwap />
       <SfMatch />
-      <RoofDiagram diagram={diagramFor(path)} />
       <SfWind />
       <SfChoose />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       {work.projects.length > 0 && <ProjectShow projects={work.projects} heading={projectsHeading(page.keyword, work.exact) || 'Shingle roofs we have worked on'} />}
-      <RsAreas areas={SHINGLE_REPAIR.areas}>
-        <div className="cm-near">{nearYou(page.keyword, 'home').paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}</div>
-      </RsAreas>
-      <LatestArticles posts={await articlesFor(path)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
       <RoofCheck />
     </main>

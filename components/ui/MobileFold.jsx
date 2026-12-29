@@ -8,8 +8,8 @@ import './MobileFold.css';
 // The list's items past the first few carry the class `mfold-x` (the component that renders them decides which: index >= FOLD_AT); on phones
 // they stay hidden until "Show all" is pressed, and from 761px everything shows and the button is gone. Every item stays in the page's HTML,
 // so search engines and the AI files see the whole list, and the folding only starts with JavaScript (html[data-js], set before the first paint
-// by ThemeScript), so a visitor without it still sees everything and nothing jumps. "Show fewer" folds it again and brings the list back into view.
-export default function MobileFold({ total, shown, more, less = 'Show fewer', children, className = '' }) {
+// by ThemeScript), so a visitor without it still sees everything and nothing jumps. `always` folds at every width (the FAQs). "Show fewer" folds it again and brings the list back into view.
+export default function MobileFold({ total, shown, more, less = 'Show fewer', children, className = '', always = false }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const { tr } = useLang();
@@ -21,7 +21,7 @@ export default function MobileFold({ total, shown, more, less = 'Show fewer', ch
     if (open) requestAnimationFrame(() => ref.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
   };
   return (
-    <div className={`mfold${open ? ' is-open' : ''}${className ? ` ${className}` : ''}`} ref={ref}>
+    <div className={`mfold${always ? ' mfold-all' : ''}${open ? ' is-open' : ''}${className ? ` ${className}` : ''}`} ref={ref}>
       {children}
       <button type="button" className="mfold-btn" aria-expanded={open} onClick={toggle}>
         {open ? tr(less) : tr(more, { n: hidden, total })}

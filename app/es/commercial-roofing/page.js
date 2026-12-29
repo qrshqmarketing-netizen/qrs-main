@@ -1,12 +1,12 @@
-import TrustLogos from '@/components/sections/TrustLogos';
-import { QhAccount, QhBanner, QhHero, QhOffer, QhPoints, QhPosts, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
+
+import { QhHero, QhProjects, QhReviews, QhServices, QhStart, QhStory } from '@/components/home/QrsSections';
 import CommercialSurveyPro from '@/components/home/premium/CommercialSurveyPro';
 import JsonLd from '@/components/ui/JsonLd';
 import { COMMERCIAL, serviceCards, serviceTypeCards } from '@/data/content';
-import { CONTRACTORS_LINK } from '@/data/catalog';
+
 import { ES_COMMERCIAL as page, ES_COMMERCIAL_PATH as PATH } from '@/data/i18n/esCommercial';
 import { projectsShownOn } from '@/data/projectPages';
-import { articlesFor } from '@/lib/articles';
+
 import { LANGS, languagesFor } from '@/lib/lang';
 import { openGraphBase, twitterBase } from '@/lib/seo';
 import { pageJsonLd } from '@/lib/structuredData';
@@ -62,17 +62,11 @@ export default async function SpanishCommercialRoofingPage() {
         visual={<CommercialSurveyPro chips={CHIPS} findings={['Desagüe del techo', 'Tapajuntas del equipo', 'Muro de parapeto']} card={{ title: 'Revisión del techo hecha por un techador', text: 'Fotos, un alcance y precio por escrito antes de cualquier trabajo.' }} rows={['Fotos de cada hallazgo', 'Un alcance por escrito', 'El precio, antes de cualquier trabajo']} />}
         badges
       />
-      <TrustLogos lang="es" />
       <QhStory id="overview" heading={page.overview.heading} paragraphs={page.overview.paragraphs} images={photos.slice(0, 3).map((src) => ({ src, alt: '' }))} />
       <QhServices id="services" heading={page.servicesGroup.heading} lede={page.servicesGroup.intro} items={SERVICES} />
       <QhServices id="buildings" heading={page.cards.heading} lede={page.cards.intro} items={BUILDINGS} />
-      <QhAccount lang="es" commercial />
-      <QhPoints id="why-qrs" kicker="Por qué QRS" heading={page.highlights.heading} items={page.highlights.points} />
-      <QhOffer lang="es" offer="commercial" />
       <QhProjects lang="es" projects={projectsShownOn(COMMERCIAL.href).projects} heading={page.projectsHeading} />
       <QhReviews lang="es" path={COMMERCIAL.href} heading={page.reviewsHeading} />
-      <QhBanner lang="es" heading={page.banner.heading} text={page.banner.text} image="/images/commercial-low-slope-roof-install-crew-drone-view.webp" cta={page.banner.cta} href={CONTRACTORS_LINK.href} links={false} />
-      <QhPosts lang="es" posts={await articlesFor(COMMERCIAL.href)} heading={page.postsHeading} />
       <QhStart lang="es" offer="commercial" faqs={page.faqs} heading={page.faqHeading} />
     </main>
   );

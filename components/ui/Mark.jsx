@@ -16,6 +16,10 @@ function autoMark(text, animate) {
   return [m[1], <u key="a">{m[2]}<HandUnderline variant={0} animate={animate} /></u>, m[3]];
 }
 
+// Punctuation right after an underlined word stays on its line (the underlined word is an inline block, so a comma could wrap alone).
+const PUNCT = /^[,.;:!?…]+/;
+const glue = (key, node, tail) => (tail ? <span key={key} style={{ whiteSpace: 'nowrap' }}>{node}{tail}</span> : node);
+
 export default function Mark({ text, animate = false, auto = false }) {
   if (typeof text === 'string' && auto && !text.includes('__')) return autoMark(text, animate);
   if (typeof text !== 'string' || !text.includes('__')) return text;
@@ -24,8 +28,11 @@ export default function Mark({ text, animate = false, auto = false }) {
   let n = 0;
   for (const m of text.matchAll(MARK)) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    out.push(<u key={n}>{m[1]}<HandUnderline variant={n++} animate={animate} /></u>);
-    last = m.index + m[0].length;
+    const end = m.index + m[0].length;
+    const tail = PUNCT.exec(text.slice(end))?.[0] || '';
+    out.push(glue(n, <u key={n}>{m[1]}<HandUnderline variant={n} animate={animate} /></u>, tail));
+    n += 1;
+    last = end + tail.length;
   }
   if (last < text.length) out.push(text.slice(last));
   return out;

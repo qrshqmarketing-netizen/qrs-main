@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { QhHero, QhRoofAnatomy } from '@/components/home/QrsSections';
 import RoofCheck from '@/components/sections/RoofCheck';
 import JsonLd from '@/components/ui/JsonLd';
@@ -59,7 +59,6 @@ export default function RoofingGlossaryPage() {
         ]}
         visual={<QhRoofAnatomy spots={SPOTS} caption="The parts of a roof, one at a time." />}
       />
-      <TrustLogos />
       <section className="gl section">
         <div className="qh-wrap">
           {/* The page's photo (it was the hero's background before the redesign) */}

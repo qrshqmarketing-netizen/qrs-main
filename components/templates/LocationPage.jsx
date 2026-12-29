@@ -1,9 +1,8 @@
-import { LocColumns, LocCta, LocFaq, LocReviews, LocReplacement, LocRoofTypes, LocStory } from '@/components/loc/LocSections';
+import { LocFaq, LocReviews, LocReplacement, LocStory } from '@/components/loc/LocSections';
 import { LocCityHero } from '@/components/loc/LocQhHero';
 import '@/components/home/QrsHome.css';
 import FacebookFeed from '@/components/loc/FacebookFeed';
-import TrustLogos from '@/components/sections/TrustLogos';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import OfficeMap from '@/components/sections/OfficeMap';
 import StudioProjects from '@/components/studio/StudioProjects';
 import RoofCheck from '@/components/sections/RoofCheck';
@@ -16,8 +15,6 @@ import { SERVICES } from '@/data/services';
 import { OFFICES, SITE_URL } from '@/data/site';
 import { pageJsonLd } from '@/lib/structuredData';
 import { heroOutcome } from '@/data/heroOutcomes';
-import { articlesFor } from '@/lib/articles';
-
 
 // Office Facebook Pages (owner, November 2 2026): the city page whose office has a Page shows its 3 newest posts (FacebookFeed). The ID and
 // token come from Vercel's environment variables, read here on the server only.
@@ -88,9 +85,6 @@ export default async function LocationPage({ location, page, index = 0 }) {
           commercial={page.offer === 'commercial'}
         />
       </div>
-      {/* Google, BBB and Yelp logos linking to our profiles (owner, November 2 2026) */}
-      <TrustLogos />
-      <LocColumns place={city} comma={slug !== 'san-jose'} />
       <LocStory
         place={city}
         heading={page.intro.heading}
@@ -104,7 +98,6 @@ export default async function LocationPage({ location, page, index = 0 }) {
         {/* An office's Google Maps listing, when it has one (OFFICES[].mapEmbed in data/site.js; owner, October 27 2026) */}
         {office?.mapEmbed && <OfficeMap office={office} city={city} />}
       </div>
-      <LocRoofTypes place={city} />
       <LocReplacement place={city} permit={permitOfficeFor(slug)} replacements={replacementProjectsNear(slug, 6).length} commercial={page.offer === 'commercial'} />
       <LocReviews path={cityPath(slug)} place={city} places={[city, ...page.neighborhoods]} />
       <div className="lc-keep">
@@ -117,10 +110,8 @@ export default async function LocationPage({ location, page, index = 0 }) {
           allLink={false}
           layout="list"
         />
-        <LatestArticles posts={await articlesFor(cityPath(slug))} heading={`Roofing Articles for ${city}`} />
       </div>
       {FACEBOOK_FEEDS[slug] && <FacebookFeed pageId={process.env[FACEBOOK_FEEDS[slug].id]} token={process.env[FACEBOOK_FEEDS[slug].token]} place={city} />}
-      <LocCta place={city} commercial={page.offer === 'commercial'} {...officePhone} />
       <LocFaq heading={`${city} Roofing FAQs`} sub={`Straight answers for ${city} ${page.offer === 'commercial' ? 'clients' : 'homeowners'}.`} faqs={page.faqs} {...officePhone} />
       {/* The request form, in the same column as the sections above */}
       <div className="lc-keep">

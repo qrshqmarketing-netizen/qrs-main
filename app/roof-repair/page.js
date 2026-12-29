@@ -1,29 +1,29 @@
 import '@/components/home/QrsHome.css';
 import '@/app/home.css';
 import '@/components/residential/Residential.css';
-import LeakRoof from '@/components/commercial/LeakRoof';
+
 import LeakTracer from '@/components/repair/LeakTracer';
 import RepairTest from '@/components/repair/RepairTest';
 import { RrLasts, RrMenu, RrOverview, RrUrgency } from '@/components/repair/RepairSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { RsAreas } from '@/components/residential/ResidentialSections';
+
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { serviceHubMetadata } from '@/components/templates/sectionPages';
-import { faqHeading, faqSub, nearYou, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
-import Rich from '@/components/ui/Rich';
+
 import { HOME } from '@/data/catalog';
 import { cardFor, REPAIR_HUB } from '@/data/content';
-import { REPAIR_SECTIONS } from '@/data/pages/repairSections';
+
 import { projectsShownOn } from '@/data/projectPages';
-import { diagramFor } from '@/data/roofDiagrams';
+
 import { BUSINESS } from '@/data/site';
-import { articlesFor } from '@/lib/articles';
+
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Roof Repair page (owner, December 23 2026: "layout and elements and components unique to this topic"), in the home page's look: a leak tracer, how
@@ -54,20 +54,14 @@ export default async function RoofRepairPage() {
     <main id="top" className="home-page showcase no-rhythm roof-repair">
       <JsonLd data={schema} />
       <HubQhHero hub={{ ...hub, heroNotes: NOTES }} crumbs={crumbs} offer="home" actions={REPAIR_ACTIONS} image={image} imageAlt={imageAlt} visual={false} />
-      <TrustLogos />
       <LeakTracer />
       <RrOverview overview={hub.overview} />
       <RrUrgency />
       <RrMenu />
-      <LeakRoof diagram={diagramFor(href)} scene="homeleaks" id="rr-leaks" />
       <RrLasts />
       <RepairTest />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       {shown.projects.length > 0 && <ProjectShow projects={shown.projects} heading="Roofs we have worked on" />}
-      <RsAreas areas={REPAIR_SECTIONS.areas}>
-        <div className="cm-near">{nearYou(hub.keyword, 'home').paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}</div>
-      </RsAreas>
-      <LatestArticles posts={await articlesFor(href)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
       <RoofCheck />
     </main>

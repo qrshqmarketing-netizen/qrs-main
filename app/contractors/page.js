@@ -1,5 +1,5 @@
-import DifferenceBand from '@/components/sections/DifferenceBand';
-import RelatedLinks from '@/components/sections/RelatedLinks';
+
+
 import { QhHero, QhPoints, QhStart, QhSteps, QhStory, QhTradeSchedule } from '@/components/home/QrsSections';
 import JsonLd from '@/components/ui/JsonLd';
 import { CONTRACTORS_LINK, HOME } from '@/data/catalog';
@@ -82,11 +82,6 @@ export default function ContractorsPage() {
         imageAlt="Roofer on a rooftop smiling while reviewing a scope on a tablet"
         actions={talk()}
       />
-      <DifferenceBand />
-      <QhPoints id="why-qrs" kicker="Why QRS" heading={page.why.heading} paragraphs={[page.why.intro]} items={page.why.points} actions={talk()} />
-      <div className="lc-keep">
-        <RelatedLinks heading="Related pages" links={RELATED} />
-      </div>
       <QhStart faqs={page.faqs} heading="Contractor FAQs" offer="commercial" />
     </main>
   );

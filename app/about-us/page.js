@@ -3,11 +3,10 @@ import '@/app/home.css';
 import HeroFilm from '@/components/home/HeroFilm';
 import '@/components/home/QrsHome.css';
 import '@/components/home/HomeApproach.css';
-import { AboutTiles, AsGiving, AsJoin, AsMission, AsNumbers, AsOffices, AsProcess, AsStory, AsValues, AsWho } from '@/components/about/AboutShow';
+import { AboutTiles, AsGiving, AsNumbers, AsOffices, AsStory, AsValues, AsWho } from '@/components/about/AboutShow';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import TrustLogos from '@/components/sections/TrustLogos';
 import JsonLd from '@/components/ui/JsonLd';
 import { ABOUT_LINK, HOME } from '@/data/catalog';
 import { ABOUT_PAGE as page } from '@/data/pages/about';
@@ -35,17 +34,13 @@ export default function AboutPage() {
       >
         <AboutTiles />
       </HeroFilm>
-      <TrustLogos />
       <AsWho intro={page.intro} />
       <AsNumbers />
       <AsStory story={page.story} />
-      <AsMission mission={page.mission} />
       <AsValues />
-      <AsProcess process={page.process} />
       <ReviewMarquee singleRow heading="What people say after the job" text={`${GOOGLE_REVIEWS.count} reviews from the people we roof for, on Google.`} />
       <AsOffices />
       <AsGiving text={page.story.paragraphs[1]} />
-      <AsJoin careers={page.careers} partners={page.partners} />
       <Faq cta={false} faqs={page.faqs} heading="About QRS: FAQs" />
       <RoofCheck />
     </main>

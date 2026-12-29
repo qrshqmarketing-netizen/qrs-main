@@ -46,18 +46,6 @@ export default function CareersPage() {
         }
       />
       <QhPoints id="work-here" kicker="Working at QRS" heading={page.values.heading} paragraphs={[page.values.intro]} items={page.values.items} />
-      <QhPoints
-        id="core-values"
-        kicker={page.coreValues.eyebrow}
-        heading={page.coreValues.heading}
-        paragraphs={page.coreValues.paragraphs}
-        items={page.coreValues.points}
-        actions={
-          <div className="qh-actions">
-            <a className="qh-btn qh-btn-sun" href={page.coreValues.cta.href}>{page.coreValues.cta.label}</a>
-          </div>
-        }
-      />
       <QhFinder
         id="roles"
         kicker="Openings"

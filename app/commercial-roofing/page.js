@@ -4,24 +4,24 @@ import '@/components/residential/Residential.css';
 import BuildingPlanner from '@/components/commercial/BuildingPlanner';
 import LeakRoof from '@/components/commercial/LeakRoof';
 import PhasePlan from '@/components/commercial/PhasePlan';
-import { CmBids, CmOverview, CmPapers, CmPartner, CmServices } from '@/components/commercial/CommercialSections';
+import { CmOverview, CmPapers, CmServices } from '@/components/commercial/CommercialSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { RsAreas } from '@/components/residential/ResidentialSections';
+
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { hubMetadata } from '@/components/templates/sectionPages';
-import { faqHeading, faqSub, nearYou, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
-import Rich from '@/components/ui/Rich';
+
 import { COMMERCIAL, sectionCrumbs, serviceCards, serviceTypeCards } from '@/data/content';
-import { COMMERCIAL_SECTIONS } from '@/data/pages/commercialSections';
+
 import { projectsShownOn } from '@/data/projectPages';
 import { diagramFor } from '@/data/roofDiagrams';
-import { articlesFor } from '@/lib/articles';
+
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Commercial Roofing page (owner, December 23 2026: "layout and elements and components unique to this topic"), in the home page's look: a building
@@ -57,7 +57,6 @@ export default async function CommercialRoofingPage() {
         cards={buildings}
         visual={false}
       />
-      <TrustLogos />
       <BuildingPlanner />
       <CmOverview overview={hub.overview} />
       <CmServices />
@@ -65,15 +64,7 @@ export default async function CommercialRoofingPage() {
       <PhasePlan />
       <CmPapers />
       <ProjectShow projects={projectsShownOn(COMMERCIAL.href).projects} heading="Commercial roofs we have replaced" />
-      <CmBids />
-      <CmPartner />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
-      <RsAreas areas={COMMERCIAL_SECTIONS.areas}>
-        <div className="cm-near">
-          {[...hub.overview.paragraphs.slice(2), ...nearYou(hub.keyword, 'commercial').paragraphs.slice(0, 2)].map((p) => <p key={p}><Rich text={p} /></p>)}
-        </div>
-      </RsAreas>
-      <LatestArticles posts={await articlesFor(COMMERCIAL.href)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
       <RoofCheck offer="commercial" />
     </main>

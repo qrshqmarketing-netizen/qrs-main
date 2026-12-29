@@ -6,24 +6,24 @@ import '@/components/flat-repair/FlatRepair.css';
 import { FrBackfire, FrChoose, FrFlaws, FrOverview, FrSmall, FrWall } from '@/components/flat-repair/FlatRepairSections';
 import PuddleTest from '@/components/flat-repair/PuddleTest';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { RsAreas } from '@/components/residential/ResidentialSections';
+
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
+
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
 import RoofCheck from '@/components/sections/RoofCheck';
 import RoofDiagram from '@/components/sections/RoofDiagram';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
-import { faqHeading, faqSub, nearYou, projectsHeading, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
+import { faqHeading, faqSub, projectsHeading, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
-import Rich from '@/components/ui/Rich';
+
 import { findService, serviceCrumbs, FLAT } from '@/data/content';
-import { FLAT_REPAIR } from '@/data/pages/flatRepair';
+
 import { projectsShownOn } from '@/data/projectPages';
 import { diagramFor } from '@/data/roofDiagrams';
 import { BUSINESS } from '@/data/site';
-import { articlesFor } from '@/lib/articles';
+
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Flat Roof Repair page (owner, December 24 2026: "layout and elements and components unique to this topic"), in the home page's look: how long the
@@ -53,7 +53,6 @@ export default async function FlatRoofRepairPage() {
     <main id="top" className="home-page showcase no-rhythm flat-repair">
       <JsonLd data={schema} />
       <ServiceQhHero page={{ ...page, heroNotes }} crumbs={crumbs} offer="home" actions={REPAIR_ACTIONS} visual={false} />
-      <TrustLogos />
       <PuddleTest />
       <FrOverview story={page.story} />
       <FrFlaws />
@@ -64,10 +63,6 @@ export default async function FlatRoofRepairPage() {
       <FrChoose />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       {work.projects.length > 0 && <ProjectShow projects={work.projects} heading={projectsHeading(page.keyword, work.exact) || 'Flat roofs we have worked on'} />}
-      <RsAreas areas={FLAT_REPAIR.areas}>
-        <div className="cm-near">{nearYou(page.keyword, 'home').paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}</div>
-      </RsAreas>
-      <LatestArticles posts={await articlesFor(path)} heading="Related Roofing Articles" />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
       <RoofCheck />
     </main>

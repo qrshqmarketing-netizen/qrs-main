@@ -1,13 +1,12 @@
 import Faq from '@/components/sections/Faq';
-import LatestArticles from '@/components/sections/LatestArticles';
-import TrustLogos from '@/components/sections/TrustLogos';
+
 import RoofCheck from '@/components/sections/RoofCheck';
 import { QhHero } from '@/components/home/QrsSections';
 import '@/components/home/QrsHome.css';
 import '@/app/home.css';
 import { ProjectShow } from '@/components/home/HomeApproach';
 import RoofPlanner from '@/components/residential/RoofPlanner';
-import { RsAreas, RsChoose, RsOverview, RsServices } from '@/components/residential/ResidentialSections';
+import { RsServices } from '@/components/residential/ResidentialSections';
 import RoofTypes from '@/components/residential/RoofTypes';
 import RoofSigns from '@/components/residential/RoofSigns';
 import RoofAnswers from '@/components/residential/RoofAnswers';
@@ -21,7 +20,6 @@ import { RESIDENTIAL_PAGE as page } from '@/data/pages/residential';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { pageMetadata } from '@/lib/pages';
 import { pageJsonLd } from '@/lib/structuredData';
-import { articlesFor } from '@/lib/articles';
 
 const base = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: RESIDENTIAL.href });
 export const metadata = { ...base, alternates: { ...base.alternates, languages: languagesFor(RESIDENTIAL.href) } }; // the Spanish page is /es/residential-roofing/
@@ -51,18 +49,13 @@ export default async function ResidentialRoofingPage() {
       <div className="qh-scope">
         <QhHero crumbs={CRUMBS} title={page.hero.heading} outcome={heroOutcome(RESIDENTIAL.href)} text={page.hero.intro} checks={page.hero.highlights || HERO_ANNOTATIONS.home} visual={false} />
       </div>
-      <TrustLogos />
       <RoofPlanner />
-      <RsOverview overview={page.overview} />
       <RoofTypes />
       <RoofSigns />
       <RoofAnswers />
       <RsServices finder={page.finder} />
-      <RsChoose />
       <ProjectShow projects={projectsShownOn(RESIDENTIAL.href).projects} heading="Homes we have re-roofed" />
       <ReviewMarquee singleRow heading="Roofing reviews from the people we work for" />
-      <RsAreas />
-      <LatestArticles posts={await articlesFor(RESIDENTIAL.href)} heading="Related Roofing Articles" />
       <Faq heading="Residential roofing questions, answered" sub="Straight answers about residential roofing." faqs={page.faqs} cta={false} />
       <RoofCheck />
     </main>
