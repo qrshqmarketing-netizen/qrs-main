@@ -10,8 +10,8 @@ export const REGION_PAGES = {
     imageAlt: 'Aerial view of Los Angeles neighborhoods and rooftops',
     // Meta for the searches the owner picked (October 30 2026: roofing specialists, roof repair specialist Los Angeles, roof replacement services
     // Los Angeles County, local roofing experts Los Angeles); the keyword stays first, the free evaluation is the call to action. 60 / 160 characters.
-    metaTitle: 'Los Angeles County Roofing', // rolled back to the October 28 wording (owner, November 2 2026)
-    metaDescription: 'Los Angeles County roofing from our Los Angeles, Valley and Vernon offices: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
+    metaTitle: 'Los Angeles County Roofing | Tile, Shingle & Flat Roofs',
+    metaDescription: 'See how our West Hollywood, Valley and Vernon offices handle Los Angeles County roofing: tile, shingle and flat roofs. Book a free roof evaluation.',
     hero: {
       heading: 'Los Angeles County Roofing Services',
       intro: 'Quality Roofing Specialists provides Los Angeles County roofing from its Los Angeles, Valley and Vernon offices, repairing and replacing tile, shingle and flat roofs on homes and businesses. Homes start with a free roof evaluation; commercial buildings start with a roof survey.',
@@ -46,8 +46,8 @@ export const REGION_PAGES = {
     // Meta for picked searches (owner, October 30 2026: commercial roofing specialists orange county california, orange county commercial
     // roofing, commercial roofer orange county, best roofing company in orange county ca). The review count answers "best" without claiming it;
     // "free" is only the home evaluation (the commercial survey is never called free). 58 / 152 characters. The H1 (hero.heading) is unchanged.
-    metaTitle: 'Orange County Roofing Services', // rolled back to the October 28 wording (owner, November 2 2026)
-    metaDescription: 'Orange County roofing for homes, HOAs and businesses from Anaheim to Newport Beach: tile, shingle and flat roofs. Book a free roof evaluation today.',
+    metaTitle: 'Orange County Roofing | Tile, Shingle & Flat Roof Services',
+    metaDescription: 'See how we handle Orange County roofing for homes, HOAs and businesses, from Anaheim to Newport Beach. Book a free roof evaluation.',
     hero: {
       heading: 'Orange County Roofing Services',
       intro: 'Orange County roofing from Quality Roofing Specialists covers homes, HOAs and businesses from Anaheim to Newport Beach, with tile, shingle and flat roof repair and replacement. Homes start with a free roof evaluation; commercial and larger HOA properties start with a roof survey.',
@@ -79,8 +79,8 @@ export const REGION_PAGES = {
     keyword: 'riverside county roofing',
     image: '/images/riverside-county-drone-view.webp', // the county card on /service-areas/ (owner, November 12 2026)
     imageAlt: 'Aerial view of downtown Riverside with its courthouse and office buildings and snow-capped mountains behind',
-    metaTitle: 'Riverside County Roofing Services',
-    metaDescription: 'Riverside County roofing for homes, HOAs and businesses from Riverside and Corona to Temecula: tile, shingle and flat roofs. Book a free roof evaluation today.',
+    metaTitle: 'Riverside County Roofing | Tile, Shingle & Flat Roofs',
+    metaDescription: 'See how we handle Riverside County roofing for homes, HOAs and businesses, from Corona and Riverside to Temecula. Book a free roof evaluation.',
     hero: {
       heading: 'Riverside County Roofing Services',
       intro: 'Riverside County roofing from Quality Roofing Specialists covers homes, HOAs and businesses from Riverside and Corona to Murrieta and Temecula, with tile, shingle and flat roof repair and replacement. Every project starts with a free roof evaluation, photos of what we find and a written scope and price before any work begins.',
@@ -110,8 +110,8 @@ export const REGION_PAGES = {
     keyword: 'san bernardino county roofing',
     image: '/images/san-bernardino-county-drone-view.webp', // the county card on /service-areas/ (owner, November 12 2026)
     imageAlt: 'Aerial view of a San Bernardino County neighborhood of homes beside a golf course, with a snow-capped mountain behind',
-    metaTitle: 'San Bernardino County Roofing Services',
-    metaDescription: 'San Bernardino County roofing for homes, HOAs and businesses in Chino, Ontario and Rancho Cucamonga: tile, shingle and flat roofs. Book a free roof evaluation.',
+    metaTitle: 'San Bernardino County Roofing | Tile, Shingle & Flat Roofs',
+    metaDescription: 'See how we handle San Bernardino County roofing for homes, HOAs and businesses in Chino, Ontario and Rancho Cucamonga. Book a free roof evaluation.',
     hero: {
       heading: 'San Bernardino County Roofing Services',
       intro: 'San Bernardino County roofing from Quality Roofing Specialists covers homes, HOAs and businesses in the southwest corner of the county, from Chino Hills and Ontario to Rancho Cucamonga, Fontana and Colton, with tile, shingle and flat roof repair and replacement. Every project starts with a free roof evaluation and a written scope and price.',
@@ -141,8 +141,8 @@ export const REGION_PAGES = {
     keyword: 'santa clara county roofing',
     image: '/images/santa-clara-county-san-jose-drone-view.webp', // an aerial of San Jose (owner, November 12 2026; it replaced a QRS shingle job photo)
     imageAlt: 'Aerial view of a San Jose street with homes and shops and green hills behind',
-    metaTitle: 'Santa Clara County Roofing Services',
-    metaDescription: 'Santa Clara County roofing from our San Jose office: roof repair, replacement and inspections for shingle, tile and flat roofs. Book a free roof evaluation.',
+    metaTitle: 'Santa Clara County Roofing | Repair, Replacement, Inspection',
+    metaDescription: 'See how our San Jose office handles Santa Clara County roofing: shingle, tile and flat roof repair, replacement and inspection. Free roof evaluation.',
     hero: {
       heading: 'Santa Clara County Roofing Services',
       intro: 'Santa Clara County roofing from Quality Roofing Specialists is run from our office in San Jose, with roof repair, roof replacement and inspections for shingle, tile and flat roofs on homes, HOA communities and commercial buildings. Every project starts with a free roof evaluation and a written scope and price.',

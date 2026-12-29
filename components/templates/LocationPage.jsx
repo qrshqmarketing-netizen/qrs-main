@@ -1,15 +1,13 @@
-import { LocFaq, LocReviews, LocReplacement, LocStory } from '@/components/loc/LocSections';
-import { LocCityHero } from '@/components/loc/LocQhHero';
-import '@/components/home/QrsHome.css';
+import { ProjectShow } from '@/components/home/HomeApproach';
+import { cityMenu, LocAsk, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
 import FacebookFeed from '@/components/loc/FacebookFeed';
-
+import Faq from '@/components/sections/Faq';
 import OfficeMap from '@/components/sections/OfficeMap';
-import StudioProjects from '@/components/studio/StudioProjects';
-import RoofCheck from '@/components/sections/RoofCheck';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, LOCATIONS_LINK } from '@/data/catalog';
-import { cityPath, findRegion, OTHER_PLACES, regionPath } from '@/data/locations';
-import { projectsNear, replacementProjectsNear } from '@/data/projects';
+import { LOCATION_PAGES } from '@/data/locationPages';
+import { cityPath, findCity, findRegion, OTHER_PLACES, regionPath } from '@/data/locations';
+import { projectsNear } from '@/data/projects';
 import { permitOfficeFor } from '@/data/permitOffices';
 import { SERVICES } from '@/data/services';
 import { OFFICES, SITE_URL } from '@/data/site';
@@ -29,6 +27,19 @@ const PHOTOS = [
   { src: '/images/roof-drone-palms.webp', position: 'center 45%' },
 ];
 
+// The photo beside a city's story, also its share picture: the page's own, else a finished project nearby (never a stand-in)
+export function cityStory(slug) {
+  const page = LOCATION_PAGES[slug];
+  if (page.storyImage) return { src: page.storyImage, alt: page.storyImageAlt };
+  if (page.image) return { src: page.image, alt: page.imageAlt || `${findCity(slug).city} from above`, position: page.imagePosition };
+  const cover = projectsNear(slug).projects.find((p) => p.href);
+  return cover && { src: cover.image, alt: cover.alt };
+}
+export function cityShareImage(slug) {
+  const photo = cityStory(slug);
+  return photo && { url: photo.src, alt: photo.alt };
+}
+
 // The facts and structured data every city page shares (the Woodland Hills page, app/service-areas/la-county/woodland-hills/, has its own layout)
 export function cityPageData({ location, page, index = 0 }) {
   const { city, slug, county } = location;
@@ -36,8 +47,6 @@ export function cityPageData({ location, page, index = 0 }) {
   const photo = page.image ? { src: page.image, position: page.imagePosition } : PHOTOS[index % PHOTOS.length];
   const crumbs = [HOME, LOCATIONS_LINK, { label: region.name, href: regionPath(region.slug) }, { label: city, href: cityPath(slug) }];
   const office = OFFICES.find((o) => o.citySlug === slug);
-  // An office page shows that office's own number (as on its Google listing) in the hero, the call-to-action card and the FAQ line
-  const officePhone = office?.phone ? { phone: office.phone, tel: office.tel } : {};
   const schema = pageJsonLd({
     path: cityPath(slug),
     title: page.metaTitle,
@@ -59,64 +68,32 @@ export function cityPageData({ location, page, index = 0 }) {
     faqs: page.faqs,
     image: photo.src,
   });
-  return { region, photo, crumbs, office, officePhone, schema };
+  return { region, photo, crumbs, office, schema };
 }
 
-// A city page (e.g. /service-areas/la-county/pasadena/), in the location-page design (components/loc/, after remote.com/global-hr/small-business;
-// owner, October 29 2026), with local copy from data/locationPages.js and the projects in the area (data/projects.js)
+// A city page (e.g. /service-areas/la-county/pasadena/): short, on the location pages' shared sections (components/loc/LocBrief.jsx; owner, December 28 2026),
+// with local copy from data/locationPages.js and the projects in the area (data/projects.js)
 export default async function LocationPage({ location, page, index = 0 }) {
   const { city, slug } = location;
-  const { region, photo, crumbs, office, officePhone, schema } = cityPageData({ location, page, index });
+  const { region, crumbs, office, schema } = cityPageData({ location, page, index });
   const nearby = projectsNear(slug);
+  const projects = nearby.projects.filter((p) => p.href); // a job photo with no project page has nothing to open
+  const story = cityStory(slug);
+  const commercial = page.offer === 'commercial';
   return (
-    <main id="top" className="loc">
+    <main id="top" className="home-page showcase no-rhythm loc-brief">
       <JsonLd data={schema} />
-      {/* The new-theme hero with the zoomed service area map (owner, November 10 2026) on the earlier layout and content */}
-      <div className="qh-scope">
-        <LocCityHero
-          crumbs={crumbs}
-          title={page.h1 || page.metaTitle}
-          outcome={heroOutcome(cityPath(slug))}
-          text={page.hero.sub}
-          location={location}
-          region={region}
-          office={office}
-          photo={{ src: photo.src, position: photo.position, alt: page.imageAlt || `A roof in ${city} from above` }}
-          commercial={page.offer === 'commercial'}
-        />
-      </div>
-      <LocStory
-        place={city}
-        heading={page.intro.heading}
-        paragraphs={page.intro.paragraphs}
-        considerations={page.considerations}
-        neighborhoods={page.neighborhoods}
-        photo={page.storyImage || photo.src}
-        photoAlt={page.storyImage ? page.storyImageAlt : page.imageAlt || `A roof in ${city} from above`}
-      />
-      <div className="lc-keep">
-        {/* An office's Google Maps listing, when it has one (OFFICES[].mapEmbed in data/site.js; owner, October 27 2026) */}
-        {office?.mapEmbed && <OfficeMap office={office} city={city} />}
-      </div>
-      <LocReplacement place={city} permit={permitOfficeFor(slug)} replacements={replacementProjectsNear(slug, 6).length} commercial={page.offer === 'commercial'} />
-      <LocReviews path={cityPath(slug)} place={city} places={[city, ...page.neighborhoods]} />
-      <div className="lc-keep">
-        {/* Only real projects in or near this city (by the project's ZIP code pin), as a list with the hover photo; with none nearby, no section */}
-        <StudioProjects
-          id="projects"
-          label={nearby.local ? `Projects in ${city}` : `Projects near ${city}`}
-          heading={nearby.local ? `Roofing Projects in ${city}` : `Recent Roofing Projects Near ${city}`}
-          projects={nearby.projects}
-          allLink={false}
-          layout="list"
-        />
-      </div>
+      <LocHero crumbs={crumbs} title={page.h1 || page.metaTitle} slug={slug} name={city} office={office} commercial={commercial} />
+      <LocOverview menu={cityMenu(location, region)} statement={heroOutcome(cityPath(slug))} intro={page.hero.sub} paragraphs={page.intro.paragraphs} photo={story} place={city} />
+      <LocCards heading={`Roofing services in ${city}`} cards={serviceCards(commercial)} />
+      <LocLines place={city} considerations={page.considerations} permit={permitOfficeFor(slug)} neighborhoods={page.neighborhoods} />
+      {/* An office's Google Maps listing, when it has one (OFFICES[].mapEmbed in data/site.js; owner, October 27 2026) */}
+      {office?.mapEmbed && <OfficeMap office={office} city={city} />}
+      {/* Only real projects in or near this city (by the project's ZIP code pin); with none nearby, no section */}
+      {projects.length > 0 && <ProjectShow projects={projects} heading={nearby.local ? `Roofing projects in ${city}` : `Recent roofing projects near ${city}`} />}
       {FACEBOOK_FEEDS[slug] && <FacebookFeed pageId={process.env[FACEBOOK_FEEDS[slug].id]} token={process.env[FACEBOOK_FEEDS[slug].token]} place={city} />}
-      <LocFaq heading={`${city} Roofing FAQs`} sub={`Straight answers for ${city} ${page.offer === 'commercial' ? 'clients' : 'homeowners'}.`} faqs={page.faqs} {...officePhone} />
-      {/* The request form, in the same column as the sections above */}
-      <div className="lc-keep">
-        <RoofCheck tone="white" offer={page.offer || 'home'} />
-      </div>
+      <Faq heading={`${city} roofing questions`} sub={`Straight answers for ${city} ${commercial ? 'clients' : 'homeowners'}.`} faqs={page.faqs} cta={false} />
+      <LocAsk place={city} countyName={region.name} office={office} commercial={commercial} />
     </main>
   );
 }

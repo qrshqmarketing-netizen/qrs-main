@@ -10,7 +10,7 @@ export const generateStaticParams = () => REGIONS.map((r) => ({ region: r.slug }
 export async function generateMetadata({ params }) {
   const { region } = await params;
   const page = REGION_PAGES[region];
-  return pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: regionPath(region) });
+  return pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: regionPath(region), image: page.image && { url: page.image, alt: page.imageAlt } });
 }
 
 export default async function RegionRoute({ params }) {

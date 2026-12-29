@@ -4,9 +4,9 @@ import { ALL_PLACES } from '../locations';
 
 export const LOCATIONS_PAGE = {
   keyword: 'roofing service areas',
-  metaTitle: 'Roofing Service Areas in Los Angeles & Orange County',
+  metaTitle: 'Roofing Service Areas | Los Angeles, Orange County & More',
   metaDescription:
-    'Roofing service areas across LA & Orange County, from Santa Monica and Pasadena to Long Beach and Irvine. Check your ZIP and book a free roof evaluation.',
+    'See our roofing service areas: homes and businesses across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Check your ZIP code.',
   hero: {
     heading: 'Roofing Service Areas in Los Angeles & Orange County',
     intro:

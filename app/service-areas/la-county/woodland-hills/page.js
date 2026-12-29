@@ -5,17 +5,15 @@ import '@/components/commercial/Commercial.css';
 import '@/components/woodland/Woodland.css';
 import SunDay from '@/components/woodland/SunDay';
 import ValleyFinder from '@/components/woodland/ValleyFinder';
-import { WhOverview, WhPermits, WhRoofs } from '@/components/woodland/WoodlandSections';
+import { WhPermits, WhRoofs } from '@/components/woodland/WoodlandSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
 import FacebookFeed from '@/components/loc/FacebookFeed';
-import { LocCityHero } from '@/components/loc/LocQhHero';
+import { cityMenu, LocAsk, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
 import Faq from '@/components/sections/Faq';
 
 import OfficeMap from '@/components/sections/OfficeMap';
-import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 
-import { cityPageData, FACEBOOK_FEEDS } from '@/components/templates/LocationPage';
+import { cityPageData, cityShareImage, cityStory, FACEBOOK_FEEDS } from '@/components/templates/LocationPage';
 import JsonLd from '@/components/ui/JsonLd';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { LOCATION_PAGES } from '@/data/locationPages';
@@ -33,39 +31,29 @@ const page = LOCATION_PAGES[SLUG];
 const location = findCity(SLUG);
 const path = cityPath(SLUG);
 
-export const metadata = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path });
+export const metadata = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path, image: cityShareImage(SLUG) });
 
 export default async function WoodlandHillsPage() {
-  const { region, photo, crumbs, office, schema } = cityPageData({ location, page });
+  const { region, crumbs, office, schema } = cityPageData({ location, page });
   const [local, visit, calabasas, services] = page.intro.paragraphs;
   const nearby = projectsNear(SLUG);
   const feed = FACEBOOK_FEEDS[SLUG];
   return (
-    <main id="top" className="home-page showcase no-rhythm woodland-hills">
+    <main id="top" className="home-page showcase no-rhythm loc-brief woodland-hills">
       <JsonLd data={schema} />
-      <div className="qh-scope">
-        <LocCityHero
-          crumbs={crumbs}
-          title={page.h1 || page.metaTitle}
-          outcome={heroOutcome(path)}
-          text={page.hero.sub}
-          location={location}
-          region={region}
-          office={office}
-          photo={{ ...photo, alt: office.imageAlt }}
-        />
-      </div>
+      <LocHero crumbs={crumbs} title={page.h1} slug={SLUG} name={location.city} office={office} />
+      <LocOverview menu={cityMenu(location, region)} statement={heroOutcome(path)} intro={page.hero.sub} paragraphs={[local, visit]} photo={cityStory(SLUG)} place={location.city} />
+      <LocCards heading="Roofing services in Woodland Hills" cards={serviceCards()} />
       <ValleyFinder />
-      <WhOverview heading={page.intro.heading} paragraphs={[local, visit]} neighborhoods={page.neighborhoods} />
       <SunDay />
       <WhRoofs text={services} />
+      <LocLines place={location.city} considerations={page.considerations} neighborhoods={page.neighborhoods} />
       <WhPermits office={office} text={[calabasas]} />
-      {nearby.projects.length > 0 && <ProjectShow projects={nearby.projects} heading="Recent roofing projects near Woodland Hills" />}
-      <ReviewMarquee singleRow heading="Roofing reviews near Woodland Hills" places={[location.city, ...page.neighborhoods]} />
       <OfficeMap office={office} city={location.city} />
+      {nearby.projects.length > 0 && <ProjectShow projects={nearby.projects} heading="Recent roofing projects near Woodland Hills" />}
       <FacebookFeed pageId={process.env[feed.id]} token={process.env[feed.token]} place={location.city} />
-      <Faq heading="Woodland Hills Roofing FAQs" sub="Straight answers for Woodland Hills homeowners." faqs={page.faqs} cta={false} />
-      <RoofCheck />
+      <Faq heading="Woodland Hills roofing questions" sub="Straight answers for Woodland Hills homeowners." faqs={page.faqs} cta={false} />
+      <LocAsk place={location.city} countyName={region.name} office={office} />
     </main>
   );
 }

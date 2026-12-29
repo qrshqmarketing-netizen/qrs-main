@@ -3082,7 +3082,7 @@ export function QhAreaMap({ outline, offices = [], cities = [], links = [], note
               <circle cx={x(c.lng)} cy={y(c.lat)} r="5" className="qh-area-city" style={{ animationDelay: `${0.5 + i * 0.06}s` }} />
               {cityLabels && (+x(c.lng) > W - 110
                 ? <text x={+x(c.lng) - 8} y={+y(c.lat) + 4} textAnchor="end" className="qh-area-cname">{c.city}</text>
-                : <text x={+x(c.lng) + 8} y={+y(c.lat) + 4} className="qh-area-cname">{c.city}</text>)}
+                : <text x={+x(c.lng) + (offices.some((o) => Math.hypot(x(o.geo.longitude) - x(c.lng), y(o.geo.latitude) - y(c.lat)) < 14) ? 16 : 8)} y={+y(c.lat) + 4} className="qh-area-cname">{c.city}</text>)}
             </g>
           ))}
           {offices.filter((o) => !bounds || inside(o.geo.latitude, o.geo.longitude)).map((o) => (

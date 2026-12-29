@@ -5,15 +5,13 @@ import '@/components/commercial/Commercial.css';
 import '@/components/la/LosAngeles.css';
 import CityRules from '@/components/la/CityRules';
 import HouseMatch from '@/components/la/HouseMatch';
-import { LaJobs, LaOffices, LaOverview } from '@/components/la/LaSections';
+import { LaOffices } from '@/components/la/LaSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { LocCityHero } from '@/components/loc/LocQhHero';
+import { cityMenu, LocAsk, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
 import Faq from '@/components/sections/Faq';
 
-import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 
-import { cityPageData } from '@/components/templates/LocationPage';
+import { cityPageData, cityShareImage, cityStory } from '@/components/templates/LocationPage';
 import JsonLd from '@/components/ui/JsonLd';
 import { heroOutcome } from '@/data/heroOutcomes';
 import { LOCATION_PAGES } from '@/data/locationPages';
@@ -30,36 +28,25 @@ const page = LOCATION_PAGES[SLUG];
 const location = findCity(SLUG);
 const path = cityPath(SLUG);
 
-export const metadata = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path });
+export const metadata = pageMetadata({ title: page.metaTitle, description: page.metaDescription, path, image: cityShareImage(SLUG) });
 
 export default async function LosAngelesPage() {
-  const { region, photo, crumbs, office, schema } = cityPageData({ location, page });
+  const { region, crumbs, office, schema } = cityPageData({ location, page });
   const [local, westHollywood, visit, jobs] = page.intro.paragraphs;
   const nearby = projectsNear(SLUG);
   return (
-    <main id="top" className="home-page showcase no-rhythm los-angeles">
+    <main id="top" className="home-page showcase no-rhythm loc-brief los-angeles">
       <JsonLd data={schema} />
-      <div className="qh-scope">
-        <LocCityHero
-          crumbs={crumbs}
-          title={page.h1 || page.metaTitle}
-          outcome={heroOutcome(path)}
-          text={page.hero.sub}
-          location={location}
-          region={region}
-          office={office}
-          photo={{ ...photo, alt: 'Los Angeles from above' }}
-        />
-      </div>
+      <LocHero crumbs={crumbs} title={page.h1} slug={SLUG} name={location.city} office={office} />
+      <LocOverview menu={cityMenu(location, region)} statement={heroOutcome(path)} intro={page.hero.sub} paragraphs={[local, visit, jobs]} photo={cityStory(SLUG)} place={location.city} />
+      <LocCards heading="Roofing services in Los Angeles" cards={serviceCards()} />
       <HouseMatch />
-      <LaOverview heading={page.intro.heading} paragraphs={[local, visit]} considerations={page.considerations} />
       <CityRules />
-      <LaJobs text={jobs} />
+      <LocLines place={location.city} considerations={page.considerations} neighborhoods={page.neighborhoods} />
       <LaOffices text={westHollywood} />
       {nearby.projects.length > 0 && <ProjectShow projects={nearby.projects} heading="Recent roofs in and around Los Angeles" />}
-      <ReviewMarquee singleRow heading="Roofing reviews near Los Angeles" places={[location.city, ...page.neighborhoods]} />
-      <Faq heading="Los Angeles Roofing FAQs" sub="Straight answers for Los Angeles homeowners." faqs={page.faqs} cta={false} />
-      <RoofCheck />
+      <Faq heading="Los Angeles roofing questions" sub="Straight answers for Los Angeles homeowners." faqs={page.faqs} cta={false} />
+      <LocAsk place={location.city} countyName={region.name} office={office} />
     </main>
   );
 }

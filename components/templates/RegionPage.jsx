@@ -1,17 +1,12 @@
-
-import LocExplorer from '@/components/loc/LocExplorer';
-import { cityCards, placeCards } from '@/components/loc/LocHub';
-import { LocRegionHero } from '@/components/loc/LocQhHero';
-import '@/components/home/QrsHome.css';
-import { LocFaq, LocReviews, LocStory } from '@/components/loc/LocSections';
-
-import OfficeMap from '@/components/sections/OfficeMap';
-import StudioProjects from '@/components/studio/StudioProjects';
-import { projectsInRegion } from '@/data/projects';
-import RoofCheck from '@/components/sections/RoofCheck';
+import { ProjectShow } from '@/components/home/HomeApproach';
+import { LocAsk, LocCards, LocHero, LocLines, LocMap, LocOverview, regionMenu, serviceCards } from '@/components/loc/LocBrief';
+import { placeCards } from '@/components/loc/LocHub';
+import Faq from '@/components/sections/Faq';
 import JsonLd from '@/components/ui/JsonLd';
 import { HOME, LOCATIONS_LINK } from '@/data/catalog';
+import { LOCATION_PAGES } from '@/data/locationPages';
 import { ALL_PLACES, citiesIn, cityPath, findCity, REGIONS, regionPath } from '@/data/locations';
+import { projectsInRegion, projectsNear } from '@/data/projects';
 import { SERVICES } from '@/data/services';
 import { OFFICES } from '@/data/site';
 import { pageJsonLd } from '@/lib/structuredData';
@@ -23,8 +18,7 @@ const PHOTOS = [
   { src: '/images/roof-drone-palms.webp', alt: 'Aerial view of a shingle roof on a home with palm trees', position: 'center 40%' },
 ];
 
-// A county page (e.g. /service-areas/la-county/), a location hub after remote.com/us-state-explorer (owner, October 29 2026): the short
-// gradient band, the explorer of the county's city pages and other places, then the county's own intro, offices, reviews and FAQs.
+// A county page (e.g. /service-areas/la-county/): short, on the location pages' shared sections (components/loc/LocBrief.jsx; owner, December 28 2026).
 // Copy comes from data/regionPages.js.
 export default async function RegionPage({ region, page }) {
   const path = regionPath(region.slug);
@@ -51,59 +45,23 @@ export default async function RegionPage({ region, page }) {
     faqs: page.faqs,
     image: photo.src,
   });
-  const cityList = cityCards(region.slug);
-  const placeList = placeCards(region.slug);
+  const cards = cities.map((l) => {
+    const c = LOCATION_PAGES[l.slug];
+    return [l.city, cityPath(l.slug), c.image || c.storyImage || projectsNear(l.slug).projects[0].image, c.blurb, c.imagePosition];
+  });
+  const projects = projectsInRegion(region.slug);
   return (
-    <main id="top" className="loc">
+    <main id="top" className="home-page showcase no-rhythm loc-brief">
       <JsonLd data={schema} />
-      {/* The new-theme hero with the county map (owner, November 10 2026) on the earlier layout and content */}
-      <div className="qh-scope">
-        <LocRegionHero crumbs={crumbs} title={page.hero.heading} outcome={heroOutcome(path)} text={page.hero.intro} region={region} cities={cities} offices={offices} photo={photo} />
-      </div>
-      <LocExplorer
-        label="County guide"
-        heading={cityList.length ? `Roofers across ${region.name}, city by city` : `Every place we serve in ${region.name}`}
-        text={
-          cityList.length
-            ? `Find your city for its local roofing guide: the neighborhoods we work in, the nearest QRS office and our projects nearby.`
-            : `Every place below is inside the area we serve and has a pin on our service area map. If you are in or near one, we cover you.`
-        }
-        placeholder={`Search ${region.name}…`}
-        cities={cityList}
-        places={placeList}
-        placesHeading={cityList.length ? `More of ${region.name} we serve` : undefined}
-        placesText={cityList.length ? 'These places have no page of their own yet, but they are inside our service area.' : undefined}
-        filters={[
-          { value: 'all', label: 'All places' },
-          { value: 'page', label: 'City guides' },
-          { value: 'office', label: 'QRS office cities' },
-          { value: 'projects', label: 'Recent projects nearby' },
-          { value: 'place', label: 'More places we serve' },
-        ]}
-      />
-      <LocStory
-        place={region.name}
-        heading={page.intro.heading}
-        paragraphs={page.intro.paragraphs}
-        considerations={page.considerations}
-        photo={photo.src}
-        photoAlt={photo.alt}
-      />
-      <div className="lc-keep">
-        {offices.filter((o) => o.mapEmbed).map((o) => (
-          <OfficeMap key={o.citySlug} office={o} city={findCity(o.citySlug)?.city} />
-        ))}
-      </div>
-      <LocReviews path={path} place={region.name} />
-      <div className="lc-keep">
-        {/* The county's finished projects, newest first (owner, November 10 2026); a county with none shows no section */}
-        <StudioProjects id="projects" label={`Projects in ${region.name}`} heading={`Roofing Projects in ${region.name}`} projects={projectsInRegion(region.slug)} layout="list" />
-      </div>
-      <LocFaq heading={`${region.name} Roofing FAQs`} sub={`Straight answers for property owners across ${region.name}.`} faqs={page.faqs} />
-      {/* The request form, in the same column as the sections above */}
-      <div className="lc-keep">
-        <RoofCheck tone="white" />
-      </div>
+      <LocHero crumbs={crumbs} title={page.hero.heading} slug={region.slug} name={region.name} office={offices.length === 1 ? offices[0] : undefined} />
+      <LocOverview menu={regionMenu(region)} statement={heroOutcome(path)} intro={page.hero.intro} paragraphs={page.intro.paragraphs} photo={photo} place={region.name} />
+      {/* The county's city pages; a county with none yet shows the main services */}
+      <LocCards id="cities" heading={cards.length ? `Roofers by city in ${region.name}` : `Roofing services in ${region.name}`} cards={cards.length ? cards : serviceCards()} />
+      <LocLines place={region.name} considerations={page.considerations} />
+      <LocMap region={region} offices={offices} places={placeCards(region.slug)} />
+      {projects.length > 0 && <ProjectShow projects={projects} heading={`Roofing projects in ${region.name}`} />}
+      <Faq heading={`${region.name} roofing questions`} sub={`Straight answers for property owners across ${region.name}.`} faqs={page.faqs} cta={false} />
+      <LocAsk place={region.name} office={offices.length === 1 ? offices[0] : undefined} />
     </main>
   );
 }

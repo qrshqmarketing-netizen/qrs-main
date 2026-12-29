@@ -10,9 +10,9 @@ export const LOCATION_PAGES = {
     imagePosition: 'center 40%',
     // About Los Angeles only (owner, October 22 2026): West Hollywood has its own page (the one the Google listing named West Hollywood should
     // point to), so this page names it only to link there, and the two pages don't compete for "West Hollywood roofing"
-    metaTitle: 'Los Angeles Roofing & Roof Repair',
+    metaTitle: 'Los Angeles Roofing | Roof Repair, Replacement & Inspection',
     h1: 'Los Angeles Roofing & Roof Repair',
-    metaDescription: 'Los Angeles roofing across the city: tile, shingle and flat roof repair and replacement with written scopes. Book a free roof evaluation.',
+    metaDescription: 'See how Quality Roofing Specialists handles Los Angeles roofing: shingle, tile and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Roofer-led inspections, written scopes and clean installs for homes across the city, from the Hollywood Hills to the Valley.',
     hero: {
       // The keyword line; the result line under it is in data/heroOutcomes.js
@@ -57,9 +57,9 @@ export const LOCATION_PAGES = {
     imagePosition: 'center 35%',
     // Meta for picked searches (owner, October 30 2026): santa monica roofing contractor, roof repair(s) santa monica, roof replacement and
     // installation santa monica, roofing santa monica ca, roofing company santa monica, santa monica roofer. The H1 stays plain (`h1`).
-    metaTitle: 'Santa Monica Roofing & Roof Repair', // rolled back to the October 28 wording (owner, November 2 2026)
+    metaTitle: 'Santa Monica Roofing | Roof Repair, Replacement & Inspection',
     h1: 'Santa Monica Roofing & Roof Repair',
-    metaDescription: 'Santa Monica roofing built for coastal conditions: tile, shingle and flat roof repair and replacement from a detail-first team. Book a free roof evaluation.',
+    metaDescription: 'See how we handle Santa Monica roofing near the ocean: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Clear inspections, written scopes and clean workmanship for homes from Ocean Park to North of Montana.',
     hero: {
       heading: 'Santa Monica roofing',
@@ -95,8 +95,9 @@ export const LOCATION_PAGES = {
     keyword: 'pasadena roofing',
     image: '/images/pasadena-drone-view.webp',
     imagePosition: 'center 40%',
-    metaTitle: 'Pasadena Roofing: Repair & Replacement',
-    metaDescription: 'Pasadena roofing for Craftsman, Spanish Revival and mid-century homes: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
+    metaTitle: 'Pasadena Roofing | Roof Repair, Replacement & Inspection',
+    h1: 'Pasadena Roofing: Repair & Replacement',
+    metaDescription: 'See how we handle Pasadena roofing on Craftsman, Spanish Revival and mid-century homes, from repair to replacement. Book a free roof evaluation.',
     blurb: 'Detail-first roof repair and replacement for homes across Pasadena, from Bungalow Heaven to Linda Vista.',
     hero: {
       heading: 'Pasadena roofing',
@@ -133,8 +134,9 @@ export const LOCATION_PAGES = {
     keyword: 'burbank roofing',
     image: '/images/burbank-drone-view.webp',
     imagePosition: 'center 45%',
-    metaTitle: 'Burbank Roofing & Roof Repairs',
-    metaDescription: 'Burbank roofing for Valley heat and mid-century homes: shingle, tile and flat roof repair and replacement with written scopes. Book a free roof evaluation.',
+    metaTitle: 'Burbank Roofing | Roof Repair, Replacement & Inspection',
+    h1: 'Burbank Roofing & Roof Repairs',
+    metaDescription: 'See how we handle Burbank roofing in the Valley heat: shingle, tile and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Detail-first roof repair and replacement for Burbank homes, from Magnolia Park to the Burbank Hills.',
     hero: {
       heading: 'Burbank roofing',
@@ -171,8 +173,9 @@ export const LOCATION_PAGES = {
     keyword: 'woodland hills roofing',
     image: '/images/woodland-hills-office.webp', // hero photo: our Valley office building
     imagePosition: 'center 60%',
-    metaTitle: 'Woodland Hills Roofing & Roof Repair',
-    metaDescription: 'Woodland Hills roofing from our Valley office on Ventura Blvd: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
+    metaTitle: 'Woodland Hills Roofing | Roof Repair & Replacement',
+    h1: 'Woodland Hills Roofing & Roof Repair',
+    metaDescription: 'See how our Valley office on Ventura Blvd handles Woodland Hills roofing: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Roofer-led inspections, written scopes and clean installs for homes across Woodland Hills and the West Valley.',
     hero: {
       heading: 'Woodland Hills roofing',
@@ -215,9 +218,9 @@ export const LOCATION_PAGES = {
     keyword: 'long beach roofing',
     // Meta for picked searches (owner, October 30 2026): long beach roofing contractor(s), roof repair (in) long beach, roof inspection long beach,
     // roof repair specialist long beach, long beach roofers. The H1 stays plain (`h1`).
-    metaTitle: 'Long Beach Roofing & Roof Repair', // rolled back to the October 28 wording (owner, November 2 2026)
+    metaTitle: 'Long Beach Roofing | Roof Repair, Replacement & Inspection',
     h1: 'Long Beach Roofing & Roof Repair',
-    metaDescription: 'Long Beach roofing for coastal and historic homes: tile, shingle and flat roof repair and replacement from a detail-first team. Book a free roof evaluation.',
+    metaDescription: 'See how we handle Long Beach roofing on coastal and historic homes: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Clear inspections and clean workmanship for Long Beach homes near the water and farther inland.',
     hero: {
       heading: 'Long Beach roofing',
@@ -255,8 +258,9 @@ export const LOCATION_PAGES = {
     keyword: 'huntington beach roofing',
     image: '/images/huntington-beach-drone-view.webp',
     imagePosition: 'center 55%',
-    metaTitle: 'Huntington Beach Roofing & Repairs',
-    metaDescription: 'Huntington Beach roofing built for salt air and ocean wind: tile, shingle and flat roof repair and replacement. Book a roofer-led free roof evaluation today.',
+    metaTitle: 'Huntington Beach Roofing | Roof Repair & Replacement',
+    h1: 'Huntington Beach Roofing & Repairs',
+    metaDescription: 'See how we handle Huntington Beach roofing in salt air and wind: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Roofer-led inspections and clean installs for homes from Huntington Harbour to Seacliff.',
     hero: {
       heading: 'Huntington Beach roofing',
@@ -293,9 +297,9 @@ export const LOCATION_PAGES = {
     // Search Console wording (owner, October 23 2026; always "Newport Beach", never "Newport" alone): roofers, roof repairs, "roof inspections newport
     // beach", "roof leak repair newport beach", "newport beach roofing contractor", "newport coast roofing". Soffit and fascia repair is not a
     // confirmed service, so it is not mentioned. `h1` keeps the H1 plain.
-    metaTitle: 'Newport Beach Roofing & Roof Repair',
+    metaTitle: 'Newport Beach Roofing | Roof Repair & Replacement',
     h1: 'Newport Beach Roofing & Roof Repair',
-    metaDescription: 'Newport Beach roofing for coastal homes: tile, shingle and flat roof repair and replacement. Book a roofer-led free roof evaluation.',
+    metaDescription: 'See how we handle Newport Beach roofing on coastal homes: tile, shingle and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Roofer-led inspections and detail-first installs for homes from Corona del Mar to Newport Coast.',
     hero: {
       heading: 'Newport Beach roofing',
@@ -330,8 +334,9 @@ export const LOCATION_PAGES = {
     image: '/images/vernon-industrial.webp',
     imagePosition: 'center 55%',
     offer: 'commercial',
-    metaTitle: 'Vernon Roofing & Commercial Roof Repair',
-    metaDescription: 'Vernon roofing for the city’s warehouses, plants and commercial buildings: repair, replacement and inspection with written scopes. Request a roof survey.',
+    metaTitle: 'Vernon Roofing | Commercial Roof Repair & Replacement',
+    h1: 'Vernon Roofing & Commercial Roof Repair',
+    metaDescription: 'See how our Vernon office handles Vernon roofing for warehouses, plants and commercial buildings: repair, replacement and inspection. Request a roof survey.',
     blurb: 'Roofer-led inspections and clean installs for the warehouses, manufacturing plants and commercial buildings across Vernon.',
     hero: {
       heading: 'Vernon roofing',
@@ -370,16 +375,18 @@ export const LOCATION_PAGES = {
 
   'west-hollywood': {
     keyword: 'west hollywood roofing',
-    metaTitle: 'West Hollywood Roofing & Roof Repair',
-    metaDescription: 'West Hollywood roofing from our West Hollywood office: flat, tile and shingle roof repair and replacement for homes, condos and apartment buildings.',
+    metaTitle: 'West Hollywood Roofing | Roof Repair & Replacement',
+    h1: 'West Hollywood Roofing & Roof Repair',
+    metaDescription: 'See how our local office handles West Hollywood roofing on homes, condos and apartments: flat, tile and shingle roofs. Book a free roof evaluation.',
     blurb: 'Roof repair and replacement for West Hollywood homes, condos and apartment buildings, from our West Hollywood office.',
     hero: {
       heading: 'West Hollywood roofing',
       sub: 'For West Hollywood roofing, Quality Roofing Specialists repairs and replaces flat, tile and shingle roofs on homes, condos and multi-family buildings, from our West Hollywood office at 1444 N Poinsettia Pl. Every job starts with a free roof evaluation.',
     },
     // The photo beside the intro (owner, November 4 2026: a real QRS roof): the round flat roof we replaced in Hollywood Hills West, next door
-    storyImage: '/images/projects/flat-roof-replacement-hollywood-hills-west-90046/hollywood-hills-west-round-flat-roof-finished.webp',
-    storyImageAlt: 'A round flat roof QRS replaced in Hollywood Hills West, finished with a white reflective cap sheet',
+    // our own West Hollywood job (it was the Hollywood Hills West round house until December 28 2026, also the Hollywood Hills page's photo)
+    storyImage: '/images/projects/townhome-flat-roof-replacement-west-hollywood-90046/flat-west-hollywood-90046-37.webp',
+    storyImageAlt: 'Aerial view of a row of townhomes in West Hollywood with the new white flat roofs we installed',
     intro: {
       heading: 'Roofing for a Compact, Busy City',
       paragraphs: [
@@ -410,8 +417,9 @@ export const LOCATION_PAGES = {
   venice: {
     keyword: 'venice roofing',
     image: '/images/projects/shingle-roof-replacement-venice-90291/shingle-venice-90291-44.webp',
-    metaTitle: 'Venice Roofing & Roof Replacement',
-    metaDescription: 'Venice roofing from a team that re-roofed a canal-side home here: shingle, flat and tile roof repair and replacement. Book a free roof evaluation.',
+    metaTitle: 'Venice Roofing | Roof Repair, Replacement & Inspection',
+    h1: 'Venice Roofing & Roof Replacement',
+    metaDescription: 'See how we handle Venice roofing, including a canal-side home we re-roofed: shingle, flat and tile roofs. Book a free roof evaluation.',
     blurb: 'Roof repair and replacement for Venice homes, from the canals to Oakwood, by the team that re-roofed a canal-side home here.',
     hero: {
       heading: 'Venice roofing',
@@ -446,8 +454,9 @@ export const LOCATION_PAGES = {
   'hollywood-hills': {
     keyword: 'hollywood hills roofing',
     image: '/images/projects/flat-roof-replacement-hollywood-hills-west-90046/hollywood-hills-west-round-flat-roof-finished.webp',
-    metaTitle: 'Hollywood Hills Roofing & Flat Roof Replacement',
-    metaDescription: 'Hollywood Hills roofing for hillside homes, from the team that re-roofed a 12-sided round house here: flat, tile and shingle roof repair and replacement.',
+    metaTitle: 'Hollywood Hills Roofing | Roof Repair & Replacement',
+    h1: 'Hollywood Hills Roofing & Flat Roof Replacement',
+    metaDescription: 'See how we handle Hollywood Hills roofing, including a 12-sided round house we re-roofed: flat, tile and shingle roofs. Book a free roof evaluation.',
     blurb: 'Roofing for hillside homes in the Hollywood Hills, including a new flat roof on a 12-sided round house in 90046.',
     hero: {
       heading: 'Hollywood Hills roofing',
@@ -483,8 +492,9 @@ export const LOCATION_PAGES = {
   'san-pedro': {
     keyword: 'san pedro roofing',
     image: '/images/projects/full-roof-replacement-san-pedro-90732/san-pedro-full-roof-replacement-0.webp',
-    metaTitle: 'San Pedro Roofing & Roof Replacement',
-    metaDescription: 'San Pedro roofing from the team behind two re-roofs here: shingle and flat roof repair and replacement for homes and multi-family buildings.',
+    metaTitle: 'San Pedro Roofing | Roof Repair, Replacement & Inspection',
+    h1: 'San Pedro Roofing & Roof Replacement',
+    metaDescription: 'See how we handle San Pedro roofing, including two re-roofs here: shingle and flat roofs on homes and multi-family buildings. Free roof evaluation.',
     blurb: 'Roof repair and replacement for San Pedro homes and multi-family buildings, with two finished projects in 90731 and 90732.',
     hero: {
       heading: 'San Pedro roofing',
@@ -518,8 +528,9 @@ export const LOCATION_PAGES = {
   'panorama-city': {
     keyword: 'panorama city roofing',
     image: '/images/projects/shingle-roof-replacement-panorama-city-91402/shingle-panorama-city-91402-01.webp',
-    metaTitle: 'Panorama City Roofing & Roof Replacement',
-    metaDescription: 'Panorama City roofing from our Valley office: shingle roof replacement for homes and apartment buildings, like our re-roof here in 91402.',
+    metaTitle: 'Panorama City Roofing | Roof Repair & Replacement',
+    h1: 'Panorama City Roofing & Roof Replacement',
+    metaDescription: 'See how we handle Panorama City roofing on homes and apartment buildings, including our shingle re-roof in 91402. Book a free roof evaluation.',
     blurb: 'Roofing for Panorama City homes and apartment buildings from our Valley office, with a finished apartment re-roof in 91402.',
     hero: {
       heading: 'Panorama City roofing',
@@ -553,8 +564,9 @@ export const LOCATION_PAGES = {
   'granada-hills': {
     keyword: 'granada hills roofing',
     image: '/images/projects/shingle-roof-replacement-granada-hills-91344/shingle-granada-hills-91344-01.webp',
-    metaTitle: 'Granada Hills Roofing & Roof Replacement',
-    metaDescription: 'Granada Hills roofing from our Valley office: shingle roof replacement with clean hips, valleys and flashing, like our re-roof here in 91344.',
+    metaTitle: 'Granada Hills Roofing | Roof Repair & Replacement',
+    h1: 'Granada Hills Roofing & Roof Replacement',
+    metaDescription: 'See how we handle Granada Hills roofing, including our shingle re-roof in 91344: clean hips, valleys and flashing. Book a free roof evaluation.',
     blurb: 'Roof repair and replacement for Granada Hills homes from our Valley office, with a finished shingle re-roof in 91344.',
     hero: {
       heading: 'Granada Hills roofing',
@@ -588,8 +600,9 @@ export const LOCATION_PAGES = {
   'pico-rivera': {
     keyword: 'pico rivera roofing',
     image: '/images/projects/shingle-roof-replacement-solar-pico-rivera-90660/solar-shingle-pico-rivera-90660-33.webp',
-    metaTitle: 'Pico Rivera Roofing & Roof Replacement',
-    metaDescription: 'Pico Rivera roofing from the team that replaced a roof under solar panels here: shingle roof repair and replacement. Book a free roof evaluation.',
+    metaTitle: 'Pico Rivera Roofing | Roof Repair, Replacement & Inspection',
+    h1: 'Pico Rivera Roofing & Roof Replacement',
+    metaDescription: 'See how we handle Pico Rivera roofing, including a roof we replaced under solar panels: shingle repair and replacement. Book a free roof evaluation.',
     blurb: 'Roof repair and replacement for Pico Rivera homes, including a new roof under a solar array in 90660.',
     hero: {
       heading: 'Pico Rivera roofing',
@@ -623,8 +636,9 @@ export const LOCATION_PAGES = {
   'hacienda-heights': {
     keyword: 'hacienda heights roofing',
     image: '/images/projects/shingle-roof-replacement-hacienda-heights-91745/shingle-hacienda-heights-91745-01.webp',
-    metaTitle: 'Hacienda Heights Roofing & Roof Replacement',
-    metaDescription: 'Hacienda Heights roofing: shingle roof repair and replacement with clean lines and flashed vents, like our re-roof here in 91745. Free roof evaluation.',
+    metaTitle: 'Hacienda Heights Roofing | Roof Repair & Replacement',
+    h1: 'Hacienda Heights Roofing & Roof Replacement',
+    metaDescription: 'See how we handle Hacienda Heights roofing, including our shingle re-roof in 91745: repair and replacement. Book a free roof evaluation.',
     blurb: 'Roof repair and replacement for Hacienda Heights homes, with a finished shingle re-roof in 91745.',
     hero: {
       heading: 'Hacienda Heights roofing',
@@ -661,9 +675,9 @@ export const LOCATION_PAGES = {
   'mid-wilshire': {
     keyword: 'mid-wilshire roofing',
     image: '/images/projects/tile-flat-roofing-in-mid-wilshire-90019/mid-wilshire-tile-flat-roof-8.webp',
-    metaTitle: 'Mid-Wilshire Roofing: Hancock Park & Miracle Mile',
+    metaTitle: 'Mid-Wilshire Roofing | Hancock Park & Miracle Mile',
     h1: 'Mid-Wilshire Roofing & Roof Repair',
-    metaDescription: 'Mid-Wilshire roofing for Spanish-style homes and buildings in Hancock Park and Miracle Mile: clay tile and flat roof repair and replacement. Free evaluation.',
+    metaDescription: 'See how we handle Mid-Wilshire roofing in Hancock Park and Miracle Mile: clay tile and flat roof repair and replacement. Book a free roof evaluation.',
     blurb: 'Clay tile and flat roofs for Spanish-style homes and multi-family buildings in Mid-Wilshire, Hancock Park and Miracle Mile.',
     hero: {
       heading: 'Mid-Wilshire roofing',
@@ -696,9 +710,9 @@ export const LOCATION_PAGES = {
   westlake: {
     keyword: 'westlake roofing',
     image: '/images/projects/shingle-roof-replacement-los-angeles-90057/shingle-los-angeles-90057-01.webp',
-    metaTitle: 'Westlake Roofing & Roof Repair Near Koreatown',
+    metaTitle: 'Westlake Roofing | Roof Repair & Replacement Near Koreatown',
     h1: 'Westlake Roofing & Roof Repair',
-    metaDescription: 'Westlake roofing in Los Angeles and Koreatown: shingle, tile and flat roof repair and replacement for older homes and apartment buildings. Free roof evaluation.',
+    metaDescription: 'See how we handle Westlake roofing near Koreatown on older homes and apartment buildings: shingle, tile and flat roofs. Book a free roof evaluation.',
     blurb: 'Roof repair and replacement for older homes and apartment buildings in Westlake and Koreatown, including a Craftsman re-roof in 90057.',
     hero: {
       heading: 'Westlake roofing',
@@ -734,8 +748,9 @@ export const LOCATION_PAGES = {
     // A real QRS job photo (owner, November 5 2026: not the AI palm-tree stand-in) until we have one from San Jose
     image: '/images/shingle-roof-care-multi-family.webp',
     imagePosition: 'center 45%',
-    metaTitle: 'San Jose Roofing & Roof Repair',
-    metaDescription: 'San Jose roofing from our local office: roof repair, roof replacement and inspections for shingle, tile and flat roofs. Book a free roof evaluation.',
+    metaTitle: 'San Jose Roofing | Roof Repair, Replacement & Inspection',
+    h1: 'San Jose Roofing & Roof Repair',
+    metaDescription: 'See how our local office handles San Jose roofing: shingle, tile and flat roof repair, replacement and inspection. Book a free roof evaluation.',
     blurb: 'Roof repair, replacement and roofer-led evaluations for homes and businesses in San Jose, from our North San Jose office.',
     hero: {
       heading: 'San Jose roofing',

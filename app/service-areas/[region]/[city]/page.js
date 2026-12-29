@@ -1,4 +1,4 @@
-import LocationPage from '@/components/templates/LocationPage';
+import LocationPage, { cityShareImage } from '@/components/templates/LocationPage';
 import { LOCATION_PAGES } from '@/data/locationPages';
 import { cityPath, findCity, LOCATIONS } from '@/data/locations';
 import { pageMetadata } from '@/lib/pages';
@@ -13,7 +13,7 @@ export const generateStaticParams = () => LOCATIONS.filter((l) => !OWN_PAGES.inc
 export async function generateMetadata({ params }) {
   const { city } = await params;
   const page = LOCATION_PAGES[city];
-  return pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: cityPath(city) });
+  return pageMetadata({ title: page.metaTitle, description: page.metaDescription, path: cityPath(city), image: cityShareImage(city) });
 }
 
 export default async function CityPage({ params }) {

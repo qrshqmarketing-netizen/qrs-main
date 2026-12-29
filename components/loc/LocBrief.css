@@ -1,0 +1,70 @@
+/* The location pages' sections (LocBrief.jsx; owner, December 28 2026, after sherritt.com/operations), on the home page's patterns (HomeBrief.css: the
+   slanted rule, cards with cut corners, photo bands). `:not(#p1#p2#p3)` only outweighs app/premium.css. */
+.loc-brief{--lb-pale:#d9e8f6;--lb-blue:#0b4a8c}
+[data-theme="dark"] .loc-brief{--lb-pale:#0a2f58;--lb-blue:#fff}
+@media (min-width:621px){.loc-brief .hb{--hb-side:calc(max(16px,4.44vw,(100% - 1680px) / 2) + 16px)}} /* in line with the logo, like the hero's words */
+html body main#top.loc-brief .hb.hb{border:0!important}
+
+/* the menu beside the statement and the local story */
+main .hb.hb.lb-over{padding-block:clamp(48px,5.4vw,88px) clamp(56px,6vw,100px)}
+.lb-grid{display:grid;gap:clamp(26px,4vw,64px)}
+.lb-nav ul{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0;padding:0;list-style:none}
+.lb-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--fm-mute);font:500 15px/1.4 var(--font-ui),sans-serif;text-decoration:none}
+.lb-nav [aria-current]{color:var(--lb-blue);font-weight:600}
+@media (hover:hover){.lb-nav a:hover{color:var(--lb-blue);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:7px}}
+.lb-body:before{content:"";display:block;width:104px;height:9px;margin:4px 0 clamp(24px,2.6vw,40px) 4px;background:var(--gold);transform:skewX(-32deg)}
+body.studio-site:not(#p1#p2#p3) main#top .lb-body h2{margin:0;max-width:17em;color:var(--lb-blue);font-size:clamp(31px,3.6vw,56px)!important;line-height:1.16!important;letter-spacing:0!important;text-align:left!important;text-transform:none!important;text-wrap:balance}
+.lb-story{display:grid;gap:clamp(28px,4vw,64px);margin-top:clamp(26px,3vw,48px)}
+main#top .hb .lb-story p{color:var(--fm-ink)}
+main#top .hb .lb-story p + p{margin-top:16px}
+main#top .hb .lb-story .lb-lead{margin-bottom:24px;font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.5}
+.lb-story p a{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.lb-story details{margin-top:14px}
+.lb-story summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--lb-blue);font:600 16px/1.4 var(--font-ui),sans-serif;cursor:pointer;list-style:none}
+.lb-story summary::-webkit-details-marker{display:none}
+.lb-story summary:after{content:"";width:8px;height:8px;margin-top:-4px;border:solid var(--gold);border-width:0 2px 2px 0;rotate:45deg}
+.lb-story details[open] summary:after{margin-top:4px;rotate:225deg}
+.lb-story summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+main#top .hb .lb-story summary + p{margin-top:10px}
+.lb-photo{--cut:clamp(28px,3.4vw,50px);position:relative;aspect-ratio:4/3;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.lb-photo img{object-fit:cover}
+@media (min-width:761px){.lb-story:not(.plain){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.lb-photo{aspect-ratio:1;align-self:start}}
+@media (min-width:1101px){.lb-grid{grid-template-columns:200px minmax(0,1fr)}.lb-nav{position:sticky;top:calc(var(--menu-h) + 28px);align-self:start}.lb-nav ul{display:grid;gap:0}.lb-nav a{min-height:38px}}
+
+/* photo cards on pale blue that fades into the page */
+main .hb.hb.lb-cards{padding-block:clamp(52px,5.4vw,88px) clamp(36px,3.6vw,60px);background:linear-gradient(var(--lb-pale),transparent)!important}
+body.studio-site:not(#p1#p2#p3) main#top :is(.lb-cards,.lb-lines,.lb-map) .hb-rule{color:var(--lb-blue)}
+@media (min-width:760px){
+  .loc-brief .hb-card{min-height:clamp(250px,25vw,380px)}
+  .loc-brief .lb-many{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+  .loc-brief .lb-many .hb-card{min-height:clamp(230px,20vw,310px)}
+  .loc-brief .lb-many .hb-card-text{padding:clamp(20px,1.9vw,30px)}
+  .loc-brief .lb-many .hb-card-more{margin-top:14px;font-size:16px}
+}
+
+main#top .hb .lb-text{max-width:70ch;margin-top:20px;color:var(--fm-ink)}
+
+/* short marked lines */
+main .hb.hb.lb-lines{padding-block:clamp(36px,4vw,64px) clamp(48px,5vw,84px)}
+.lb-lines dl{display:grid;gap:24px clamp(32px,5vw,84px);margin:30px 0 0}
+.lb-lines dt{color:var(--lb-blue);font:600 17px/1.4 var(--font-ui),sans-serif}
+.lb-lines dd{position:relative;margin:5px 0 0;padding-left:24px;color:var(--fm-ink);font:400 16px/1.6 var(--font-text),sans-serif}
+.lb-lines dd:before{content:"";position:absolute;left:2px;top:.6em;width:12px;height:5px;background:var(--gold);transform:skewX(-32deg)}
+@media (min-width:761px){.lb-lines dl{grid-template-columns:1fr 1fr}}
+
+/* the county map with the offices beside it */
+main .hb.hb.lb-map{padding-block:clamp(36px,4vw,64px) clamp(56px,6vw,100px)}
+.lb-map-grid{display:grid;gap:clamp(28px,4vw,64px);margin-top:clamp(24px,2.6vw,40px)}
+@media (min-width:901px){.lb-map-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.lb-offices{display:grid;gap:22px;margin:0 0 34px;padding:0;list-style:none}
+.lb-offices li{padding-left:18px;border-left:3px solid var(--gold)}
+body.studio-site:not(#p1#p2#p3) main#top .lb-map h3{margin:0;color:var(--fm-ink);font-size:clamp(20px,1.7vw,25px)!important;text-align:left}
+.lb-offices h3 a{text-decoration-color:var(--gold);text-underline-offset:5px}
+main#top .lb-map p{margin-top:6px;text-align:left}
+.lb-offices li > a{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.4 var(--font-ui),sans-serif}
+main .lb-map .qh-scope{background:none!important;padding:0}
+main .lb-map .qh-scope .qh-area{max-width:none;margin:0;box-shadow:none}
+main#top .hb .lb-map-grid .qh-area-key{margin-top:14px;color:#dbe6f0;font:500 13px/1.4 var(--font-ui),sans-serif;letter-spacing:.04em;text-align:center}
+.lb-places{margin:12px 0 0;padding:0;columns:2;column-gap:28px;list-style:none;font:400 16px/1.5 var(--font-text),sans-serif;color:var(--fm-ink)}
+.lb-places li{padding:5px 0;break-inside:avoid}
+.lb-places a{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
