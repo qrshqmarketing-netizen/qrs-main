@@ -36,8 +36,8 @@ export function craftsman(kit, { colors = SLATE, seed = 5 } = {}) {
 }
 
 /* Spanish: white stucco, arches, a tower, clay tile */
-export function spanish(kit, { seed = 3, hip = true, tower = true } = {}) {
-  const g = new Group(), st = stucco(kit, '#f0e8da'); g.add(box(-1.15, 1.15, 0, 0.8, -0.68, 0.58, st)); const o = { kinds: ['tile'], pitch: 0.4, expo: 0.105, wide: 0.088, cap: 0.045 }; const main = pitchedRoof(kit, { x0: -1.3, x1: 1.3, z0: -0.83, z1: 0.73, y: 0.8, gable: !hip, seed, ...o, wall: { in: 0.15, material: st } }); const roofs = [main]; g.add(main.group);
+export function spanish(kit, { seed = 3, hip = true, tower = true, kinds = ['tile'] } = {}) {
+  const g = new Group(), st = stucco(kit, '#f0e8da'); g.add(box(-1.15, 1.15, 0, 0.8, -0.68, 0.58, st)); const o = { kinds, pitch: 0.4, expo: 0.105, wide: 0.088, cap: 0.045 }; const main = pitchedRoof(kit, { x0: -1.3, x1: 1.3, z0: -0.83, z1: 0.73, y: 0.8, gable: !hip, seed, ...o, wall: { in: 0.15, material: st } }); const roofs = [main]; g.add(main.group);
   g.add(box(-0.1, 1.12, 0, 0.5, 0.58, 1.02, st)); const porch = pitchedRoof(kit, { x0: -0.18, x1: 1.2, z0: 0.02, z1: 1.14, y: 0.5, gable: true, seed: seed + 5, ...o, pitch: 0.36, wall: { in: 0.1, material: st } }); g.add(porch.group); roofs.push(porch); for (const x of [0.14, 0.51, 0.88]) g.add(at(arch(0.24, 0.24), x, 0.04, 1.024)); 
   if (tower) { g.add(box(-0.98, -0.4, 0, 1.24, 0.3, 0.88, st)); const t = pitchedRoof(kit, { x0: -1.07, x1: -0.31, z0: 0.21, z1: 0.97, y: 1.24, gable: !hip, seed: seed + 9, ...o, pitch: 0.48, wall: { in: 0.09, material: st } }); g.add(t.group); roofs.push(t); g.add(at(arch(0.15, 0.2), -0.69, 0.86, 0.883), at(door('#4a2f1f', 0.44), -0.69, 0.02, 0.888)); for (const z of [0.45, 0.72]) g.add(at(arch(0.12, 0.18), -0.983, 0.86, z, -Math.PI / 2)); }
   g.add(at(arch(0.18, 0.22), 0.86, 0.5, 0.584), glow(0.4, -0.44, 0.46, 0.94, '#ffb562', 0.5), lamp(-0.6, 0.5, 1.2, 0.6, 1.2)); g.userData = { roofs }; return g;

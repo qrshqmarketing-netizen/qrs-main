@@ -10,6 +10,8 @@ import { extname, join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '../..'); const OUT = join(ROOT, 'public/images/roof3d');
 const PAPERS = (await import(join(ROOT, 'data/pages/commercialSections.js'))).COMMERCIAL_SECTIONS.papers; const four = [0, 1, 2, 3]; const plan = (material) => ({ on: [], material, last: '' });
+const COLORS = (await import(join(ROOT, 'data/roofColors.js'))).ROOF_COLORS;
+const TILES = (await import(join(ROOT, 'data/tileLooks.js'))).TILES;
 const SCENES = {
   planner: { sizes: [[1120, 800], [780, 661]], states: [['planner-shingle', plan('')], ['planner-tile', plan('Tile')]] },
   samples: { sizes: [[640, 615]], fresh: true, states: ['shingle', 'tile', 'flat'].flatMap((kind) => four.map((row) => [`samples-${kind}-${row}`, { kind, row }])) },
@@ -40,6 +42,38 @@ const SCENES = {
   community: { sizes: [[900, 740], [780, 676]], states: [['community', 0]] },
   collection: { sizes: [[1400, 718], [780, 676]], states: [0, 1, 2, 3, 4].map((i) => [`collection-${i}`, i]) },
   board: { sizes: [[1120, 903], [780, 676]], states: four.map((i) => [`board-${i}`, i]) },
+  fan: { sizes: [[900, 740], [780, 676]], states: [['fan', COLORS.map(({ name, hex }) => ({ name, hex }))]] },
+  coolstreet: { sizes: [[900, 740], [780, 676]], states: [['coolstreet', 0]] },
+  coolhow: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2].map((i) => [`coolhow-${i}`, i]) },
+  coolgrain: { sizes: [[1120, 800], [780, 676]], states: COLORS.map(({ id, hex }) => [`coolgrain-${id}`, { hex }]) },
+  coolpermit: { sizes: [[1480, 760], [780, 676]], states: [0, 1, 2].map((i) => [`coolpermit-${i}`, i]) },
+  cropen: { sizes: [[900, 740], [780, 676]], states: [['cropen', 0]] },
+  crjob: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3].map((i) => [`crjob-${i}`, i]) },
+  crverdict: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2].map((i) => [`crverdict-${i}`, i]) },
+  craround: { sizes: [[1480, 760], [780, 676]], states: [0, 1, 2].map((i) => [`craround-${i}`, i]) },
+  studio: { sizes: [[1480, 760], [780, 676]], states: COLORS.map(({ id, hex }) => [`studio-${id}`, { hex, light: 'noon' }]) },
+  system: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4].map((i) => [`system-${i}`, i]) },
+  jobs: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4].map((i) => [`jobs-${i}`, i]) },
+  tilelift: { sizes: [[900, 740], [780, 676]], states: [['tilelift', 0]] },
+  villa: { sizes: [[1480, 760], [780, 676]], states: TILES.flatMap(({ id, colors }) => colors.map((c) => [`villa-${id}-${c.id}`, { kind: id, hex: c.hex }])) },
+  tilesystem: { sizes: [[1120, 800], [780, 676]], states: four.map((i) => [`tilesystem-${i}`, i]) },
+  tilejobs: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4].map((i) => [`tilejobs-${i}`, i]) },
+  flatflow: { sizes: [[900, 740], [780, 676]], states: [['flatflow', 0]] },
+  flatplaces: { sizes: [[1480, 760], [780, 676]], states: [0, 1, 2, 3, 4].flatMap((place) => [[`flatplaces-${place}`, { place, rain: true }], [`flatplaces-${place}-dry`, { place, rain: false }]]) },
+  flatsystem: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4].map((i) => [`flatsystem-${i}`, i]) },
+  flatjobs: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4, 5].map((i) => [`flatjobs-${i}`, i]) },
+  torchroll: { sizes: [[900, 740], [780, 676]], states: [['torchroll', 0]] },
+  torchjob: { sizes: [[1120, 800], [780, 676]], states: four.map((i) => [`torchjob-${i}`, i]) },
+  torchspots: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2].map((i) => [`torchspots-${i}`, i]) },
+  torchcap: { sizes: [[1120, 800], [780, 676]], states: [0, 1].map((i) => [`torchcap-${i}`, i]) },
+  careyear: { sizes: [[900, 740], [780, 676]], states: [['careyear', 0]] },
+  carewear: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2].map((i) => [`carewear-${i}`, i]) },
+  carehome: { sizes: [[1480, 620], [780, 520]], states: [0, 1, 2].map((i) => [`carehome-${i}`, i]) },
+  carevisit: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4, 5, 6].map((i) => [`carevisit-${i}`, i]) },
+  relayswap: { sizes: [[900, 740], [780, 676]], states: [['relayswap', 0]] },
+  relaychoice: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2].map((i) => [`relaychoice-${i}`, i]) },
+  relayjob: { sizes: [[1480, 760], [780, 676]], states: [0.09, 0.34, 0.6, 1].map((at, i) => [`relayjob-${i}`, at]) },
+  relaymatch: { sizes: [[1120, 800], [780, 676]], states: ['street', 'back'].map((side) => [`relaymatch-${side}`, side]) },
   answers: { sizes: [[1120, 723], [780, 650]], states: four.map((i) => [`answers-${i}`, i]) },
 };
 const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SCENES);

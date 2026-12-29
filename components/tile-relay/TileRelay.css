@@ -1,0 +1,50 @@
+/* The Tile Lift & Relay page's own sections (TileRelay.jsx). Unique prefix: rl-. Frame, split and opening text: shingle/Shingle.css. */
+.rl-job{scroll-margin-top:56px}
+.rl-frame:before,.rl-frame:after{content:none}
+.sg-frame.rl-frame{background:linear-gradient(#6aa0d0,#b3d1e8 60%,#eee6d6)}
+
+/* the slider: a gold line that fills as the job goes on, a square handle, a notch where each step ends */
+.rl-track{position:relative;height:56px;margin-inline:0}
+.rl-track input{--at:0%;-webkit-appearance:none;appearance:none;position:absolute;inset:0;z-index:1;width:100%;height:56px;margin:0;padding:0;border:0;background:none;cursor:grab;touch-action:pan-y}
+.rl-track input:active{cursor:grabbing}
+.rl-track input::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--gold) var(--at),color-mix(in srgb,var(--fm-ink) 18%,transparent) var(--at))}
+.rl-track input::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--gold) var(--at),color-mix(in srgb,var(--fm-ink) 18%,transparent) var(--at))}
+.rl-track input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-16px;border:3px solid var(--gold);border-radius:0;background:#062d57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 3px 12px rgba(2,24,56,.3)}
+.rl-track input::-moz-range-thumb{width:34px;height:34px;border:3px solid var(--gold);border-radius:0;background:#062d57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat}
+#top .rl-track input:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+.rl-track>i{position:absolute;top:18px;width:2px;height:20px;background:var(--fm-ink);opacity:.45}
+
+.rl-steps{display:grid;margin:0!important;padding:0}
+.rl-steps li{position:relative;padding:14px;border-top:1px solid var(--fm-line);list-style:none;transition:background .3s}
+.rl-steps li:last-child{border-bottom:1px solid var(--fm-line)}
+.rl-steps li.is-now{background:color-mix(in srgb,var(--gold) 14%,transparent);box-shadow:inset 0 3px 0 var(--gold)}
+#top .rl-steps h3{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(20px,1.6vw,24px);line-height:1.25}
+.rl-steps h3 span{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--fm-line);font:600 14px/1 var(--font-ui),sans-serif}
+.rl-steps .is-now h3 span{border-color:var(--gold);background:var(--gold);color:#0b1a2b}
+html:root body main#top.showcase .rl-steps h3 button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+.rl-steps h3 button:after{content:"";position:absolute;inset:0}
+.rl-steps h3 button:focus-visible{outline:0}
+#top .rl-steps li:has(button:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+#top.showcase .rl-steps p{margin:10px 0 0;max-width:52ch;font:400 16px/1.6 var(--font-text),sans-serif}
+#top .rl-act{margin:26px 0 0}
+.rl-act svg{width:16px;height:16px}
+
+#top.showcase .rl-words>p:not(.st-label){max-width:52ch;font:400 17px/1.65 var(--font-text),sans-serif}
+.rl-sides{display:grid;gap:10px;margin-top:22px}
+html:root body main#top.showcase .rl-sides button{display:grid;gap:4px;min-height:44px;padding:14px 16px;border:1px solid var(--fm-line);border-left:4px solid var(--fm-line);border-radius:0;background:var(--fm-paper);color:var(--fm-ink);text-align:left;text-transform:none;letter-spacing:0;cursor:pointer;transition:border-color .3s,background .3s}
+html:root body main#top.showcase .rl-sides button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--fm-paper))}
+.rl-sides strong{font:400 21px/1.25 var(--font-serif),serif!important}
+.rl-sides span{font:400 15px/1.5 var(--font-text),sans-serif}
+#top .rl-sides button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (hover:hover){.rl-steps li:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 9%,transparent)}}
+@media (max-width:900px){
+  html[data-js] .rl-steps li:not(.is-now) p{display:none}
+  .rl-match .sg-split .r3-roof{order:1}
+}
+@media (min-width:901px){
+  .rl-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rl-steps li{padding:18px 18px 22px;border-bottom:1px solid var(--fm-line)}
+  .rl-steps li+li{border-left:1px solid var(--fm-line)}
+}
+@media (prefers-reduced-motion:reduce){.rl-steps li,.rl-sides button{transition:none!important}}
+@media print{.rl-track{display:none}.rl-steps p{display:block!important}}

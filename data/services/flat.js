@@ -26,6 +26,20 @@ export const FLAT_CONTENT = {
         'As Orange County flat roofers, we serve Irvine, Costa Mesa, [Newport Beach](/service-areas/orange-county/newport-beach/), Anaheim, Santa Ana, [Huntington Beach](/service-areas/orange-county/huntington-beach/) and the rest of [Orange County](/service-areas/orange-county/) with the same free roof evaluation, written price and 10-year workmanship warranty (call for details) as our Los Angeles homeowners.',
       ],
     },
+    // The page's 3D flat roof, part by part (components/shingle/Shingle.jsx RoofSystem; the order is the scene's: components/roof3d/flatsystem.js). Facts from the
+    // overview above, the highlights below and the torch-down page; no lifespans, no slope figures.
+    system: {
+      text: 'It isn’t really flat. A gentle slope and a few careful details keep water moving. Pick one to see its job.',
+      parts: [
+        { title: 'A slope you can’t see', against: 'Ponding', text: 'The roof tips gently toward its drains. We look for low spots first, because standing water wears a roof out faster.' },
+        { title: 'The cap sheet', against: 'Sun', text: 'The top layer of a modified bitumen roof. Its mineral granules shield the asphalt, and a white one reflects heat.' },
+        { title: 'Sealed laps', against: 'Open seams', text: 'Each sheet overlaps the next. Leaks usually start at a joint, not in the open field, so laps get extra care.' },
+        { title: 'Flashing at walls and curbs', against: 'Leaks', text: 'Parapet walls, AC curbs, vents and skylights all break the surface. Each needs real flashing, not a bead of sealant.' },
+        { title: 'Drains and scuppers', against: 'Backups', text: 'A scupper is an opening through the wall. Keep them all clear of leaves, especially before the rainy season.' },
+      ],
+      more: 'More about flat roofing in Southern California',
+      drawn: 'The 3D scenes on this page are illustrations. The projects below are our own jobs.',
+    },
     cards: {
       heading: 'Our Flat Roofing Services',
       intro: 'From one open seam to a full tear-off, each service starts with an honest look at what your flat roof actually needs.',

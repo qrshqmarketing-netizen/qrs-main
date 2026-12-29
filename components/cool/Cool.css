@@ -1,0 +1,35 @@
+/* The Cool Roofing page's own sections (Cool.jsx). Unique prefix: cl-. Frame, split, swatches and opening text: shingle/Shingle.css. */
+#top .cl-colors,#top .cl-permit{scroll-margin-top:56px}
+#top.showcase .cl-words>p:not(.st-label){max-width:54ch;font:400 17px/1.65 var(--font-text),sans-serif}
+.cl-close{position:relative;min-width:0}
+.r3-roof.r3-jobs.r3-grain{background:radial-gradient(90% 80% at 40% 20%,#2f74ae,#0d2f56 75%)}
+.cl-swatches{margin-top:22px}
+.cl-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}
+.cl-act small{font:400 14px/1.5 var(--font-text),sans-serif}
+.cl-act svg{width:16px;height:16px}
+
+.cl-stage{overflow:hidden;background:radial-gradient(80% 90% at 50% 15%,#2b6ca4,#0a2748 80%)}
+.r3-studio.r3-stage.r3-permit{aspect-ratio:1.154}
+.cl-picks{display:grid;margin:0!important;padding:0;border:1px solid var(--fm-line);border-top:0;background:var(--fm-paper)}
+.cl-picks li{position:relative;display:grid;align-content:start;justify-items:start;gap:10px;padding:18px 18px 22px;list-style:none;transition:background .3s}
+.cl-picks li+li{border-top:1px solid var(--fm-line)}
+.cl-picks li.is-now{background:color-mix(in srgb,var(--gold) 14%,var(--fm-paper));box-shadow:inset 0 3px 0 var(--gold)}
+#top .cl-picks h3{margin:0;font-size:clamp(21px,1.8vw,27px);line-height:1.25}
+html:root body main#top.showcase .cl-picks h3 button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+.cl-picks h3 button:after{content:"";position:absolute;inset:0}
+.cl-picks h3 button:focus-visible{outline:0}
+#top .cl-picks li:has(button:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+.cl-picks li>span{padding:6px 12px;background:#e2b552;color:#0b2440;font:600 14px/1.2 var(--font-ui),sans-serif}
+.cl-picks li>span.is-off{background:#062d57;color:#fff}
+#top.showcase .cl-picks p{margin:0;max-width:52ch;font:400 16px/1.6 var(--font-text),sans-serif}
+.cl-picks p a{position:relative;z-index:1}
+#top.showcase .cl-after{margin:18px 0 0;max-width:80ch;font:400 16px/1.6 var(--font-text),sans-serif}
+@media (hover:hover){.cl-picks li:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 8%,var(--fm-paper))}}
+@media (min-width:621px){.r3-studio.r3-stage.r3-permit{aspect-ratio:1.6}}
+@media (min-width:901px){
+  .r3-studio.r3-stage.r3-permit{aspect-ratio:2.1}
+  .cl-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cl-picks li{padding:22px 22px 28px}
+  .cl-picks li+li{border-top:0;border-left:1px solid var(--fm-line)}
+}
+@media (prefers-reduced-motion:reduce){.cl-picks li{transition:none!important}}

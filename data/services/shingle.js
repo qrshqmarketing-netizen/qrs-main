@@ -18,8 +18,22 @@ export const SHINGLE_CONTENT = {
       heading: 'Shingle Roofs Built for Southern California',
       paragraphs: [
         'Shingle roofing from QRS, a licensed shingle roofing company in Los Angeles, CA, covers replacement, new installs, repairs, inspections, tune-ups and ongoing roof care for homes across Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties. Our shingle roofers work on asphalt shingles, often called comp or composition shingles, which you’ll find on homes all over Los Angeles County and Orange County. Our climate is hard on them. Strong sun bakes the asphalt and loosens the granules that protect it, dry Santa Ana winds pry at tabs that have lost their seal, and winter storms find any tired flashing. A shingle roof holds up when it’s built as a complete system: drip edge and starter strips at the eaves, underlayment across the deck, careful flashing at every wall and chimney, and balanced attic ventilation so heat doesn’t cook the shingles from below.',
-        'As shingle roofing installers and a licensed California contractor since 2020, QRS installs premium architectural shingle systems to the manufacturer’s requirements, with proper ventilation, clean lines and tidy detailing at every edge and penetration. Whether your roof needs a [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/), a targeted [shingle roof repair](/residential-roofing/shingle-roofing/repair/) or a simple tune-up, it starts the same way: a roofer-led [free roof evaluation](#roof-check). You see photos of what we found, hear what it means in plain English and get a clear next step. There’s no deposit to book it, and you pay after the visit.',
+        'As shingle roofing installers and a licensed California contractor since 2020, QRS installs premium architectural shingle systems to the manufacturer’s requirements, with proper ventilation, clean lines and tidy detailing at every edge and penetration. Whether your roof needs a [shingle roof replacement](/residential-roofing/shingle-roofing/replacement/), a targeted [shingle roof repair](/residential-roofing/shingle-roofing/repair/) or a simple tune-up, it starts the same way: a roofer-led [free roof evaluation](#roof-check). You see photos of what we found, hear what it means in plain English and get a clear next step. There’s no deposit to book it.',
       ],
+    },
+    // The page's 3D roof, part by part (components/shingle/Shingle.jsx; the order is the scene's: components/roof3d/system.js). Facts from the overview above
+    // and the shingle replacement page; no lifespans or wind ratings.
+    system: {
+      text: 'Sun, dry Santa Ana winds and winter storms each go after a different part of the roof. Pick a part to see what it stands up to.',
+      parts: [
+        { title: 'Drip edge and starter strips', against: 'Wind', text: 'Metal along the eaves sends water into the gutter. The sealed starter strip under the first course gives Santa Ana winds nothing to pry at.' },
+        { title: 'Underlayment', against: 'Rain', text: 'A water-resistant layer across the whole deck. If rain gets past a shingle, this is what keeps it out of your home.' },
+        { title: 'Flashing', against: 'Leaks', text: 'Metal at every wall, chimney, vent and valley. Winter storms find tired flashing first, so ours is fitted new with the roof.' },
+        { title: 'Attic ventilation', against: 'Heat', text: 'Cool air comes in low at the eaves and hot air leaves at the ridge, so heat doesn’t cook the shingles from below.' },
+        { title: 'Architectural shingles', against: 'Sun', text: 'Two layers bonded together, thicker than a 3-tab shingle. Mineral granules on top shield the asphalt from the sun.' },
+      ],
+      more: 'More about shingle roofing in Southern California',
+      drawn: 'The 3D scenes on this page are illustrations. The projects below are our own jobs.',
     },
     cards: {
       heading: 'Our Shingle Roofing Services',

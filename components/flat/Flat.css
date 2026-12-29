@@ -1,0 +1,12 @@
+/* "Where is your flat roof?" (Flat.jsx). Unique prefix: fz-. The frame and switch are shingle/Shingle.css, the cards tile/Tile.css. */
+.fz-places{scroll-margin-top:56px}
+.sg-frame.fz-frame{background:linear-gradient(#5b93c9,#a7c9e4 56%,#e6eef3)}
+.fz-frame:before{background:linear-gradient(#3c526b,#7288a0 60%,#a5b3c0)}
+.fz-frame:after{content:none}
+.fz-frame[data-rain]:before{opacity:1}
+#top.showcase .fz-frame .sg-name{padding-left:16px}
+@media (max-width:620px){#top.showcase .fz-frame .sg-name{display:grid;gap:0;padding-block:7px}#top.showcase .fz-frame .sg-name span{display:block}}
+@media (min-width:901px){
+  .ty-tiles.fz-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .fz-cards li{grid-template-columns:minmax(0,1fr);gap:10px 0;padding-inline:18px}
+}

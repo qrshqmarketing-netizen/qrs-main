@@ -1,0 +1,26 @@
+// "The street side keeps your originals": where a match isn't exact, sound old tiles move from the back slope to the front, and the new ones go where fewer people
+// look. `state` is the side on show: 'street' or 'back'.
+import { Color, Matrix4, Vector3 } from 'three';
+import { clamp, glow, orbit, seeded, smooth, surfaceMaterial, world } from './kit';
+import { box, lampPost, pane } from './flat';
+import { arch, plot, spanish } from './houses';
+import { V, garden, palm } from './tileparts';
+import { lay, shades } from './tilekinds';
+
+const LOOP = 11, STILL = 4.4, VIEW = { street: { yaw: 0.34, pitch: 0.42, dist: 7.6, look: [0.1, 0.82, 0.15] }, back: { yaw: 0.34 + Math.PI, pitch: 0.5, dist: 7.6, look: [0.0, 0.84, -0.2] } };
+export default function relaymatch(kit, state) {
+  const w = world({ fov: 25, sun: [-4.4, 6.4, 1.6], reach: 3.6, power: 3.3, small: kit.small, color: '#ffe3bd' }); w.scene.environmentIntensity = 0.82; const add = (...m) => w.scene.add(...m);
+  const lot = plot(kit, 6.4, 5.0, { seed: 11, count: 14000, path: [-0.86, -0.5, 0.8, 2.5], skip: (x, z) => (Math.abs(x) < 1.18 && z > -0.72 && z < 1.04) || (x > -0.9 && x < 0.9 && z < -0.6 && z > -1.5) }); add(lot, box(-0.9, 0.9, -0.03, 0.012, -1.5, -0.66, surfaceMaterial(kit, 'concrete', '#d2b894', { scale: 0.8 })));
+  const home = spanish(kit, { hip: false, kinds: [] }); add(home); const p1 = palm(1.9, { seed: 5, r: 0.7 }), p2 = palm(1.6, { seed: 8, r: 0.62, lean: -0.14 }); p1.position.set(2.5, -0.03, -1.2); p2.position.set(-2.6, -0.03, -1.0); const post = lampPost(0.8); post.position.set(-1.2, -0.02, 2.0); add(p1, p2, post, garden(kit, { cypress: [[1.6, 0.35, 1.05], [-1.55, -0.3, 1.0]], bush: [[1.7, 1.2, 0.17], [-1.8, 1.1, 0.19], [-1.7, -1.6, 0.18], [1.5, -1.7, 0.17]], bloom: [[1.2, 0.2, 1.08, 0.14], [1.25, 0.37, 1.06, 0.13], [1.24, 0.08, 1.06, 0.11, false], [-0.98, 0.22, -0.76, 0.13], [-0.94, 0.4, -0.74, 0.12]] })); const put = (o, x, y, z, r) => { o.position.set(x, y, z); o.rotation.y = r; add(o); }; put(pane(0.7, 0.5, { cols: 3, seed: 14, warm: 1.15 }), 0.1, 0.04, -0.685, Math.PI); put(arch(0.24, 0.26), -0.7, 0.2, -0.684, Math.PI); put(arch(0.24, 0.26), 0.8, 0.2, -0.684, Math.PI);
+  w.scene.updateMatrixWorld(true); const roofs = home.userData.roofs, old = ['#b0623d', '#9c5535', '#bd7550', '#8d4c30', '#b57049', '#a8694a'], fields = lay(kit, roofs, 'barrel', '#b0623d'); fields.forEach((f) => { f.items.forEach((i) => { i.now.set(old[Math.floor(i.k * 5.99)]); f.dye(i); }); }); w.scene.updateMatrixWorld(true);
+  const F = fields[0], K = fields[1], r = seeded(12), pick = (f, n, ok) => { const l = f.items.filter(ok), out = []; for (let g = 0; g < 400 && out.length < n; g += 1) { const c = l[Math.floor(r() * l.length)]; if (!out.some((o) => Math.hypot(o.hx - c.hx, o.hz - c.hz) < 0.2)) out.push(c); } return out; };
+  const N = 11, gaps = pick(F, N, (i) => i.hx > 0.95 && i.hz < -0.42 && i.row < 7), from = pick(K, N, (i) => i.hx > 0.35 && i.hx < 2.25 && i.row > 0 && i.row < 7); const inv = new Matrix4().copy(F.matrixWorld).invert(), P = new Vector3(), up = V(0, 1, 0).transformDirection(inv), near2 = shades('#d98a5c').map((c) => new Color(c)); const n = Math.min(gaps.length, from.length); const pair = Array.from({ length: n }, (_, k) => { P.set(from[k].hx, from[k].hy, from[k].hz).applyMatrix4(K.matrixWorld).applyMatrix4(inv); return { a: gaps[k], b: from[k], at: P.clone(), d: k * 0.28, was: from[k].now.clone(), own: gaps[k].now.clone(), new: near2[k % 6] }; }); const spark = pair.map(() => { const s = glow(0.42, 0, 0, 0, '#ffd081', 0); add(s); return s; }); const gold = new Color('#ffc65a'), wp = new Vector3();
+  const cam = orbit(w.camera, { ...VIEW[state], sway: 0.24, drift: 0.07 }); let on = state;
+  return { scene: w.scene, camera: w.camera, moving: true, set(s, instant) { on = s; Object.assign(cam.to, VIEW[s]); if (instant) Object.assign(cam.now, VIEW[s], { look: [...VIEW[s].look] }); }, size(cw, ch) { cam.fit = clamp(1.4 / (cw / ch), 0.95, 1.5); },
+    update(t, dt, p, still) {
+      cam(t, dt, p, still); lot.userData.lawn.userData.wind.value = t; const c = still ? STILL : t % LOOP, fade = 1 - smooth(LOOP - 0.8, LOOP - 0.2, c);
+      pair.forEach((q, i) => { const k = smooth(0, 1, clamp((c - 1.2 - q.d) / 1.5)), h = Math.sin(k * Math.PI), a = q.a, b = q.b; a.now.copy(q.was); F.dye(a); a.x = q.at.x + (a.hx - q.at.x) * k + up.x * h * 0.7; a.y = q.at.y + (a.hy - q.at.y) * k + up.y * h * 0.7; a.z = q.at.z + (a.hz - q.at.z) * k + up.z * h * 0.7; a.rx = a.hrx - (1 - k) * 2 * 0.4; a.ry = 0; a.rz = h * 0.5 * (i % 2 ? 1 : -1); a.s = k > 0 ? 1 : 0.0001; if (k <= 0) a.s = 0.0001;
+        const m = clamp((c - 3.1 - q.d) / 0.7), e = 1 - smooth(0, 1, m); b.now.copy(c < 1.2 + q.d ? q.was : q.new); if (m > 0) b.now.lerp(gold, 0.4 * Math.exp(-((c - 3.9 - q.d) ** 2) * 2)); K.dye(b); b.y = b.hy + (c < 1.2 + q.d ? 0 : e * 0.6); b.rx = b.hrx + (c < 1.2 + q.d ? 0 : e * 0.5); b.s = c < 1.2 + q.d || m > 0 ? 1 : 0.0001;
+        const f = on === 'street' ? a : b; wp.set(f.hx, 0.05, f.hz).applyMatrix4((on === 'street' ? F : K).matrixWorld); spark[i].position.copy(wp); spark[i].material.opacity = 0.75 * Math.exp(-((c - (on === 'street' ? 2.7 : 3.8) - q.d) ** 2) * 5) * fade; }); F.flush(); K.flush();
+    } };
+}

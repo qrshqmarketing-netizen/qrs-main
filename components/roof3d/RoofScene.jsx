@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './RoofScene.css';
 
-// One 3D scene of the Residential, Commercial, Roof Repair, Roof Replacement or Roof Inspection page (owner, December 28 2026): a still picture first (`pic`, drawn by the same scene: scripts/roof3d/), then the
+// One 3D scene of the Residential, Commercial, Roof Repair, Roof Replacement, Roof Inspection, Shingle, Tile or Flat Roofing page (owner, December 28 2026): a still picture first (`pic`, drawn by the same scene: scripts/roof3d/), then the
 // live scene over it once it scrolls near; stage.js and the scene's own file are fetched only then. Without WebGL the pictures stay and still follow
 // what is picked. With reduced motion a scene is drawn once per change and nothing moves by itself. `state` is what the visitor picked; `phone`: the
 // picture has a phone shape too (`-s`).
@@ -13,7 +13,15 @@ const LOAD = { planner: () => import('./planner'), samples: () => import('./samp
   builder: () => import('./builder'), tearoff: () => import('./tearoff'), homes: () => import('./homes'), days: () => import('./days'), place: () => import('./place'), price: () => import('./price'),
   scan: () => import('./scan'), checks: () => import('./checks'), visit: () => import('./visit'),
   tarp: () => import('./tarp'), firsthour: () => import('./firsthour'), rescue: () => import('./rescue'),
-  community: () => import('./community'), collection: () => import('./collection'), board: () => import('./board') };
+  community: () => import('./community'), collection: () => import('./collection'), board: () => import('./board'),
+  fan: () => import('./fan'), studio: () => import('./studio'), system: () => import('./system'), jobs: () => import('./jobs'),
+  tilelift: () => import('./tilelift'), villa: () => import('./villa'), tilesystem: () => import('./tilesystem'), tilejobs: () => import('./tilejobs'),
+  flatflow: () => import('./flatflow'), flatplaces: () => import('./flatplaces'), flatsystem: () => import('./flatsystem'), flatjobs: () => import('./flatjobs'),
+  relayswap: () => import('./relayswap'), relaychoice: () => import('./relaychoice'), relayjob: () => import('./relayjob'), relaymatch: () => import('./relaymatch'),
+  careyear: () => import('./careyear'), carewear: () => import('./carewear'), carehome: () => import('./carehome'), carevisit: () => import('./carevisit'),
+  torchroll: () => import('./torchroll'), torchjob: () => import('./torchjob'), torchspots: () => import('./torchspots'), torchcap: () => import('./torchcap'),
+  coolstreet: () => import('./coolstreet'), coolhow: () => import('./coolhow'), coolgrain: () => import('./coolgrain'), coolpermit: () => import('./coolpermit'),
+  cropen: () => import('./cropen'), crjob: () => import('./crjob'), crverdict: () => import('./crverdict'), craround: () => import('./craround') };
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function RoofScene({ name, pic = name, phone = true, state = 0, held = false, onLive, className = '', children }) {

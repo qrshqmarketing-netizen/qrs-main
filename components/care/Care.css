@@ -1,0 +1,87 @@
+/* The Roof Maintenance Plans page's own sections (Care.jsx). Unique prefix: mt-. Frame, split and list: shingle/Shingle.css. */
+#top :is(.mt-plans,.mt-visit,.mt-roofs,.mt-tune){scroll-margin-top:56px}
+
+/* the home and the size switch under it */
+.mt-stage{position:relative;overflow:hidden;background:linear-gradient(#6aa0d0,#b3d1e8 62%,#eee6d6)}
+.r3-studio.r3-stage.r3-care{aspect-ratio:1.5}
+.mt-sizes{display:grid;margin:0;padding:0;border:0;background:#062d57}
+.mt-sizes label{position:relative;display:block;margin:0;cursor:pointer}
+.mt-sizes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mt-sizes span{display:grid;place-items:center;min-height:54px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.16);color:#fff;font:600 16px/1.3 var(--font-ui),sans-serif;text-align:center;transition:background .3s,color .3s}
+.mt-sizes input:checked+span{background:var(--gold);color:#0b1a2b}
+.mt-sizes input:focus-visible+span{outline:3px solid #fff;outline-offset:-6px}
+
+.mt-cards{display:grid;margin:0;padding:0;list-style:none;border:1px solid var(--fm-line);border-top:0;background:var(--fm-paper)}
+.mt-cards li{position:relative;display:flex;flex-direction:column;padding:30px 22px 26px}
+.mt-cards li+li{border-top:1px solid var(--fm-line)}
+.mt-cards li.is-top{background:color-mix(in srgb,var(--gold) 13%,var(--fm-paper));box-shadow:inset 0 4px 0 var(--gold)}
+.mt-cards em{position:absolute;top:4px;right:0;padding:7px 14px;background:var(--gold);color:#0b1a2b;font:600 13px/1.2 var(--font-ui),sans-serif}
+#top .mt-cards h3{margin:0;font-size:clamp(24px,2vw,30px);line-height:1.2}
+#top.showcase .mt-cards p{margin:0 0 6px;font:400 16px/1.55 var(--font-text),sans-serif}
+#top.showcase .mt-cards .mt-price{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px}
+.mt-price b{display:inline-block;font:400 clamp(44px,4.2vw,64px)/1 var(--font-serif),serif;color:var(--fm-ink);font-variant-numeric:lining-nums}
+#top.showcase .mt-cards .mt-tag{flex:1;margin-bottom:22px;color:var(--fm-mute)}
+.mt-cards .btn{width:100%}
+#top.showcase .mt-fine p{margin:18px 0 0;max-width:92ch;font:400 15px/1.6 var(--font-text),sans-serif}
+#top .mt-fine a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;margin-right:10px}
+
+#top .mt-dates{display:grid;gap:0;margin:clamp(40px,4vw,64px) 0 0}
+.mt-dates>div{padding:22px 0;border-top:2px solid var(--gold)}
+.mt-dates dt{font:400 clamp(20px,1.7vw,25px)/1.3 var(--font-serif),serif;color:var(--fm-ink)}
+.mt-dates dt b{display:block;font-weight:400;font-size:1.3em}
+.mt-dates dd{margin:10px 0 0;max-width:60ch;font:400 16px/1.65 var(--font-text),sans-serif}
+.mt-not ul{display:grid;gap:8px 40px;margin:0;padding:0 0 0 20px;font:400 16px/1.55 var(--font-text),sans-serif}
+
+.mt-roofs ul{display:grid;gap:38px;margin:0;padding:0;list-style:none}
+.r3-roof.r3-kind{overflow:hidden;aspect-ratio:1.333;margin:0;background:linear-gradient(#0a2748,#123f6b)}
+.r3-roof.r3-kind>canvas,.r3-roof.r3-kind>picture img{-webkit-mask:none;mask:none}
+html:root body main#top.showcase .r3-roof:is(.r3-kind,.r3-tune) .r3-pause{top:auto;right:12px;bottom:12px}
+#top .mt-roofs li{position:relative}
+html:root body main#top.showcase .mt-roofs h3 button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+.mt-roofs h3 button:after{content:"";position:absolute;inset:0 0 auto;aspect-ratio:1.333}
+.mt-roofs h3 button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#top .mt-roofs .r3-pause{z-index:3}
+#top .mt-roofs h3 .r3-bar{top:-2px;bottom:auto}
+#top .mt-roofs h3{position:static;margin:0;padding-top:16px;border-top:2px solid var(--fm-line);font-size:clamp(22px,1.9vw,28px);line-height:1.25}
+#top.showcase .mt-roofs li>p{margin:10px 0 0;font:400 16px/1.65 var(--font-text),sans-serif}
+
+.r3-roof.r3-tune{aspect-ratio:1.24;margin:0 -16px;order:-1}
+#top.showcase .mt-words>p:not(.st-label){max-width:56ch;font:400 17px/1.65 var(--font-text),sans-serif}
+.mt-words .sg-list{margin:18px 0 20px}
+.mt-words .btn{margin-top:10px}
+.mt-words .btn svg{width:16px;height:16px}
+
+.mt-perks ul{display:grid;margin:0;padding:0;list-style:none}
+.mt-perks li{padding:22px 0;border-top:1px solid var(--fm-line)}
+#top .mt-perks h3{margin:0;font-size:clamp(21px,1.8vw,27px);line-height:1.25}
+#top.showcase .mt-perks li p{margin:8px 0 0;max-width:46ch;font:400 16px/1.6 var(--font-text),sans-serif}
+
+@media (hover:hover){.mt-sizes input:not(:checked):hover+span{background:rgba(255,255,255,.12)}}
+@media (prefers-reduced-motion:no-preference){.mt-price b{animation:mtPrice .5s cubic-bezier(.16,1,.3,1)}}
+@keyframes mtPrice{from{opacity:.2;transform:translateY(14px)}}
+@media (min-width:621px){
+  .mt-sizes{grid-template-columns:repeat(3,1fr)}
+  .mt-sizes label+label span{border-left:1px solid rgba(255,255,255,.16)}
+  .mt-not ul{grid-template-columns:1fr 1fr}
+  .r3-studio.r3-stage.r3-care{aspect-ratio:2.05}
+}
+@media (min-width:821px){
+  .mt-cards,.mt-roofs ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mt-cards li+li{border-top:0;border-left:1px solid var(--fm-line)}
+  .mt-roofs ul{gap:clamp(24px,3vw,48px)}
+  #top .mt-dates{grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+  .mt-perks ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}
+}
+@media (min-width:901px){
+  .r3-studio.r3-stage.r3-care{aspect-ratio:2.387}
+  .r3-roof.r3-tune{order:0;margin:0}
+}
+@media (min-width:1200px){.mt-perks ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,2.4vw,40px)}}
+
+/* the fold about what is left out: .sg-more is drawn for the dark section, this one sits on the page color */
+#top.showcase .mt-not,#top.showcase .mt-not :is(summary,p,li){color:var(--fm-ink)}
+#top.showcase .mt-not{border-color:var(--fm-line)}
+
+#top .mt-not ul{padding:0 14px 24px 32px}
+#top .mt-roofs h3{box-shadow:none}
+#top .mt-roofs .is-now h3{border-top-color:var(--gold)}

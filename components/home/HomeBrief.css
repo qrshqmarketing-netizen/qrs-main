@@ -33,10 +33,10 @@ html body main#top .hf-film.hf-film.hf-full.hb-hero{min-height:max(560px,min(cal
 html:root body.studio-site main#top .hf-film.hf-film.hf-full.hb-hero #qh-h1{margin:0;max-width:12.5em;font-size:clamp(40px,5.7vw,98px)!important;line-height:1.08!important;text-wrap:balance}
 .hb-hero .hf-actions{align-items:center;gap:14px 28px;padding:0;flex-direction:row}
 /* the owner's roof in the bottom right corner, over the film and its shade, under the words */
-.hb-roof{position:absolute;z-index:1;right:0;bottom:0;width:min(66%,170svh);aspect-ratio:1691/724;pointer-events:none}
+.hb-roof{position:absolute;z-index:1;right:0;bottom:calc(min(66vw,170svh)*-.09);width:min(66%,170svh);aspect-ratio:1691/724;pointer-events:none}
 .hb-roof img{object-fit:contain;object-position:100% 100%}
 .hf-film.hb-hero .hb-copy{z-index:2}
-.hb-badge{position:absolute;z-index:3;right:var(--hb-side);bottom:clamp(116px,16svh,150px);width:clamp(118px,12vw,176px);color:var(--gold-2,#e9c56a);text-decoration:none;filter:drop-shadow(0 10px 26px rgba(0,0,0,.4))}
+.hb-badge{position:absolute;z-index:3;right:var(--hb-side);bottom:clamp(24px,4svh,40px);width:clamp(118px,12vw,176px);color:var(--gold-2,#e9c56a);text-decoration:none;filter:drop-shadow(0 10px 26px rgba(0,0,0,.4))}
 .hb-badge svg{display:block;width:100%;height:auto}
 .hb-badge-fill{fill:var(--hb-navy,#062d57)}
 .hb-badge :is(.hb-badge-line,.hb-badge-rule){fill:none;stroke:var(--gold);stroke-width:1.5}
@@ -46,10 +46,28 @@ html:root body.studio-site main#top .hf-film.hf-film.hf-full.hb-hero #qh-h1{marg
 .hb-badge .hb-badge-mark{position:absolute;top:17%;left:50%;width:33%;translate:-50% 0;color:var(--gold)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.hb-badge{transition:translate .6s cubic-bezier(.16,1,.3,1)}.hb-badge:hover{translate:0 -6px}}
 @media (max-width:760px){
-  .hf-film.hf-film.hf-full.hb-hero .hb-copy{padding-bottom:104px}
-  .hb-badge{top:calc(var(--menu-h) + 14px);right:20px;bottom:auto;width:104px}
-  .hb-roof{width:112%}
+  .hf-film.hf-film.hf-full.hb-hero .hb-copy{padding-bottom:128px}
+  .hb-badge{right:20px;bottom:12px;width:98px}
+  .hb-roof{bottom:-9vw;width:112%}
+  html body:has(main .hb-hero) .rv-toast{width:calc(100vw - 142px)} /* the review pop-up stops short of the badge */
 }
+/* Both fly in like a TV lower third (owner, December 29 2026): the roof sweeps in from the right, the badge follows, its lines slide into place one after another
+   and a light passes over it. `transform` here, so the badge's hover (`translate`) still works. */
+.hb-badge:after{content:"";position:absolute;inset:0;clip-path:polygon(50% 1%,98% 26%,98% 74%,50% 99%,2% 74%,2% 26%);background:linear-gradient(105deg,transparent 42%,rgba(255,240,205,.55) 50%,transparent 58%) 160% 0/260% 100% no-repeat;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .hb-roof{animation:hbRoofIn 1.15s cubic-bezier(.16,1,.3,1) .5s both}
+  .hb-badge{animation:hbBadgeIn .95s cubic-bezier(.16,1,.3,1) 1.05s both}
+  .hb-badge :is(text,.hb-badge-rule){animation:hbLineIn .6s cubic-bezier(.16,1,.3,1) calc(1.45s + var(--i,0)*.09s) both}
+  .hb-badge text:nth-of-type(2){--i:1}
+  .hb-badge .hb-badge-rule{--i:2}
+  .hb-badge text.big{--i:3}
+  .hb-badge text.small{--i:4}
+  .hb-badge:after{animation:hbShine 9s ease-in-out 2.3s infinite}
+}
+@keyframes hbRoofIn{from{transform:translate3d(104%,0,0) skewX(-14deg)}}
+@keyframes hbBadgeIn{from{transform:translate3d(60vw,0,0) skewX(-18deg)}}
+@keyframes hbLineIn{from{opacity:0;transform:translateX(46px)}}
+@keyframes hbShine{0%{background-position:160% 0}16%,100%{background-position:-60% 0}}
 
 /* ---------- Photo bands ---------- */
 .hb-band{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(440px,66svh,700px);overflow:hidden;background:#04203f;color:#fff}

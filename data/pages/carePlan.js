@@ -151,6 +151,23 @@ export const CARE_PLAN = {
       { title: 'Transfers free to a buyer', text: 'Sell the house and the plan — with its inspection history — transfers to the new owner at no charge.' },
     ],
   },
+  // The page's own 3D sections (owner, December 29 2026; components/care/Care.jsx). The order of `wear` is the scene's (components/roof3d/carewear.js),
+  // and `scope.included` above is carevisit.js's
+  wear: {
+    label: 'Why a roof needs care',
+    text: 'Small wear builds up quietly, long before water shows on the ceiling. These are the three things we see most.',
+    parts: [
+      { title: 'The sun, not the storm', against: 'Dry sealant', text: 'The roof heats and cools every day of the year. Sealant dries and cracks, and shingles turn brittle and shed their granules. By the time rain finds the gap, the wear is already old.' },
+      { title: 'Tile lasts. The felt underneath doesn’t.', against: 'Slipped tile', text: 'The underlayment is the layer that keeps water out. It wears out before the tile does, and faster anywhere a slipped tile lets the sun reach it.' },
+      { title: 'Embers land in the gutters', against: 'Fire season', text: 'Leaves collect in valleys and gutters, and that’s where embers land. In a fire hazard zone, attic and soffit vents also need fire-rated screens, and those clog and tear.' },
+    ],
+  },
+  tuneFixes: [
+    { kind: 'shingle', row: 2, title: 'Shingle roofs', text: 'Lifted tabs sealed by hand, nail pops reset, split pipe boots and broken shingles replaced, flashing sealant renewed.' },
+    { kind: 'tile', row: 1, title: 'Tile roofs', text: 'Slipped and loose tiles reset, a few cracked ones swapped for the closest match, vents and flashings resealed.' },
+    { kind: 'flat', row: 1, title: 'Flat roofs', text: 'Small blisters and splits patched, loose edge metal secured, flashings resealed, drains and scuppers cleared.' },
+  ],
+  drawn: 'The 3D scenes on this page are illustrations, not photos of our jobs.',
   faqs: [
     {
       q: 'Do you offer roof maintenance in Los Angeles?',

@@ -1,0 +1,40 @@
+/* Four tiles to try on (Tile.jsx). Unique prefix: ty-. The frame and the name plate are the color studio's (shingle/Shingle.css). */
+.ty-looks{scroll-margin-top:56px}
+.sg-frame.ty-frame{background:linear-gradient(#5b93c9,#a7c9e4 56%,#f1e3cd)}
+.ty-frame:before,.ty-frame:after{content:none}
+.ty-colors{position:absolute;z-index:4;top:14px;left:14px;display:flex;border:1px solid rgba(255,255,255,.4);background:rgba(2,24,56,.78)}
+html:root body main#top.showcase .ty-colors button{display:grid;place-items:center;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:0;background:none;cursor:pointer}
+.ty-colors i{width:26px;height:26px;border:1px solid rgba(255,255,255,.55);transition:width .3s,height .3s}
+.ty-colors button[aria-pressed="true"] i{width:32px;height:32px;border:0;box-shadow:0 0 0 2px #021838,0 0 0 4px var(--gold)}
+#top .ty-colors button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ty-tiles{display:grid;margin:14px 0 0!important;padding:0}
+.ty-tiles li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;align-items:center;padding:10px 14px;border-top:1px solid var(--fm-line);list-style:none;transition:background .3s}
+.ty-tiles li:last-child{border-bottom:1px solid var(--fm-line)}
+.ty-tiles li.is-now{background:color-mix(in srgb,var(--gold) 14%,transparent);box-shadow:inset 0 3px 0 var(--gold)}
+.ty-tiles svg:not(.sg-go svg){width:52px;height:28px;fill:none;stroke:var(--fm-mute);stroke-width:2;stroke-linejoin:round;transition:stroke .3s}
+.ty-tiles .is-now>svg{stroke:var(--gold-ink,#8a6a1f)}
+html[data-theme="dark"] .ty-tiles .is-now>svg{stroke:var(--gold)}
+#top .ty-tiles h3{display:grid;gap:2px;margin:0;font-size:clamp(20px,1.6vw,24px);line-height:1.25}
+html:root body main#top.showcase .ty-tiles h3 button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+.ty-tiles h3 button:after{content:"";position:absolute;inset:0}
+.ty-tiles h3 button:focus-visible{outline:0}
+#top .ty-tiles li:has(button:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+.ty-tiles h3 span{color:var(--fm-mute);font:500 14px/1.4 var(--font-ui),sans-serif;letter-spacing:0}
+.ty-open{grid-column:1/-1;display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.ty-open>div{overflow:hidden;min-height:0}
+#top.showcase .ty-tiles p{margin:0;padding-top:10px;max-width:46ch;font:400 16px/1.6 var(--font-text),sans-serif}
+.ty-tiles .sg-go svg{width:16px;height:16px}
+@media (hover:hover){.ty-tiles li:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 9%,transparent)}}
+@media (max-width:900px){
+  html[data-js] .ty-tiles li:not(.is-now) .ty-open{grid-template-rows:0fr}
+  html[data-js] .ty-tiles li:not(.is-now) .ty-open>div{visibility:hidden;transition:visibility 0s .55s}
+}
+@media (max-width:620px){#top.showcase .ty-frame .sg-name span{display:none}}
+@media (min-width:901px){
+  .ty-colors{top:20px;left:20px}
+  .ty-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ty-tiles li{align-content:start;padding:20px 20px 14px;border-bottom:1px solid var(--fm-line)}
+  .ty-tiles li+li{border-left:1px solid var(--fm-line)}
+}
+@media (prefers-reduced-motion:reduce){.ty-open,.ty-tiles li,.ty-tiles svg,.ty-colors i{transition:none!important}}
+@media print{.ty-colors{display:none}.ty-open{grid-template-rows:1fr!important}.ty-open>div{visibility:visible!important}}

@@ -8,7 +8,9 @@
 // Everything is sent to /api/lead/ in the fields it already has (service, roofType, zip, message…), plus the optional preferred
 // date and time of the visit (preferredDate, preferredTime), which have their own rows in the lead email and columns in the spreadsheet.
 
+import { FLAT_PLACES } from './flatPlaces';
 import { ROOF_COLORS } from './roofColors';
+import { TILES } from './tileLooks';
 export const START_PATH = '/start/';
 export const ROOF_CHECK_HASH = '#roof-check'; // what the data files link to; SiteLink sends it to START_PATH
 
@@ -54,8 +56,8 @@ export const BUILDINGS = { office: 'office', retail: 'retail store', center: 'sh
 export const KEEP_RUNNING = { tenants: 'tenants or staff', customers: 'customers', deliveries: 'deliveries', production: 'production', events: 'services or events' };
 export function buildingFromLink(params) {
   const id = params.get('building');
-  if (!Object.hasOwn(BUILDINGS, id)) return {};
   const keep = [...new Set((params.get('keep') || '').split(','))].filter((k) => Object.hasOwn(KEEP_RUNNING, k)).map((k) => KEEP_RUNNING[k]);
+  if (!Object.hasOwn(BUILDINGS, id)) return keep.length ? { note: `Has to keep running: ${keep.join(', ')}` } : {}; // the Commercial Roof Replacement page sends only this
   return { note: `Building: ${BUILDINGS[id]}${keep.length ? `. Has to keep running: ${keep.join(', ')}` : ''}` };
 }
 
@@ -109,8 +111,20 @@ export function drainFromLink(params) {
 export const WALLS = { white: 'white or light gray', cream: 'beige, tan or cream', brick: 'brick', blue: 'blue, green or gray', wood: 'wood or earth tones', modern: 'modern with dark trim' };
 export function houseColorFromLink(params) {
   const [walls, color] = [params.get('walls'), ROOF_COLORS.find((c) => c.id === params.get('color'))];
-  if (!Object.hasOwn(WALLS, walls)) return {};
+  if (!Object.hasOwn(WALLS, walls)) return color ? { roof: 'Shingle', note: `Shingle color to see: ${color.name}` } : {}; // the color studio of the shingle hub sends the color alone
   return { roof: 'Shingle', note: `Walls: ${WALLS[walls]}${color ? `. Shingle color to see: ${color.name}` : ''}` };
+}
+
+// The flat roof picked on the Flat Roofing page (components/flat/Flat.jsx), carried here as ?need=inspection&flat=garage
+export function flatPlaceFromLink(params) {
+  const place = FLAT_PLACES.find((p) => p.id === params.get('flat'));
+  return place ? { roof: 'Flat', note: `Flat roof on: ${place.label}` } : {};
+}
+
+// The tile picked on the Tile Roofing page's villa (components/tile/Tile.jsx), carried here as ?look=barrel&shade=tan
+export function tileLookFromLink(params) {
+  const tile = TILES.find((t) => t.id === params.get('look')), color = tile?.colors.find((c) => c.id === params.get('shade'));
+  return tile ? { note: `Tile to see: ${tile.label}${color ? `, ${color.name}` : ''}` } : {};
 }
 
 // The two roofs weighed on the Tile Roof Replacement page (components/tile-replacement/RoofScale.jsx), carried here as ?carries=shingle&next=clay

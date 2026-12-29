@@ -20,6 +20,19 @@ export const TILE_CONTENT = {
         'If you live in a tiled roof house, the right service depends on where your roof is in its life. A few cracked or slipped tiles call for a targeted [tile roof repair](/residential-roofing/tile-roofing/repair/). Worn underlayment beneath tiles that are still sound is the job for a [tile lift & relay](/residential-roofing/tile-roofing/lift-and-relay/), which keeps your home’s original look. If you are comparing materials, explore [concrete tile roofing](/residential-roofing/tile-roofing/concrete/) and [slate tile roofing](/residential-roofing/tile-roofing/slate/). When the tiles themselves are failing, a [tile roof replacement](/residential-roofing/tile-roofing/replacement/) starts fresh. A free roof evaluation helps identify what your roof needs.',
       ],
     },
+    // The page's 3D tile roof, part by part (components/shingle/Shingle.jsx RoofSystem; the order is the scene's: components/roof3d/tilesystem.js). Facts from the
+    // overview above and the highlights below; no lifespans.
+    system: {
+      text: 'Tile sheds most of the rain. The parts under and around it do the rest. Pick one to see its job.',
+      parts: [
+        { title: 'The tiles', against: 'Sun', text: 'Clay and concrete stand up to intense sun. Whole tiles also shade the layers beneath, so one missing tile matters.' },
+        { title: 'Underlayment', against: 'Rain', text: 'This is what actually keeps water out. It usually wears out well before the tile does, so we always check it.' },
+        { title: 'Valleys and flashing', against: 'Runoff', text: 'Metal carries the water off where slopes, walls and chimneys meet. Leaves in a valley hold it back.' },
+        { title: 'Bird stops and closures', against: 'Embers', text: 'Tile doesn’t burn. These close the open ends at the eave, so blown embers and debris stay out.' },
+      ],
+      more: 'More about tile roofing in Southern California',
+      drawn: 'The 3D scenes on this page are illustrations. The projects below are our own jobs.',
+    },
     cards: {
       heading: 'Find the Right Tile Roof Service',
       intro: 'From a single cracked tile to a complete new roof, every service starts with a roofer looking at the whole roof, not just the spot you called about.',

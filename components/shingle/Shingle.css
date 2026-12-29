@@ -1,0 +1,108 @@
+/* The Shingle Roofing page's own sections (Shingle.jsx). Unique prefix: sg-. Tokens, headings and labels come from the home page (app/home.css) and Residential.css;
+   the scenes' shared parts from roof3d/RoofScene.css, the swatches from roofColors/RoofColors.css. */
+
+/* the fan of samples, beside the introduction */
+html:root body main#top:is(.shingle-page,.tile-page,.flat-page,.relay-page,.care-page,.torch-page,.cool-page,.creplace-page) .hf-scene .qh-illustration{max-width:none;border:0;background:radial-gradient(90% 80% at 50% 34%,#2a5c90,#103a66 62%,#0a2748)!important;box-shadow:none}
+main:is(.shingle-page,.tile-page,.flat-page,.relay-page,.care-page,.torch-page,.cool-page,.creplace-page) .hf-scene .qh-illustration-inner{padding:0}
+.sg-fan{width:100%}
+.r3-fan{aspect-ratio:1.154}
+html:root body main#top:is(.shingle-page,.tile-page,.flat-page,.relay-page,.care-page,.torch-page,.cool-page,.creplace-page) .sg-fan .r3-pause{top:14px;bottom:auto}
+#top .sg-fan-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;margin:0;padding:12px 22px 20px;color:#dbe6f2;font:500 15px/1.5 var(--font-ui),sans-serif;text-align:left}
+#top .sg-fan-line a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.sg-fan-line svg,.sg-go svg,.sg-after svg{width:16px;height:16px;flex:none}
+
+/* the color studio */
+.sg-studio{scroll-margin-top:56px}
+.sg-studio-head{display:grid;gap:14px}
+.sg-frame{position:relative;overflow:hidden;margin:26px -16px 0;background:#8fb4d6;isolation:isolate}
+.sg-frame:before,.sg-frame:after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.6s ease}
+.sg-frame{background:linear-gradient(#5f97cc,#a9cbe6 58%,#dcebf4)}
+.sg-frame:before{background:linear-gradient(#7f9fc6,#e3c3a4 52%,#f6dfc2)}
+.sg-frame:after{background:linear-gradient(#0c1f43,#4a3a63 42%,#c2683f 74%,#e59a56)}
+.sg-frame[data-light="morning"]:before,.sg-frame[data-light="evening"]:after{opacity:1}
+.r3-studio.r3-stage{margin:0;background:none;aspect-ratio:1.154}
+.r3-studio>picture img{object-fit:cover}
+html:root body main#top.showcase .sg-lights{position:absolute;z-index:4;top:14px;left:14px;display:flex;border:1px solid rgba(255,255,255,.4);background:rgba(2,24,56,.78)}
+html:root body main#top.showcase .sg-lights button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border:0;border-radius:0;background:none;color:#fff;font:600 13px/1 var(--font-ui),sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .3s,color .3s}
+html:root body main#top.showcase .sg-lights button[aria-pressed="true"]{background:var(--gold);color:#0b1a2b}
+.sg-lights svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#top .sg-lights button:focus-visible,#top .sg-swatches button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;z-index:1}
+#top.showcase .sg-name{position:absolute;z-index:3;left:14px;bottom:14px;display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px 10px 10px;background:rgba(2,24,56,.82);color:#fff;font:400 14px/1.3 var(--font-ui),sans-serif}
+.sg-name i{width:34px;height:34px;border:1px solid rgba(255,255,255,.4)}
+.sg-name strong{font:400 21px/1.2 var(--font-serif),serif!important}
+.sg-name span{color:#cfdbe8;font-size:13px}
+@media (max-width:620px){.sg-name span{display:none}}
+.sg-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+html:root body main#top.showcase .sg-swatches .rc-swatch{position:relative;display:grid;align-content:start;gap:8px;min-height:0;padding:6px 6px 10px;border:1px solid var(--fm-line);border-radius:0;background:var(--fm-paper);color:var(--fm-ink);font:600 13px/1.3 var(--font-ui),sans-serif;letter-spacing:0;text-transform:none;text-align:left}
+html:root body main#top.showcase .sg-swatches .rc-swatch.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.sg-swatches .rc-swatch i.tex{height:56px;border-radius:0;transition:height .4s cubic-bezier(.2,.8,.2,1)}
+.sg-swatches .r3-bar{height:3px;border-radius:0}
+.sg-after{display:grid;gap:22px;margin-top:26px}
+#top.showcase .sg-after p{margin:0;max-width:62ch;font:400 16px/1.6 var(--font-text),sans-serif}
+.sg-after small{display:block;margin-top:12px;color:var(--fm-mute);font:400 14px/1.5 var(--font-text),sans-serif}
+
+#top .sg-system .rs-sub{text-wrap:pretty}
+/* the roof part by part, and the services: a list beside its scene */
+.sg-split{display:grid;gap:18px}
+.r3-roof:is(.r3-system,.r3-jobs){aspect-ratio:1.154;margin:0 -16px;order:-1}
+/* the services play under a pale sky */
+.r3-roof.r3-jobs{overflow:hidden;background:linear-gradient(#a9cae5,#e9f2f8 78%)}
+.r3-roof.r3-jobs>canvas,.r3-roof.r3-jobs>picture img{-webkit-mask:none;mask:none}
+.sg-words{display:contents}
+.sg-words>*{order:1}
+.sg-words>.st-label,.sg-words>h2,.sg-words>.rs-sub{order:-2}
+.sg-list{display:grid;margin:0!important;padding:0}
+.sg-list li{position:relative;padding:4px 14px;border-top:1px solid var(--fm-line);transition:background .3s}
+.sg-list li:last-child{border-bottom:1px solid var(--fm-line)}
+.sg-system .sg-list li{border-color:rgba(255,255,255,.22)}
+.sg-list li.is-now{background:var(--hs-gray)}
+.sg-system .sg-list li.is-now{background:rgba(255,255,255,.09)}
+#top .sg-list h3{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;margin:0;font-size:clamp(20px,1.6vw,25px);line-height:1.25}
+html:root body main#top.showcase .sg-list h3 button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+.sg-list h3 button:after{content:"";position:absolute;inset:0}
+.sg-list h3 button:focus-visible{outline:0}
+#top .sg-list li:has(button:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+.sg-tag{flex:none;padding:5px 10px;border:1px solid currentColor;font:600 12px/1.2 var(--font-ui),sans-serif;letter-spacing:.04em;opacity:.8;transition:background .3s,color .3s,opacity .3s}
+.is-now .sg-tag{border-color:var(--gold);background:var(--gold);color:#0b1a2b;opacity:1}
+/* the picked line opens; the others keep their words in the page, one tap away. Without JavaScript all are open */
+.sg-open{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.sg-open>div{overflow:hidden;min-height:0}
+html[data-js] .sg-list li:not(.is-now) .sg-open{grid-template-rows:0fr}
+html[data-js] .sg-list li:not(.is-now) .sg-open>div{visibility:hidden;transition:visibility 0s .55s}
+#top.showcase .sg-list p{margin:0;padding-bottom:12px;max-width:52ch;font:400 16px/1.6 var(--font-text),sans-serif}
+#top.showcase .sg-system .sg-list p{color:#e3ebf4}
+#top .sg-go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;font:600 15px/1.4 var(--font-ui),sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.sg-more{margin-top:24px;border-block:1px solid rgba(255,255,255,.22)}
+.sg-more summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px;padding:8px 14px;color:#fff;font:600 16px/1.4 var(--font-ui),sans-serif;cursor:pointer;list-style:none}
+.sg-more summary::-webkit-details-marker{display:none}
+.sg-more summary:after{content:"";flex:none;width:9px;height:9px;margin-top:-5px;border:solid var(--gold);border-width:0 2px 2px 0;rotate:45deg}
+.sg-more[open] summary:after{margin-top:5px;rotate:225deg}
+.sg-more summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#top.showcase .sg-more p{max-width:78ch;margin:0;padding:4px 14px 20px;color:#e3ebf4;font:400 16px/1.7 var(--font-text),sans-serif}
+@media (hover:hover){.sg-list li:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 9%,transparent)}}
+
+@media (min-width:621px){
+  .sg-frame{margin-inline:0}
+  .r3-studio.r3-stage{aspect-ratio:1.6}
+  .sg-swatches{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .r3-roof:is(.r3-system,.r3-jobs){aspect-ratio:1.4;margin:0}
+}
+@media (min-width:901px){
+  .sg-studio-head{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:end}
+  .r3-studio.r3-stage{aspect-ratio:1.95}
+  .sg-lights{top:20px!important;left:20px!important}
+  #top.showcase .sg-name{left:20px;bottom:20px}
+  .sg-swatches{grid-template-columns:repeat(11,minmax(0,1fr));align-items:start}
+  .sg-swatches .rc-swatch.on i.tex{height:78px}
+  .sg-after{grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,72px);align-items:start}
+  .sg-split{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,2.4vw,44px);align-items:center}
+  .sg-split.is-turned{grid-template-columns:minmax(0,8fr) minmax(0,5fr);margin-top:28px}
+  .sg-words{display:block}
+  .sg-words .sg-list{margin-top:22px!important}
+  .r3-roof:is(.r3-system,.r3-jobs){order:0}
+  .r3-roof.r3-system{margin:0 calc(clamp(20px,4vw,72px)*-1) 0 0}
+  .r3-roof.r3-jobs{margin:0}
+  html:root body main#top.showcase .r3-roof:is(.r3-system,.r3-jobs) .r3-pause{top:auto;right:14px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){.sg-frame:before,.sg-frame:after,.sg-open,.sg-list li,.sg-tag,.sg-swatches i,.sg-lights button{transition:none!important}}
+@media print{.sg-lights{display:none!important}.sg-open{grid-template-rows:1fr!important}.sg-open>div{visibility:visible!important}}

@@ -1,0 +1,42 @@
+/* The Commercial Roof Replacement page's own sections (CommercialReplacement.jsx). Unique prefix: cv-. Frame, split and opening text: shingle/Shingle.css. */
+#top .cv-verdict,#top .cv-around{scroll-margin-top:56px}
+.r3-roof.r3-jobs.r3-verdict{background:radial-gradient(90% 80% at 45% 15%,#2a659c,#0a2748 78%)}
+#top.showcase .cv-words>p:not(.st-label){max-width:54ch;font:400 17px/1.65 var(--font-text),sans-serif}
+.cv-list{display:grid;gap:10px;margin:22px 0 24px!important;padding:0}
+.cv-list li{--c:#4f8fc4;position:relative;padding:16px 18px 18px 22px;border:1px solid var(--fm-line);border-left:5px solid var(--c);background:var(--fm-paper);list-style:none;transition:background .3s}
+.cv-list li.is-budget{--c:#e3a53a}
+.cv-list li.is-due{--c:#c8432a}
+.cv-list li.is-now{background:color-mix(in srgb,var(--c) 14%,var(--fm-paper));border-color:var(--c)}
+#top :is(.cv-list,.cv-picks) h3{margin:0;font-size:clamp(20px,1.7vw,25px);line-height:1.25}
+html:root body main#top.showcase :is(.cv-list,.cv-picks) h3 button{padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:left;cursor:pointer}
+:is(.cv-list,.cv-picks) h3 button:after{content:"";position:absolute;inset:0}
+:is(.cv-list,.cv-picks) h3 button:focus-visible{outline:0}
+#top :is(.cv-list,.cv-picks) li:has(button:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+#top.showcase :is(.cv-list,.cv-picks) p{margin:6px 0 0;max-width:52ch;font:400 16px/1.6 var(--font-text),sans-serif}
+:is(.cv-list,.cv-picks) p a{position:relative;z-index:1;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+:is(.cv-words,.cv-act) .btn svg{width:16px;height:16px}
+
+.cv-stage{overflow:hidden;background:linear-gradient(#5f97c9,#bcd6ea 62%,#8f9b6a)}
+.r3-studio.r3-stage.r3-around{aspect-ratio:1.154}
+.cv-picks{display:grid;margin:0!important;padding:0;border:1px solid var(--fm-line);border-top:0;background:var(--fm-paper)}
+.cv-picks li{position:relative;padding:18px 18px 22px;list-style:none;transition:background .3s}
+.cv-picks li+li{border-top:1px solid var(--fm-line)}
+.cv-picks li.is-now{background:color-mix(in srgb,var(--gold) 14%,var(--fm-paper));box-shadow:inset 0 3px 0 var(--gold)}
+.cv-act{margin-top:26px}
+@media (hover:hover){.cv-picks li:not(.is-now):hover{background:color-mix(in srgb,var(--gold) 8%,var(--fm-paper))}}
+/* phones and tablets: the picture between the words and the three answers it draws */
+@media (max-width:900px){
+  .cv-verdict .sg-split{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .cv-verdict .cv-words{display:contents}
+  .cv-verdict .sg-split .r3-roof{order:1;margin-top:20px}
+  .cv-verdict .cv-list{order:2;margin:14px 0 22px!important}
+  .cv-verdict .cv-words .btn{order:3;align-self:flex-start}
+}
+@media (min-width:621px){.r3-studio.r3-stage.r3-around{aspect-ratio:1.6}}
+@media (min-width:901px){
+  .r3-studio.r3-stage.r3-around{aspect-ratio:2.1}
+  .cv-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cv-picks li{padding:22px 22px 28px}
+  .cv-picks li+li{border-top:0;border-left:1px solid var(--fm-line)}
+}
+@media (prefers-reduced-motion:reduce){.cv-list li,.cv-picks li{transition:none!important}}

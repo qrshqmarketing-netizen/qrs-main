@@ -22,7 +22,7 @@ export const SHINGLE_REPLACEMENT = {
     ],
     roofsLabel: 'Try these first',
     note: 'All of these are cool roof colors, rated SRI 20 or higher, so they shed more heat than a standard dark shingle. Screens lie a little: we can bring real samples to hold against your walls.',
-    all: { label: 'See all eleven on a real home', href: '/residential-roofing/shingle-roofing/#shingle-colors' },
+    all: { label: 'See all eleven on a home', href: '/residential-roofing/shingle-roofing/#shingle-colors' },
     button: 'Bring samples to my house',
   },
   overview: {

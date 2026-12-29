@@ -55,11 +55,11 @@ function sTile(w, l, h, scale, n = 14) {
   for (const [name, a, k] of [['position', pos, 3], ['normal', nor, 3], ['uv', uv, 2], ['color', col, 3]]) g.setAttribute(name, new BufferAttribute(new Float32Array(a), k));
   return g;
 }
-export function tiles(kit, outline, { expo = 0.1, wide = 0.085, high = 0.024, colors = CLAY, seed = 5, scale = 1.4, planes, material, lap = 1.25, n } = {}) {
-  const r = seeded(seed), out = flip(tidy(outline)), [u0, u1, v1] = spread(outline); const list = []; const len = expo * lap; const g = sTile(wide * 1.03, len, high, scale, n);
+export function tiles(kit, outline, { expo = 0.1, wide = 0.085, high = 0.024, colors = CLAY, seed = 5, scale = 1.4, planes, material, lap = 1.25, n, make = sTile, stagger = 0 } = {}) {
+  const r = seeded(seed), out = flip(tidy(outline)), [u0, u1, v1] = spread(outline); const list = []; const len = expo * lap; const g = make(wide * 1.03, len, high, scale, n);
   const cols = Math.ceil((u1 - u0) / wide);
-  for (let row = 0; row * expo < v1; row += 1) for (let c = 0; c < cols; c += 1) {
-    const u = u0 + (c + 0.5) * wide, v = row * expo - expo * 0.12; const p = rect(u - wide / 2, -(v + expo), wide, expo * 0.98);
+  for (let row = 0; row * expo < v1; row += 1) for (let c = 0; c < cols + (stagger ? 1 : 0); c += 1) {
+    const u = u0 + (c + 0.5 - (row % 2) * stagger) * wide, v = row * expo - expo * 0.12; const p = rect(u - wide / 2, -(v + expo), wide, expo * 0.98);
     if (trim(p, out).length < 3) continue;
     list.push({ poly: rect(u - wide / 2, -(v + len), wide, len), geometry: g, color: colors[Math.floor(r() * r() * colors.length * 1.4) % colors.length], lift0: high * 0.22, tip: -(high * 0.3) / len, row, u, v });
   }

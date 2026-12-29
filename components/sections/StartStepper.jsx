@@ -7,7 +7,7 @@ import { FOUND_US_OPTIONS, VISIT_TIMES } from '@/data/estimateOptions';
 import { OFFERS } from '@/data/offers';
 import { BUSINESS, PHONE, TEL } from '@/data/site';
 import {
-  askRole, askTiming, buildingFromLink, drainFromLink, houseColorFromLink, houseFromLink, leadFields, shingleFromLink, leakFromLink, NEEDS, newRoofFromLink, prefillForPath, PROPERTIES, puddleFromLink, ROLES, ROOFS, roofsFromLink, START_PATH, stepDone, stepsFor, STEP_LABELS, tileFromLink, valleyFromLink, weightFromLink,
+  askRole, askTiming, buildingFromLink, drainFromLink, houseColorFromLink, houseFromLink, tileLookFromLink, flatPlaceFromLink, leadFields, shingleFromLink, leakFromLink, NEEDS, newRoofFromLink, prefillForPath, PROPERTIES, puddleFromLink, ROLES, ROOFS, roofsFromLink, START_PATH, stepDone, stepsFor, STEP_LABELS, tileFromLink, valleyFromLink, weightFromLink,
   TIMINGS, URGENCY, zipLikelyServed,
 } from '@/data/start';
 import { currentAttribution } from '@/lib/attribution';
@@ -60,7 +60,7 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
     const valley = modal ? {} : valleyFromLink(params); // or where the home is (Woodland Hills page)
     const house = modal ? {} : houseFromLink(params); // or the house style (Los Angeles page)
     // or what the shingles, tiles or puddles look like (Shingle, Tile and Flat Roof Repair pages), or how a flat roof drains (Flat Roof Replacement page), or the house's colors (Shingle Roof Replacement page), or the roofs weighed (Tile Roof Replacement page)
-    const seen = modal ? {} : { ...shingleFromLink(params), ...tileFromLink(params), ...puddleFromLink(params), ...drainFromLink(params), ...houseColorFromLink(params), ...weightFromLink(params) };
+    const seen = modal ? {} : { ...shingleFromLink(params), ...tileFromLink(params), ...puddleFromLink(params), ...drainFromLink(params), ...houseColorFromLink(params), ...tileLookFromLink(params), ...flatPlaceFromLink(params), ...weightFromLink(params) };
     const note = roofs.note || next.note || valley.note || house.note || seen.note || (modal ? '' : buildingFromLink(params).note || leakFromLink(params).note); // or the building (Commercial page) or the leak (Roof Repair page)
     if (note) setContact((c) => ({ ...c, message: c.message || note }));
     const known = {

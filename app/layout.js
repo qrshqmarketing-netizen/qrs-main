@@ -13,6 +13,7 @@ import { EB_Garamond, Gilda_Display, Open_Sans, Poppins } from 'next/font/google
 import Footer from '@/components/layout/Footer';
 import FooterCta from '@/components/layout/FooterCta';
 import Header from '@/components/layout/Header';
+import HideOnHome from '@/components/layout/HideOnHome';
 import HideOnLanding from '@/components/layout/HideOnLanding';
 import SiteChrome from '@/components/layout/SiteChrome';
 import CampaignWelcome from '@/components/widgets/CampaignWelcome';
@@ -160,9 +161,9 @@ export default async function RootLayout({ children }) {
           <FooterCta />
           <Footer />
           <MobileActionBar />
-          {/* No chat bubble on the ad landing pages (lib/landing.js) */}
+          {/* No chat bubble on the ad landing pages (lib/landing.js) or the home pages */}
           <HideOnLanding>
-            <RoofAssistant />
+            <HideOnHome><RoofAssistant /></HideOnHome>
             <ReviewToast />
           </HideOnLanding>
           {INSTANT_QUOTE_ENABLED && <InstantQuoteLoader />}

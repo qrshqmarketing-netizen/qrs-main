@@ -1,0 +1,25 @@
+// Beside the introduction of the Cool Roofing page: a street from above on a hot day. A gold line crosses it and leaves the roofs in the colors of a heat camera:
+// the dark roofs run hot, the cool roof in the middle doesn't. Pretend colors, not a measurement. Every pose follows from the clock.
+import { Color, Group, Vector3 } from 'three';
+import { block, clamp, glow, orbit, smooth, surfaceMaterial, world } from './kit';
+import { floorShadow, light, trees } from './roof';
+import { box, car, lampPost } from './flat';
+import { plot, simple } from './houses';
+
+const LOOP = 13, STILL = 4.7, W = 7.0, D = 5.2;
+export default function coolstreet(kit) {
+  const w = world({ fov: 25, sun: [-3.4, 7, 3.4], reach: 4.6, power: 3.5, small: kit.small, color: '#fff0d8' }); w.scene.environmentIntensity = 0.74; const add = (...m) => w.scene.add(...m); add(floorShadow(12, 10, -0.2, 0.4));
+  const HOMES = [[-2.3, -1.35, 0], [0, -1.42, 0], [2.3, -1.35, 0], [-2.3, 1.5, Math.PI], [0.05, 1.5, Math.PI], [2.3, 1.5, Math.PI]], COOL = 1; const lot = plot(kit, W, D, { seed: 5, count: 15000, skip: (x, z) => Math.abs(z - 0.1) < 0.44 || HOMES.some(([a, b]) => Math.abs(x - a) < 0.86 && Math.abs(z - b) < 0.56) }); add(lot);
+  const road = surfaceMaterial(kit, 'concrete', '#6d7278', { scale: 0.7 }), curb = surfaceMaterial(kit, 'concrete', '#cdc6b8', { scale: 0.8 }); add(box(-W / 2 + 0.01, W / 2 - 0.01, -0.03, 0.008, -0.2, 0.4, road), box(-W / 2 + 0.01, W / 2 - 0.01, -0.03, 0.018, -0.33, -0.2, curb), box(-W / 2 + 0.01, W / 2 - 0.01, -0.03, 0.018, 0.4, 0.53, curb)); for (let i = 0; i < 12; i += 1) add(block(0.26, 0.002, 0.018, light('#f2d27c', 0.8), -3.1 + i * 0.57, 0.009, 0.1));
+  const DARK = [['#34373c', '#2c2f34', '#3e4247'], ['#a08a6c', '#b19a7a', '#947f62', '#bba587'], ['#3a332e', '#443c36', '#302a26'], ['#3b3e44', '#33363b', '#45494f'], ['#4a3a31', '#3f312a', '#54443a'], ['#2e3035', '#37393f', '#292b30']], WALL = ['#d8cfc0', '#efe8db', '#c9d0d3', '#e0d6c4', '#cfc8ba', '#ddd6ca'];
+  const hot = ['#ff8a1f', '#ff5a16', '#ffb93a', '#ff7418', '#ffd35c', '#f2420f'].map((c) => new Color(c)), cold = ['#2a78cf', '#3aa2dc', '#2560b4', '#46bfe0', '#2f86d6'].map((c) => new Color(c)); const list = [], fields = [], P = new Vector3();
+  HOMES.forEach(([x, z, r], n) => { const h = simple(kit, { w: 1.46, d: 0.96, h: 0.5, pitch: 0.5, seed: n + 2, colors: DARK[n], wall: WALL[n], expo: 0.075, wide: 0.13, out: 0.13 }); h.position.set(x, 0, z); h.rotation.y = r; add(h); h.updateMatrixWorld(true); h.userData.roof.skins.shingle.forEach((f) => { fields.push(f); f.items.forEach((i) => { P.set(i.hx, i.hy, i.hz); f.localToWorld(P); const q = Math.sin(P.x * 5 + n) * Math.cos(P.z * 6 + n * 2) * 0.5 + 0.5; const pal = n === COOL ? cold : hot; list.push({ i, f, x: P.x, z: P.z, own: i.now.clone(), to: pal[Math.floor(clamp(q * 0.78 + i.k * 0.22, 0, 0.999) * pal.length)] }); }); }); });
+  add(trees(kit, [[-1.18, -1.75, 0.8, 0.34], [1.2, -1.8, 0.72, 0.32], [-3.2, -0.7, 0.6, 0.27], [3.2, 0.95, 0.66, 0.29], [-1.15, 1.95, 0.76, 0.33], [1.2, 1.9, 0.7, 0.31]], { density: 1900, leaf: 0.044 })); [['#29507c', -1.5, 0.28, Math.PI / 2], ['#d9dde0', 1.9, -0.08, -Math.PI / 2]].forEach(([c, x, z, r]) => { const a = car(c); a.scale.setScalar(0.72); a.position.set(x, 0.01, z); a.rotation.y = r; add(a); }); [[-0.95, -0.27], [1.5, 0.47]].forEach(([x, z]) => { const p = lampPost(0.6); p.position.set(x, 0, z); add(p); });
+  const m = light('#ffc75c', 0); m.color.multiplyScalar(1.4); const bar = new Group(), a = block(0.02, 0.012, D + 0.3, m, 0, 1.06, 0), b = block(0.012, 1.1, 0.012, m, 0, 0, D / 2 + 0.15), c2 = block(0.012, 1.1, 0.012, m, 0, 0, -D / 2 - 0.15); [a, b, c2].forEach((o) => { o.castShadow = false; }); bar.add(a, b, c2); const veil = light('#ffcf73', 0); veil.depthWrite = false; const curtain = block(0.004, 1.06, D + 0.3, veil, 0, 0, 0); curtain.castShadow = false; bar.add(curtain); add(bar); const blue = glow(2.6, 0, 1.1, -1.42, '#58b8ff', 0); add(blue);
+  const cam = orbit(w.camera, { yaw: 0.34, pitch: 0.74, dist: 14, look: [0, 0.2, 0.06], sway: 0.2, drift: 0.08 }); let last = -9; const col = new Color();
+  return { scene: w.scene, camera: w.camera, moving: true, size(cw, ch) { cam.fit = clamp(1.25 / (cw / ch), 0.96, 1.45); },
+    update(t, dt, p, still) {
+      cam(t, dt, p, still); lot.userData.lawn.userData.wind.value = t; const c = still ? STILL : t % LOOP; const on = -W / 2 - 0.4 + smooth(1.0, 5.4, c) * (W + 0.8), off = -W / 2 - 0.4 + smooth(8.6, 12.2, c) * (W + 0.8), back = c > 8.6, x = back ? off : on; bar.position.x = x; m.opacity = c > 0.8 && c < 5.6 || back && c < 12.4 ? 0.95 : 0; veil.opacity = m.opacity * 0.12; bar.visible = m.opacity > 0;
+      const key = back ? 100 + off : on; if (Math.abs(key - last) > 0.004) { last = key; list.forEach((q) => { const k = back ? smooth(-0.1, 0.12, q.x - off) : smooth(-0.1, 0.12, on - q.x); q.i.now.copy(q.own).lerp(col.copy(q.to), k); q.f.dye(q.i); }); fields.forEach((f) => f.flush()); } const seen = smooth(3.4, 5.4, c) * (1 - smooth(9.6, 10.6, c)); blue.material.opacity = seen * 0.16; w.key.intensity = 3.5 - seen * 1.1;
+    } };
+}
