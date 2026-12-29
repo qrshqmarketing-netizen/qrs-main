@@ -25,3 +25,15 @@ export const ROOF_PAGES = [
 
 // The pages the home page leads to, for its structured data (hasPart)
 export const HOME_PARTS = [...MAIN_PAGES, ...ROOF_PAGES].map(([label, href]) => ({ label, href }));
+
+// The home page's content photos, shown as color balanced and sharpened copies (owner, December 29 2026). A new photo here, or above, needs
+// scripts/pop-photos.mjs run once; popPhoto(name) gives the copy's address.
+export const POP_FOLDER = '/images/color/';
+export const HOME_PHOTOS = [...new Set([
+  ...MAIN_PAGES.map((p) => p[2]),
+  ...ROOF_PAGES.map((p) => p[2]),
+  'home-hero-full-poster', // the truck, beside the statement
+  'shingle-roof-replacement-tear-off-drone-view', // roof replacement, and behind the request form
+  `${P}shingle-flat-roof-replacement-encino/shingle-flat-encino-01`, // behind the online estimate
+])];
+export const popPhoto = (name) => `${POP_FOLDER}${name.split('/').pop()}.webp`;

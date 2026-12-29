@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
 import { cardFor } from '@/data/content';
+import { popPhoto } from '@/data/homeBrief';
 import { th } from '@/lib/langHome';
 import './HomeAnswers.css';
 
@@ -41,7 +42,7 @@ export function HomeReplacement({ lang = 'en' }) {
             <SiteLink className="hq-more" href="/roof-replacement/">{T('More about roof replacement')}</SiteLink>
           </div>
           <div className="hq-photo">
-            <Image src="/images/shingle-roof-replacement-tear-off-drone-view.webp" alt={T('A shingle roof torn off down to the wood deck')} fill sizes="(min-width: 761px) 40vw, 100vw" />
+            <Image src={popPhoto('shingle-roof-replacement-tear-off-drone-view')} alt={T('A shingle roof torn off down to the wood deck')} fill sizes="(min-width: 761px) 40vw, 100vw" />
           </div>
         </div>
       </div>

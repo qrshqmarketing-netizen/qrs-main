@@ -5,7 +5,7 @@ import HeroVideo from '@/components/widgets/HeroVideo';
 import QrsMarkSvg from '@/components/ui/QrsMarkSvg';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
-import { MAIN_PAGES, ROOF_PAGES } from '@/data/homeBrief';
+import { MAIN_PAGES, popPhoto, ROOF_PAGES } from '@/data/homeBrief';
 import { LATEST_PROJECTS } from '@/data/projectPages';
 import { BUSINESS, OFFICES, PHONE, TEL } from '@/data/site';
 import { homeArticles } from '@/lib/articles';
@@ -17,7 +17,6 @@ import './HomeBrief.css';
 // The short home page (owner, December 28 2026: "minimal homepage to important pages", after sherritt.com and angeluspavingstones.com): the film with
 // a large heading and a badge, one statement, the four main pages, eight photo tiles, the latest jobs and articles, the online estimate and a short
 // request form. Pages and photos: data/homeBrief.js. `lang`: 'es' on /es/, with the words in data/i18n/esHome.js (keys are the English text exactly).
-const photo = (name) => `/images/${name}.webp`;
 
 // The owner's complete film, then photos of finished jobs (scripts/hero-film/build.sh)
 export const HERO_FILM = {
@@ -27,6 +26,8 @@ export const HERO_FILM = {
     { src: '/videos/home-hero-full-h264.mp4', type: 'video/mp4' },
   ],
 };
+
+const HERO_CORNER = true;
 
 // The badge at the film's corner: facts from data/site.js, a link to the credentials
 function Badge({ lang }) {
@@ -57,6 +58,12 @@ export function HomeHero({ lang = 'en', title }) {
           <Image src={HERO_FILM.poster} alt={T('A Quality Roofing Specialists truck parked at a job site')} fill priority sizes="100vw" quality={70} />
           <HeroVideo sources={HERO_FILM.sources} />
         </div>
+        {/* The owner's blue and gold roof in the bottom right corner, over the film (back for the evening of December 28 2026). Take it off: HERO_CORNER = false */}
+        {HERO_CORNER && (
+          <div className="hb-roof" aria-hidden="true">
+            <Image src="/images/home-hero-gold-ridge-corner.webp" alt="" fill sizes="(max-width: 700px) 130vw, 78vw" quality={75} priority />
+          </div>
+        )}
         <div className="qh-film-copy hb-copy">
           <h1 id="qh-h1">{title[0]} <em>{title[1]}</em></h1>
           <div className="hf-actions">
@@ -74,7 +81,7 @@ export function HomeStatement({ lang = 'en' }) {
   const T = (x, vars) => th(lang, x, vars);
   return (
     <section className="hb hb-band hb-say">
-      <Image src={HERO_FILM.poster} alt={T('A Quality Roofing Specialists truck parked at a job site')} fill sizes="100vw" />
+      <Image src={popPhoto('home-hero-full-poster')} alt={T('A Quality Roofing Specialists truck parked at a job site')} fill sizes="100vw" />
       <div className="hb-in">
         <h2>{T('A roofer looks at your roof')} <em>{T('before anyone tries to sell you one')}</em></h2>
         <p>
@@ -96,7 +103,7 @@ export function HomeMainPages({ lang = 'en' }) {
           {MAIN_PAGES.map(([title, href, image, line]) => (
             <li key={href}>
               <Link className="hb-card" href={href}>
-                <Image src={photo(image)} alt="" fill sizes="(min-width: 760px) 50vw, 100vw" />
+                <Image src={popPhoto(image)} alt="" fill sizes="(min-width: 760px) 50vw, 100vw" />
                 <span className="hb-card-text">
                   <b className="hb-card-title">{T(title)}</b>
                   <span className="hb-card-more"><span>{T(line)}</span><span className="hb-card-go">{T('Learn more')}</span></span>
@@ -122,7 +129,7 @@ export function HomeTiles({ lang = 'en' }) {
         {ROOF_PAGES.map(([title, href, image, tag]) => (
           <li key={href}>
             <Link className="hb-tile" href={href}>
-              <Image src={photo(image)} alt="" fill sizes="(min-width: 901px) 25vw, 50vw" />
+              <Image src={popPhoto(image)} alt="" fill sizes="(min-width: 901px) 25vw, 50vw" />
               {tag && <span className="hb-tag">{T(tag)}</span>}
               <b>{T(title)}</b>
             </Link>
@@ -174,7 +181,7 @@ export function HomeEstimate({ lang = 'en' }) {
   const T = (x) => th(lang, x);
   return (
     <section className="hb hb-band hb-est">
-      <Image src={photo('projects/shingle-flat-roof-replacement-encino/shingle-flat-encino-01')} alt={T('A home in Encino with new shingle and white flat roofs, seen from above')} fill sizes="100vw" />
+      <Image src={popPhoto('projects/shingle-flat-roof-replacement-encino/shingle-flat-encino-01')} alt={T('A home in Encino with new shingle and white flat roofs, seen from above')} fill sizes="100vw" />
       <div className="hb-in">
         <h2>{T('See a price range for your new roof')}</h2>
         <p>{T('Enter your address and we measure the roof from aerial imagery.')}</p>
@@ -189,7 +196,7 @@ export function HomeRequest({ lang = 'en' }) {
   const T = (x) => th(lang, x);
   return (
     <section className="hb hb-band hb-ask" id="roof-check">
-      <Image src={photo('shingle-roof-replacement-tear-off-drone-view')} alt={T('A shingle roof torn off down to the wood deck')} fill sizes="100vw" />
+      <Image src={popPhoto('shingle-roof-replacement-tear-off-drone-view')} alt={T('A shingle roof torn off down to the wood deck')} fill sizes="100vw" />
       <div className="hb-in">
         <h2>{T('Get a roofer’s answer, with photos')}</h2>
         <p>{T('The evaluation is free for homes. For a commercial building or HOA, we set up a roof survey.')}</p>
