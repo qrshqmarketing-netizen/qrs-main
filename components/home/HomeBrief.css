@@ -30,9 +30,6 @@ body.studio-site:not(#p1#p2#p3) main#top .hb-band h2{margin:0;max-width:15em;col
 html body main#top .hf-film.hf-film.hf-full.hb-hero{min-height:max(560px,min(calc(100svh - var(--hb-top)),1080px))}
 .hf-film.hf-film.hf-full.hb-hero .hb-copy{justify-content:flex-end;gap:clamp(22px,2.6vw,40px);padding:clamp(40px,9svh,110px) var(--hb-side,max(20px,4.44vw)) clamp(104px,14svh,140px)}
 .hb-hero{--hb-side:max(20px,4.44vw)}
-/* the primary blue on the film (owner, December 29 2026, "a little darker", after sherritt.com): multiplied, so it tints the light and leaves the darks
-   dark instead of lying over the picture like a haze; deeper at the bottom where the words are. Replaces --hero-fade here only */
-body.studio-site:not(#p1#p2#p3) main#top .hf-film.hb-hero .qh-hero-bg:after{background:linear-gradient(0deg,#1a4a84 0%,#2b63a6 42%,#3f7bc2 74%,#5490d6 100%)!important;mix-blend-mode:multiply}
 html:root body.studio-site main#top .hf-film.hf-film.hf-full.hb-hero #qh-h1{margin:0;max-width:12.5em;font-size:clamp(40px,5.7vw,98px)!important;line-height:1.08!important;text-wrap:balance}
 .hb-hero .hf-actions{align-items:center;gap:14px 28px;padding:0;flex-direction:row}
 /* the owner's roof in the bottom right corner, over the film and its shade, under the words */
