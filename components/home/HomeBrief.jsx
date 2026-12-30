@@ -83,7 +83,7 @@ export function HomeStatement({ lang = 'en' }) {
   const T = (x, vars) => th(lang, x, vars);
   return (
     <section className="hb hb-band hb-say">
-      <Image src={popPhoto('home-hero-full-poster')} alt={T('A Quality Roofing Specialists truck parked at a job site')} fill sizes="100vw" />
+      <Image src="/images/roofer-homeowner-shingle-sample-tile-home.webp" alt={T('A roofer from Quality Roofing Specialists shows a homeowner a shingle sample in front of a home with a clay tile roof')} fill sizes="(min-width: 901px) 90vw, 220vw" />
       <div className="hb-in">
         <h2>{T('A roofer looks at your roof')} <em>{T('before anyone tries to sell you one')}</em></h2>
         <p>

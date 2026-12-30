@@ -32,7 +32,6 @@ export const POP_FOLDER = '/images/color/';
 export const HOME_PHOTOS = [...new Set([
   ...MAIN_PAGES.map((p) => p[2]),
   ...ROOF_PAGES.map((p) => p[2]),
-  'home-hero-full-poster', // the truck, beside the statement
   'shingle-roof-replacement-tear-off-drone-view', // roof replacement, and behind the request form
   `${P}shingle-flat-roof-replacement-encino/shingle-flat-encino-01`, // behind the online estimate
 ])];
