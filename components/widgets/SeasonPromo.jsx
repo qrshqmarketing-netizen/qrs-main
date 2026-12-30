@@ -39,7 +39,7 @@ export default function SeasonPromo() {
   const blocked = (ignore = []) =>
     !promo.active ||
     promo.exclude.some((p) => excluded(p, path.current)) ||
-    ['menu-open', 'rm-lock', 'cookie-open'].filter((c) => !ignore.includes(c)).some((c) => document.body.classList.contains(c));
+    ['menu-open', 'rm-lock', 'cookie-open', 'ep-open'].filter((c) => !ignore.includes(c)).some((c) => document.body.classList.contains(c));
 
   // Preview: ?promo or ?promo=exit opens the card right away, whatever this browser has seen before
   useEffect(() => {

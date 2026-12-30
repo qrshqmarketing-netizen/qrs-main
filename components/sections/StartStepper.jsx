@@ -29,8 +29,8 @@ const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,
 // previous page implies are filled in, and the offer card beside it switches to the commercial survey for HOA and commercial
 // properties. Sends to the lead endpoint (lib/endpoints.js: /api/lead/ or the Supabase function) like the old estimate form did, then opens /thank-you/.
 // `modal`: the same steps inside the estimate popup (components/widgets/EstimatePopup.jsx): no offer card beside it, an h2 title (the page has
-// its own h1), no #estimate id (the page's own form keeps it), and the answers start from the page it opens on plus the link's `need`/`property`.
-export default function StartStepper({ modal = false, need: linkNeed = '', property: linkProperty = '', titleId }) {
+// its own h1), no #estimate id (the page's own form keeps it), and the answers start from the page it opens on plus the link's `query`.
+export default function StartStepper({ modal = false, query = '' }) {
   const [answers, setAnswers] = useState({});
   const [contact, setContact] = useState({ name: '', phone: '', email: '', zip: '', company: '', foundUs: '', message: '', date: '', time: '', website: '' });
   // Earliest and latest day the date picker offers (tomorrow to six months out). Set in the browser: this page is built ahead of time, so "today" isn't known yet.
@@ -52,16 +52,16 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
   // Start from what the visitor already told us: ?need= and ?property= in the link (a page's start card, the Google profile links), and what
   // the page they came from implies
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const need = modal ? linkNeed : params.get('need');
-    const property = modal ? linkProperty : params.get('property');
-    const roofs = modal ? {} : roofsFromLink(params); // the roofs marked on the Residential page's plan
-    const next = modal ? {} : newRoofFromLink(params); // or the new roof picked on the Roof Replacement page
-    const valley = modal ? {} : valleyFromLink(params); // or where the home is (Woodland Hills page)
-    const house = modal ? {} : houseFromLink(params); // or the house style (Los Angeles page)
+    const params = new URLSearchParams(modal ? query : window.location.search);
+    const need = params.get('need');
+    const property = params.get('property');
+    const roofs = roofsFromLink(params); // the roofs marked on the Residential page's plan
+    const next = newRoofFromLink(params); // or the new roof picked on the Roof Replacement page
+    const valley = valleyFromLink(params); // or where the home is (Woodland Hills page)
+    const house = houseFromLink(params); // or the house style (Los Angeles page)
     // or what the shingles, tiles or puddles look like (Shingle, Tile and Flat Roof Repair pages), or how a flat roof drains (Flat Roof Replacement page), or the house's colors (Shingle Roof Replacement page), or the roofs weighed (Tile Roof Replacement page)
-    const seen = modal ? {} : { ...shingleFromLink(params), ...tileFromLink(params), ...puddleFromLink(params), ...drainFromLink(params), ...houseColorFromLink(params), ...tileLookFromLink(params), ...flatPlaceFromLink(params), ...weightFromLink(params) };
-    const note = roofs.note || next.note || valley.note || house.note || seen.note || (modal ? '' : buildingFromLink(params).note || leakFromLink(params).note); // or the building (Commercial page) or the leak (Roof Repair page)
+    const seen = { ...shingleFromLink(params), ...tileFromLink(params), ...puddleFromLink(params), ...drainFromLink(params), ...houseColorFromLink(params), ...tileLookFromLink(params), ...flatPlaceFromLink(params), ...weightFromLink(params) };
+    const note = roofs.note || next.note || valley.note || house.note || seen.note || buildingFromLink(params).note || leakFromLink(params).note; // or the building (Commercial page) or the leak (Roof Repair page)
     if (note) setContact((c) => ({ ...c, message: c.message || note }));
     const known = {
       ...prefillForPath(modal ? window.location.pathname : lastPage()),
@@ -130,7 +130,7 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
     setStatus('sending');
     try {
       // `page` is the page the visitor was on before /start/, so the lead says where it came from
-      const res = await postLead({ ...leadFields(answers, contact), website: contact.website, source: 'estimate-form', consent: CONSENT_VERSION, page: lastPage() || START_PATH, utm: currentAttribution() });
+      const res = await postLead({ ...leadFields(answers, contact), website: contact.website, source: 'estimate-form', consent: CONSENT_VERSION, page: (modal ? window.location.pathname : lastPage()) || START_PATH, utm: currentAttribution() });
       if (!res.ok) throw new Error(String(res.status));
       if (news && contact.email.trim()) subscribeNewsletter({ email: contact.email, name: contact.name, source: 'start-form' }, { keepalive: true }).catch(() => {});
       setStatus('sent');
@@ -210,7 +210,7 @@ export default function StartStepper({ modal = false, need: linkNeed = '', prope
 
       <div className="form-card st-card" id={modal ? undefined : 'estimate'}>
         <div className="eyebrow">{modal ? offer.eyebrow : 'Start here'}</div>
-        <Title className="st-title" id={titleId}>What does your roof need?</Title>
+        <Title className="st-title">What does your roof need?</Title>
 
         <div className="st-progress" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={index + 1} aria-label={`Step ${index + 1} of ${steps.length}`}>
           <span style={{ width: `${((index + 1) / steps.length) * 100}%` }} />

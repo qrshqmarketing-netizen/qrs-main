@@ -20,8 +20,10 @@
   .ep .st-card .st-title{font-size:30px!important}
 }
 /* The page behind stays put; the chat bubble, the phone bar and the cookie bar step back while it is open */
-body.ep-open{overflow:hidden}
-body.ep-open :is(.qa,.mab,.rm-tab){visibility:hidden}
+html:has(body.ep-open){overflow:hidden} /* on <html>, never <body>: the menu bar is sticky */
+.ep-panel:focus{outline:none}
+.ep-wait{margin:0;padding:90px 0;text-align:center;color:var(--muted)}
+body.ep-open :is(.qa,.mab,.rm-tab,.cookie){visibility:hidden}
 @keyframes epFade{from{opacity:0}}
 @keyframes epUp{from{transform:translateY(40px);opacity:0}}
 @keyframes epIn{from{transform:translateY(16px) scale(.98);opacity:0}}

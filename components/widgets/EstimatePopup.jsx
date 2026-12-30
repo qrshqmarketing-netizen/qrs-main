@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from '@/lib/sitePath';
-import StartStepper from '@/components/sections/StartStepper';
 import { START_PATH } from '@/data/start';
 import { PHONE, TEL } from '@/data/site';
 import { isFocusPath } from '@/lib/landing';
@@ -10,31 +9,32 @@ import { langOf } from '@/lib/lang';
 import { trackEvent } from '@/lib/tracking';
 import './EstimatePopup.css';
 
-// The estimate popup (owner, November 2 2026): every Get Pro Advice / Book a Free Roof Evaluation / Request an Estimate button on the site
-// opens the step-by-step form of /start/ (StartStepper) in a popup instead of jumping to the form at the bottom of the page. It listens for
-// clicks on any link to #estimate or #roof-check (what SiteLink renders for "#roof-check") and to /start/ (with ?need= / ?property=, which
-// pre-answer the first steps), so the buttons, the header cell, the phone action bar and the links in the copy all open it without changes.
-// Without JavaScript, or with a modifier key, the links work as before (the form at the bottom of the page, or /start/). Not on /start/ and
-// the ad landing pages (their own form is the point of the page). The page's own form stays at the bottom for visitors who scroll there.
-const TARGET = /(^|\/)#(estimate|roof-check)$/;
+// The estimate popup (owner, December 29 2026: "make the free estimate button open the /start/ form in a modal window without leaving the page"):
+// a click on any link to /start/ opens its steps (StartStepper) over the page. It listens on the document, so no button had to change; the
+// link's own ?need= / ?roof= ... answers are passed on. Links to the form at the bottom of the page (#estimate) still scroll there, and open
+// the popup only on a page without that form. Without JavaScript, with a modifier key, or if the steps can't load, the link opens /start/.
+// Not on /start/, the online estimate, the ad landing pages (their own form is the point) or the Spanish pages (the steps are English).
+const FORM = /^#(estimate|roof-check)$/;
+const loadSteps = () => import('@/components/sections/StartStepper').then((m) => m.default); // fetched when a button is touched, not with the page
 
-const parse = (a) => {
+// The link's query string ('' for none), or null when the link has nothing to do with the request form
+const startQuery = (a) => {
   const href = a.getAttribute('href') || '';
-  if (TARGET.test(href)) return { need: '', property: '' };
+  if (FORM.test(href)) return document.getElementById('estimate') ? null : '';
   let url;
   try {
     url = new URL(href, window.location.href);
   } catch {
     return null;
   }
-  if (url.origin !== window.location.origin || url.pathname !== START_PATH) return null;
-  return { need: url.searchParams.get('need') || '', property: url.searchParams.get('property') || '' };
+  return url.origin === window.location.origin && url.pathname === START_PATH ? url.search : null;
 };
 
 export default function EstimatePopup() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [link, setLink] = useState({ need: '', property: '', key: 0 });
+  const [link, setLink] = useState({ query: '', key: 0 }); // key 0: never opened
+  const [Steps, setSteps] = useState(null);
   const panel = useRef(null);
   const opener = useRef(null);
 
@@ -45,35 +45,43 @@ export default function EstimatePopup() {
 
   // Open on any estimate link click (capture phase, so it runs before the link's own scroll or page change)
   useEffect(() => {
-    // Not on the Spanish home page (/es/): the steps are English there, so its buttons go to the Spanish form at the bottom of the page
     if (isFocusPath(pathname) || langOf(pathname) === 'es') return undefined;
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest?.('a[href]');
       if (!a || a.target === '_blank' || a.closest('.ep')) return;
-      const found = parse(a);
-      if (!found) return;
-      e.preventDefault();
-      e.stopPropagation();
+      const query = startQuery(a);
+      if (query === null) return;
+      e.preventDefault(); // the link's own handlers still run (the menu closes itself), but Next.js leaves a prevented click alone
       opener.current = a;
-      setLink((prev) =>
-        // keep the answers when the same kind of button is pressed again; a link that names a different need starts over
-        prev.key && prev.need === found.need && prev.property === found.property ? prev : { ...found, key: prev.key + 1 },
-      );
+      // keep the answers when the same button is pressed again; a link with other answers starts over
+      setLink((prev) => (prev.key && prev.query === query ? prev : { query, key: prev.key + 1 }));
       setOpen(true);
+      loadSteps().then((C) => setSteps(() => C)).catch(() => window.location.assign(START_PATH + query));
       trackEvent('estimate_popup_open', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: window.location.pathname });
     };
+    // Fetch the steps as the pointer or keyboard reaches a button, so they are there on the click
+    const onNear = (e) => {
+      const a = e.target.closest?.('a[href]');
+      if (a && startQuery(a) !== null) loadSteps().catch(() => {});
+    };
+    document.addEventListener('pointerover', onNear, { passive: true });
+    document.addEventListener('focusin', onNear);
     document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('pointerover', onNear);
+      document.removeEventListener('focusin', onNear);
+    };
   }, [pathname]);
 
   // A new page closes it
   useEffect(() => setOpen(false), [pathname]);
 
-  // While open: the page behind doesn't scroll (promo-open also pauses the smooth scrolling, StudioMotion.jsx), Escape closes, Tab stays inside
+  // While open: the page behind doesn't scroll (ep-open also pauses the smooth scrolling, StudioMotion.jsx), Escape closes, Tab stays inside
   useEffect(() => {
     if (!open) return undefined;
-    document.body.classList.add('promo-open', 'ep-open');
+    document.body.classList.add('ep-open');
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -85,7 +93,7 @@ export default function EstimatePopup() {
       if (!items.length) return;
       const first = items[0];
       const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -94,11 +102,11 @@ export default function EstimatePopup() {
       }
     };
     document.addEventListener('keydown', onKey);
-    const t = setTimeout(() => panel.current?.querySelector('.st-choice, .st-chip, input')?.focus({ preventScroll: true }), 60);
+    const t = setTimeout(() => panel.current?.focus({ preventScroll: true }), 60);
     return () => {
       clearTimeout(t);
       document.removeEventListener('keydown', onKey);
-      document.body.classList.remove('promo-open', 'ep-open');
+      document.body.classList.remove('ep-open');
     };
   }, [open, close]);
 
@@ -107,13 +115,13 @@ export default function EstimatePopup() {
   return (
     <div className={'ep' + (open ? ' is-open' : '')} hidden={!open}>
       <div className="ep-backdrop" onClick={close} aria-hidden="true" />
-      <div className="ep-panel" role="dialog" aria-modal="true" aria-labelledby="ep-title" ref={panel} data-lenis-prevent>
+      <div className="ep-panel" role="dialog" aria-modal="true" aria-label="Free estimate" tabIndex={-1} ref={panel} data-lenis-prevent>
         <button type="button" className="ep-close" onClick={close} aria-label="Close the request form">
           <span aria-hidden="true">×</span>
         </button>
-        <StartStepper key={link.key} modal need={link.need} property={link.property} titleId="ep-title" />
+        {Steps ? <Steps key={link.key} modal query={link.query} /> : <p className="ep-wait" role="status">Loading the questions…</p>}
         <p className="ep-call">
-          Rather talk? <a href={`tel:${TEL}`}>Call {PHONE}</a>
+          Rather talk? <a href={TEL}>Call {PHONE}</a>
         </p>
       </div>
     </div>
