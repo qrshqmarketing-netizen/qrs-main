@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from '@/lib/sitePath';
 import { START_PATH } from '@/data/start';
-import { PHONE, TEL } from '@/data/site';
 import { isFocusPath } from '@/lib/landing';
 import { langOf } from '@/lib/lang';
 import { trackEvent } from '@/lib/tracking';
+import { CloseIcon } from '@/components/ui/icons';
 import './EstimatePopup.css';
 
 // The estimate popup (owner, December 29 2026: "make the free estimate button open the /start/ form in a modal window without leaving the page"):
@@ -117,12 +117,9 @@ export default function EstimatePopup() {
       <div className="ep-backdrop" onClick={close} aria-hidden="true" />
       <div className="ep-panel" role="dialog" aria-modal="true" aria-label="Free estimate" tabIndex={-1} ref={panel} data-lenis-prevent>
         <button type="button" className="ep-close" onClick={close} aria-label="Close the request form">
-          <span aria-hidden="true">×</span>
+          <CloseIcon strokeWidth={1.6} width={22} height={22} />
         </button>
         {Steps ? <Steps key={link.key} modal query={link.query} /> : <p className="ep-wait" role="status">Loading the questions…</p>}
-        <p className="ep-call">
-          Rather talk? <a href={TEL}>Call {PHONE}</a>
-        </p>
       </div>
     </div>
   );

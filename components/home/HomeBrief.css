@@ -154,3 +154,18 @@ main#top .hb-ask .hb-call{font-size:17px}
 main .hb.hb.hb-ask:before{background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.72) 40%,rgba(0,0,0,.1) 78%)}
 @media (max-width:760px){main .hb.hb.hb-ask:before{background:rgba(0,0,0,.76)}}
 .hb-main{scroll-margin-top:60px}
+
+/* ---------- "What do you need?" in the hero (HeroPicker.jsx, owner, December 30 2026): one bar, the list at the left and the button at the right ---------- */
+.hb-hero .hb-pick{display:flex;gap:5px;width:min(560px,100%);padding:5px;background:rgba(4,18,32,.5);border:1px solid rgba(233,197,106,.75);transition:border-color .3s}
+.hb-hero .hb-pick:focus-within{border-color:var(--gold-2,#e9c56a)}
+.hb-pick-field{position:relative;flex:1;min-width:0;color:#fff}
+.hb-pick-field svg{position:absolute;top:50%;right:18px;width:12px;translate:0 -50%;pointer-events:none}
+body.studio-site:not(#p1#p2#p3) main#top .hb-pick select{-webkit-appearance:none;appearance:none;display:block;width:100%;height:56px;margin:0;padding:0 44px 0 18px;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:500 16px/1.4 var(--font-ui),sans-serif;text-overflow:ellipsis;cursor:pointer}
+body.studio-site:not(#p1#p2#p3) main#top .hb-pick select:focus-visible{outline:2px solid var(--gold-2,#e9c56a);outline-offset:-2px}
+.hb-pick option{background:#fff;color:#0b1a2b}
+.hb-hero .hb-pick .hf-btn{flex:none;min-height:56px;padding-inline:30px}
+@media (max-width:620px){
+  .hb-hero .hb-pick{flex-direction:column}
+  body.studio-site:not(#p1#p2#p3) main#top .hb-pick select{height:50px}
+  .hb-hero .hb-pick .hf-btn{min-height:52px}
+}

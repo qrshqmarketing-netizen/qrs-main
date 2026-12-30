@@ -18,7 +18,7 @@ export const PRIVACY_POLICY = {
   metaTitle: 'Privacy Policy',
   metaDescription: 'Privacy policy for Quality Roofing Specialists: what our website collects, how we use it, who we share it with, and your choices and California privacy rights.',
   title: 'Privacy Policy for the QRS Website',
-  updated: UPDATED,
+  updated: 'December 30, 2026',
   intro: 'This privacy policy explains what information Quality Roofing Specialists, Inc. (“QRS,” “we,” “us”) collects through qualityroofingspecialists.com, how we use it and the choices you have. It covers this website and the requests you send us through it.',
   sections: [
     {
@@ -46,6 +46,7 @@ export const PRIVACY_POLICY = {
         'The service area map loads map tiles from OpenStreetMap, and ZIP code lookups are sent to OpenStreetMap’s Nominatim service.',
         'When you enter an address in the Instant Quote, it’s sent to a mapping service (Google Maps Platform, or OpenStreetMap in demo mode) to find the roof and estimate its size, and satellite imagery is loaded from Esri. In Los Angeles and Orange Counties, the location of the building is also sent to the county’s public parcel map to find the lot lines, so the other roofs on the property (a garage, an ADU) are counted too.',
         'Our website assistant sends your chat messages to an AI language model provider (via OpenRouter) to generate a reply. If you share your name and a phone number or email while chatting, that information may be passed to our customer management system so our team can follow up.',
+        'If you connect your own AI assistant to this site and ask it to request an estimate, we receive the name, phone number and other details it sends for you and use them like any other request. The company that runs your assistant handles your conversation under its own privacy policy.',
         'Requests you submit may be delivered to our customer management system so our team can follow up.',
       ],
       after: ['These services receive the information needed to do their job, such as the address you enter and your IP address, and handle it under their own privacy policies.'],

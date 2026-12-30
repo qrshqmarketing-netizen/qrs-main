@@ -19,6 +19,7 @@ import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { rememberChatGptUser } from '@/components/ui/ChatGptPixel';
 import { rememberLead, trackEvent, trackLead } from '@/lib/tracking';
+import StepIcon from './stepperIcons';
 import './RoofCheck.css'; // the offer card and form card styles
 import './StartStepper.css';
 
@@ -29,7 +30,7 @@ const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,
 // previous page implies are filled in, and the offer card beside it switches to the commercial survey for HOA and commercial
 // properties. Sends to the lead endpoint (lib/endpoints.js: /api/lead/ or the Supabase function) like the old estimate form did, then opens /thank-you/.
 // `modal`: the same steps inside the estimate popup (components/widgets/EstimatePopup.jsx): no offer card beside it, an h2 title (the page has
-// its own h1), no #estimate id (the page's own form keeps it), and the answers start from the page it opens on plus the link's `query`.
+// its own h1; a navy side column lists the steps and what the visitor gets), no #estimate id (the page's own form keeps it), and the answers start from the page it opens on plus the link's `query`.
 export default function StartStepper({ modal = false, query = '' }) {
   const [answers, setAnswers] = useState({});
   const [contact, setContact] = useState({ name: '', phone: '', email: '', zip: '', company: '', foundUs: '', message: '', date: '', time: '', website: '' });
@@ -41,6 +42,7 @@ export default function StartStepper({ modal = false, query = '' }) {
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'error'
   const [error, setError] = useState('');
   const heading = useRef(null);
+  const scroller = useRef(null); // the part of the window that scrolls
   const mounted = useRef(false);
   const timer = useRef(null);
 
@@ -81,6 +83,7 @@ export default function StartStepper({ modal = false, query = '' }) {
       mounted.current = true;
       return;
     }
+    scroller.current?.scrollTo?.({ top: 0 });
     heading.current?.focus({ preventScroll: true });
     trackEvent('estimate_step', { step_name: step, step_number: index + 1 });
   }, [step]);
@@ -164,6 +167,7 @@ export default function StartStepper({ modal = false, query = '' }) {
           aria-pressed={answers[field] === item.id}
           onClick={() => choose(field, item.id, { advance: !(field === 'urgency' && item.id === 'yes') })}
         >
+          {modal && <StepIcon id={item.id} />}
           <b>{item.label}</b>
           {item.hint && <span>{item.hint}</span>}
         </button>
@@ -188,7 +192,28 @@ export default function StartStepper({ modal = false, query = '' }) {
     </fieldset>
   );
 
-  const Title = modal ? 'h2' : 'h1';
+  const stepList = (
+    <ol className="st-steps">
+      {steps.map((id, i) => (
+        <li key={id} className={(id === step ? 'is-current ' : '') + (i < openAt || stepDone(id, answers) ? 'is-done' : '')}>
+          {i <= openAt && id !== step ? (
+            <button type="button" onClick={() => go(id)}>
+              <i>{i + 1}</i> <span className="st-l">{STEP_LABELS[id]}</span>
+            </button>
+          ) : (
+            <span aria-current={id === step ? 'step' : undefined}>
+              <i>{i + 1}</i> <span className="st-l">{STEP_LABELS[id]}</span>
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+  const progress = (
+    <div className="st-progress" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={index + 1} aria-label={`Step ${index + 1} of ${steps.length}`}>
+      <span style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
+    </div>
+  );
   return (
     <div className={modal ? 'st-modal-body' : 'container check-grid start-grid'}>
       {!modal && <aside className="check-card">
@@ -207,34 +232,40 @@ export default function StartStepper({ modal = false, query = '' }) {
           ))}
         </div>
       </aside>}
+      {modal && (
+        <aside className="st-side">
+          <p className="st-kicker">{offer.eyebrow}</p>
+          <p className="st-side-title">Your roof, <em>step by step.</em></p>
+          {stepList}
+          <ul className="st-promise">
+            <li>{askRole(answers) ? 'Roofer-led survey with photos' : 'Free drone roof evaluation'}</li>
+            <li>Written scope and price before any work</li>
+            <li>Licensed, bonded and insured · CSLB #{BUSINESS.license}</li>
+          </ul>
+        </aside>
+      )}
 
       <div className="form-card st-card" id={modal ? undefined : 'estimate'}>
-        <div className="eyebrow">{modal ? offer.eyebrow : 'Start here'}</div>
-        <Title className="st-title">What does your roof need?</Title>
-
-        <div className="st-progress" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={index + 1} aria-label={`Step ${index + 1} of ${steps.length}`}>
-          <span style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
-        </div>
-        <ol className="st-steps">
-          {steps.map((id, i) => (
-            <li key={id} className={(id === step ? 'is-current ' : '') + (i < openAt || stepDone(id, answers) ? 'is-done' : '')}>
-              {i <= openAt && id !== step ? (
-                <button type="button" onClick={() => go(id)}>
-                  <i>{i + 1}</i> <span className="st-l">{STEP_LABELS[id]}</span>
-                </button>
-              ) : (
-                <span aria-current={id === step ? 'step' : undefined}>
-                  <i>{i + 1}</i> <span className="st-l">{STEP_LABELS[id]}</span>
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-        {prefilled && index === openAt && <p className="st-note">We filled in what we could from the page you were on. Tap a step above to change an answer.</p>}
+        {modal ? (
+          <div className="st-top">
+            <p className="st-count">Step {index + 1} of {steps.length}</p>
+            {progress}
+          </div>
+        ) : (
+          <>
+            <div className="eyebrow">Start here</div>
+            <h1 className="st-title">What does your roof need?</h1>
+            {progress}
+            {stepList}
+          </>
+        )}
+        <div className="st-scroll" ref={scroller}>
+        {prefilled && index === openAt && <p className="st-note">We filled in what we could from the page you were on. Tap {modal ? 'Back' : 'a step above'} to change an answer.</p>}
 
         {step === 'need' && (
           <section aria-labelledby="st-q">
             <h2 id="st-q" tabIndex={-1} ref={heading}>What do you need help with?</h2>
+            {modal && <p className="st-sub">Choose the one that comes closest. You can add details later.</p>}
             {choices(NEEDS, 'need')}
           </section>
         )}
@@ -362,6 +393,8 @@ export default function StartStepper({ modal = false, query = '' }) {
         {index > 0 && (
           <button className="st-back" type="button" onClick={() => go(steps[index - 1])}>← Back</button>
         )}
+        {modal && <p className="ep-call">Rather talk? <a href={TEL}>Call {PHONE}</a></p>}
+        </div>
       </div>
     </div>
   );

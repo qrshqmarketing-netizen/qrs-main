@@ -5,6 +5,7 @@ import HeroVideo from '@/components/widgets/HeroVideo';
 import QrsMarkSvg from '@/components/ui/QrsMarkSvg';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
+import HeroPicker from './HeroPicker';
 import { MAIN_PAGES, popPhoto, ROOF_PAGES } from '@/data/homeBrief';
 import { LATEST_PROJECTS } from '@/data/projectPages';
 import { BUSINESS, OFFICES, PHONE, TEL } from '@/data/site';
@@ -67,7 +68,8 @@ export function HomeHero({ lang = 'en', title }) {
         <div className="qh-film-copy hb-copy">
           <h1 id="qh-h1">{title[0]} <em>{title[1]}</em></h1>
           <div className="hf-actions">
-            <SiteLink className="hf-btn solid" href="#roof-check">{t(lang, 'Free Estimate')}</SiteLink>
+            {/* the request window is English, so the Spanish page keeps its plain button */}
+            {lang === 'en' ? <HeroPicker /> : <SiteLink className="hf-btn solid" href="#roof-check">{t(lang, 'Free Estimate')}</SiteLink>}
             <a className="hb-line" href="#services">{T('View roofing services')}</a>
           </div>
         </div>

@@ -41,7 +41,7 @@ const nextConfig = {
         ],
       },
       // Points crawlers and AI agents at the machine-readable files from any page (the sitemap, llms.txt, llms-full.txt, the OKF bundle and the MCP manifest are also in robots.txt/llms.txt)
-      { source: '/:path*', headers: [{ key: 'Link', value: '</sitemap.xml>; rel="sitemap"; type="application/xml", </llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt", </llms-full.txt>; rel="alternate"; type="text/plain"; title="llms-full.txt", </.well-known/mcp.json>; rel="describedby"; type="application/json"; title="MCP server manifest"' }] },
+      { source: '/:path*', headers: [{ key: 'Link', value: '</sitemap.xml>; rel="sitemap"; type="application/xml", </llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt", </llms-full.txt>; rel="alternate"; type="text/plain"; title="llms-full.txt", </.well-known/ai-catalog.json>; rel="describedby"; type="application/ai-catalog+json"; title="AI catalog"' }] },
       // noindex on every other host (*.vercel.app previews); the www host only redirects to the main one, so it isn't tagged either
       { source: '/:path*', missing: [{ type: 'host', value: '(www\\.)?qualityroofingspecialists\\.com' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       // The team's dashboard is never indexed, on any host, and its pages are never cached
