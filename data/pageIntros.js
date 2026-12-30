@@ -9,4 +9,11 @@ export const PAGE_INTROS = {
     accent: 'around your business',
     link: { label: 'Request a roof survey', href: '#roof-check' },
   },
+  '/residential-roofing/': {
+    image: '/images/residential-roof-evaluation-tile-home-dusk.webp',
+    alt: 'A roofer from Quality Roofing Specialists points out a clay tile roof to a homeowner, with photos of the roof on a tablet',
+    accent: 'what can stay',
+    link: { label: 'Book a free roof evaluation', href: '#roof-check' },
+    at: '58% 50%',
+  },
 };
