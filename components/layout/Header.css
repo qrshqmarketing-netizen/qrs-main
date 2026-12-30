@@ -484,20 +484,20 @@ html:root body main#top .hf-film.hf-film .qh-film-copy {padding-top:calc(var(--m
 html:root body main .pd-hero.pd-hero {min-height:calc(clamp(420px,62svh,640px) + var(--menu-h))}
 html:root body main .pd-hero.pd-hero .pd-hero-inner {padding-top:calc(var(--menu-h) + 32px)}
 /* films and photos (not the ridge picture) are a little darker at the very top, so the white words read on a bright sky */
-html:root body main .hf-film:not(.hf-wave) .qh-hero-bg:before {content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(var(--menu-h) * 2.4);background:linear-gradient(rgba(2,14,30,.74),rgba(2,14,30,.5) 32%,rgba(2,14,30,.16) 72%,transparent);pointer-events:none}
+html:root body main .hf-film:not(.hf-wave) .qh-hero-bg:before {content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(var(--menu-h) * 2.4);background:linear-gradient(rgba(0,0,0,.74),rgba(0,0,0,.5) 32%,rgba(0,0,0,.16) 72%,transparent);pointer-events:none}
 
 /* ---------- Liquid glass ----------
    .hd-glass lies behind the bar's words. In Chromium its backdrop-filter is the bending filter; elsewhere the page shows through clear with the same rims.
-   The tints are only as strong as the words need. :before is the light in the glass, :after its bright lower rim. */
-.hd-glass {position:absolute;inset:0;z-index:-1;box-shadow:0 12px 26px -18px rgba(2,20,44,.55);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+   The tints are neutral, white or black, never blue (owner, December 30 2026), and only as strong as the words need. :before is the light in the glass, :after its bright lower rim. */
+.hd-glass {position:absolute;inset:0;z-index:-1;box-shadow:0 12px 26px -18px rgba(0,0,0,.5);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
 .hd-glass svg {position:absolute}
 .hd-glass:before,.hd-glass:after {content:"";position:absolute;inset:0}
 .site-header[data-scrolled]:not(.is-open,:has(.hd-search-box.is-open)) .hd-glass {opacity:1;visibility:visible;transition:opacity .45s ease;-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}
 .site-header[data-scrolled][data-liquid]:not(.is-open,:has(.hd-search-box.is-open)) .hd-glass {-webkit-backdrop-filter:url(#hd-liquid) saturate(1.35);backdrop-filter:url(#hd-liquid) saturate(1.35)}
-.hd-glass:before {background:linear-gradient(rgba(236,244,253,.66),rgba(240,246,253,.56) 46%,rgba(214,230,248,.14) 82%,rgba(255,255,255,.42));transition:opacity .3s ease}
-.hd-glass:after {box-shadow:0 1px 0 rgba(6,45,87,.3),inset 0 -1px 0 #fff,inset 0 -3px 3px rgba(255,255,255,.85),inset 0 -17px 15px -9px rgba(28,84,148,.42),inset 0 1px 0 rgba(255,255,255,.9),inset 0 12px 12px -11px rgba(28,84,148,.22)}
-.site-header[data-tone="dark"] .hd-glass:before {background:linear-gradient(rgba(4,26,54,.56),rgba(4,26,54,.46) 46%,rgba(4,26,54,.05) 82%,rgba(150,195,255,.2))}
-.site-header[data-tone="dark"] .hd-glass:after {box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -3px 4px rgba(170,205,255,.42),inset 0 -17px 15px -9px rgba(120,175,240,.24),inset 0 1px 0 rgba(255,255,255,.28)}
+.hd-glass:before {background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.58) 46%,rgba(255,255,255,.14) 82%,rgba(255,255,255,.42));transition:opacity .3s ease}
+.hd-glass:after {box-shadow:0 1px 0 rgba(0,0,0,.18),inset 0 -1px 0 #fff,inset 0 -3px 3px rgba(255,255,255,.85),inset 0 -17px 15px -9px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.9),inset 0 12px 12px -11px rgba(0,0,0,.08)}
+.site-header[data-tone="dark"] .hd-glass:before {background:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.46) 46%,rgba(0,0,0,.05) 82%,rgba(255,255,255,.14))}
+.site-header[data-tone="dark"] .hd-glass:after {box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -3px 4px rgba(255,255,255,.3),inset 0 -17px 15px -9px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.28)}
 /* asked for less see-through: a solid bar */
 @media (prefers-reduced-transparency:reduce) {
   .hd-glass:before {background:#fff}

@@ -85,6 +85,16 @@ main .hb.hb.hb-say:before{background:linear-gradient(90deg,#062d57 46.2%,rgba(6,
 .hb-say>img{transform-origin:50% 30%} /* the scroll motion enlarges the photo: from between the two faces, so both people stay in */
 @media (min-width:901px){.hb-say>img{left:46%!important;width:54%!important;object-position:50% 50%}.hb-say .hb-in>*{max-width:calc(43vw - var(--hb-side))!important}}
 @media (max-width:900px){main .hb.hb.hb-say:before{background:linear-gradient(0deg,#062d57 52%,rgba(6,45,87,.6) 60%,rgba(6,45,87,0) 74%)}.hb-say{min-height:clamp(700px,96svh,820px)}.hb-say>img{height:52%!important;object-position:51% 50%}}
+/* on a service page (PageStatement.jsx) the band follows the theme: navy words on the page's white in light mode, white on navy in dark mode */
+.hb-say-page{--say-bg:#fff;--say-ink:#062d57;--say-text:#33475c;--say-gold:var(--gold-ink,#7a5a12);color:var(--say-text)}
+:root[data-theme="dark"] .hb-say-page{--say-bg:#062d57;--say-ink:#fff;--say-text:#fff;--say-gold:var(--gold-2,#e9c56a)}
+main .hb-band.hb-band.hb-band.hb-say-page{background-color:var(--say-bg)!important}
+main .hb.hb.hb-say.hb-say-page:before{background:linear-gradient(90deg,var(--say-bg) 46.2%,color-mix(in srgb,var(--say-bg) 45%,transparent) 48%,color-mix(in srgb,var(--say-bg) 0%,transparent) 50.5%)}
+body.studio-site:not(#p1#p2#p3) main#top .hb-band.hb-say-page h2{color:var(--say-ink)!important;text-shadow:none}
+body main#top .hb.hb-say-page h2 em{color:var(--say-gold)!important}
+main#top .hb-band.hb-say-page p,.hb-say-page p a{color:var(--say-text)}
+.hb-say-page .hb-line{border-color:var(--say-ink);color:var(--say-ink)!important}
+@media (max-width:900px){main .hb.hb.hb-say.hb-say-page:before{background:linear-gradient(0deg,var(--say-bg) 52%,color-mix(in srgb,var(--say-bg) 60%,transparent) 60%,color-mix(in srgb,var(--say-bg) 0%,transparent) 74%)}}
 
 /* ---------- The four main pages ---------- */
 main .hb.hb.hb-main{padding-block:clamp(56px,6.4vw,104px) clamp(10px,1.6vw,26px)}

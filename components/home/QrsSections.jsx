@@ -20,6 +20,8 @@ import { sortReviewsFor } from '@/lib/reviewTopics';
 import QrsHomeServices from './QrsHomeServices';
 import QhReviewRotator from './QhReviewRotator';
 import HeroFilm, { WAVE } from './HeroFilm';
+import PageStatement from './PageStatement';
+import { PAGE_INTROS } from '@/data/pageIntros';
 import { sentenceCase } from '@/lib/headings';
 import { ES_HOME_REVIEWS } from '@/data/i18n/esHome';
 import { th } from '@/lib/langHome';
@@ -102,6 +104,7 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
   // Every sub page (owner, December 22 2026): the home page's hero (HeroFilm) over one shared background (WAVE), then the page's animation in a section
   // of its own with its one-line promise, introduction and check points.
   if (cover) {
+    const intro = PAGE_INTROS[crumbs?.at(-1)?.href]; // the home page's statement band in place of the strip and the centered introduction
     return (
       <HeroFilm
         lang={lang}
@@ -116,20 +119,26 @@ export function QhHero({ crumbs, where, title, outcome, text, checks = [], cta, 
           T('Family-owned · Licensed since {year}', { year: BUSINESS.licenseSince.slice(0, 4) }),
         ]}
       >
-        <ProofBar strip lang={lang} />
-        <section className={`qh-wrap hf-scene${illustration ? ' has-scene' : ''}`}>
-          <div className="hf-scene-copy">
-            {crumbs && <RoofIcon href={crumbs.at(-1)?.href} className="qh-page-icon" />}
-            {outcome && <h2>{outcome.replace(/__/g, '')}</h2>}
-            <p className="hf-text"><Rich text={text} /></p>
-            {!hideControls && checks.length > 0 && <ul className="qh-checks">{checks.map((p) => <li key={p}><Check />{p}</li>)}</ul>}
-          </div>
-          {illustration && (
-            <div className="qh-hero qh-illustration">
-              <div className="qh-illustration-inner">{illustration}</div>
-            </div>
-          )}
-        </section>
+        {intro ? (
+          <PageStatement intro={intro} heading={outcome || ''} text={text} />
+        ) : (
+          <>
+            <ProofBar strip lang={lang} />
+            <section className={`qh-wrap hf-scene${illustration ? ' has-scene' : ''}`}>
+              <div className="hf-scene-copy">
+                {crumbs && <RoofIcon href={crumbs.at(-1)?.href} className="qh-page-icon" />}
+                {outcome && <h2>{outcome.replace(/__/g, '')}</h2>}
+                <p className="hf-text"><Rich text={text} /></p>
+                {!hideControls && checks.length > 0 && <ul className="qh-checks">{checks.map((p) => <li key={p}><Check />{p}</li>)}</ul>}
+              </div>
+              {illustration && (
+                <div className="qh-hero qh-illustration">
+                  <div className="qh-illustration-inner">{illustration}</div>
+                </div>
+              )}
+            </section>
+          </>
+        )}
       </HeroFilm>
     );
   }
