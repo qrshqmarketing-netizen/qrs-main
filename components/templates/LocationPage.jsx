@@ -1,5 +1,5 @@
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { cityMenu, LocAsk, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
+import { cityMenu, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
 import FacebookFeed from '@/components/loc/FacebookFeed';
 import Faq from '@/components/sections/Faq';
 import OfficeMap from '@/components/sections/OfficeMap';
@@ -93,7 +93,6 @@ export default async function LocationPage({ location, page, index = 0 }) {
       {projects.length > 0 && <ProjectShow projects={projects} heading={nearby.local ? `Roofing projects in ${city}` : `Recent roofing projects near ${city}`} />}
       {FACEBOOK_FEEDS[slug] && <FacebookFeed pageId={process.env[FACEBOOK_FEEDS[slug].id]} token={process.env[FACEBOOK_FEEDS[slug].token]} place={city} />}
       <Faq heading={`${city} roofing questions`} sub={`Straight answers for ${city} ${commercial ? 'clients' : 'homeowners'}.`} faqs={page.faqs} cta={false} />
-      <LocAsk place={city} countyName={region.name} office={office} commercial={commercial} />
     </main>
   );
 }

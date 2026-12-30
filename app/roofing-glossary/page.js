@@ -1,7 +1,6 @@
 import Image from 'next/image';
 
 import { QhHero, QhRoofAnatomy } from '@/components/home/QrsSections';
-import RoofCheck from '@/components/sections/RoofCheck';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
@@ -94,7 +93,6 @@ export default function RoofingGlossaryPage() {
           ))}
         </div>
       </section>
-      <RoofCheck tone="white" />
     </main>
   );
 }

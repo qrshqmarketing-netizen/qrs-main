@@ -6,7 +6,6 @@ import { MemberBenefits, PlanPicker, PlanRoofs, PlanVisit, TuneUp } from '@/comp
 import { QhHero } from '@/components/home/QrsSections';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import { HeroScene, RoofSystem } from '@/components/shingle/Shingle';
 import { REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
@@ -47,7 +46,6 @@ export default function RoofMaintenancePlansPage() {
       <MemberBenefits />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <Faq heading="Roof Care Plan FAQs" sub="Straight answers about how the plan works." faqs={page.faqs} cta={false} />
-      <RoofCheck tone="white" offer="home" />
     </main>
   );
 }

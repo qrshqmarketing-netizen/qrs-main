@@ -7,7 +7,6 @@ import { QhAreaMap } from '@/components/home/QrsSections';
 import MobileFold from '@/components/ui/MobileFold';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
-import QuickLeadForm from '@/components/widgets/QuickLeadForm';
 import { MAIN_PAGES } from '@/data/homeBrief';
 import { ALL_PLACES, cityPath, findCity, LOCATIONS, regionPath, REGIONS } from '@/data/locations';
 import { nearestCities } from '@/data/nearYou';
@@ -208,31 +207,6 @@ export function LocMap({ region, offices, places }) {
             )}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-// The short request form (its ids are the jump targets of every estimate link); the same lead route and note as the form that was in the hero
-export function LocAsk({ place, countyName, office, commercial }) {
-  const tel = office?.tel || TEL;
-  return (
-    <section className="hb hb-band hb-ask" id="roof-check">
-      <Image src="/images/shingle-roof-replacement-tear-off-drone-view.webp" alt="" fill sizes="100vw" />
-      <div className="hb-in">
-        <h2>{commercial ? `Request a roof survey in ${place}` : `Book a free roof evaluation in ${place}`}</h2>
-        <p>A roofer, not a salesperson, calls you back. A written scope and price comes before any work.</p>
-        <div id="estimate">
-          <QuickLeadForm
-            title=""
-            fine=""
-            button={commercial ? 'Request my roof survey' : 'Book my free evaluation'}
-            service={commercial ? 'Commercial or HOA roofing' : 'Roof inspection / roof check'}
-            note={`Location page: ${place}${countyName && countyName !== place ? ` (${countyName})` : ''}.`}
-            leadSource="location_form"
-          />
-        </div>
-        <p className="hb-call"><SiteLink href="/roof-repair/emergency/">Leaking right now?</SiteLink> <a href={tel}>Call {office?.phone || PHONE}</a></p>
       </div>
     </section>
   );

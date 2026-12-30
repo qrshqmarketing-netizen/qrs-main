@@ -691,7 +691,7 @@ export default function InstantQuote({ openFrom = null, onReady, inline = false,
     <div className={'rm' + (open ? ' open' : '') + (manual ? ' rm-manual' : '') + (inline ? ' rm-inline' : '')} id="rm" data-step={step} ref={rootRef} {...(inline ? { 'data-no-reveal': '' } : {})}>
       {!inline && <>
       {/* The side tab opens the Free Online Roof Estimate page (owner, December 8 2026); other Instant Quote buttons still open the drawer.
-          On the financing page it scrolls to the financing form instead (tabTo). */}
+          tabTo: another target for the tab (unused since December 30 2026). */}
       {tabTo ? (
         <button className="rm-tab" type="button" id="rmTab" ref={tabRef} onClick={tabTo}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -11,37 +11,17 @@ import { langOf } from '@/lib/lang';
 // or right away when someone taps one of its buttons first: that tap is remembered and the drawer opens as soon as it's here.
 const InstantQuote = dynamic(() => import('./InstantQuote'), { ssr: false });
 
-// On the roof financing page the side tab (and any Instant Quote button) goes to the page's financing form instead of the calculator (owner,
-// December 4 2026; components/sections/FinancingForm.jsx). The tab says "Financing Form" there.
-const FINANCING_PATH = '/roof-financing/';
-function toFinancingForm() {
-  const form = document.getElementById('financing-form');
-  if (!form) return false;
-  const lenis = window.__qrsLenis;
-  if (lenis) lenis.scrollTo(form, { offset: -90, force: true });
-  else form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  setTimeout(() => form.querySelector('input[name="name"]')?.focus({ preventScroll: true }), 700);
-  if (window.location.hash !== '#financing-form') history.replaceState(null, '', '#financing-form');
-  return true;
-}
-
 export default function InstantQuoteLoader() {
   const pathname = usePathname();
   // not on the ad landing pages (lib/landing.js), nor on the Spanish home page (the quote tool is English), nor on the Free Online Roof
   // Estimate page, which shows the estimator in the page itself
   const landing = isLandingPath(pathname) || isQuotePath(pathname) || langOf(pathname) === 'es';
-  const financing = pathname === FINANCING_PATH;
   const [load, setLoad] = useState(false);
   const [opener, setOpener] = useState(null); // the button tapped before the drawer was ready
   const ready = useRef(false);
 
   useEffect(() => {
     const onClick = (e) => {
-      if (window.location.pathname === FINANCING_PATH && e.target.closest?.('[data-rm-open]') && toFinancingForm()) {
-        e.preventDefault();
-        e.stopPropagation();
-        return;
-      }
       if (ready.current) return; // the drawer is mounted and handles its own buttons
       const button = e.target.closest?.('[data-rm-open]');
       if (!button) return;
@@ -68,5 +48,5 @@ export default function InstantQuoteLoader() {
     };
   }, []);
 
-  return load && !landing ? <InstantQuote openFrom={opener} onReady={() => { ready.current = true; }} {...(financing ? { tabTo: toFinancingForm, tabLabel: 'Financing Form' } : {})} /> : null;
+  return load && !landing ? <InstantQuote openFrom={opener} onReady={() => { ready.current = true; }} /> : null;
 }

@@ -1,3 +1,4 @@
+import SiteLink from '@/components/ui/SiteLink';
 
 
 import { QhHero, QhPoints, QhStart, QhSteps, QhStory, QhTradeSchedule } from '@/components/home/QrsSections';
@@ -27,7 +28,7 @@ const RELATED = relatedLinks(['/commercial-roofing/', '/residential-roofing/hoa-
 
 const talk = (label = 'Start a Conversation') => (
   <div className="qh-actions">
-    <a className="qh-btn qh-btn-sun" href="#roof-check">{label}</a>
+    <SiteLink className="qh-btn qh-btn-sun" href="#roof-check">{label}</SiteLink>
     <a className="qh-link" href={TEL}>or call {PHONE}</a>
   </div>
 );

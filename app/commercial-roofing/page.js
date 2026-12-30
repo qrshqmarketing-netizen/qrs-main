@@ -10,7 +10,6 @@ import { ProjectShow } from '@/components/home/HomeApproach';
 import Faq from '@/components/sections/Faq';
 
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { hubMetadata } from '@/components/templates/sectionPages';
@@ -66,7 +65,6 @@ export default async function CommercialRoofingPage() {
       <ProjectShow projects={projectsShownOn(COMMERCIAL.href).projects} heading="Commercial roofs we have replaced" />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
-      <RoofCheck offer="commercial" />
     </main>
   );
 }

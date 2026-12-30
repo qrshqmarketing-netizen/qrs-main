@@ -6,7 +6,6 @@ import { HeroScene, RoofServices, RoofSystem } from '@/components/shingle/Shingl
 import TileLooks from '@/components/tile/Tile';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { hubMetadata } from '@/components/templates/sectionPages';
@@ -45,7 +44,6 @@ export default function TileRoofingPage() {
       <StudioProjects projects={work.projects} heading={projectsHeading(hub.keyword, work.exact)} />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
-      <RoofCheck tone="white" offer="home" />
     </main>
   );
 }

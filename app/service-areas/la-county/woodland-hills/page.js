@@ -8,7 +8,7 @@ import ValleyFinder from '@/components/woodland/ValleyFinder';
 import { WhPermits, WhRoofs } from '@/components/woodland/WoodlandSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
 import FacebookFeed from '@/components/loc/FacebookFeed';
-import { cityMenu, LocAsk, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
+import { cityMenu, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
 import Faq from '@/components/sections/Faq';
 
 import OfficeMap from '@/components/sections/OfficeMap';
@@ -53,7 +53,6 @@ export default async function WoodlandHillsPage() {
       {nearby.projects.length > 0 && <ProjectShow projects={nearby.projects} heading="Recent roofing projects near Woodland Hills" />}
       <FacebookFeed pageId={process.env[feed.id]} token={process.env[feed.token]} place={location.city} />
       <Faq heading="Woodland Hills roofing questions" sub="Straight answers for Woodland Hills homeowners." faqs={page.faqs} cta={false} />
-      <LocAsk place={location.city} countyName={region.name} office={office} />
     </main>
   );
 }

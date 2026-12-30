@@ -12,7 +12,6 @@ import { heroOutcome } from '@/data/heroOutcomes';
 import { pageMetadata } from '@/lib/pages';
 import { pageJsonLd } from '@/lib/structuredData';
 import { categoryOf } from '@/lib/blogFilters';
-import RoofCheck from '@/components/sections/RoofCheck';
 
 // Kept out of search results until there's a published post
 export async function generateMetadata() {
@@ -61,7 +60,6 @@ export default async function BlogPage() {
         visual={featured ? <HeroLatestPost post={featured} /> : false}
       />
       <BlogBrowser posts={cards} heading={published.length ? 'Browse Articles' : 'Coming Soon'} />
-      <RoofCheck tone="white" />
     </main>
   );
 }

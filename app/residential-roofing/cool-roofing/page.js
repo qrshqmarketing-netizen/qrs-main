@@ -6,7 +6,6 @@ import { CoolColors, PermitCheck } from '@/components/cool/Cool';
 import { HeroScene, RoofSystem } from '@/components/shingle/Shingle';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { singleMetadata } from '@/components/templates/sectionPages';
@@ -47,7 +46,6 @@ export default function CoolRoofingPage() {
       <StudioProjects projects={work.projects} heading={projectsHeading(page.keyword, work.exact)} />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
-      <RoofCheck tone="white" offer="home" />
     </main>
   );
 }

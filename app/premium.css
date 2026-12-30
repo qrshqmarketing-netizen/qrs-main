@@ -74,3 +74,30 @@ body.studio-site:not(#p1#p2#p3) main .hf-film .qh-hero-bg:after,body.studio-site
 body.studio-site:not(#p1#p2#p3) main .pd-hero-shade:after {content:none!important}
 body.studio-site:not(#p1#p2#p3) main .lp-hero:before {background:linear-gradient(0deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.54) 84%,rgba(0,0,0,.2) 100%)!important}
 body.studio-site:not(#p1#p2#p3) main :is(.hf-film #qh-h1,.pd-hero h1,.lp-hero h1) {text-shadow:0 1px 22px rgba(0,0,0,.5)}
+
+/* ---------- Questions (owner, December 30 2026): the open one is dark, on every page ----------
+   The first starts open and one is open at a time (the shared `name` on <details>). Navy on the light site, a deeper navy with a gold edge on the dark one. */
+body{--faq-open:#062d57}
+:root[data-theme="dark"] body{--faq-open:#011230}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq) {border-radius:0!important;transition:background-color .35s}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details) summary {padding-inline:clamp(14px,1.6vw,24px)!important}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details)>:not(summary) {padding-right:clamp(18px,2.4vw,36px)!important}
+body.studio-site:not(#p1#p2#p3) main .qh-faq details>:not(summary) {padding-left:clamp(14px,1.6vw,24px)!important}
+body.studio-site:not(#p1#p2#p3) main .qh-faq summary {padding-right:52px!important}
+body.studio-site:not(#p1#p2#p3) main .qh-faq summary:after {right:clamp(18px,1.8vw,26px)}
+body.studio-site:not(#p1#p2#p3) main .gl-faq summary {padding-left:clamp(14px,1.6vw,24px)}
+body.studio-site:not(#p1#p2#p3) main .gl-faq summary:after {right:clamp(14px,1.6vw,24px)}
+body.studio-site:not(#p1#p2#p3) main .gl-faq .gl-answer {padding-inline:clamp(14px,1.6vw,24px)}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open] {background:var(--faq-open)!important;border-bottom-color:var(--faq-open)!important;box-shadow:inset 3px 0 0 var(--gold)!important}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open] summary,
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open] summary * {color:#fff!important}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open] summary:before,
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open] summary:after {color:var(--gold-2,#e9c56a)!important}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open]>:not(summary),
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open]>:not(summary) :not(a) {color:#dfe6ee!important}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open]>:not(summary) a {color:#fff!important;text-decoration-color:var(--gold)}
+body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq)[open] summary:focus-visible {outline-color:var(--gold)}
+@media (prefers-reduced-motion:reduce) {body.studio-site:not(#p1#p2#p3) main :is(.faq-item,.qh-faq details,.lc-acc-faq details,.gl-faq) {transition:none}}
+/* the ad landing pages: no numbers, and a round button at the right */
+body.studio-site:not(#p1#p2#p3) main.lp .faq-item>:not(summary) {padding-left:clamp(14px,1.6vw,24px)!important}
+body.studio-site:not(#p1#p2#p3) main.lp.lp .faq-item[open] summary:after {color:#062d57!important}

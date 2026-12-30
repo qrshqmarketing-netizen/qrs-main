@@ -11,7 +11,6 @@ import { ProjectShow } from '@/components/home/HomeApproach';
 import Faq from '@/components/sections/Faq';
 
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
@@ -60,7 +59,6 @@ export default async function TileRoofReplacementPage() {
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       {work.projects.length > 0 && <ProjectShow projects={work.projects} heading={projectsHeading(page.keyword, work.exact) || 'Tile roofs we have worked on'} />}
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
-      <RoofCheck />
     </main>
   );
 }

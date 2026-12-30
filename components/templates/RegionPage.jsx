@@ -1,5 +1,5 @@
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { LocAsk, LocCards, LocHero, LocLines, LocMap, LocOverview, regionMenu, serviceCards } from '@/components/loc/LocBrief';
+import { LocCards, LocHero, LocLines, LocMap, LocOverview, regionMenu, serviceCards } from '@/components/loc/LocBrief';
 import { placeCards } from '@/components/loc/LocHub';
 import Faq from '@/components/sections/Faq';
 import JsonLd from '@/components/ui/JsonLd';
@@ -61,7 +61,6 @@ export default async function RegionPage({ region, page }) {
       <LocMap region={region} offices={offices} places={placeCards(region.slug)} />
       {projects.length > 0 && <ProjectShow projects={projects} heading={`Roofing projects in ${region.name}`} />}
       <Faq heading={`${region.name} roofing questions`} sub={`Straight answers for property owners across ${region.name}.`} faqs={page.faqs} cta={false} />
-      <LocAsk place={region.name} office={offices.length === 1 ? offices[0] : undefined} />
     </main>
   );
 }

@@ -7,7 +7,7 @@ import { FOUND_US_OPTIONS, VISIT_TIMES } from '@/data/estimateOptions';
 import { OFFERS } from '@/data/offers';
 import { BUSINESS, PHONE, TEL } from '@/data/site';
 import {
-  askRole, askTiming, buildingFromLink, drainFromLink, houseColorFromLink, houseFromLink, tileLookFromLink, flatPlaceFromLink, leadFields, shingleFromLink, leakFromLink, NEEDS, newRoofFromLink, prefillForPath, PROPERTIES, puddleFromLink, ROLES, ROOFS, roofsFromLink, START_PATH, stepDone, stepsFor, STEP_LABELS, tileFromLink, valleyFromLink, weightFromLink,
+  askRole, askTiming, buildingFromLink, financingFromLink, drainFromLink, houseColorFromLink, houseFromLink, tileLookFromLink, flatPlaceFromLink, leadFields, shingleFromLink, leakFromLink, NEEDS, newRoofFromLink, prefillForPath, PROPERTIES, puddleFromLink, ROLES, ROOFS, roofsFromLink, START_PATH, stepDone, stepsFor, STEP_LABELS, tileFromLink, valleyFromLink, weightFromLink,
   TIMINGS, URGENCY, zipLikelyServed,
 } from '@/data/start';
 import { currentAttribution } from '@/lib/attribution';
@@ -15,6 +15,7 @@ import { zipPrefixServed } from '@/lib/geo';
 import { hoursText } from '@/lib/hours';
 import { lastPage } from '@/lib/pageTrail';
 import { postLead } from '@/lib/endpoints';
+import useLang from '@/components/ui/useLang';
 import NewsletterCheck from '@/components/ui/NewsletterCheck';
 import { subscribeNewsletter } from '@/lib/subscribeClient';
 import { rememberChatGptUser } from '@/components/ui/ChatGptPixel';
@@ -32,6 +33,7 @@ const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,
 // `modal`: the same steps inside the estimate popup (components/widgets/EstimatePopup.jsx): no offer card beside it, an h2 title (the page has
 // its own h1; a navy side column lists the steps and what the visitor gets), no #estimate id (the page's own form keeps it), and the answers start from the page it opens on plus the link's `query`.
 export default function StartStepper({ modal = false, query = '' }) {
+  const { lang, tr } = useLang(); // Spanish in the window on /es/ pages; the answers are sent in English, as the team's lists use them
   const [answers, setAnswers] = useState({});
   const [contact, setContact] = useState({ name: '', phone: '', email: '', zip: '', company: '', foundUs: '', message: '', date: '', time: '', website: '' });
   // Earliest and latest day the date picker offers (tomorrow to six months out). Set in the browser: this page is built ahead of time, so "today" isn't known yet.
@@ -63,7 +65,7 @@ export default function StartStepper({ modal = false, query = '' }) {
     const house = houseFromLink(params); // or the house style (Los Angeles page)
     // or what the shingles, tiles or puddles look like (Shingle, Tile and Flat Roof Repair pages), or how a flat roof drains (Flat Roof Replacement page), or the house's colors (Shingle Roof Replacement page), or the roofs weighed (Tile Roof Replacement page)
     const seen = { ...shingleFromLink(params), ...tileFromLink(params), ...puddleFromLink(params), ...drainFromLink(params), ...houseColorFromLink(params), ...tileLookFromLink(params), ...flatPlaceFromLink(params), ...weightFromLink(params) };
-    const note = roofs.note || next.note || valley.note || house.note || seen.note || buildingFromLink(params).note || leakFromLink(params).note; // or the building (Commercial page) or the leak (Roof Repair page)
+    const note = roofs.note || next.note || valley.note || house.note || seen.note || buildingFromLink(params).note || leakFromLink(params).note || financingFromLink(params).note; // or the building (Commercial page) or the leak (Roof Repair page)
     if (note) setContact((c) => ({ ...c, message: c.message || note }));
     const known = {
       ...prefillForPath(modal ? window.location.pathname : lastPage()),
@@ -122,18 +124,19 @@ export default function StartStepper({ modal = false, query = '' }) {
     e.preventDefault();
     const digits = contact.phone.replace(/\D/g, '').length;
     if (digits < 10 || digits > 15) {
-      setError('Please enter your full phone number, including the area code.');
+      setError(tr('Please enter your full phone number, including the area code.'));
       return;
     }
     // Phone, ZIP, email and "How did you find us?" are required (owner, December 2 2026); the browser checks them too
-    if (!/^\d{5}$/.test(contact.zip.trim())) return setError('Please enter the five-digit ZIP code of the property.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.email.trim())) return setError('Please enter your email address.');
-    if (!contact.foundUs) return setError('Please tell us how you found us.');
+    if (!/^\d{5}$/.test(contact.zip.trim())) return setError(tr('Please enter the five-digit ZIP code of the property.'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.email.trim())) return setError(tr('Please enter your email address.'));
+    if (!contact.foundUs) return setError(tr('Please tell us how you found us.'));
     setError('');
     setStatus('sending');
     try {
+      const fields = leadFields(answers, contact);
       // `page` is the page the visitor was on before /start/, so the lead says where it came from
-      const res = await postLead({ ...leadFields(answers, contact), website: contact.website, source: 'estimate-form', consent: CONSENT_VERSION, page: (modal ? window.location.pathname : lastPage()) || START_PATH, utm: currentAttribution() });
+      const res = await postLead({ ...fields, message: [lang === 'es' && `Idioma: español (página ${window.location.pathname}).`, fields.message].filter(Boolean).join('\n'), website: contact.website, source: 'estimate-form', consent: CONSENT_VERSION, page: (modal ? window.location.pathname : lastPage()) || START_PATH, utm: currentAttribution() });
       if (!res.ok) throw new Error(String(res.status));
       if (news && contact.email.trim()) subscribeNewsletter({ email: contact.email, name: contact.name, source: 'start-form' }, { keepalive: true }).catch(() => {});
       setStatus('sent');
@@ -149,9 +152,9 @@ export default function StartStepper({ modal = false, query = '' }) {
   const offer = OFFERS[askRole(answers) ? 'commercial' : 'home'];
   const urgent = answers.need === 'repair' && answers.urgency === 'yes';
   const summary = [
-    NEEDS.find((n) => n.id === answers.need)?.label,
-    PROPERTIES.find((p) => p.id === answers.property)?.label,
-    answers.roof && `${ROOFS.find((r) => r.value === answers.roof)?.label} roof`,
+    tr(NEEDS.find((n) => n.id === answers.need)?.label),
+    tr(PROPERTIES.find((p) => p.id === answers.property)?.label),
+    answers.roof && tr('{type} roof', { type: tr(ROOFS.find((r) => r.value === answers.roof)?.label) }),
   ].filter(Boolean);
   const outOfArea = contact.zip.length === 5 && !zipLikelyServed(contact.zip, zipPrefixServed);
   const pickedDay = contact.date ? new Date(`${contact.date}T12:00:00`).getDay() : -1;
@@ -168,8 +171,8 @@ export default function StartStepper({ modal = false, query = '' }) {
           onClick={() => choose(field, item.id, { advance: !(field === 'urgency' && item.id === 'yes') })}
         >
           {modal && <StepIcon id={item.id} />}
-          <b>{item.label}</b>
-          {item.hint && <span>{item.hint}</span>}
+          <b>{tr(item.label)}</b>
+          {item.hint && <span>{tr(item.hint)}</span>}
         </button>
       ))}
     </div>
@@ -177,14 +180,14 @@ export default function StartStepper({ modal = false, query = '' }) {
 
   const chips = (label, items, field) => (
     <fieldset className="st-group">
-      <legend>{label}</legend>
+      <legend>{tr(label)}</legend>
       <div className="st-chips">
         {items.map((item) => {
           const value = item.value || item;
           const on = answers[field] === value;
           return (
             <button type="button" key={value} className={'st-chip' + (on ? ' is-on' : '')} aria-pressed={on} onClick={() => toggle(field, value)}>
-              {item.label || item}
+              {tr(item.label || item)}
             </button>
           );
         })}
@@ -198,11 +201,11 @@ export default function StartStepper({ modal = false, query = '' }) {
         <li key={id} className={(id === step ? 'is-current ' : '') + (i < openAt || stepDone(id, answers) ? 'is-done' : '')}>
           {i <= openAt && id !== step ? (
             <button type="button" onClick={() => go(id)}>
-              <i>{i + 1}</i> <span className="st-l">{STEP_LABELS[id]}</span>
+              <i>{i + 1}</i> <span className="st-l">{tr(STEP_LABELS[id])}</span>
             </button>
           ) : (
             <span aria-current={id === step ? 'step' : undefined}>
-              <i>{i + 1}</i> <span className="st-l">{STEP_LABELS[id]}</span>
+              <i>{i + 1}</i> <span className="st-l">{tr(STEP_LABELS[id])}</span>
             </span>
           )}
         </li>
@@ -210,7 +213,7 @@ export default function StartStepper({ modal = false, query = '' }) {
     </ol>
   );
   const progress = (
-    <div className="st-progress" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={index + 1} aria-label={`Step ${index + 1} of ${steps.length}`}>
+    <div className="st-progress" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={index + 1} aria-label={tr('Step {n} of {total}', { n: index + 1, total: steps.length })}>
       <span style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
     </div>
   );
@@ -234,13 +237,13 @@ export default function StartStepper({ modal = false, query = '' }) {
       </aside>}
       {modal && (
         <aside className="st-side">
-          <p className="st-kicker">{offer.eyebrow}</p>
-          <p className="st-side-title">Your roof, <em>step by step.</em></p>
+          <p className="st-kicker">{tr(offer.eyebrow)}</p>
+          <p className="st-side-title">{tr('Your roof,')} <em>{tr('step by step.')}</em></p>
           {stepList}
           <ul className="st-promise">
-            <li>{askRole(answers) ? 'Roofer-led survey with photos' : 'Free drone roof evaluation'}</li>
-            <li>Written scope and price before any work</li>
-            <li>Licensed, bonded and insured · CSLB #{BUSINESS.license}</li>
+            <li>{tr(askRole(answers) ? 'Roofer-led survey with photos' : 'Free drone roof evaluation')}</li>
+            <li>{tr('Written scope and price before any work')}</li>
+            <li>{tr('Licensed, bonded and insured')} · CSLB #{BUSINESS.license}</li>
           </ul>
         </aside>
       )}
@@ -248,7 +251,7 @@ export default function StartStepper({ modal = false, query = '' }) {
       <div className="form-card st-card" id={modal ? undefined : 'estimate'}>
         {modal ? (
           <div className="st-top">
-            <p className="st-count">Step {index + 1} of {steps.length}</p>
+            <p className="st-count">{tr('Step {n} of {total}', { n: index + 1, total: steps.length })}</p>
             {progress}
           </div>
         ) : (
@@ -260,34 +263,34 @@ export default function StartStepper({ modal = false, query = '' }) {
           </>
         )}
         <div className="st-scroll" ref={scroller}>
-        {prefilled && index === openAt && <p className="st-note">We filled in what we could from the page you were on. Tap {modal ? 'Back' : 'a step above'} to change an answer.</p>}
+        {prefilled && index === openAt && <p className="st-note">{tr(modal ? 'We filled in what we could from the page you were on. Tap Back to change an answer.' : 'We filled in what we could from the page you were on. Tap a step above to change an answer.')}</p>}
 
         {step === 'need' && (
           <section aria-labelledby="st-q">
-            <h2 id="st-q" tabIndex={-1} ref={heading}>What do you need help with?</h2>
-            {modal && <p className="st-sub">Choose the one that comes closest. You can add details later.</p>}
+            <h2 id="st-q" tabIndex={-1} ref={heading}>{tr('What do you need help with?')}</h2>
+            {modal && <p className="st-sub">{tr('Choose the one that comes closest. You can add details later.')}</p>}
             {choices(NEEDS, 'need')}
           </section>
         )}
 
         {step === 'property' && (
           <section aria-labelledby="st-q">
-            <h2 id="st-q" tabIndex={-1} ref={heading}>What kind of property is it?</h2>
+            <h2 id="st-q" tabIndex={-1} ref={heading}>{tr('What kind of property is it?')}</h2>
             {choices(PROPERTIES, 'property')}
           </section>
         )}
 
         {step === 'urgency' && (
           <section aria-labelledby="st-q">
-            <h2 id="st-q" tabIndex={-1} ref={heading}>Is water coming in right now?</h2>
+            <h2 id="st-q" tabIndex={-1} ref={heading}>{tr('Is water coming in right now?')}</h2>
             {choices(URGENCY, 'urgency')}
             {urgent && (
               <div className="st-urgent" role="status">
                 <p>
-                  <strong>Call us now.</strong> The fastest way to reach a roofer is by phone, even after hours or on a weekend. You can also finish this request and we’ll follow up.
+                  <strong>{tr('Call us now.')}</strong> {tr('The fastest way to reach a roofer is by phone, even after hours or on a weekend. You can also finish this request and we’ll follow up.')}
                 </p>
-                <a className="btn btn-plum" href={TEL}>Call {PHONE}</a>
-                <button className="btn btn-gold" type="button" onClick={() => go(firstOpen(answers))}>Continue my request <span className="arrow">→</span></button>
+                <a className="btn btn-plum" href={TEL}>{tr('Call {phone}', { phone: PHONE })}</a>
+                <button className="btn btn-gold" type="button" onClick={() => go(firstOpen(answers))}>{tr('Continue my request')} <span className="arrow">→</span></button>
               </div>
             )}
           </section>
@@ -295,105 +298,105 @@ export default function StartStepper({ modal = false, query = '' }) {
 
         {step === 'details' && (
           <section aria-labelledby="st-q">
-            <h2 id="st-q" tabIndex={-1} ref={heading}>A little about the roof</h2>
+            <h2 id="st-q" tabIndex={-1} ref={heading}>{tr('A little about the roof')}</h2>
             {chips('What kind of roof is it?', ROOFS, 'roof')}
             {askTiming(answers) && chips('When would you like to start? (optional)', TIMINGS, 'timing')}
             {askRole(answers) && chips('Which best describes you? (optional)', ROLES, 'role')}
             <div className="st-actions">
-              <button className="btn btn-gold" type="button" disabled={!answers.roof} onClick={() => go('contact')}>Next <span className="arrow">→</span></button>
+              <button className="btn btn-gold" type="button" disabled={!answers.roof} onClick={() => go('contact')}>{tr('Next')} <span className="arrow">→</span></button>
             </div>
           </section>
         )}
 
         {step === 'contact' && (
           <form onSubmit={submit} aria-labelledby="st-q">
-            <h2 id="st-q" tabIndex={-1} ref={heading}>Where should we reach you?</h2>
+            <h2 id="st-q" tabIndex={-1} ref={heading}>{tr('Where should we reach you?')}</h2>
             {summary.length > 0 && <p className="st-summary">{summary.join(' · ')}</p>}
             {urgent && (
               <p className="st-urgent-line">
-                Water coming in? Call <a href={TEL}>{PHONE}</a> now, even after hours.
+                {tr('Water coming in? Call now, even after hours:')} <a href={TEL}>{PHONE}</a>
               </p>
             )}
             <div className="form-row">
               <div className="field">
-                <label htmlFor="st-name">Name</label>
-                <input id="st-name" name="name" required autoComplete="name" placeholder="Your name" value={contact.name} onChange={setField('name')} />
+                <label htmlFor="st-name">{tr('Name')}</label>
+                <input id="st-name" name="name" required autoComplete="name" placeholder={tr('Your name')} value={contact.name} onChange={setField('name')} />
               </div>
               <div className="field">
-                <label htmlFor="st-phone">Phone</label>
+                <label htmlFor="st-phone">{tr('Phone')}</label>
                 <input id="st-phone" name="phone" type="tel" required autoComplete="tel" placeholder="(310) 555-0123" value={contact.phone} onChange={setField('phone')} />
               </div>
             </div>
             <div className="form-row">
               <div className="field">
-                <label htmlFor="st-zip">ZIP code of the property</label>
-                <input id="st-zip" name="zip" required inputMode="numeric" autoComplete="postal-code" placeholder="90001" pattern="[0-9]{5}" title="Five-digit ZIP code" value={contact.zip} onChange={setField('zip')} />
-                {outOfArea && <small className="st-hint">That ZIP is outside the area we usually work in. You can still send your request, and we’ll tell you for sure.</small>}
+                <label htmlFor="st-zip">{tr('ZIP code of the property')}</label>
+                <input id="st-zip" name="zip" required inputMode="numeric" autoComplete="postal-code" placeholder="90001" pattern="[0-9]{5}" title={tr('Five-digit ZIP code')} value={contact.zip} onChange={setField('zip')} />
+                {outOfArea && <small className="st-hint">{tr('That ZIP is outside the area we usually work in. You can still send your request, and we’ll tell you for sure.')}</small>}
               </div>
               <div className="field">
-                <label htmlFor="st-email">Email</label>
+                <label htmlFor="st-email">{tr('Email')}</label>
                 <input id="st-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={setField('email')} />
               </div>
             </div>
             {!urgent && (
               <div className="form-row">
                 <div className="field">
-                  <label htmlFor="st-date">Preferred date to visit (optional)</label>
+                  <label htmlFor="st-date">{tr('Preferred date to visit (optional)')}</label>
                   <input id="st-date" name="date" type="date" min={days.min} max={days.max} value={contact.date} onChange={setField('date')} />
-                  {weekend && <small className="st-hint">We’re open {hoursText(BUSINESS.hours)}, so we’ll suggest the closest weekday.</small>}
+                  {weekend && <small className="st-hint">{lang === 'es' ? tr('We’re open on weekdays, so we’ll suggest the closest one.') : `We’re open ${hoursText(BUSINESS.hours)}, so we’ll suggest the closest weekday.`}</small>}
                 </div>
                 <div className="field">
-                  <label htmlFor="st-time">Preferred time (optional)</label>
+                  <label htmlFor="st-time">{tr('Preferred time (optional)')}</label>
                   <select id="st-time" name="time" value={contact.time} onChange={setField('time')}>
-                    <option value="">No preference</option>
-                    {VISIT_TIMES.map((option) => <option key={option}>{option}</option>)}
+                    <option value="">{tr('No preference')}</option>
+                    {VISIT_TIMES.map((option) => <option key={option} value={option}>{tr(option)}</option>)}
                   </select>
-                  <small className="st-hint">We’ll confirm the time with you.</small>
+                  <small className="st-hint">{tr('We’ll confirm the time with you.')}</small>
                 </div>
               </div>
             )}
             {askRole(answers) && (
               <div className="field">
-                <label htmlFor="st-company">Property or company name (optional)</label>
+                <label htmlFor="st-company">{tr('Property or company name (optional)')}</label>
                 <input id="st-company" name="company" autoComplete="organization" value={contact.company} onChange={setField('company')} />
               </div>
             )}
             <div className="field">
-              <label htmlFor="st-found">How did you find us?</label>
+              <label htmlFor="st-found">{tr('How did you find us?')}</label>
               <select id="st-found" name="foundUs" required value={contact.foundUs} onChange={setField('foundUs')}>
-                <option value="">Choose one</option>
-                {FOUND_US_OPTIONS.map((option) => <option key={option}>{option}</option>)}
+                <option value="">{tr('Choose one')}</option>
+                {FOUND_US_OPTIONS.map((option) => <option key={option} value={option}>{tr(option)}</option>)}
               </select>
             </div>
             <div className="field">
-              <label htmlFor="st-message">Anything else we should know? (optional)</label>
-              <textarea id="st-message" name="message" placeholder="Leak, stain, storm damage, age of roof, buying or selling, or just checking..." value={contact.message} onChange={setField('message')} />
+              <label htmlFor="st-message">{tr('Anything else we should know? (optional)')}</label>
+              <textarea id="st-message" name="message" placeholder={tr('Leak, stain, storm damage, age of roof, buying or selling, or just checking...')} value={contact.message} onChange={setField('message')} />
             </div>
 
             {/* Spam trap: hidden from people, but bots fill it in (the server then quietly drops the request) */}
             <div className="sr-only" aria-hidden="true">
-              <label htmlFor="st-website">Leave this field empty</label>
+              <label htmlFor="st-website">{tr('Leave this field empty')}</label>
               <input id="st-website" name="website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={setField('website')} />
             </div>
 
             <div className="st-actions">
               <button className="btn btn-gold" type="submit" disabled={status === 'sending' || status === 'sent'}>
-                {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Request Sent ✓' : <>Request My Estimate <span className="arrow">→</span></>}
+                {status === 'sending' ? tr('Sending…') : status === 'sent' ? tr('Request Sent ✓') : <>{tr('Request My Estimate')} <span className="arrow">→</span></>}
               </button>
             </div>
-            <NewsletterCheck id="st-news" checked={news} onChange={setNews} />
+            <NewsletterCheck id="st-news" checked={news} onChange={setNews} tr={tr} />
             <ContactConsent />
             <div className={'form-error' + (error ? ' show' : '')} role="alert">{error}</div>
             <div className={'form-error' + (status === 'error' ? ' show' : '')} role="alert">
-              Sorry, your request didn&rsquo;t go through. Please try again, or call us at <a href={TEL}>{PHONE}</a>.
+              {tr('Sorry, your request didn’t go through. Please try again, or call us at')} <a href={TEL}>{PHONE}</a>.
             </div>
           </form>
         )}
 
         {index > 0 && (
-          <button className="st-back" type="button" onClick={() => go(steps[index - 1])}>← Back</button>
+          <button className="st-back" type="button" onClick={() => go(steps[index - 1])}>← {tr('Back')}</button>
         )}
-        {modal && <p className="ep-call">Rather talk? <a href={TEL}>Call {PHONE}</a></p>}
+        {modal && <p className="ep-call">{tr('Rather talk?')} <a href={TEL}>{tr('Call {phone}', { phone: PHONE })}</a></p>}
         </div>
       </div>
     </div>

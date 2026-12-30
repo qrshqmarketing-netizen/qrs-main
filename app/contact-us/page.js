@@ -1,13 +1,11 @@
-import EstimateForm from '@/components/sections/EstimateForm';
 import Offices from '@/components/sections/Offices';
-import { Check, QhContactCard, QhHero } from '@/components/home/QrsSections';
+import { QhContactCard, QhHero } from '@/components/home/QrsSections';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
 import { CONTACT_LINK, HOME } from '@/data/catalog';
 import { CONTACT_PAGE as page } from '@/data/pages/contact';
 import { BUSINESS, PHONE, TEL } from '@/data/site';
-import { START_PATH } from '@/data/start';
 import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import { hoursList } from '@/lib/hours';
 import { heroOutcome } from '@/data/heroOutcomes';
@@ -56,14 +54,13 @@ const WAYS = [
     links: [
       { label: 'Free Estimate', href: '#roof-check' },
       { label: 'Free online roof estimate', href: QUOTE_PAGE_PATH },
-      { label: 'Step-by-step form', href: START_PATH },
     ],
   },
 ];
 
 // Contact page (content in data/pages/contact.js; offices and hours in data/site.js). Simplified after bakerroofing.com/contact-us/ (owner,
-// November 6 2026): the hero with the "Talk to a roofer" card, three ways to reach us (general questions, a leak now, a new project), the
-// request form on its own and the offices with their own numbers (the addresses match the Google listings). The reviews, ZIP map, FAQ list and
+// November 6 2026): the hero with the "Talk to a roofer" card, three ways to reach us (general questions, a leak now, a new project)
+// and the offices with their own numbers (the addresses match the Google listings). The reviews, ZIP map, FAQ list and
 // closing banner are gone from this page (the FAQ copy stays in data/pages/contact.js, unused).
 export default function ContactPage() {
   return (
@@ -113,20 +110,6 @@ export default function ContactPage() {
                 </ul>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="qh-section qh-contact-form" id="roof-check" aria-labelledby="form-h">
-        <div className="qh-wrap">
-          <div className="qh-form-card" id="estimate">
-            <h2 id="form-h">Request service</h2>
-            <ul className="qh-perks">
-              <li><Check />Takes about two minutes</li>
-              <li><Check />A real person on our team follows up</li>
-              <li><Check />Written scope and price before any work</li>
-            </ul>
-            <EstimateForm />
           </div>
         </div>
       </section>

@@ -5,7 +5,6 @@ import { useId } from 'react';
 import Image from 'next/image';
 import HeroVideo from '@/components/widgets/HeroVideo';
 import Link from 'next/link';
-import EstimateForm from '@/components/sections/EstimateForm';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
 import { BLOG_LINK, blogPath } from '@/data/catalog';
@@ -14,7 +13,6 @@ import { OFFERS } from '@/data/offers';
 import { ALL_PLACES } from '@/data/locations';
 import { CREDENTIALS_PAGE, CREDENTIALS_PUBLIC } from '@/data/pages/credentials';
 import { BBB, BUSINESS, GOOGLE_REVIEWS, PHONE, TEL, TRUST_LOGOS } from '@/data/site';
-import { START_PATH } from '@/data/start';
 import { articleDate } from '@/lib/articles';
 import { sortReviewsFor } from '@/lib/reviewTopics';
 import QrsHomeServices from './QrsHomeServices';
@@ -4586,13 +4584,13 @@ export function QhContactCard({ image, alt = '', rows = [], caption }) {
         <ul>
           {rows.map((r, i) => (
             <li key={r.href} className={i === 0 ? 'ring' : undefined}>
-              <a href={r.href}>
+              <SiteLink href={r.href}>
                 <span className="qh-contact-ico" aria-hidden="true">{r.icon}</span>
                 <span>
                   <b>{r.label}</b>
                   <small>{r.value}</small>
                 </span>
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ul>
@@ -5187,20 +5185,20 @@ const placeless = (title) =>
     .replace(/\s{2,}/g, ' ')
     .trim();
 
-// The FAQ beside the site's estimate form (#roof-check / #estimate)
-export function QhStart({ faqs = [], heading, formHeading, offer = 'home', finance = true, lang = 'en' }) {
+// The page's questions (the request form that sat beside them is the estimate window now, owner, December 30 2026)
+export function QhStart({ faqs = [], heading, offer = 'home', finance = true, lang = 'en' }) {
   const T = (x, v) => th(lang, x, v);
   heading = heading || T('What homeowners ask us most.');
   const home = offer !== 'commercial';
   return (
-    <section className="qh-section qh-start" id="roof-check" aria-labelledby="qh-faq-h">
+    <section className="qh-section qh-start" id="faq" aria-labelledby="qh-faq-h">
       <div className="qh-wrap">
         <div className="qh-faq">
           <p className="qh-kicker">{T('Questions')}</p>
           <h2 id="qh-faq-h">{heading}</h2>
           <MobileFold always total={faqs.length} shown={5} more="Show {n} more questions">
           {faqs.map((f, i) => (
-            <details key={f.q} className={i >= 5 ? 'mfold-x' : undefined} open={i === 0}>
+            <details key={f.q} name="qh-faq-one" className={i >= 5 ? 'mfold-x' : undefined} open={i === 0}>
               <summary>{f.q}</summary>
               <p>
                 <Rich text={f.a} />
@@ -5212,20 +5210,6 @@ export function QhStart({ faqs = [], heading, formHeading, offer = 'home', finan
           <p className="qh-finance">
             <strong>{T('Financing:')}</strong> {T('for home roof replacements, through Momnt Financing or Service Financing, subject to credit approval.')}{' '}
             <SiteLink href="/roof-financing/">{T('How roof financing works')}</SiteLink>
-          </p>
-          )}
-        </div>
-        <div className="qh-form-card" id="estimate">
-          <h2>{formHeading || T(home ? 'Book your free roof evaluation.' : 'Request a roof survey.')}</h2>
-          <ul className="qh-perks">
-            <li><Check />{T('Takes about two minutes')}</li>
-            <li><Check />{T('Photos and a plain-English next step')}</li>
-            <li><Check />{T(home ? 'Written price before any work' : 'Written scope and price before any work')}</li>
-          </ul>
-          <EstimateForm />
-          {lang !== 'es' && (
-          <p className="qh-steps-link">
-            Prefer to answer a few questions instead? <SiteLink href={START_PATH} prefetch={false}>Use the step-by-step form</SiteLink>
           </p>
           )}
         </div>

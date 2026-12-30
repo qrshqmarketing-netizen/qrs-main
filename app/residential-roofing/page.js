@@ -1,6 +1,5 @@
 import Faq from '@/components/sections/Faq';
 
-import RoofCheck from '@/components/sections/RoofCheck';
 import { QhHero } from '@/components/home/QrsSections';
 import '@/components/home/QrsHome.css';
 import '@/app/home.css';
@@ -57,7 +56,6 @@ export default async function ResidentialRoofingPage() {
       <ProjectShow projects={projectsShownOn(RESIDENTIAL.href).projects} heading="Homes we have re-roofed" />
       <ReviewMarquee singleRow heading="Roofing reviews from the people we work for" />
       <Faq heading="Residential roofing questions, answered" sub="Straight answers about residential roofing." faqs={page.faqs} cta={false} />
-      <RoofCheck />
     </main>
   );
 }

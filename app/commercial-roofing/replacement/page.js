@@ -6,7 +6,6 @@ import { HeroScene, RoofSystem } from '@/components/shingle/Shingle';
 import { AroundYourDay, Verdict } from '@/components/creplace/CommercialReplacement';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
@@ -49,7 +48,6 @@ export default function CommercialReplacementPage() {
       <StudioProjects projects={work.projects} heading={projectsHeading(page.keyword, work.exact)} />
       <ReviewMarquee singleRow heading={page.reviewsHeading} />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
-      <RoofCheck tone="white" offer="commercial" />
     </main>
   );
 }

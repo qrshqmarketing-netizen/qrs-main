@@ -6,7 +6,6 @@ import { HeroScene, RoofSystem } from '@/components/shingle/Shingle';
 import { CapSheets, FlameSpots } from '@/components/torch/Torch';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
@@ -48,7 +47,6 @@ export default function TorchDownPage() {
       <StudioProjects projects={work.projects} heading={projectsHeading(page.keyword, work.exact)} />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
-      <RoofCheck tone="white" offer="home" />
     </main>
   );
 }

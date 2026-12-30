@@ -7,7 +7,7 @@ import CityRules from '@/components/la/CityRules';
 import HouseMatch from '@/components/la/HouseMatch';
 import { LaOffices } from '@/components/la/LaSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
-import { cityMenu, LocAsk, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
+import { cityMenu, LocCards, LocHero, LocLines, LocOverview, serviceCards } from '@/components/loc/LocBrief';
 import Faq from '@/components/sections/Faq';
 
 
@@ -46,7 +46,6 @@ export default async function LosAngelesPage() {
       <LaOffices text={westHollywood} />
       {nearby.projects.length > 0 && <ProjectShow projects={nearby.projects} heading="Recent roofs in and around Los Angeles" />}
       <Faq heading="Los Angeles roofing questions" sub="Straight answers for Los Angeles homeowners." faqs={page.faqs} cta={false} />
-      <LocAsk place={location.city} countyName={region.name} office={office} />
     </main>
   );
 }

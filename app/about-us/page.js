@@ -6,7 +6,6 @@ import '@/components/home/HomeApproach.css';
 import { AboutTiles, AsGiving, AsNumbers, AsOffices, AsStory, AsValues, AsWho } from '@/components/about/AboutShow';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import JsonLd from '@/components/ui/JsonLd';
 import { ABOUT_LINK, HOME } from '@/data/catalog';
 import { ABOUT_PAGE as page } from '@/data/pages/about';
@@ -42,7 +41,6 @@ export default function AboutPage() {
       <AsOffices />
       <AsGiving text={page.story.paragraphs[1]} />
       <Faq cta={false} faqs={page.faqs} heading="About QRS: FAQs" />
-      <RoofCheck />
     </main>
   );
 }

@@ -9,7 +9,6 @@ import ProcessSteps from '@/components/sections/ProcessSteps';
 import ServiceStory from '@/components/sections/ServiceStory';
 import RoofDiagram from '@/components/sections/RoofDiagram';
 import { diagramFor } from '@/data/roofDiagrams';
-import RoofCheck from '@/components/sections/RoofCheck';
 
 import JsonLd from '@/components/ui/JsonLd';
 import { projectsShownOn } from '@/data/projectPages';
@@ -20,7 +19,6 @@ import { faqHeading, faqSub, projectsHeading, REVIEWS_HEADING } from './shared';
 import ServicePageSvc from './ServicePageSvc';
 import { ServiceQhHero } from './qhHeroes';
 import PmPacket from '@/components/sections/PmPacket';
-import FinancingForm from '@/components/sections/FinancingForm';
 
 const PROCESS_PHOTOS = {
   tile: [
@@ -151,7 +149,6 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       )}
       {/* The financing form right under the overview on /roof-financing/ (`financingForm` in the page data; owner, December 4 2026): the hero's first
           button scrolls here */}
-      {page.financingForm && <FinancingForm />}
       {/* The blog's roof illustration where it explains this service (data/roofDiagrams.js) */}
       <RoofDiagram diagram={diagramFor(crumbs.at(-1).href)} />
       {/* `about`: a short section of the page's own after the story (the commercial replacement page's "Commercial roofing company in Los Angeles") */}
@@ -178,7 +175,6 @@ export default async function ServicePage({ page, crumbs, eyebrow, scenes = [], 
       {page.showReviews !== false && <ReviewMarquee singleRow heading={page.reviewsHeading || REVIEWS_HEADING} />}
       {page.partners && <PartnerLogos {...page.partners} />}
       {page.faqs?.length > 0 && <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />}
-      <RoofCheck tone="white" offer={offer} />
     </main>
   );
 }

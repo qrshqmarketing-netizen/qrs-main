@@ -11,7 +11,6 @@ import { ProjectShow } from '@/components/home/HomeApproach';
 import Faq from '@/components/sections/Faq';
 
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
@@ -62,7 +61,6 @@ export default async function ShingleRoofRepairPage() {
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       {work.projects.length > 0 && <ProjectShow projects={work.projects} heading={projectsHeading(page.keyword, work.exact) || 'Shingle roofs we have worked on'} />}
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
-      <RoofCheck />
     </main>
   );
 }

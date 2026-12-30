@@ -24,7 +24,7 @@ export default function Faq({
         <MobileFold always total={faqs.length} shown={FOLD_AT} more="Show {n} more questions">
         <div className="faq-list">
           {faqs.map((faq, i) => (
-            <details className={'faq-item' + (i >= FOLD_AT ? ' mfold-x' : '')} open={i === 0} key={faq.q}>
+            <details name={`${id}-one`} className={'faq-item' + (i >= FOLD_AT ? ' mfold-x' : '')} open={i === 0} key={faq.q}>
               <summary>{faq.q}</summary>
               <p>
                 <Rich text={faq.a} />

@@ -1,7 +1,6 @@
 
 import Image from 'next/image';
 import { QhFaqChat, QhHero } from '@/components/home/QrsSections';
-import RoofCheck from '@/components/sections/RoofCheck';
 import JsonLd from '@/components/ui/JsonLd';
 import Rich from '@/components/ui/Rich';
 import SiteLink from '@/components/ui/SiteLink';
@@ -96,12 +95,12 @@ export default async function RoofingFaqPage() {
               </a>
             ))}
           </nav>
-          {groups.map((g) => (
+          {groups.map((g, n) => (
             <section className="gl-group" aria-labelledby={headingId(g.title)} key={g.title}>
               <h2 id={headingId(g.title)}>{g.title}</h2>
               <div className="gl-faqs">
-                {g.faqs.map((f) => (
-                  <details className="gl-faq" key={f.q}>
+                {g.faqs.map((f, i) => (
+                  <details className="gl-faq" name="gl-faq-one" open={n === 0 && i === 0} key={f.q}>
                     <summary>
                       <Rich text={f.q} />
                     </summary>
@@ -120,7 +119,6 @@ export default async function RoofingFaqPage() {
           ))}
         </div>
       </section>
-      <RoofCheck tone="white" />
     </main>
   );
 }

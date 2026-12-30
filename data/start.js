@@ -160,6 +160,9 @@ export function houseFromLink(params) {
   return { roof, note: [name && `House: ${name}`, flat.length && `Flat roof over ${flat.join(', ')}`].filter(Boolean).join('. ') };
 }
 
+// The financing page's button, carried here as ?about=financing
+export const financingFromLink = (params) => (params.get('about') === 'financing' ? { note: 'Financing request: wants monthly payment options through Momnt Financing or Service Financing' } : {});
+
 // Step 3 (repairs only)
 export const URGENCY = [
   { id: 'yes', label: 'Yes, water is coming in now' },
@@ -200,7 +203,8 @@ export function stepDone(step, a) {
 export function prefillForPath(path = '') {
   const a = {};
   const has = (s) => path.includes(s);
-  if (path.startsWith('/commercial-roofing')) a.property = 'commercial';
+  path = path.replace(/^\/es(?=\/)/, ''); // the Spanish pages have the same addresses under /es/
+  if (path.startsWith('/commercial-roofing') || path.startsWith('/contractors') || has('/vernon/')) a.property = 'commercial';
   if (has('/hoa-multi-family')) a.property = 'hoa';
   if (has('/roof-repair') || has('/repair/')) a.need = 'repair';
   if (has('/roof-replacement') || has('/replacement/') || has('/installation/')) a.need = 'replacement';

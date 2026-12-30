@@ -5,7 +5,6 @@ import '@/components/commercial/Commercial.css';
 import { FirstHour, Rescue, StormTarp } from '@/components/emergency/Emergency';
 import Faq from '@/components/sections/Faq';
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 import StudioProjects from '@/components/studio/StudioProjects';
 import { relatedLinks, ServiceQhHero } from '@/components/templates/qhHeroes';
 import { singleMetadata } from '@/components/templates/sectionPages';
@@ -43,7 +42,6 @@ export default function EmergencyRoofRepairPage() {
       <StudioProjects projects={work.projects} heading={projectsHeading(page.keyword, work.exact)} />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <Faq heading={faqHeading(page.keyword)} sub={faqSub(page.keyword)} faqs={page.faqs} cta={false} />
-      <RoofCheck tone="white" offer="home" />
     </main>
   );
 }

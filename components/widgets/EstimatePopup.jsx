@@ -4,16 +4,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from '@/lib/sitePath';
 import { START_PATH } from '@/data/start';
 import { isFocusPath } from '@/lib/landing';
-import { langOf } from '@/lib/lang';
+import useLang from '@/components/ui/useLang';
 import { trackEvent } from '@/lib/tracking';
 import { CloseIcon } from '@/components/ui/icons';
 import './EstimatePopup.css';
 
 // The estimate popup (owner, December 29 2026: "make the free estimate button open the /start/ form in a modal window without leaving the page"):
 // a click on any link to /start/ opens its steps (StartStepper) over the page. It listens on the document, so no button had to change; the
-// link's own ?need= / ?roof= ... answers are passed on. Links to the form at the bottom of the page (#estimate) still scroll there, and open
-// the popup only on a page without that form. Without JavaScript, with a modifier key, or if the steps can't load, the link opens /start/.
-// Not on /start/, the online estimate, the ad landing pages (their own form is the point) or the Spanish pages (the steps are English).
+// link's own ?need= / ?roof= ... answers are passed on. Only the home pages still have a form in the page (December 30 2026: "remove the form
+// sections on all pages and send all estimate ctas and links to the modal popup"): an old #estimate or #roof-check address opens the window on any
+// other page. Without JavaScript, with a modifier key, or if the steps can't load, the link opens /start/. Spanish on the /es/ pages.
+// Not on /start/, the online estimate or the ad landing pages (their own form is the point).
 const FORM = /^#(estimate|roof-check)$/;
 const loadSteps = () => import('@/components/sections/StartStepper').then((m) => m.default); // fetched when a button is touched, not with the page
 
@@ -32,6 +33,7 @@ const startQuery = (a) => {
 
 export default function EstimatePopup() {
   const pathname = usePathname();
+  const { tr } = useLang();
   const [open, setOpen] = useState(false);
   const [link, setLink] = useState({ query: '', key: 0 }); // key 0: never opened
   const [Steps, setSteps] = useState(null);
@@ -43,9 +45,17 @@ export default function EstimatePopup() {
     opener.current?.focus?.({ preventScroll: true });
   }, []);
 
+  // A new page closes it
+  const shownOn = useRef(pathname);
+  useEffect(() => {
+    if (shownOn.current === pathname) return; // the first page: an #estimate address may just have opened it
+    shownOn.current = pathname;
+    setOpen(false);
+  }, [pathname]);
+
   // Open on any estimate link click (capture phase, so it runs before the link's own scroll or page change)
   useEffect(() => {
-    if (isFocusPath(pathname) || langOf(pathname) === 'es') return undefined;
+    if (isFocusPath(pathname)) return undefined;
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest?.('a[href]');
@@ -65,6 +75,13 @@ export default function EstimatePopup() {
       const a = e.target.closest?.('a[href]');
       if (a && startQuery(a) !== null) loadSteps().catch(() => {});
     };
+    // An address that ends in #estimate (an old link, an email) opens the window where the page has no form
+    if (FORM.test(window.location.hash) && !document.getElementById('estimate')) {
+      setLink((prev) => (prev.key ? prev : { query: '', key: 1 }));
+      setOpen(true);
+      loadSteps().then((C) => setSteps(() => C)).catch(() => {});
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
     document.addEventListener('pointerover', onNear, { passive: true });
     document.addEventListener('focusin', onNear);
     document.addEventListener('click', onClick, true);
@@ -74,9 +91,6 @@ export default function EstimatePopup() {
       document.removeEventListener('focusin', onNear);
     };
   }, [pathname]);
-
-  // A new page closes it
-  useEffect(() => setOpen(false), [pathname]);
 
   // While open: the page behind doesn't scroll (ep-open also pauses the smooth scrolling, StudioMotion.jsx), Escape closes, Tab stays inside
   useEffect(() => {
@@ -115,11 +129,11 @@ export default function EstimatePopup() {
   return (
     <div className={'ep' + (open ? ' is-open' : '')} hidden={!open}>
       <div className="ep-backdrop" onClick={close} aria-hidden="true" />
-      <div className="ep-panel" role="dialog" aria-modal="true" aria-label="Free estimate" tabIndex={-1} ref={panel} data-lenis-prevent>
-        <button type="button" className="ep-close" onClick={close} aria-label="Close the request form">
+      <div className="ep-panel" role="dialog" aria-modal="true" aria-label={tr('Free Estimate')} tabIndex={-1} ref={panel} data-lenis-prevent>
+        <button type="button" className="ep-close" onClick={close} aria-label={tr('Close the request form')}>
           <CloseIcon strokeWidth={1.6} width={22} height={22} />
         </button>
-        {Steps ? <Steps key={link.key} modal query={link.query} /> : <p className="ep-wait" role="status">Loading the questions…</p>}
+        {Steps ? <Steps key={link.key} modal query={link.query} /> : <p className="ep-wait" role="status">{tr('Loading the questions…')}</p>}
       </div>
     </div>
   );

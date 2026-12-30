@@ -9,7 +9,6 @@ import RoofPrice from '@/components/replacement/RoofPrice';
 import Faq from '@/components/sections/Faq';
 
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofCheck from '@/components/sections/RoofCheck';
 
 import { HubQhHero } from '@/components/templates/qhHeroes';
 import { serviceHubMetadata } from '@/components/templates/sectionPages';
@@ -55,7 +54,6 @@ export default async function RoofReplacementPage() {
       <RvNear />
       <ReviewMarquee singleRow heading={REVIEWS_HEADING} />
       <Faq heading={faqHeading(hub.keyword)} sub={faqSub(hub.keyword)} faqs={hub.faqs} cta={false} />
-      <RoofCheck />
     </main>
   );
 }

@@ -46,7 +46,7 @@ export const FAQS = [
   },
   {
     q: 'How soon can someone look at my roof?',
-    a: `Call [${PHONE}](${TEL}) or send the request form on this page, and we’ll set up a time for your free roof evaluation that works for you. If water is coming in right now, call us and see [emergency roof repair](/roof-repair/emergency/).`,
+    a: `Call [${PHONE}](${TEL}) or [send a request](#roof-check), and we’ll set up a time for your free roof evaluation that works for you. If water is coming in right now, call us and see [emergency roof repair](/roof-repair/emergency/).`,
   },
   {
     q: 'What types of roofs do you work on?',

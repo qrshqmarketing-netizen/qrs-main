@@ -245,7 +245,7 @@ export const LOCATION_PAGES = {
       { q: 'Which Long Beach neighborhoods do you serve?', a: 'All of Long Beach, including Belmont Shore, Naples, Belmont Heights, Alamitos Beach, Bixby Knolls, California Heights, Wrigley, Los Altos and Park Estates.' },
       { q: 'Do you work on older and historic homes?', a: 'Yes. On older homes we plan around original details like decorative tile, trim and eaves, and we photo-document the roof before and during the work so nothing is a surprise.' },
       { q: 'Can you replace a flat roof on a beach cottage?', a: 'Yes. Many coastal cottages and additions have low-slope roofs, and a [flat roof replacement](/residential-roofing/flat-roofing/replacement/) starts with a close look at drainage and at the edges, where salt air does the most damage.' },
-      { q: 'How do I book a free roof evaluation in Long Beach?', a: 'Use the form on this page or call us. A roofer will inspect your roof, photograph what they find and walk you through a clear next step.' },
+      { q: 'How do I book a free roof evaluation in Long Beach?', a: '[Send a request](#roof-check) or call us. A roofer will inspect your roof, photograph what they find and walk you through a clear next step.' },
       { q: 'Can I get a roof health check in Long Beach?', a: 'Yes. Our free roof evaluation is the roof health check: a roofer looks at the whole roof with drone footage and photos and tells you what condition it’s in and what, if anything, it needs next. For a check every year, see our [roof maintenance plans](/roof-maintenance-plans/).' },
     ],
     nearby: ['huntington-beach'],
