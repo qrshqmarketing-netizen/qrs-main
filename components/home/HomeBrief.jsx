@@ -197,8 +197,8 @@ export function HomeEstimate({ lang = 'en' }) {
 export function HomeRequest({ lang = 'en' }) {
   const T = (x) => th(lang, x);
   return (
-    <section className="hb hb-band hb-ask" id="roof-check">
-      <Image src={popPhoto('shingle-roof-replacement-tear-off-drone-view')} alt={T('A shingle roof torn off down to the wood deck')} fill sizes="100vw" />
+    <section className="hb hb-band hb-ask hb-crew" id="roof-check">
+      <Image src="/images/roofing-crew-shingle-home-dusk.webp" alt={T('A Quality Roofing Specialists crew in front of a two-story home while two roofers lay shingles')} fill sizes="(min-width: 901px) 100vw, 170vw" />
       <div className="hb-in">
         <h2>{T('Get a roofer’s answer, with photos')}</h2>
         <p>{T('The evaluation is free for homes. For a commercial building or HOA, we set up a roof survey.')}</p>

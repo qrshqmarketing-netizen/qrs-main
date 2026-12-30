@@ -96,6 +96,7 @@ export const ES_HOME = {
   'Read the blog': 'Leer el blog',
   'A home in Encino with new shingle and white flat roofs, seen from above': 'Una casa en Encino con techos nuevos de tejas asfálticas y planos blancos, vista desde arriba',
   'Enter your address and we measure the roof from aerial imagery.': 'Escriba su dirección y medimos el techo con imágenes aéreas. La herramienta está en inglés.',
+  'A Quality Roofing Specialists crew in front of a two-story home while two roofers lay shingles': 'El equipo de Quality Roofing Specialists frente a una casa de dos pisos mientras dos techadores colocan tejas asfálticas',
   'Get a roofer’s answer, with photos': 'Reciba la respuesta de un techador, con fotos',
   'The evaluation is free for homes. For a commercial building or HOA, we set up a roof survey.': 'La evaluación es gratis para casas. Para un edificio comercial o HOA, programamos una revisión del techo.',
   'Book a roofer': 'Agendar un techador',
