@@ -1,8 +1,6 @@
 // The Tile Roof Repair page's own sections (owner, December 24 2026: "layout and elements and components unique to this topic"): components/tile-repair/.
 // The title, description, H1, intro, story, `about` and FAQs stay in data/services/tile.js. Facts are the page's own and those of the tile articles; no
 // prices, lifespans or response times. Links go only to live articles (the tile guide, underlayment and reset articles are retired).
-const GG = '/images/projects/tile-lift-and-relay-garden-grove-92841/tile-garden-grove-92841-';
-const GG_JOB = { label: 'See this project', href: '/projects/tile-lift-and-relay-garden-grove-92841/' };
 const RELAY = '/residential-roofing/tile-roofing/lift-and-relay/';
 const NEW_TILE = '/residential-roofing/tile-roofing/replacement/';
 
@@ -39,7 +37,8 @@ export const TILE_REPAIR = {
     },
     button: 'Have a roofer look under the tile',
   },
-  overview: { image: `${GG}09.webp`, alt: 'Clay tiles lifted and stacked on a townhome roof in Garden Grove, new white underlayment going down and roofers at work', caption: 'Tiles lifted and stacked, with the new layer going down. Garden Grove.', link: GG_JOB, check: 'What we look at first:' },
+  // The overview: the story's statement (data/services/tile.js) over the six places water gets in (TILE_LEAKS, data/roofDiagrams.js). The order is the scene's (tpleaks.js)
+  leaks: { more: 'More about finding a tile roof leak' },
   step: {
     label: 'Why it takes a tile roofer',
     heading: 'One wrong step makes a second repair',
@@ -77,10 +76,7 @@ export const TILE_REPAIR = {
     label: 'A common trouble spot',
     heading: 'Where the tile meets a flat roof',
     text: 'Many Spanish-style homes hide a flat section behind a low wall. Two kinds of roof meet there, and it’s a common place for leaks. We check both sides, because fixing only the tile side can leave the leak in place.',
-    image: '/images/projects/tile-flat-roofing-in-mid-wilshire-90019/mid-wilshire-tile-flat-roof-11.webp',
-    alt: 'New clay tile meeting a white flat roof behind a low tile-capped wall on a building in Mid-Wilshire',
-    caption: 'Clay tile and a new flat roof meeting in Mid-Wilshire.',
-    link: { label: 'See this project', href: '/projects/tile-flat-roofing-in-mid-wilshire-90019/' },
+    link: { label: 'See this project', href: '/projects/tile-flat-roofing-in-mid-wilshire-90019/', text: 'We’ve done both on one building in Mid-Wilshire.' },
     more: { label: 'Flat roof repair', href: '/residential-roofing/flat-roofing/repair/' },
   },
   choose: {
@@ -93,5 +89,5 @@ export const TILE_REPAIR = {
       { title: 'New tile roof', when: 'Most of the tiles are brittle or broken.', keep: 'All new, from the deck up', link: { label: 'Tile roof replacement', href: NEW_TILE } },
     ],
   },
-  areas: { label: 'Tile roof repair near you' },
+  drawn: 'The moving scenes on this page are illustrations. Your own roof is photographed during the visit.',
 };

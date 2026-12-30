@@ -5,30 +5,23 @@ import '@/components/commercial/Commercial.css';
 import '@/components/tile-repair/TileRepair.css';
 import StepTest from '@/components/tile-repair/StepTest';
 import TileLifter from '@/components/tile-repair/TileLifter';
-import { TpChoose, TpJoin, TpMatch, TpOverview, TpSteps } from '@/components/tile-repair/TileRepairSections';
+import { TpChoose, TpJoin, TpLeaks, TpMatch, TpSteps } from '@/components/tile-repair/TileRepairSections';
 import { ProjectShow } from '@/components/home/HomeApproach';
-
 import Faq from '@/components/sections/Faq';
-
 import ReviewMarquee from '@/components/sections/ReviewMarquee';
-import RoofDiagram from '@/components/sections/RoofDiagram';
-
 import { ServiceQhHero } from '@/components/templates/qhHeroes';
 import { serviceMetadata } from '@/components/templates/sectionPages';
 import { faqHeading, faqSub, projectsHeading, REPAIR_ACTIONS, REVIEWS_HEADING } from '@/components/templates/shared';
 import JsonLd from '@/components/ui/JsonLd';
-
 import { findService, serviceCrumbs, TILE } from '@/data/content';
-
 import { projectsShownOn } from '@/data/projectPages';
 import { diagramFor } from '@/data/roofDiagrams';
 import { BUSINESS } from '@/data/site';
-
 import { pageJsonLd } from '@/lib/structuredData';
 
 // The Tile Roof Repair page (owner, December 24 2026: "layout and elements and components unique to this topic"), in the home page's look: is it the tile or
-// the layer under it, where a footstep cracks a tile, which tile it is and how we match it, how a repair goes, where tile meets a flat roof, and four
-// sizes of job. components/tile-repair/; words in data/pages/tileRepair.js; title, description, H1, intro, story, `about` and FAQs in data/services/tile.js.
+// the layer under it, the six places water gets in, where a footstep cracks a tile, which tile it is and how we match it, how a repair goes, where tile meets a
+// flat roof, and four sizes of job, all as live 3D scenes (owner, December 30 2026). components/tile-repair/; words in data/pages/tileRepair.js; title, description, H1, intro, story, `about` and FAQs in data/services/tile.js.
 const page = findService(TILE, 'repair');
 const crumbs = serviceCrumbs(TILE, page);
 const path = crumbs.at(-1).href;
@@ -54,10 +47,9 @@ export default async function TileRoofRepairPage() {
       <JsonLd data={schema} />
       <ServiceQhHero page={{ ...page, heroNotes }} crumbs={crumbs} offer="home" actions={REPAIR_ACTIONS} visual={false} />
       <TileLifter />
-      <TpOverview story={page.story} />
+      <TpLeaks story={page.story} leaks={diagramFor(path)} />
       <StepTest />
       <TpMatch />
-      <RoofDiagram diagram={diagramFor(path)} />
       <TpSteps />
       <TpJoin />
       <TpChoose />

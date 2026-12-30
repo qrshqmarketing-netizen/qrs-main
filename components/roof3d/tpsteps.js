@@ -1,0 +1,31 @@
+// "What happens during a tile repair": the four steps on one roof corner. `state` is the step: 0 trace the water back to where it gets in, 1 lift the tiles and set them
+// aside in order, 2 new underlayment and flashing, 3 the same tiles go back with matches for the broken ones.
+import { Color, Mesh } from 'three';
+import { block, clamp, glow, near as ease, orbit, outBack, plain, prism, smooth, surfaceMaterial, world } from './kit';
+import { drone, rain } from './roof';
+import { ring } from './flat';
+import { P, SPOT, corner, crack, on, stream, torn, trace } from './tilecorner';
+import { shades } from './tilekinds';
+
+const [CU, CV] = SPOT.chimney, HOLE = [CU + 0.42, CV - 0.16], LOOP = [9, 9, 9, 10], STILL = [5.6, 5.6, 6.6, 7.2];
+const VIEW = [{ yaw: 0.16, pitch: 0.46, dist: 7.6, look: [-0.2, 0.26, 0.2] }, { yaw: 0.02, pitch: 0.54, dist: 6.4, look: [-0.55, 0.42, 0.1] }, { yaw: 0.3, pitch: 0.56, dist: 4.9, look: [-0.42, 0.5, -0.28] }, { yaw: -0.14, pitch: 0.46, dist: 6.6, look: [-0.35, 0.36, 0.1] }];
+export default function tpsteps(kit, state) {
+  const w = world({ fov: 25, sun: [-3.8, 5.6, 4.2], reach: 3.0, power: 3.3, small: kit.small, color: '#ffe2bc' }); w.scene.environmentIntensity = 0.74; const g = corner(kit), c = g.userData; w.scene.add(g);
+  const list = c.near(HOLE[0] - 0.04, HOLE[1], 0.42), broken = [...list].sort((a, b) => Math.hypot(a.hx - HOLE[0], -a.hz - HOLE[1]) - Math.hypot(b.hx - HOLE[0], -b.hz - HOLE[1])).slice(0, 3), cuts = broken.map((i, n) => { const s = crack(0.95); s.rotation.y = n; c.A.add(s); return s; }); const rows = 4, base = list.map((i) => i.now.clone()), match = shades('#cf7a50').map((x) => new Color(x)), gold = new Color('#ffca66');
+  const seat = list.map((_, n) => { const col = Math.floor(n / rows), row = n % rows; return [0.12 + col * 0.15, 0.17 + row * 0.19]; }); const rip = torn(kit, HOLE, 0.2, 7); c.A.add(rip);
+  // the new layer: a patch that rolls out over the worn one
+  const pm = surfaceMaterial(kit, 'felt', '#6ea6dd', { scale: 0.8 }), PW = 0.78, PH = 0.72, patch = new Mesh(prism([[0, 0], [PW, 0], [PW, -PH], [0, -PH]], { h: 0.008, bevel: 0.002, scale: 0.8, bottom: true }), pm); patch.position.set(HOLE[0] - PW / 2 - 0.02, 0.021, -HOLE[1] + PH / 2); patch.receiveShadow = true; c.A.add(patch); const roll = block(0.06, 0.06, PH, pm, 0, 0, 0, { bevel: 0.02 }); c.A.add(roll); const nails = Array.from({ length: 10 }, (_, i) => { const n = block(0.02, 0.006, 0.02, plain('#d9e0e6', 0.3, 0.8), HOLE[0] - PW / 2 + 0.04 + (i % 5) * 0.17, 0.022, -HOLE[1] + (i < 5 ? PH / 2 - 0.05 : -PH / 2 + 0.05)); c.A.add(n); return n; });
+  const path = [on(HOLE[0], HOLE[1], 0.03), on(HOLE[0] - 0.05, 0.72, 0.1), on(1.42, 0.5, 0.12), on(1.2, 0.3, 0.12), on(1.1, 0.06, 0.12), on(1.08, -0.05, 0.02)], water = stream(path, 22, { speed: 0.13 }), line = trace([...path].reverse()); w.scene.add(water, line);
+  const halo = ring(0.3); halo.rotation.x = Math.PI / 2 + P; halo.position.copy(on(HOLE[0], HOLE[1], 0.11)); w.scene.add(halo); const warm = glow(2.6, -0.2, 0.7, 0.2, '#ffc36a', 0); w.scene.add(warm); const wet = rain(kit.small ? 200 : 380, [-2.6, 2.5], [-1.4, 1.7], 3.4, { len: 0.12, wind: 0.08, dry: () => -0.9 }); w.scene.add(wet); const fly = drone({ s: 2.0 }); w.scene.add(fly); let sky = +(state === 0);
+  const cam = orbit(w.camera, { ...VIEW[state], sway: 0.22, drift: 0.06 }); let now = state, clock = 0;
+  const pose = (s, x, t) => {
+    const off = s === 0 ? 0 : s === 1 ? smooth(0.8, 5.2, x) : s === 2 ? 1 : 1 - smooth(0.7, 5.0, x), back = s === 3; c.calm();
+    list.forEach((i, n) => { c.moved.add(i); const b = broken.indexOf(i), order = back ? 1 - n / list.length : n / list.length, k = smooth(0, 1, clamp(off * 1.75 - order * 0.75)), [u, v] = seat[n], h = Math.sin(k * Math.PI) * 0.36; i.x = i.hx + (u - i.hx) * k; i.z = i.hz + (-v - i.hz) * k; i.y = i.hy + k * 0.075 + h; i.rx = i.hrx - Math.sin(k * Math.PI) * 0.3; i.rz = Math.sin(k * Math.PI) * (i.k - 0.5) * 0.6; i.now.copy(b >= 0 && back ? match[i.n] : base[n]); if (b >= 0 && back) i.now.lerp(gold, 0.45 * Math.exp(-((x - 5.6 - b * 0.4) ** 2) * 1.6)); c.field.dye(i); if (b >= 0) { cuts[b].visible = !back; cuts[b].position.set(i.x, i.y + 0.028, i.z); } });
+    c.flush(); const lay = s === 2 ? smooth(1.0, 3.6, x) : s === 3 ? 1 : 0; rip.visible = lay < 0.45; patch.visible = lay > 0.004; patch.scale.x = Math.max(0.001, lay); roll.visible = lay > 0.004 && lay < 0.99; roll.position.set(patch.position.x + PW * lay, 0.03, patch.position.z - PH / 2); roll.rotation.z = -lay * 14; nails.forEach((n, i) => { const e = s === 3 ? 1 : outBack(clamp((x - 3.7 - i * 0.12) / 0.3)); n.visible = lay > 0.98 && e > 0.01; n.position.y = 0.022 + (1 - e) * 0.15; });
+    const f = s === 2 ? smooth(4.4, 5.6, x) : +(s === 3); c.bright.visible = f > 0.004; c.bright.position.y = (1 - f) * 0.7; c.rust.visible = f < 0.9; c.strips.forEach((b) => { b.visible = true; });
+    const seek = s === 0 ? smooth(1.4, 4.8, x) : 0; line.userData.run(seek, s === 0 ? 1 - smooth(8.3, 9, x) : 0); water.userData.run(t, s === 0 ? 0.9 : 0); halo.userData.m.opacity = s === 0 ? smooth(4.4, 5.1, x) * (0.8 + 0.2 * Math.sin(t * 3)) : s === 3 ? smooth(5.4, 6.2, x) * 0.7 * (1 - smooth(9, 10, x)) : 0; halo.visible = halo.userData.m.opacity > 0.01; halo.scale.setScalar(1.1 + 0.05 * Math.sin(t * 3));
+    const up = s === 0 ? 1 : s === 3 ? smooth(5.2, 6.4, x) : 0; fly.visible = up > 0.01; if (fly.visible) { const p = s === 0 ? on(1.1 + (HOLE[0] - 1.1) * seek, HOLE[1] * seek, 0) : on(HOLE[0], HOLE[1], 0); fly.position.set(p.x + 0.04 * Math.sin(t), p.y + 1.2 + (1 - up) * 1.4, p.z + 0.12); fly.userData.fly(t, 1 / 60); fly.userData.aim(1.0, 0.3, up * 0.8); } warm.material.opacity = s === 3 ? smooth(5.4, 7, x) * 0.24 : 0;
+  };
+  return { scene: w.scene, camera: w.camera, moving: true, set(s, instant) { if (s !== now || instant) clock = 0; now = s; Object.assign(cam.to, VIEW[s]); if (instant) Object.assign(cam.now, VIEW[s], { look: [...VIEW[s].look] }); }, size(cw, ch) { cam.fit = clamp(1.35 / (cw / ch), 0.94, 1.4); },
+    update(t, dt, p, still) { cam(t, dt, p, still); c.ground.userData.lawn.userData.wind.value = t; clock += dt; sky = still ? +(now === 0) : ease(sky, +(now === 0), dt, 2); wet.userData.set(t, sky * 0.8); pose(now, still ? STILL[now] : clock % LOOP[now], still ? 1.6 : t); } };
+}

@@ -74,7 +74,7 @@ export function ColorStudio() {
 }
 
 // A list whose picked line plays in the scene beside it: the parts of the roof, and the services
-function Steps({ t, items, kind }) {
+export function Steps({ t, items, kind }) {
   return (
     <ol className={`sg-list sg-${kind}`} role="list">
       {items.map((p, i) => (

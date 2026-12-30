@@ -79,7 +79,7 @@ html:root body main#top.showcase .rs-spots li>span{border-radius:50%!important}
 #top.showcase .rs-spots p{margin-top:4px}
 
 /* 5. Four answers: the evaluation sheet over a roofer at work; dark in both themes, the sheet is paper */
-#top.showcase>.rs-answers{position:relative;isolation:isolate;overflow:hidden;background:#021838!important;color:#fff}
+#top.showcase>.rs-answers.rs-answers{position:relative;isolation:isolate;overflow:hidden;background:#021838!important;color:#fff}
 #top.showcase .rs-answers :is(h2,.st-label){color:#fff!important}
 #top.showcase .rs-answers .rs-sub{color:#e9f0f7}
 .rs-answers>img{object-fit:cover;object-position:60% 40%;z-index:-2}

@@ -18,6 +18,7 @@ const LOAD = { planner: () => import('./planner'), samples: () => import('./samp
   tilelift: () => import('./tilelift'), villa: () => import('./villa'), tilesystem: () => import('./tilesystem'), tilejobs: () => import('./tilejobs'),
   flatflow: () => import('./flatflow'), flatplaces: () => import('./flatplaces'), flatsystem: () => import('./flatsystem'), flatjobs: () => import('./flatjobs'),
   relayswap: () => import('./relayswap'), relaychoice: () => import('./relaychoice'), relayjob: () => import('./relayjob'), relaymatch: () => import('./relaymatch'),
+  tplift: () => import('./tplift'), tpleaks: () => import('./tpleaks'), tpfoot: () => import('./tpfoot'), tpshape: () => import('./tpshape'), tpedge: () => import('./tpedge'), tpsteps: () => import('./tpsteps'), tpjoin: () => import('./tpjoin'), tpsizes: () => import('./tpsizes'),
   careyear: () => import('./careyear'), carewear: () => import('./carewear'), carehome: () => import('./carehome'), carevisit: () => import('./carevisit'),
   torchroll: () => import('./torchroll'), torchjob: () => import('./torchjob'), torchspots: () => import('./torchspots'), torchcap: () => import('./torchcap'),
   coolstreet: () => import('./coolstreet'), coolhow: () => import('./coolhow'), coolgrain: () => import('./coolgrain'), coolpermit: () => import('./coolpermit'),

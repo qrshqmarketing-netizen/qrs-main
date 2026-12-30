@@ -26,7 +26,7 @@ const HOME_LEAKS = [
   { title: 'Roof edges', text: 'Wind gets under loose shingles and edge metal at the eaves, and water follows' },
 ];
 
-const TILE_LEAKS = [
+export const TILE_LEAKS = [
   '**Underlayment deterioration:** Aging or damaged material may no longer provide adequate secondary water protection.',
   '**Flashing failure:** Poorly integrated or deteriorated flashing can allow water into roof intersections.',
   '**Broken or displaced tiles:** Openings in the tile covering can expose the layers beneath.',

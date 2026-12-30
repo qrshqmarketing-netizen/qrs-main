@@ -74,6 +74,14 @@ const SCENES = {
   relaychoice: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2].map((i) => [`relaychoice-${i}`, i]) },
   relayjob: { sizes: [[1480, 760], [780, 676]], states: [0.09, 0.34, 0.6, 1].map((at, i) => [`relayjob-${i}`, at]) },
   relaymatch: { sizes: [[1120, 800], [780, 676]], states: ['street', 'back'].map((side) => [`relaymatch-${side}`, side]) },
+  tplift: { sizes: [[1120, 800], [780, 684]], states: ['fine', 'few', 'many'].flatMap((see) => ['dry', 'leak', 'back'].map((inside) => [`tplift-${see}-${inside}`, { see, inside }])) },
+  tpleaks: { sizes: [[1120, 800], [780, 676]], states: [0, 1, 2, 3, 4, 5].map((i) => [`tpleaks-${i}`, i]) },
+  tpfoot: { sizes: [[1120, 800], [780, 676]], states: ['middle', 'overlap'].map((id) => [`tpfoot-${id}`, id]) },
+  tpshape: { sizes: [[1480, 700], [780, 640]], states: ['barrel', 's', 'flat'].map((id) => [`tpshape-${id}`, id]) },
+  tpedge: { sizes: [[900, 620]], states: [['tpedge', 0]] },
+  tpsteps: { sizes: [[1120, 800], [780, 676]], states: four.map((i) => [`tpsteps-${i}`, i]) },
+  tpjoin: { sizes: [[1120, 800], [780, 676]], states: [['tpjoin', 0]] },
+  tpsizes: { sizes: [[1480, 620], [780, 600]], states: four.map((i) => [`tpsizes-${i}`, i]) },
   answers: { sizes: [[1120, 723], [780, 650]], states: four.map((i) => [`answers-${i}`, i]) },
 };
 const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SCENES);

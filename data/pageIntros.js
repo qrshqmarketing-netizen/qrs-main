@@ -16,4 +16,11 @@ export const PAGE_INTROS = {
     link: { label: 'Book a free roof evaluation', href: '#roof-check' },
     at: '58% 50%',
   },
+  '/residential-roofing/tile-roofing/repair/': {
+    image: '/images/tile-roof-repair-roofer-homeowner-clay-tile-home.webp',
+    alt: 'A roofer points up at the clay tile roof of a two-story home while the homeowner looks on, with a Quality Roofing Specialists truck in the driveway',
+    accent: 'beneath the tile',
+    link: { label: 'Book a free roof evaluation', href: '#roof-check' },
+    at: '48% 50%',
+  },
 };
