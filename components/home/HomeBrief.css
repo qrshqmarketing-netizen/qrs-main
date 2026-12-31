@@ -165,8 +165,8 @@ main .hb.hb.hb-ask:before{background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(
 @media (max-width:760px){main .hb.hb.hb-ask:before{background:rgba(0,0,0,.76)}}
 /* the home page's crew photo, laid out like the statement (.hb-say): navy behind the words and the form, the photo beside them, on top on phones */
 main .hb.hb.hb-ask.hb-crew:before{background:linear-gradient(90deg,#062d57 46.2%,rgba(6,45,87,.45) 48%,rgba(6,45,87,0) 50.5%)}
-.hb-crew>img{transform-origin:60% 30%}
-@media (min-width:901px){.hb-crew>img{left:46%!important;width:54%!important;object-position:58% 50%}.hb-crew .hb-in>*{max-width:min(560px,43vw - var(--hb-side))!important}}
+.hb-crew>img{transform-origin:47% 30%}
+@media (min-width:901px){.hb-crew>img{left:46%!important;width:54%!important;object-position:47% 50%}.hb-crew .hb-in>*{max-width:min(560px,43vw - var(--hb-side))!important}}
 @media (max-width:900px){main .hb.hb.hb-ask.hb-crew:before{background:linear-gradient(180deg,rgba(6,45,87,0) 200px,rgba(6,45,87,.6) 262px,#062d57 318px)}.hb-crew>img{height:320px!important;object-position:48% 50%}.hb-crew .hb-in{padding-top:300px}}
 .hb-main{scroll-margin-top:60px}
 

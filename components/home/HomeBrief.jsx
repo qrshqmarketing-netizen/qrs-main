@@ -83,7 +83,7 @@ export function HomeStatement({ lang = 'en' }) {
   const T = (x, vars) => th(lang, x, vars);
   return (
     <section className="hb hb-band hb-say">
-      <Image src="/images/roofer-homeowner-shingle-sample-tile-home.webp" alt={T('A roofer from Quality Roofing Specialists shows a homeowner a shingle sample in front of a home with a clay tile roof')} fill sizes="(min-width: 901px) 90vw, 220vw" />
+      <Image src="/images/roofer-homeowner-tablet-tile-home-evening.webp" alt={T('A roofer from Quality Roofing Specialists goes over a tablet with a homeowner in front of a home with a clay tile roof')} fill sizes="(min-width: 901px) 90vw, 220vw" />
       <div className="hb-in">
         <h2>{T('A roofer looks at your roof')} <em>{T('before anyone tries to sell you one')}</em></h2>
         <p>
@@ -198,7 +198,7 @@ export function HomeRequest({ lang = 'en' }) {
   const T = (x) => th(lang, x);
   return (
     <section className="hb hb-band hb-ask hb-crew" id="roof-check">
-      <Image src="/images/roofing-crew-shingle-home-dusk.webp" alt={T('A Quality Roofing Specialists crew in front of a two-story home while two roofers lay shingles')} fill sizes="(min-width: 901px) 100vw, 170vw" />
+      <Image src="/images/roofing-crew-lead-clipboard-shingle-home-dusk.webp" alt={T('A Quality Roofing Specialists crew in front of a two-story home with a dark shingle roof at dusk, the lead roofer holding a clipboard')} fill sizes="(min-width: 901px) 100vw, 170vw" />
       <div className="hb-in">
         <h2>{T('Get a roofer’s answer, with photos')}</h2>
         <p>{T('The evaluation is free for homes. For a commercial building or HOA, we set up a roof survey.')}</p>
