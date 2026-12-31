@@ -34,7 +34,6 @@ export default function AdminShell({ who, pending = 0, children }) {
   const [folded, setFolded] = useState(false);
   useEffect(() => {
     try {
-      localStorage.setItem('qrs-team', '1'); // this browser belongs to the team: the public site leaves it out of the visitor counts (app/layout.js)
       setFolded(localStorage.getItem('qrs-admin-folded') === '1');
     } catch {}
   }, []);

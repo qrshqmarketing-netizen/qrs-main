@@ -13,9 +13,6 @@ import { visitorId } from '@/lib/visitor';
 // Rendered once in app/layout.js on the live site only (LOAD_TRACKING). The conversion itself is measureChatGptLead(), called by LeadConversion.
 export default function ChatGptPixel({ pixelId }) {
   useEffect(() => {
-    try {
-      if (localStorage.getItem('qrs-team') === '1') return undefined; // the team's own browser isn't counted (app/layout.js)
-    } catch {}
     let started = false;
     const start = async () => {
       const allowed = currentConsent().analytics;

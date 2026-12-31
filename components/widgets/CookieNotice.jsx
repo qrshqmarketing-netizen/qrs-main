@@ -25,8 +25,6 @@ export default function CookieNotice() {
   const { tr } = useLang(); // Spanish on /es/ (data/i18n/es.js)
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState(false);
-  const [mini, setMini] = useState(false); // no answer yet: a small "Cookie settings" chip in the corner instead of the card
-  const kept = useRef(false); // the visitor opened the card again: it stays open
   const [choice, setChoice] = useState({ analytics: true, clarity: true });
   const panel = useRef(null);
   const fromLink = useRef(false); // opened from the footer link: move the focus to the first switch (not on a first visit)
@@ -38,34 +36,15 @@ export default function CookieNotice() {
     if (storedConsent()) return undefined;
     // On a first visit to the home page it waits for the opening splash to finish (lib/splash.js)
     let t;
-    try { if (sessionStorage.getItem('qrs-cookie-mini')) setMini(true); } catch {}
     const stop = afterSplash(() => { t = setTimeout(() => setOpen(true), 1200); });
     return () => { stop(); clearTimeout(t); };
   }, []);
-
-  // Visitors who don't answer (owner, December 31 2026): after 8 seconds, or once they scroll on, the card shrinks to the chip and stays small for
-  // the rest of the visit. A tap on the chip opens the card again. Not while the card is being used (focus inside it, or its settings open).
-  useEffect(() => {
-    if (!open || mini || settings) return undefined;
-    const from = window.scrollY;
-    const shrink = () => {
-      if (kept.current || bar.current?.contains(document.activeElement)) return;
-      setMini(true);
-      try { sessionStorage.setItem('qrs-cookie-mini', '1'); } catch {}
-    };
-    const onScroll = () => { if (Math.abs(window.scrollY - from) > 240) shrink(); };
-    const t = setTimeout(shrink, 8000);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener('scroll', onScroll); };
-  }, [open, mini, settings]);
 
   // The footer link: open again, at the settings
   useEffect(() => {
     const show = () => {
       setChoice(currentConsent());
       fromLink.current = true;
-      kept.current = true;
-      setMini(false);
       setSettings(true);
       setOpen(true);
     };
@@ -74,14 +53,14 @@ export default function CookieNotice() {
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle('cookie-open', open && !mini);
-  }, [open, mini]);
+    document.body.classList.toggle('cookie-open', open);
+  }, [open]);
 
   // While the bar is up, its height is --cookie-h on <html>, so the chat bubble (RoofAssistant.css) rises above it instead of covering its buttons
   useEffect(() => {
     const root = document.documentElement;
     const el = bar.current;
-    if (!open || mini || !el || !('ResizeObserver' in window)) return undefined;
+    if (!open || !el || !('ResizeObserver' in window)) return undefined;
     // Only on phones, where the card spans the width; from 621px it sits at the left and the bubble at the right stays put
     const watch = new ResizeObserver(() => root.style.setProperty('--cookie-h', window.innerWidth < 621 ? `${el.offsetHeight + 12}px` : '0px'));
     watch.observe(el);
@@ -89,20 +68,13 @@ export default function CookieNotice() {
       watch.disconnect();
       root.style.removeProperty('--cookie-h');
     };
-  }, [open, mini]);
+  }, [open]);
 
   useEffect(() => {
     if (open && settings && fromLink.current) panel.current?.querySelector('input:not([disabled])')?.focus({ preventScroll: true });
   }, [open, settings]);
 
   if (!open) return null;
-  if (mini) {
-    return (
-      <button className="cookie-mini" type="button" onClick={() => { kept.current = true; setMini(false); }}>
-        {tr('Cookie settings')}
-      </button>
-    );
-  }
 
   const save = (next) => {
     saveConsent(next);
@@ -141,9 +113,7 @@ export default function CookieNotice() {
         <div className="cookie-bar">
           {!settings && (
             <p>
-              <span className="cookie-long">{tr('We use cookies to keep the site working and, with your OK, to see how it’s used and which of our ads bring requests. By clicking “Accept All”, you agree to our use of cookies.')}</span>
-              {/* phones: one short line, so the card doesn’t cover the page’s own buttons (December 31 2026) */}
-              <span className="cookie-short">{tr('We use cookies to run the site and see which ads bring requests.')}</span>
+              {tr('We use cookies to keep the site working and, with your OK, to see how it’s used and which of our ads bring requests. By clicking “Accept All”, you agree to our use of cookies.')}
               {PRIVACY_POLICY_URL && (
                 <>
                   {' '}

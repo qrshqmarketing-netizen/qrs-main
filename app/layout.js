@@ -109,8 +109,6 @@ export default async function RootLayout({ children }) {
     ? `(function(){
   /* Never on the team dashboard (owner, December 14 2026): no Google Analytics, Google Ads, Clarity or CallRail on /admin/ */
   if(/^\\/admin(\\/|$)/.test(location.pathname))return;
-  /* Nor in a browser someone has signed in to the dashboard with (components/admin/AdminShell.jsx): our own visits and test requests aren't visitors */
-  try{if(localStorage.getItem('qrs-team')==='1')return;}catch(e){}
   var c=null;
   var gpc=navigator.globalPrivacyControl===true;
   try{c=JSON.parse(localStorage.getItem('qrs-consent'));if(!c&&!gpc&&localStorage.getItem('cookieNoticeOk'))c={analytics:true,clarity:true};}catch(e){}

@@ -438,11 +438,3 @@ html body main.lp .lp-now li.is-call .lp-now-num{background:var(--plum);color:#f
 html body main.lp .lp-now li{gap:12px}
 html body main.lp .lp-now h3{font-size:clamp(21px,1.8vw,24px)}
 html body main.lp .lp-video-sub{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
-
-/* Phones and tablets (December 31 2026, from Google Analytics: no form request came from a phone in December): the form starts on the first screen.
-   Less space above, the call button, then the form; the proof line, the reviewers and the quote follow it. */
-@media (max-width:900px){
-  html body main.lp .lp-hero .lp-hero-inner{padding-top:18px;gap:12px}
-  html body main.lp .lp-hero .lp-sub{font-size:15px;line-height:1.45}
-  html body main.lp .lp-hero .lp-call-note,html body main.lp .lp-hero .lp-social,html body main.lp .lp-hero .lp-quote{order:8}
-}

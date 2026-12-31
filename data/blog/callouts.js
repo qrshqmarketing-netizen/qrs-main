@@ -5,8 +5,6 @@
 // The third link opens the step-by-step form with "repair" chosen (the online estimate prices new roofs, not repairs, so it isn't used here).
 const LEAK = 'leak';
 const STORM = 'storm';
-const TILE = 'tile'; // tile and shingle: December 31 2026, from Google Analytics (these articles bring visitors, but none went on to ask for anything)
-const SHINGLE = 'shingle';
 
 export const POST_CALLOUTS = {
   'temporary-roof-repair-options': LEAK,
@@ -22,11 +20,6 @@ export const POST_CALLOUTS = {
   'roof-insurance-claims-california': STORM,
   'roof-storm-damage-signs': STORM,
   'hail-damage-vs-normal-wear': STORM,
-  'clay-vs-concrete-tile-roof': TILE,
-  'spanish-tile-roof-los-angeles': TILE,
-  'tile-lift-and-relay-vs-new-tile-roof': TILE,
-  'shingle-granules-in-gutter': SHINGLE,
-  'asphalt-shingle-vs-tile-roof': SHINGLE,
 };
 
 export const CALLOUT_COPY = {
@@ -37,17 +30,5 @@ export const CALLOUT_COPY = {
   [STORM]: {
     heading: 'Roof damaged in a storm?',
     text: 'We take emergency calls after hours and on weekends, tarp the damage when the repair has to wait and photograph it for your insurer. Not an emergency? Book a free roof evaluation and get the repair price in writing.',
-  },
-  [TILE]: {
-    heading: 'Not sure what’s under your tiles?',
-    text: 'Tiles often outlast the underlayment beneath them. A roofer looks at your roof with drone footage and photos, tells you whether it needs a repair, a lift and relay or a new roof, and puts the price in writing. The roof evaluation is free for homes.',
-    page: { href: '/residential-roofing/tile-roofing/', label: 'Tile roofing' },
-    need: 'inspection',
-  },
-  [SHINGLE]: {
-    heading: 'Wondering how much life your roof has left?',
-    text: 'A roofer looks at your roof with drone footage and photos and tells you plainly whether to repair it, watch it, maintain it or replace it, with the price in writing. The roof evaluation is free for homes.',
-    page: { href: '/residential-roofing/shingle-roofing/', label: 'Shingle roofing' },
-    need: 'inspection',
   },
 };

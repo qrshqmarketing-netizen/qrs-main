@@ -22,10 +22,10 @@ export default function PostCallout({ slug }) {
         <a className="btn btn-plum" href={TEL}>
           Call {PHONE}
         </a>
-        <Link className="btn btn-line" href={copy.page?.href || EMERGENCY_PATH} prefetch={false}>
-          {copy.page?.label || 'Emergency roof repair'}
+        <Link className="btn btn-line" href={EMERGENCY_PATH} prefetch={false}>
+          Emergency roof repair
         </Link>
-        <Link className="pcl-link" href={startHref(copy.need || 'repair')} prefetch={false}>
+        <Link className="pcl-link" href={startHref('repair')} prefetch={false}>
           Free Estimate <span className="arrow" aria-hidden="true">→</span>
         </Link>
       </div>

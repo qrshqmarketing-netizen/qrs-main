@@ -81,12 +81,6 @@ export async function POST(request) {
   if (!name || digits < 10 || digits > 15) return Response.json({ ok: false, error: 'name and phone are required' }, { status: 400 });
   if (email && !EMAIL_RE.test(email)) return Response.json({ ok: false, error: 'invalid email' }, { status: 400 });
 
-  // A request sent from outside the US (December 31 2026: at least 16 of December's 68 counted requests came from abroad) is
-  // still delivered, with a line saying so, but it isn't counted as a conversion in Google Analytics, Google Ads or ChatGPT ads (postLead in
-  // lib/endpoints.js), so the ads don't learn from it. The country comes from Vercel's own header; without it nothing changes.
-  const country = clip(request.headers.get('x-vercel-ip-country'), 2).toUpperCase();
-  const abroad = Boolean(country) && country !== 'US';
-
   const page = clip(body?.page, 300);
   const lead = {
     source,
@@ -100,7 +94,7 @@ export async function POST(request) {
     preferredDate: visitDate(body?.preferredDate),
     preferredTime: VISIT_TIMES.includes(body?.preferredTime) ? body.preferredTime : '',
     address: clip(body?.address, 300),
-    message: [clip(body?.message, 3000), abroad && `Sent from outside the US (${country}).`].filter(Boolean).join('\n'),
+    message: clip(body?.message, 3000),
     quote: source === 'instant-quote' ? quoteSummary(body) : '',
     page: page.startsWith('/') ? page : '',
     // the consent wording the form showed (data/consent.js), for the text follow-ups
@@ -126,9 +120,9 @@ export async function POST(request) {
   }
   if (result.delivered) after(() => confirm().catch((err) => console.error('[autoreply] failed:', err?.message || err)));
   // ChatGPT ads Conversions API (lib/chatgptConversions.js), with the pixel's event_id so the lead counts once
-  if (result.delivered && !abroad) after(() => sendChatGptLead({ ...lead, visitorId: body?.visitorId }, request, body?.eventId).catch((err) => console.error('[chatgpt capi] failed:', err?.message || err)));
+  if (result.delivered) after(() => sendChatGptLead({ ...lead, visitorId: body?.visitorId }, request, body?.eventId).catch((err) => console.error('[chatgpt capi] failed:', err?.message || err)));
   // Local dev with nothing set up: accept the lead (it's in the server log). On the live site, say so when it
   // couldn't be delivered, so the form can ask the visitor to call instead.
-  if (result.delivered || (!result.configured && process.env.NODE_ENV !== 'production')) return Response.json(abroad ? { ok: true, count: false } : { ok: true });
+  if (result.delivered || (!result.configured && process.env.NODE_ENV !== 'production')) return Response.json({ ok: true });
   return Response.json({ ok: false, error: 'not delivered' }, { status: result.configured ? 502 : 503 });
 }
