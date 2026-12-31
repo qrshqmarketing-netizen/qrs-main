@@ -172,8 +172,8 @@ export const COMMERCIAL_CONTENT = {
       // not in the service area, so they are not named.
       // Meta for the searches the owner picked (October 30 2026: industrial roof repairs, industrial roofing contractor, california industrial roofers,
       // industrial roofing services, industrial roofers california). 59 / 158 characters; the description says where in California we work.
-      metaTitle: 'Industrial Roofing in Los Angeles', // rolled back to the October 28 wording (owner, November 2 2026)
-      metaDescription: 'Industrial roofing in LA & Orange County: surveys, repairs and replacement planned around production, rooftop equipment and safe access. Request an estimate.',
+      metaTitle: 'Industrial Roofing Contractor in Los Angeles & Orange County', // Search Console, December 2 to 29 2026 (owner, December 31 2026): industrial roofing contractor(s) 651 impressions at 21-23, industrial roof replacement 489 at 19.6, industrial reroofing 293 at 18.9; was 'Industrial Roofing in Los Angeles'
+      metaDescription: 'Industrial roofing contractor in LA & Orange County: industrial roof repair, reroofing and maintenance planned around production and safe access.',
       image: '/images/vernon-industrial.webp',
       imageAlt: 'Industrial property in Vernon, California',
       // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
@@ -203,6 +203,7 @@ export const COMMERCIAL_CONTENT = {
         ],
       },
       faqs: [
+        { q: 'Do you do industrial roof replacement and reroofing?', a: 'Yes. Industrial reroofing is planned in sections: we survey the roof, agree on the order of work with your facility team, tear off and rebuild one section at a time, and flash every stack, curb and support as we go. If the damage is contained, an [industrial roof repair](/commercial-roofing/industrial-roof-repair/) is the smaller job, and the survey photos show which one you need. See how the phases run on [commercial roof replacement](/commercial-roofing/replacement/).' },
         { q: 'Can you replace our roof without shutting down production?', a: 'For most facilities, yes. We divide the roof into work areas and schedule each one around your shifts and the equipment below. If an area needs to be cleared or covered, you’ll hear about it well before the work reaches it.' },
         { q: 'Why does our roof keep leaking around stacks and vents?', a: 'Penetrations heat up, cool down and sometimes vibrate, and residue from some processes breaks down roofing around them. Flashing that was sealed over rather than properly built tends to fail first. We rebuild those details to suit the conditions on your roof.' },
         { q: 'Are you an industrial roofing contractor in Los Angeles and Orange County?', a: 'Yes. We work with industrial properties across Los Angeles County, including Los Angeles, Vernon and Torrance, Orange County, including Anaheim and Santa Ana, the Inland Empire, including Ontario, Fontana and Riverside, and Santa Clara County around our San Jose office. Industrial roof repairs, reroofing and maintenance are planned with your facility team. Our [service area](/service-areas/) page lists every city we serve.' },
@@ -362,7 +363,7 @@ export const COMMERCIAL_CONTENT = {
         ],
       },
       faqs: [
-        { q: 'What kinds of properties do you roof for property managers?', a: 'Apartment and condo buildings, HOA communities, retail centers, offices, warehouses and industrial buildings across Los Angeles County, Orange County and the Inland Empire. Communities with a board and reserve study are covered on our [HOA & multi-family roofing](/residential-roofing/hoa-multi-family/) page.' },
+        { q: 'What kinds of properties do you roof for property managers?', a: 'Apartment and condo buildings, HOA communities, [retail centers](/commercial-roofing/malls/), [offices](/commercial-roofing/office-buildings/), [churches](/commercial-roofing/churches/), [small shops](/commercial-roofing/shops/), [warehouses](/commercial-roofing/warehouses/) and [industrial buildings](/commercial-roofing/industrial/) across Los Angeles County, [Orange County](/commercial-roofing/orange-county/) and the Inland Empire. Communities with a board and reserve study are covered on our [HOA & multi-family roofing](/residential-roofing/hoa-multi-family/) page.' },
         { q: 'Can you send the photos and scope straight to the owner or board?', a: 'Yes. You decide who gets them: you, the owner, an asset manager or a board contact. Everyone works from the same photos and written scope, and nothing starts until it is approved.' },
         { q: 'How do you handle tenants during roof work?', a: 'We plan access, staging, noise and timing with you or the site contact before work begins. If an area needs to be cleared, you know ahead of time, so tenants can be told.' },
         { q: 'What happens when a tenant reports a leak?', a: 'Call us. If water is coming in, we can tarp the area to stop more damage, then a roofer finds the source and you get photos and a written scope for the repair. See [emergency roof repair](/roof-repair/emergency/) for what to do in the meantime.' },

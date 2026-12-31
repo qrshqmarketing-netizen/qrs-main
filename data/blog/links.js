@@ -152,6 +152,49 @@ const SERVICE_LINKS = {
   'commercial-roof-lifespan': ['/commercial-roofing/inspection/'],
   'spanish-tile-roof-los-angeles': [TILE_REPAIR],
 };
+// Popular pages to weaker ones (owner, December 31 2026: "interlink popular pages to lower volume pages"; Search Console, December 2 to 29 2026). The
+// articles that earn the clicks (temporary repair 31, clay vs. concrete 19, critters 17, Spanish tile 12, inside protection 9, stop a leak 8, granules 7)
+// pass readers to pages with many impressions past position 12 or few links of their own. [address, link words] says what the page is about in the
+// link itself; a plain address uses the page's own name. Added after the rows above; an address already listed takes the words given here.
+const ESTIMATE = ['/free-roof-estimate/', 'Free online roof estimate for your address'];
+const FREE_INSPECTION = ['/roof-inspection/', 'Free roof inspection in Los Angeles & Orange County'];
+const CLAIM = [B('roof-insurance-claims-california'), 'How to file a roof insurance claim in California'];
+const HOA = ['/residential-roofing/hoa-multi-family/', 'HOA roof repair and replacement'];
+const TILE_VS = [B('asphalt-shingle-vs-tile-roof'), 'Tile roof cost vs. shingles, side by side'];
+const I_REPAIR = ['/commercial-roofing/industrial-roof-repair/', 'Industrial roof repair'];
+const PLANS = ['/roof-maintenance-plans/', 'Residential roof maintenance plans'];
+const POPULAR_LINKS = {
+  'temporary-roof-repair-options': [['/roof-repair/storm-damage/', 'Storm damage roof repair in Los Angeles'], FREE_INSPECTION, CLAIM, [B('will-a-roof-patch-match'), 'Will a roof patch match the rest of the roof?'], [C_REPAIR, 'Commercial roof leak repair']],
+  'clay-vs-concrete-tile-roof': [ESTIMATE, FREE_INSPECTION, [TILE_REPLACE, 'Tile roof replacement in Los Angeles'], '/residential-roofing/tile-roofing/concrete/', '/residential-roofing/tile-roofing/slate/', TILE_VS],
+  'keep-critters-out-of-your-roofline': [FREE_INSPECTION, PLANS, [TILE_REPAIR, 'Tile roof repair in Los Angeles'], '/residential-roofing/attic-ventilation/', '/roof-repair/flashing/'],
+  'spanish-tile-roof-los-angeles': [[TILE_REPLACE, 'Spanish tile roof replacement'], '/residential-roofing/tile-roofing/lift-and-relay/', TILE_VS, FREE_INSPECTION, '/residential-roofing/tile-roofing/concrete/'],
+  'protect-your-home-during-a-roof-leak': [['/roof-repair/', 'Roof leak repair in Los Angeles & Orange County'], ['/roof-repair/storm-damage/', 'Storm damage roof repair'], FREE_INSPECTION, CLAIM],
+  'how-to-stop-a-leaking-roof-now': [['/roof-repair/storm-damage/', 'Storm damage roof repair'], [FLAT_REPAIR, 'Flat roof leak repair in Los Angeles'], FREE_INSPECTION],
+  'shingle-granules-in-gutter': [ESTIMATE, FREE_INSPECTION, [SHINGLE_REPLACE, 'Shingle roof replacement in Los Angeles'], PLANS],
+  'how-to-find-a-roof-leak': [FREE_INSPECTION, ['/roof-repair/flashing/', 'Roof flashing repair'], [FLAT_REPAIR, 'Flat roof leak repair'], [C_REPAIR, 'Commercial roof leak repair']],
+  'torch-down-roofing-app-vs-sbs': ['/residential-roofing/flat-roofing/torch-down/', ['/residential-roofing/flat-roofing/replacement/', 'Flat roof replacement in Los Angeles'], I_REPAIR, ['/commercial-roofing/orange-county/', 'Commercial roofing in Orange County'], ESTIMATE],
+  'wooden-roof-pros-and-cons': [ESTIMATE, '/residential-roofing/shingle-roofing/installation/', ['/roof-repair/fire-damage/', 'Fire damage roof repair'], TILE_VS],
+  'asphalt-shingle-vs-tile-roof': [ESTIMATE, FREE_INSPECTION, ['/residential-roofing/shingle-roofing/', 'Shingle roofing in Los Angeles'], '/residential-roofing/tile-roofing/'],
+  'roof-insurance-claims-california': [FREE_INSPECTION, ['/roof-repair/storm-damage/', 'Storm damage roof repair with photos for your insurer'], ['/roof-repair/fire-damage/', 'Fire damage roof repair']],
+  'roof-restoration-vs-replacement': [ESTIMATE, FREE_INSPECTION, PLANS],
+  'asphalt-shingle-roof-guide': [ESTIMATE, FREE_INSPECTION, TILE_VS],
+  'roof-replacement-cost-los-angeles': [ESTIMATE, TILE_VS],
+  'cheapest-roofing-quote': [ESTIMATE],
+  'architectural-vs-3-tab-shingles': [ESTIMATE],
+  'hoa-roof-repair-who-pays': [HOA, ['/commercial-roofing/property-managers/', 'Roofing for property managers']],
+  'what-does-a-roof-inspection-include': [FREE_INSPECTION, ['/commercial-roofing/inspection/', 'Commercial roof inspection']],
+  'best-roofer-los-angeles': [ESTIMATE, FREE_INSPECTION],
+  'roof-coating-worth-it': [[C_REPAIR, 'Commercial roof leak repair'], [C_MAINT, 'Commercial roof maintenance services'], I_REPAIR],
+  'flat-roof-seams-opening-up': [[C_REPAIR, 'Commercial roof leak repair'], I_REPAIR, ['/commercial-roofing/shops/', 'Shop and small business roofing']],
+  'how-to-choose-a-commercial-roofing-contractor': [[INDUSTRIAL, 'Industrial roofing contractor'], '/commercial-roofing/churches/', '/commercial-roofing/office-buildings/', '/commercial-roofing/malls/'],
+};
+const at = (l) => (Array.isArray(l) ? l[0] : l); // a link's address, with or without its own words
 for (const [slug, links] of Object.entries(SERVICE_LINKS)) {
   KEEP_READING[slug] = [...links, ...(KEEP_READING[slug] || []).filter((href) => !links.includes(href))];
+}
+for (const [slug, links] of Object.entries(POPULAR_LINKS)) {
+  const named = new Map(links.map((l) => [at(l), l]));
+  const before = (KEEP_READING[slug] || []).map((l) => { const mine = named.get(at(l)); named.delete(at(l)); return mine || l; });
+  const services = before.filter((l) => !at(l).startsWith('/blog/'));
+  KEEP_READING[slug] = [...services, ...named.values(), ...before.filter((l) => at(l).startsWith('/blog/'))];
 }

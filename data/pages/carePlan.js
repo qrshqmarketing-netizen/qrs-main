@@ -173,6 +173,11 @@ export const CARE_PLAN = {
       q: 'Do you offer roof maintenance in Los Angeles?',
       a: 'Yes. Roof maintenance in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties is what the *RoofCare Plan* is for: seasonal visits with a photo report each time, on shingle, tile and flat roofs. For a commercial building, see [commercial roof maintenance](/commercial-roofing/maintenance/).',
     },
+    // Search Console, December 2 to 29 2026: roof maintenance package (173 at 26.6), residential roof maintenance (166 at 12.5), roof maintenance plan (94 at 36.5)
+    {
+      q: 'What is in a residential roof maintenance package?',
+      a: 'Seasonal visits by our own roofer: debris cleared from the roof, valleys and gutters, flashings and seals checked and topped off, and a photo report with a condition rating after each visit. There are three [plans](#plans), priced by home size, and you pay after each visit. If you only want one visit, book a [one-time tune-up](#tune-up), or see [what a yearly roof tune-up catches](/blog/yearly-roof-tune-up/).',
+    },
     {
       q: 'My roof is almost new. Why start a plan now?',
       a: 'Most manufacturer warranties have maintenance conditions in them, and claims get denied for missing records. Starting now builds the paper trail that protects the warranty you already paid for.',

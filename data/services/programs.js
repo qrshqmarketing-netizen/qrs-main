@@ -350,8 +350,8 @@ export const ROOF_INSPECTION = {
   // "roof inspection and repair", "roofing consultation". The H1 is unchanged.
   // Meta for the searches the owner picked (October 30 2026: roof inspection los angeles, roof inspection service, roof repair specialist, tile roof
   // inspection, roof inspection company near me). 58 / 157 characters.
-  metaTitle: 'Roof Inspection Los Angeles | Professional Roof Inspections', // rolled back to the October 28 wording (owner, November 2 2026)
-  metaDescription: 'Roof inspection company in Los Angeles & Orange County: a free, professional roof inspection service with photos, plain-English advice and one next step.',
+  metaTitle: 'Free Roof Inspection Los Angeles | Roof Inspection Near Me', // Search Console, December 2 to 29 2026 (owner, December 31 2026): roof inspection near me 1,466 impressions at 35, roof inspection los angeles 757 at 13.6; was 'Roof Inspection Los Angeles | Professional Roof Inspections'
+  metaDescription: 'Free roof inspection from a local roof inspection company in Los Angeles & Orange County: drone photos, plain-English answers and one clear next step.',
   image: '/images/shingle-roof-inspection-overhead.webp',
   imageAlt: 'Aerial overhead view of a finished dark grey shingle roof',
   hero: {
@@ -412,6 +412,9 @@ export const ROOF_INSPECTION = {
   },
   faqs: [
     { q: 'Is the roof inspection really free?', a: 'Yes. For homes, our roofer-led roof evaluation is free, with no obligation and nothing to pay up front. We use drone footage to see the roof’s condition, explain what we find in plain English and give you a clear next step. The optional $199 Roof Check is a separate tune-up visit, and the $199 is credited toward a repair or replacement if you move forward.' },
+    // Search Console, December 2 to 29 2026: roof inspection near me (1,466 at 35), roof inspection company (near me) (1,003 at 22-31), roof inspection services
+    { q: 'Are you a roof inspection company near me?', a: 'If your home is in Los Angeles, Orange, Riverside, San Bernardino or Santa Clara County, most likely yes. Our roofers do roof inspections from offices in [West Hollywood](/service-areas/la-county/west-hollywood/), [Woodland Hills](/service-areas/la-county/woodland-hills/), [Vernon](/service-areas/la-county/vernon/) and [San Jose](/service-areas/santa-clara-county/san-jose/). Check your city on our [service areas](/service-areas/) page. For an office, store or warehouse, see [commercial roof inspection](/commercial-roofing/inspection/).' },
+    { q: 'What do your roof inspection services include?', a: 'A roofer checks the roofing, flashings, vents, edges and gutters, uses drone footage for the areas you can’t see from the ground, shows you photos and explains each finding in plain English. You leave with one next step: repair, monitor, maintain or replace. Our [roof inspection checklist](/blog/what-does-a-roof-inspection-include/) lists the 12 things any professional roof inspection should cover.' },
     { q: 'Do you do roof inspection and repair?', a: 'Yes. The roofer who inspects your roof can explain how a problem would be fixed, and if you want us to do the work, you get a written scope and price first. Small issues often go to [roof repair](/roof-repair/); you’re never obliged to hire us after the evaluation.' },
     { q: 'I’m buying a home. Is a general home inspection enough for the roof?', a: 'A general home inspection looks at the whole house, and the roof is one item on a long list. A roofer’s evaluation focuses on the roof alone, with photos of the roofing, flashings and vents. That matters most on tile, which can look sound from the street even when its underlayment is near the end, and on homes with flat sections that are easy to miss from the ground.' },
     { q: 'Can you tell how much life my roof has left?', a: 'We can tell you what condition it’s in and what kind of wear to expect next, but nobody can promise an exact number of years. On tile, most of the underlayment is hidden, so we judge it from the areas we can see, the roof’s history and signs like leaks or stains. The photos help you plan ahead instead of reacting to a leak.' },

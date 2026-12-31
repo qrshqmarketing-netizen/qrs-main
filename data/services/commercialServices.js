@@ -12,8 +12,8 @@ export const COMMERCIAL_SERVICES = [
     // Meta for the searches the owner picked (October 30 2026: commercial roof repair (services, experts), commercial roof repair los angeles,
     // commercial roofing repair(s) orange county, commercial roof leak repair los angeles, commercial roofing replacement orange county).
     // 58 / 160 characters; the survey is never called free.
-    metaTitle: 'Commercial Roof Repair Near Me in Los Angeles', // owner, November 3 2026 (keyword list)
-    metaDescription: 'Commercial roof repair in LA & Orange County: leaks traced at drains, parapets and rooftop units, fixed and photo-documented. Request an estimate.',
+    metaTitle: 'Commercial Roof Repair & Leak Repair in Los Angeles', // Search Console, December 2 to 29 2026 (owner, December 31 2026): commercial roof leak repair 1,579 impressions at 13.4, commercial roof leak 479 at 18; was 'Commercial Roof Repair Near Me in Los Angeles'
+    metaDescription: 'Commercial roof repair and commercial roof leak repair in LA & Orange County: leaks traced at drains, seams and rooftop units, with photos of every fix.',
     image: '/images/projects/commercial-flat-roof-replacement-westminster-92683/commercial-flat-roof-westminster-92683-16.webp', // commercial roofs on every commercial page (owner, November 12 2026): a rooftop unit and its flashed curb
     imageAlt: 'Roofers working around a rooftop unit and its flashed curb on a white low-slope commercial roof',
     // Supporting section from the Search Console export of December 4 2026 (3 months; ServicePage `about`): the page shows at 20-37 for
@@ -44,6 +44,8 @@ export const COMMERCIAL_SERVICES = [
       ],
     },
     faqs: [
+      // Search Console, December 2 to 29 2026: commercial roof leak repair (1,579 at 13.4), commercial roof leak (479 at 18), repair commercial roof
+      { q: 'How does commercial roof leak repair work?', a: 'A roofer starts with where and when the water shows up inside, then works back across the roof: seams, drains, scuppers, parapet walls and the flashing at rooftop units. When the source isn’t obvious, a water test one section at a time narrows it down. You see photos of the opening and a written scope and price, then we fix what failed and photograph the finished repair. Our guide to [finding a leak on a commercial flat roof](/blog/find-a-leak-on-a-commercial-flat-roof/) shows what your staff can note before we arrive.' },
       { q: 'Do your commercial roofers repair roofs across Los Angeles?', a: 'Yes. Commercial roof repair in Los Angeles, Orange, Riverside, San Bernardino and Santa Clara Counties is everyday work for our commercial roofers: leaks at drains, parapets, seams and rooftop equipment on offices, retail, warehouses and [industrial buildings](/commercial-roofing/industrial/). A roofer traces the leak, shows you photos and gives you a written scope and price before the repair.' },
       { q: 'Can you repair storm damage on a commercial roof?', a: 'Yes. When Santa Ana winds or a winter storm damage the roof or start a leak, call us: a roofer assesses and photo-documents the damage and adds temporary protection if it’s needed to limit further water damage. The permanent repair follows with a written scope and price, and our photos and scope can be shared with your insurance company. Learn more about [emergency and storm-damage roof repair](/roof-repair/emergency/).' },
       { q: 'Our roof drain keeps backing up. Is that a roofing problem?', a: 'Often, yes. Debris can clog the strainer, the flashing around the drain bowl can fail, or low spots can keep water from reaching the drain at all. We check all three and repair the roofing side, and if the blockage is deeper in the drain line, we’ll tell you so a plumber can clear it.' },
@@ -116,8 +118,8 @@ export const COMMERCIAL_SERVICES = [
     title: 'Commercial Roof Maintenance & Inspections',
     navLabel: 'Inspection & Maintenance',
     card: 'Scheduled inspections and upkeep for commercial roofs, with photo reports for owners, managers and boards, and drain and flashing issues caught early.',
-    metaTitle: 'Commercial Roof Maintenance in Los Angeles',
-    metaDescription: 'Commercial roof maintenance in LA & Orange County: scheduled inspections, photo reports and drains and flashings kept in check. Ask about a maintenance plan.',
+    metaTitle: 'Commercial Roof Maintenance Services in Los Angeles', // Search Console, December 2 to 29 2026 (owner, December 31 2026): commercial roof maintenance services 263 impressions at 28, near me 271 at 20.6
+    metaDescription: 'Commercial roof maintenance services in LA & Orange County: scheduled visits, photo reports, and drains and flashings kept in check. Ask about a plan.',
     image: '/images/projects/commercial-flat-roof-replacement-westminster-92683/commercial-flat-roof-westminster-92683-12.webp',
     imageAlt: 'A white commercial roof surface with a rooftop unit, seams and flashings, as checked during commercial roof maintenance',
     // Supporting section from the Search Console export of November 30 2026 (ServicePage `about`): the searches this page shows for, answered in one place
@@ -147,6 +149,7 @@ export const COMMERCIAL_SERVICES = [
       ],
     },
     faqs: [
+      { q: 'What do commercial roof maintenance services include?', a: 'Scheduled visits by a roofer who clears debris from drains and scuppers, checks seams, parapet walls and the flashing at rooftop units, reseals small openings and sends a photo report after each visit. Anything bigger gets a written scope and price first. We maintain [office](/commercial-roofing/office-buildings/), [retail](/commercial-roofing/retail/), [warehouse](/commercial-roofing/warehouses/) and [industrial](/commercial-roofing/industrial/) roofs, and whole portfolios for [property managers](/commercial-roofing/property-managers/).' },
       { q: 'How often should a commercial roof be inspected?', a: 'It depends on the roof’s age, its condition and how much equipment and foot traffic it sees. Good times for a check include before the rainy season, after a major storm and after other trades have worked on the roof. With a maintenance plan, the visit schedule is set around your roof rather than a fixed formula.' },
       { q: 'Who gets the photo reports?', a: 'You decide. Reports can go to the owner, the property manager, a facilities lead or a board contact, and the photos are easy to forward to tenants or keep with your building records.' },
       { q: 'Can other contractors’ rooftop work cause leaks?', a: 'It can. HVAC service, sign installs and new equipment can leave behind damaged flashing, open penetrations or dropped screws that end up in the drains. A check after that work catches the damage before the next rain finds it.' },

@@ -144,11 +144,12 @@ function PostSection({ section, id, slug }) {
 function keepReading(post, posts = []) {
   const own = JSON.stringify([post.intro, post.sections, post.faqs, post.closing]);
   return (KEEP_READING[post.slug] || [])
-    .filter((href) => !own.includes(`(${href})`))
-    .map((href) => {
-      if (!href.startsWith('/blog/')) return relatedLinks([href])[0];
+    .map((l) => (Array.isArray(l) ? l : [l])) // [address, link words]: the words are optional
+    .filter(([href]) => !own.includes(`(${href})`))
+    .map(([href, words]) => {
+      if (!href.startsWith('/blog/')) return words ? { href, label: words } : relatedLinks([href])[0];
       const other = posts.find((p) => blogPath(p.slug) === href);
-      return other && { href, label: other.title };
+      return other && { href, label: words || other.title };
     })
     .filter(Boolean);
 }
@@ -158,6 +159,7 @@ function keepReading(post, posts = []) {
 function relatedArticles(post, posts = [], limit = 3) {
   const others = posts.filter((p) => p.slug !== post.slug);
   const listed = (KEEP_READING[post.slug] || [])
+    .map((l) => (Array.isArray(l) ? l[0] : l))
     .filter((href) => href.startsWith('/blog/'))
     .map((href) => others.find((p) => blogPath(p.slug) === href))
     .filter(Boolean);

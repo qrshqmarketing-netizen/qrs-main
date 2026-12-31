@@ -53,8 +53,8 @@ export function HomeReplacement({ lang = 'en' }) {
 const S = '/residential-roofing/';
 const GROUPS = [
   ['Roof replacement services', [`${S}shingle-roofing/replacement/`, `${S}tile-roofing/replacement/`, `${S}tile-roofing/lift-and-relay/`, `${S}flat-roofing/replacement/`, `${S}flat-roofing/torch-down/`, `${S}cool-roofing/`, '/commercial-roofing/replacement/']],
-  ['Roof repair services', [`${S}shingle-roofing/repair/`, `${S}tile-roofing/repair/`, `${S}flat-roofing/repair/`, '/roof-repair/flashing/', '/roof-repair/storm-damage/', '/roof-repair/emergency/']],
-  ['Commercial roofing services', ['/commercial-roofing/repair/', '/commercial-roofing/inspection/', '/commercial-roofing/maintenance/', '/commercial-roofing/industrial/', '/commercial-roofing/warehouses/', '/commercial-roofing/property-managers/']],
+  ['Roof repair services', [`${S}shingle-roofing/repair/`, `${S}tile-roofing/repair/`, `${S}flat-roofing/repair/`, '/roof-repair/flashing/', '/roof-repair/storm-damage/', '/roof-repair/fire-damage/', '/roof-repair/emergency/']],
+  ['Commercial roofing services', ['/commercial-roofing/repair/', '/commercial-roofing/inspection/', '/commercial-roofing/maintenance/', '/commercial-roofing/industrial/', '/commercial-roofing/industrial-roof-repair/', '/commercial-roofing/orange-county/', '/commercial-roofing/warehouses/', '/commercial-roofing/property-managers/']],
 ];
 
 // Every service page with its own card line (data/content.js), so nothing is written twice

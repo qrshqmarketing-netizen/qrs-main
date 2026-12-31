@@ -11787,7 +11787,7 @@ export const BLOG_POSTS = [
   },
   {
     slug: 'asphalt-shingle-roof-guide',
-    revision: 2, // 1: rewritten from our point of view (owner, October 29 2026); 2: the metal links taken out while metal roofing is hidden (November 2 2026). POST /api/posts/sync/ after the deploy
+    revision: 3, // 1: rewritten from our point of view (owner, October 29 2026); 2: the metal links taken out while metal roofing is hidden (November 2 2026). POST /api/posts/sync/ after the deploy
     title: 'Asphalt Shingle Roofs: The Complete SoCal Guide',
     keyword: 'asphalt shingle roofs',
     topics: ['shingle', 'replacement', 'repair', 'ventilation', 'maintenance'],
@@ -11795,7 +11795,7 @@ export const BLOG_POSTS = [
     metaDescription:
       'Asphalt shingle roofs in Southern California: 3-tab vs. architectural, how sun, heat and salt air age them, attic ventilation and a roof built from the deck up.',
     datePublished: '2026-10-28',
-    dateModified: '2026-10-29',
+    dateModified: '2026-12-31',
     excerpt:
       'Shingles cover more Southern California homes than any other roof. Here is how they age in our sun, why the attic matters as much as the shingles and what a roof built from the deck up includes.',
     image: '/images/blog/asphalt-shingle-roof-guide.webp',
@@ -11921,6 +11921,7 @@ export const BLOG_POSTS = [
       },
     ],
     faqs: [
+      { q: 'What is an asphalt roof?', a: 'On a home, an asphalt roof usually means asphalt shingles: a mat coated in asphalt and covered in mineral granules, laid in overlapping rows. Asphalt is also used on flat roofs, as rolled [modified bitumen](/residential-roofing/flat-roofing/torch-down/) sheets. See the main [types of asphalt shingles](/blog/types-of-asphalt-shingles/) side by side.' },
       { q: 'How long do asphalt shingles last in Southern California?', a: 'It depends on the shingle, how well the attic is ventilated, how much sun the roof gets and how it was installed. Granule loss, curling and brittle shingles across the roof are the signs it is wearing out; a roof evaluation tells you where yours stands.' },
       { q: 'Are architectural shingles worth it?', a: 'For most new shingle roofs here, we think so: they are thicker than 3-tab shingles and have more depth. Our [comparison](/blog/architectural-vs-3-tab-shingles/) explains the differences.' },
       { q: 'Can new shingles go over the old ones?', a: 'On our shingle roof replacements, the old shingles, nails and underlayment come off and the deck is checked, so the new roof starts from a solid base.' },
@@ -12541,13 +12542,12 @@ export const BLOG_POSTS = [
     keyword: 'shingle vs. tile roof',
     topics: ['replacement', 'shingle', 'tile', 'underlayment'],
     metaTitle: 'Shingle vs. Tile Roof: Cost, Weight and Which Fits Your Home',
-    metaDescription:
-      'Shingle vs. tile roof for a Los Angeles home: how cost, weight, aging, fire rating and upkeep compare, and which homes each roof suits best.',
+    metaDescription: 'Shingle vs. tile roof, side by side: tile roof cost vs. shingles, weight, aging, fire rating and upkeep, and how to tell which your home is built for.',
     datePublished: '2026-10-13',
-    dateModified: '2026-10-16',
+    dateModified: '2026-12-31',
     // No prices in this article (owner, October 16 2026): cost is described in general terms. `revision` copies this text over the live
     // copy in Supabase once (lib/postsStore.js applyFileRevisions); raise it after the next change made here.
-    revision: 4, // 4: meta title from Search Console (November 20 2026)
+    revision: 5, // 4: meta title from Search Console (November 20 2026)
     excerpt:
       'Asphalt shingles and tile are the two roofs you see most across Los Angeles. Here is how they compare on cost, weight, aging, fire rating and upkeep, and how to tell which one your home is built for.',
     image: '/images/blog/asphalt-shingle-vs-tile-roof.webp',
@@ -13256,7 +13256,7 @@ export const BLOG_POSTS = [
     topics: ['flat', 'replacement', 'repair', 'commercial'],
     metaTitle: 'What Is Torch-Down Roofing? APP vs. SBS Explained',
     metaDescription:
-      'Torch-down roofing explained: how APP and SBS modified bitumen differ, how a two-layer flat roof is built, signs it needs repair and how it compares with self-adhered sheets.',
+      'What is torch-down roofing? How APP and SBS modified bitumen differ, how a two-layer flat roof is built, signs it needs repair and how it compares.',
     datePublished: '2026-10-13',
     dateModified: '2026-11-30',
     excerpt:
@@ -14799,15 +14799,14 @@ export const BLOG_POSTS = [
   {
     slug: 'temporary-roof-repair-options',
     // Search Console FAQ additions (owner, October 26 2026); `revision` copies this text over the live copy once
-    revision: 2,
+    revision: 3,
     title: 'Temporary Roof Repair: What Works Until a Roofer Arrives',
     keyword: 'temporary roof repair',
     topics: ['emergency', 'repair', 'leak', 'storm'],
     metaTitle: 'Temporary Roof Repair: What Works Until a Roofer Comes',
-    metaDescription:
-      'Temporary roof repair can limit water damage until a roofer arrives. See safe options, what each one fixes and when to call for help.',
+    metaDescription: 'Five temporary roof repair options, from a tarp to a temporary roof patch: which one fits your leak, how to do it safely and when to call a roofer instead.',
     datePublished: '2026-10-05',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-31',
     excerpt:
       'A tarp, a little sealant and a few precautions can limit water damage until a roofer can make the real repair. Here are the temporary options that work, what each one fixes and how to stay safe.',
     image: '/images/blog/temporary-roof-repair-options-patch.webp',
@@ -14939,16 +14938,15 @@ export const BLOG_POSTS = [
     // article keeps its rankings and links. `revision` copies this text over the live copy in Supabase once (lib/postsStore.js applyFileRevisions).
     // Left out of the draft: its byline (every article is by Tony G.), its publishing notes and the signing place of AB 1795 (the Department of
     // Insurance's release doesn't give it); "we work with adjusters regularly" follows the owner's own wording (we help where we can).
-    revision: 10, // 10: meta title from Search Console (November 20 2026) // November 9 2026: the 'roof insurance claim help' section, checklist, FAQs and meta (after the HomeAdvisor analysis); POST /api/posts/sync/ after the deploy
+    revision: 11, // 10: meta title from Search Console (November 20 2026) // November 9 2026: the 'roof insurance claim help' section, checklist, FAQs and meta (after the HomeAdvisor analysis); POST /api/posts/sync/ after the deploy
     revisionImage: true, // the new thumbnail goes to the live copy with this revision
     title: 'How to File a Roof Insurance Claim in California: Step-by-Step (and When to Bring in a Roofer)',
     keyword: 'roof insurance claim',
     topics: ['insurance', 'storm', 'emergency', 'repair', 'replacement', 'tile'],
-    metaTitle: 'Roof Insurance Claims in California: Filing Step by Step',
-    metaDescription:
-      'Roof insurance claim help in California: who does what, what to have ready, how to file, insurer deadlines, the adjuster visit and what a roofer can do.',
+    metaTitle: 'Roof Insurance Claim: How to File One in California',
+    metaDescription: 'How to file a roof insurance claim in California: what to photograph, who to call first, insurer deadlines, the adjuster visit and how a roofer can help.',
     datePublished: '2026-10-05',
-    dateModified: '2026-11-09',
+    dateModified: '2026-12-31',
     excerpt:
       'To file a roof insurance claim in California, make the roof safe, photograph the damage, report the loss promptly, get a roofer’s written inspection report and meet the adjuster with it. Here is each step, the deadlines insurers must meet and when to bring in a roofer.',
     image: '/images/blog/how-to-file-roof-insurance-claim-california.webp',
