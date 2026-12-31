@@ -16,7 +16,7 @@ export default function PageStatement({ intro, heading, text }) {
         <Image src={intro.image} alt={intro.alt} fill sizes="(min-width: 901px) 90vw, 220vw" style={intro.at ? { objectPosition: intro.at } : undefined} />
         <div className="hb-in">
           <h2>{start}{start !== line && <em>{intro.accent}</em>}</h2>
-          <p><Rich text={text} /></p>
+          <p className="fill"><span><Rich text={text} /></span></p>
           {intro.link && <SiteLink className="hb-line" href={intro.link.href}>{intro.link.label}</SiteLink>}
         </div>
       </section>

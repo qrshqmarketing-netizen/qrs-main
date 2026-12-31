@@ -353,6 +353,10 @@ export const FOOTER = {
         { label: 'Contractors', href: '/contractors/' },
       ],
     },
+  ],
+  // The moving line of links under the columns (components/layout/FooterTicker.jsx): two lists behind a switch, in place of the
+  // Services and Service Areas columns (owner, December 31 2026). Keep every hub and county here: this is how each page of the site links to them.
+  ticker: [
     {
       title: 'Services',
       links: [
@@ -360,18 +364,33 @@ export const FOOTER = {
         { label: 'Commercial Roofing', href: '/commercial-roofing/' },
         { label: 'Roof Repair', href: '/roof-repair/' },
         { label: 'Roof Replacement', href: '/roof-replacement/' },
+        { label: 'Free Online Roof Estimate', href: '/free-roof-estimate/' },
         { label: 'Storm Damage Repair', href: '/roof-repair/storm-damage/' },
         { label: 'Fire Damage Repair', href: '/roof-repair/fire-damage/' },
+        { label: 'Shingle Roof Repair', href: '/residential-roofing/shingle-roofing/repair/' },
+        { label: 'Tile Roof Repair', href: '/residential-roofing/tile-roofing/repair/' },
+        { label: 'Flat Roof Repair', href: '/residential-roofing/flat-roofing/repair/' },
+        { label: 'Emergency Roof Repair', href: '/roof-repair/emergency/' },
+        { label: 'Shingle Roof Replacement', href: '/residential-roofing/shingle-roofing/replacement/' },
+        { label: 'Tile Lift & Relay', href: '/residential-roofing/tile-roofing/lift-and-relay/' },
+        { label: 'Flat Roof Replacement', href: '/residential-roofing/flat-roofing/replacement/' },
+        { label: 'Torch Down Roofing', href: '/residential-roofing/flat-roofing/torch-down/' },
+        { label: 'Cool Roofing', href: '/residential-roofing/cool-roofing/' },
+        { label: 'Roof Flashing Repair', href: '/roof-repair/flashing/' },
+        { label: 'Roof Inspection', href: '/roof-inspection/' },
+        { label: 'Attic Ventilation', href: '/residential-roofing/attic-ventilation/' },
+        { label: 'Commercial Roof Repair', href: '/commercial-roofing/repair/' },
+        { label: 'Industrial Roofing', href: '/commercial-roofing/industrial/' },
+        { label: 'HOA & Multi-Family', href: '/residential-roofing/hoa-multi-family/' },
         { label: 'Maintenance Plans', href: '/roof-maintenance-plans/' },
         { label: 'Roof Financing', href: '/roof-financing/' },
-        { label: 'Free Online Roof Estimate', href: '/free-roof-estimate/' },
       ],
     },
     {
       title: 'Service Areas',
       links: [
         { label: 'All Service Areas', href: '/service-areas/' },
-        ...REGIONS.map((r) => ({ label: r.name, href: regionPath(r.slug) })),
+        ...REGIONS.flatMap((r) => [{ label: r.name, href: regionPath(r.slug) }, ...citiesIn(r.slug).map((c) => ({ label: c.city, href: cityPath(c.slug) }))]),
       ],
     },
   ],

@@ -23,6 +23,14 @@ export const ES = {
   'Sorry, that didn’t go through. Please try again in a moment.': 'Lo sentimos, no se pudo enviar. Inténtelo de nuevo en un momento.',
   'Check your inbox: we sent you a link to confirm your subscription.': 'Revise su bandeja de entrada: le enviamos un enlace para confirmar su suscripción.',
   // ---------- Header ----------
+  // the footer's moving links (FOOTER.ticker, data/navigation.js)
+  'Industrial Roofing': 'Techos industriales',
+  'Choose a list of pages': 'Elija una lista de páginas',
+  'Pause the moving links': 'Pausar los enlaces en movimiento',
+  'Start the moving links': 'Mover los enlaces',
+  'Torch Down Roofing': 'Techos torch down',
+  'Cool Roofing': 'Techos fríos',
+  'Roof Flashing Repair': 'Reparación de tapajuntas',
   'Services': 'Servicios',
   'Service Areas': 'Cobertura', // short, so the Spanish menu fits the bar at 1280px
   'Projects': 'Proyectos',

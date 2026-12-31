@@ -9,8 +9,8 @@ import SiteLink from '@/components/ui/SiteLink';
 import { FOOTER } from '@/data/navigation';
 import { BUSINESS, FOOTER_HOURS, OFFICES, PHONE, SOCIAL, TEL } from '@/data/site';
 import CopyrightYear from './CopyrightYear';
-import FooterColumn from './FooterColumn';
 import FooterMark from './FooterMark';
+import FooterTicker from './FooterTicker';
 import HideOnStart from './HideOnStart';
 import './Footer.css';
 
@@ -21,9 +21,9 @@ const links = (list) =>
     </SiteLink>
   ));
 
-// The minimal footer (owner, December 28 2026: "adjusted to be minimal but still able to crawl the pages"): how to reach us beside the page links in
-// three rows, the offices in one line, the newsletter with our profiles, the large logo (FooterMark.jsx) and the small print. Every link is a plain <a>
-// in the page's HTML, so search engines follow them from every page; on phones each group folds (FooterColumn.jsx) but its links stay in the HTML.
+// The minimal footer (owner, December 28 2026: "adjusted to be minimal but still able to crawl the pages"): how to reach us beside the company links, the
+// moving line of services and service areas (FooterTicker.jsx), the offices in one line, the newsletter with our profiles, the large logo (FooterMark.jsx)
+// and the small print. Every link is a plain <a> in the page's HTML, and nothing folds on phones (owner, December 31 2026).
 // The request page (/start/) and the ad landing pages keep only the small print (HideOnStart).
 export default function Footer() {
   return (
@@ -51,12 +51,15 @@ export default function Footer() {
             </div>
             <div className="ft-links">
               {FOOTER.columns.map((col) => (
-                <FooterColumn title={col.title} key={col.title}>
-                  {links(col.links)}
-                </FooterColumn>
+                <nav className="ft-acc" aria-label={col.title} key={col.title}>
+                  <b><T>{col.title}</T></b>
+                  <div className="ft-acc-body">{links(col.links)}</div>
+                </nav>
               ))}
             </div>
           </div>
+
+          <FooterTicker lists={FOOTER.ticker} />
 
           <div className="ft-offices">
             {OFFICES.map((office) => (

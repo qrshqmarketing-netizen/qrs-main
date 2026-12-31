@@ -1,0 +1,29 @@
+/* The footer's moving line of page links (FooterTicker.jsx). Always on the footer's navy, the same in both themes. */
+footer .ftk{--ftk-word:rgba(255,255,255,.72);--ftk-hot:var(--gold-2);--ftk-rule:var(--ft-line);margin-top:32px;padding:26px 0 14px;border-top:1px solid var(--ftk-rule)}
+footer .ftk-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+footer .ftk-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:var(--r-cta);background:rgba(255,255,255,.1)}
+footer .ftk-switch:before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:var(--r-cta);background:#fff;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+footer .ftk-switch[data-at="1"]:before{transform:translateX(100%)}
+footer .ftk-switch button{position:relative;min-height:38px;padding:0 18px;border:0;background:none;color:rgba(255,255,255,.78);font:500 11.5px/1 var(--font-ui),sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .3s}
+footer .ftk-switch button[aria-pressed="true"]{color:#001f46}
+footer .ftk-pause{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:rgba(255,255,255,.78);cursor:pointer}
+footer .ftk-pause svg{width:15px;height:15px}
+footer .ftk :is(button,a):focus-visible{outline:2px solid var(--ftk-hot);outline-offset:-2px}
+footer .ftk-view{display:grid;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+footer .ftk-row{grid-area:1/1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+footer .ftk-row::-webkit-scrollbar{display:none}
+footer .ftk-row.is-on{opacity:1;visibility:visible;transition:opacity .4s}
+footer .ftk-track{display:flex;width:max-content;min-width:100%}
+footer .ftk-list{display:flex;flex:none;align-items:center;margin:0;padding:0;list-style:none}
+footer .ftk-list li{display:flex;align-items:center;margin:0;padding:0;white-space:nowrap}
+footer .ftk-list li:after{content:'';flex:none;width:6px;height:6px;margin:0 clamp(16px,1.8vw,28px);background:var(--ftk-hot);transform:rotate(45deg)}
+footer .ftk-list a{display:flex;align-items:center;min-height:56px;color:var(--ftk-word);font:400 clamp(24px,2.5vw,38px)/1.2 var(--font-serif),serif;letter-spacing:0;text-decoration:none;transition:color .25s}
+@media (hover:hover){footer .ftk-list a:hover{color:var(--ftk-hot);opacity:1}footer .ftk-pause:hover{color:var(--ftk-hot)}}
+@media (prefers-reduced-motion:no-preference){
+  footer .ftk-track{animation:ftkRun var(--ftk-time,60s) linear infinite paused}
+  footer .ftk[data-run] .ftk-row.is-on .ftk-track{animation-play-state:running}
+  footer .ftk-row.is-on:is(:hover,:focus-within) .ftk-track{animation-play-state:paused!important}
+}
+@media (prefers-reduced-motion:reduce){footer .ftk-list[aria-hidden],footer .ftk-pause{display:none}footer .ftk :is(a,button),footer .ftk-row,footer .ftk-switch:before{transition:none!important}}
+@keyframes ftkRun{to{transform:translateX(-50%)}}
+@media print{footer .ftk{display:none}}

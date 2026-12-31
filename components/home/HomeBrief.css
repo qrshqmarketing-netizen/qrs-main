@@ -184,3 +184,27 @@ body.studio-site:not(#p1#p2#p3) main#top .hb-pick select:focus-visible{outline:2
   body.studio-site:not(#p1#p2#p3) main#top .hb-pick select{height:50px}
   .hb-hero .hb-pick .hf-btn{min-height:52px}
 }
+
+/* ---------- Scroll motion (owner, December 31 2026, after a freight company's site) ----------
+   Plain CSS tied to the scroll, no script; browsers without it and reduced motion show everything as it stands. `.fill` > span: the text fills with its
+   color line by line as it comes up. `.hb-glide`: a large faint word
+   crosses behind the heading (decorative, not read aloud). */
+@supports (animation-timeline: view()) and (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .fill { view-timeline: --fill block; }
+    main .fill > span {
+      background: linear-gradient(90deg, currentColor 0 47%, var(--gold) 50%, color-mix(in srgb, currentColor 42%, transparent) 54%) 100% 0 / 220% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      animation: fillText linear both; animation-timeline: --fill; animation-range: entry 40% cover 48%;
+    }
+    main .fill > span a { -webkit-text-fill-color: currentColor; }
+  }
+}
+@keyframes fillText { from { background-position: 100% 0; } to { background-position: 0 0; } }
+main .hb.hb-band{overflow:clip} /* not hidden: that would make the band the thing that scrolls, and the fill would never move */
+main .hb:has(.hb-glide){position:relative;isolation:isolate;overflow:clip}
+.hb-glide{position:absolute;z-index:-1;top:.02em;left:0;color:#062d57;opacity:.055;font:400 clamp(120px,21vw,340px)/1 var(--font-serif),serif;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+:root[data-theme="dark"] .hb-glide{color:#fff}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.hb-glide{animation:hbGlide linear both;animation-timeline:view(block);animation-range:cover 0% cover 100%}}}
+@keyframes hbGlide{from{transform:translateX(75vw)}to{transform:translateX(-30vw)}}
+@media print{.hb-glide{display:none}}

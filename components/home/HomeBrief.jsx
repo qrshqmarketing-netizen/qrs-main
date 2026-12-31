@@ -86,9 +86,9 @@ export function HomeStatement({ lang = 'en' }) {
       <Image src="/images/roofer-homeowner-tablet-tile-home-evening.webp" alt={T('A roofer from Quality Roofing Specialists goes over a tablet with a homeowner in front of a home with a clay tile roof')} fill sizes="(min-width: 901px) 90vw, 220vw" />
       <div className="hb-in">
         <h2>{T('A roofer looks at your roof')} <em>{T('before anyone tries to sell you one')}</em></h2>
-        <p>
+        <p className="fill"><span>
           <Rich text={T('{name} is a family-owned roofing contractor for homes and commercial buildings, licensed since {year}. We do roof replacement, roof repair and inspections in [Los Angeles](/service-areas/la-county/), [Orange](/service-areas/orange-county/), [Riverside](/service-areas/riverside-county/), [San Bernardino](/service-areas/san-bernardino-county/) and [Santa Clara](/service-areas/santa-clara-county/) Counties from {offices} offices. You see photos of what we find and approve a written price before any work.', { name: BUSINESS.legalName, year: BUSINESS.licenseSince.slice(0, 4), offices: OFFICES.length })} />
-        </p>
+        </span></p>
         <Link className="hb-line" href="/about-us/">{T('About our company')}</Link>
       </div>
     </section>
@@ -100,6 +100,7 @@ export function HomeMainPages({ lang = 'en' }) {
   return (
     <section className="hb hb-main" id="services">
       <div className="hb-in">
+        <span className="hb-glide" aria-hidden="true">{T('Services')}</span>
         <h2 className="hb-rule">{T('Roofing services')}</h2>
         <ul className="hb-cards">
           {MAIN_PAGES.map(([title, href, image, line]) => (
@@ -124,8 +125,9 @@ export function HomeTiles({ lang = 'en' }) {
   return (
     <section className="hb hb-roofs">
       <div className="hb-in">
+        <span className="hb-glide" aria-hidden="true">{T('Roofs')}</span>
         <h2 className="hb-rule">{T('What’s on your roof?')}</h2>
-        <p>{T('Start with your roof type, or with the job it needs. Every photo is a roof we worked on.')}</p>
+        <p className="fill"><span>{T('Start with your roof type, or with the job it needs. Every photo is a roof we worked on.')}</span></p>
       </div>
       <ul className="hb-tiles">
         {ROOF_PAGES.map(([title, href, image, tag]) => (
