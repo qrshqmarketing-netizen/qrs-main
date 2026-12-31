@@ -119,6 +119,31 @@ export const REDIRECTS = [
   ['/thank-you-free-estimate/', '/contact-us/'],
   ['/thank-you-contact-us/', '/contact-us/'],
   ['/locations.kml', '/service-areas/'],
+  ['/locations/san-jose/', '/service-areas/santa-clara-county/san-jose/'], // owner, December 31 2026
+  // Broken-link scan (owner, December 31 2026). Search Console's "Not found" list: a project's address with a photo number on the end
+  ['/projects/:slug/:n(\\d+)/', '/projects/:slug/'],
+  // /locations/<place>/ and a bare place name: that place's page
+  ['/locations/', '/service-areas/'],
+  ...[
+    ...['los-angeles', 'west-hollywood', 'woodland-hills', 'vernon', 'santa-monica', 'pasadena', 'burbank', 'long-beach'].map((s) => [s, city(LA, s)]),
+    ...['huntington-beach', 'newport-beach'].map((s) => [s, city(OC, s)]),
+    ['san-jose', '/service-areas/santa-clara-county/san-jose/'],
+    ['la-county', LA],
+    ['los-angeles-county', LA],
+    ...['orange-county', 'riverside-county', 'san-bernardino-county', 'santa-clara-county'].map((s) => [s, `/service-areas/${s}/`]),
+  ].flatMap(([s, to]) => [
+    ...(s === 'san-jose' ? [] : [[`/locations/${s}/`, to]]),
+    ...(s === 'huntington-beach' ? [] : [[`/${s}/`, to]]), // /huntington-beach/ is listed below with the old city pages
+  ]),
+  // Short or common versions of our own addresses
+  ...Object.entries({
+    contact: '/contact-us/', about: '/about-us/', team: '/about-us/', services: '/residential-roofing/', 'roofing-services': '/residential-roofing/',
+    residential: '/residential-roofing/', commercial: '/commercial-roofing/', 'service-area': '/service-areas/', testimonials: '/reviews/',
+    gallery: '/projects/', portfolio: '/projects/', project: '/projects/', faq: '/roofing-faq/', faqs: '/roofing-faq/', blogs: '/blog/', feed: '/blog/',
+    privacy: '/privacy-policy/', terms: '/terms-and-conditions/', career: '/careers/', jobs: '/careers/', emergency: '/roof-repair/emergency/',
+    'roof-repairs': '/roof-repair/', 'roof-leak-repair': '/roof-repair/', 'roof-inspections': '/roof-inspection/', home: '/', 'index.html': '/',
+    quote: '/free-roof-estimate/', 'get-a-quote': '/free-roof-estimate/', estimate: '/free-roof-estimate/',
+  }).map(([from, to]) => [from.includes('.') ? `/${from}` : `/${from}/`, to]),
 
   // Blog posts
   ...Object.entries(BLOG_REDIRECTS).flatMap(([slug, to]) => [[`/${slug}/`, to], [`/blog/${slug}/`, to]]),
