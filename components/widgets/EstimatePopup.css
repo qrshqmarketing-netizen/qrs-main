@@ -64,7 +64,7 @@
 html:has(body.ep-open){overflow:hidden} /* on <html>, never <body>: the menu bar is sticky */
 .ep-panel:focus{outline:none}
 .ep-wait{margin:auto;text-align:center;color:var(--muted)}
-body.ep-open :is(.qa,.mab,.rm-tab,.cookie){visibility:hidden}
+body.ep-open :is(.qa,.mab,.rm-tab,.cookie,.cookie-mini){visibility:hidden}
 @keyframes epFade{from{opacity:0}}
 @keyframes epUp{from{transform:translateY(40px);opacity:0}}
 @keyframes epIn{from{transform:translateY(16px) scale(.98);opacity:0}}

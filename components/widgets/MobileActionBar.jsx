@@ -7,6 +7,7 @@ import SiteLink from '@/components/ui/SiteLink';
 import useLang from '@/components/ui/useLang';
 import { PHONE, TEL } from '@/data/site';
 import { START_PATH } from '@/data/start';
+import { isLandingPath } from '@/lib/landing';
 import { QUOTE_PAGE_PATH } from '@/data/pages/freeRoofEstimate';
 import './MobileActionBar.css';
 
@@ -22,6 +23,7 @@ export default function MobileActionBar() {
   const [past, setPast] = useState(false);
   const [formOnScreen, setFormOnScreen] = useState(false);
   const hidden = HIDE_ON.includes(pathname);
+  const landing = isLandingPath(pathname); // ad landing pages: the button goes to the form at the top of the same page, never away from it
   const show = past && !formOnScreen && !hidden;
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export default function MobileActionBar() {
 
   useEffect(() => {
     setFormOnScreen(false);
-    const form = document.getElementById('roof-check');
+    const form = document.getElementById('roof-check') || document.getElementById('estimate');
     if (!form || !('IntersectionObserver' in window)) return undefined;
     const watcher = new IntersectionObserver(([entry]) => setFormOnScreen(entry.isIntersecting), { threshold: 0.1 });
     watcher.observe(form);
@@ -57,9 +59,15 @@ export default function MobileActionBar() {
       <a className="btn btn-plum" href={TEL} aria-label={tr('Call {phone}', { phone: PHONE })}>
         <PhoneIcon /> {tr('Call')}
       </a>
-      <SiteLink className="btn btn-gold" href="#roof-check">
-        {lang === 'es' ? tr('Free Estimate (short)') : 'Free Estimate'} <span className="arrow">→</span>
-      </SiteLink>
+      {landing ? (
+        <a className="btn btn-gold" href="#estimate">
+          {/commercial|hoa/.test(pathname) ? 'Roof Survey' : 'Free Estimate'} <span className="arrow">→</span>
+        </a>
+      ) : (
+        <SiteLink className="btn btn-gold" href="#roof-check">
+          {lang === 'es' ? tr('Free Estimate (short)') : 'Free Estimate'} <span className="arrow">→</span>
+        </SiteLink>
+      )}
     </div>
   );
 }

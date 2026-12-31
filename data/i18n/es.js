@@ -272,6 +272,7 @@ export const ES = {
   'Site improvement': 'Mejora del sitio',
   'Microsoft Clarity records clicks and scrolling (not what you type) so we can see where the site is hard to use.':
     'Microsoft Clarity registra clics y desplazamiento (no lo que usted escribe) para ver dónde el sitio es difícil de usar.',
+  'We use cookies to run the site and see which ads bring requests.': 'Usamos cookies para que el sitio funcione y para saber qué anuncios traen solicitudes.',
   'We use cookies to keep the site working and, with your OK, to understand how it’s used.':
     'Usamos cookies para que el sitio funcione y, con su permiso, para entender cómo se usa.',
   'Privacy policy': 'Política de privacidad',

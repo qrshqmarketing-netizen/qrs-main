@@ -1,6 +1,6 @@
 /* "Why I'm here" welcome pop-up (WelcomeModal.jsx). Theme tokens, so the dark theme follows. A bottom sheet on phones, a centered card from 621px. */
 html:has(body.welcome-open){overflow:hidden}
-body.welcome-open :is(.mab,.qa,.rm-tab,.cookie,.sp-float){visibility:hidden}
+body.welcome-open :is(.mab,.qa,.rm-tab,.cookie,.cookie-mini,.sp-float){visibility:hidden}
 .wm{position:fixed;inset:0;z-index:1300;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,16,32,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:wmFade .25s ease-out}
 .wm-box{position:relative;width:100%;max-height:92svh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;padding:26px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:wmUp .38s cubic-bezier(.17,.84,.44,1)}
 .wm-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--muted,#5b6472);display:grid;place-items:center;cursor:pointer}
